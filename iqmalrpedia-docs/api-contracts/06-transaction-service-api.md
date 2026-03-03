@@ -5,7 +5,7 @@
 | Property | Value |
 |----------|-------|
 | Service Name | Transaction Service |
-| Port | 8007 |
+| Port | 8087 |
 | Base URL | `/api/v1/cart`, `/api/v1/orders`, `/api/v1/payments` |
 | Description | Shopping cart, orders, payments, transactions, withdrawals |
 

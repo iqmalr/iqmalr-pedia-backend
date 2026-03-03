@@ -5,7 +5,7 @@
 | Property | Value |
 |----------|-------|
 | Service Name | Product Service |
-| Port | 8005 |
+| Port | 8085 |
 | Base URL | `/api/v1/products`, `/api/v1/categories` |
 | Description | Products, variants, images, categories, reviews |
 

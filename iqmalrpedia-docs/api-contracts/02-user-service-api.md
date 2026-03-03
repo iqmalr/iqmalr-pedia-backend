@@ -5,7 +5,7 @@
 | Property | Value |
 |----------|-------|
 | Service Name | User Service |
-| Port | 8003 |
+| Port | 8083 |
 | Base URL | `/api/v1/users` |
 | Description | User profiles, addresses, wishlists, preferences |
 

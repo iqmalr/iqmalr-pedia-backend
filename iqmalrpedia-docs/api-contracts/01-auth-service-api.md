@@ -5,7 +5,7 @@
 | Property | Value |
 |----------|-------|
 | Service Name | Auth Service |
-| Port | 8002 |
+| Port | 8082 |
 | Base URL | `/api/v1/auth` |
 | Description | Authentication, Authorization, Token Management |
 

@@ -113,21 +113,21 @@
 ┌─────────────┐          ┌─────────────┐          ┌─────────────┐
 │ Auth Svc    │          │ User Svc    │          │ Vendor Svc  │
 │ (Go/Gin)    │          │ (Go/Gin)    │          │ (Go/Gin)    │
-│ Port: 3001  │          │ Port: 3002  │          │ Port: 3003  │
+│ Port: 8081  │          │ Port: 8082  │          │ Port: 8083  │
 └──────┬──────┘          └──────┬──────┘          └──────┬──────┘
        │                        │                        │
        ▼                        ▼                        ▼
 ┌─────────────┐          ┌─────────────┐          ┌─────────────┐
 │ Product Svc │          │ Search Svc  │          │ Trans Svc   │
 │ (Go/Gin)    │          │ (Go/Gin)    │          │ (Go/Gin)    │
-│ Port: 3004  │          │ Port: 3005  │          │ Port: 3006  │
+│ Port: 8084  │          │ Port: 8085  │          │ Port: 8086  │
 └──────┬──────┘          └──────┬──────┘          └──────┬──────┘
        │                        │                        │
        ▼                        ▼                        ▼
 ┌─────────────┐          ┌─────────────┐          ┌─────────────┐
 │ Ship Svc    │          │ Promo Svc   │          │ Notif Svc   │
 │ (Go/Gin)    │          │ (Go/Gin)    │          │ (Go/Gin)    │
-│ Port: 3007  │          │ Port: 3008  │          │ Port: 3009  │
+│ Port: 8087  │          │ Port: 8088  │          │ Port: 8089  │
 └──────┬──────┘          └──────┬──────┘          └──────┬──────┘
        │                        │                        │
        └────────────────────────┼────────────────────────┘
@@ -151,15 +151,15 @@
 
 | Service | Port | Database | Description |
 |---------|------|----------|-------------|
-| **Auth Service** | 3001 | auth_db | Authentication, authorization, JWT tokens |
-| **User Service** | 3002 | user_db | User profiles, addresses, preferences |
-| **Vendor Service** | 3003 | vendor_db | Vendor management, verification, payouts |
-| **Product Service** | 3004 | product_db | Products, variants, categories, inventory |
-| **Search Service** | 3005 | - | Elasticsearch integration, search API |
-| **Transaction Service** | 3006 | transaction_db | Orders, payments, cart, checkout |
-| **Shipping Service** | 3007 | shipping_db | Shipping rates, tracking, RajaOngkir |
-| **Promotion Service** | 3008 | promotion_db | Promotions, vouchers, loyalty points |
-| **Notification Service** | 3009 | notification_db | Email, push, SMS, in-app notifications |
+| **Auth Service** | 8081 | auth_db | Authentication, authorization, JWT tokens |
+| **User Service** | 8082 | user_db | User profiles, addresses, preferences |
+| **Vendor Service** | 8083 | vendor_db | Vendor management, verification, payouts |
+| **Product Service** | 8084 | product_db | Products, variants, categories, inventory |
+| **Search Service** | 8085 | - | Elasticsearch integration, search API |
+| **Transaction Service** | 8086 | transaction_db | Orders, payments, cart, checkout |
+| **Shipping Service** | 8087 | shipping_db | Shipping rates, tracking, RajaOngkir |
+| **Promotion Service** | 8088 | promotion_db | Promotions, vouchers, loyalty points |
+| **Notification Service** | 8089 | notification_db | Email, push, SMS, in-app notifications |
 
 ---
 
@@ -720,7 +720,7 @@ export let options = {
 };
 
 export default function () {
-  const res = http.post('http://localhost:3001/api/v1/auth/login', JSON.stringify({
+  const res = http.post('http://localhost:8081/api/v1/auth/login', JSON.stringify({
     email: 'test@example.com',
     password: 'password123',
   }), { headers: { 'Content-Type': 'application/json' } });

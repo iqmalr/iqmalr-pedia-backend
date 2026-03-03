@@ -5,7 +5,7 @@
 | Property | Value |
 |----------|-------|
 | Service Name | Search Service |
-| Port | 8006 |
+| Port | 8086 |
 | Base URL | `/api/v1/search` |
 | Description | Full-text search, autocomplete, aggregations |
 
