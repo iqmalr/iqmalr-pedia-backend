@@ -774,13 +774,13 @@ CREATE TABLE inventory_logs (
 
 | Dependency | Version | Purpose |
 |------------|---------|---------|
-| NestJS | 10.x | Backend framework |
+| Gin | v1.9+ | Backend framework |
 | PostgreSQL | 15.x | Primary database |
 | Redis | 7.x | Caching |
 | RabbitMQ | 3.12 | Event messaging |
 | Cloudinary | - | Image storage |
-| Bull Queue | 4.x | Background jobs |
-| CSV Parser | 5.x | Import/export |
+| amqp091-go | v1.9 | Background jobs (message queue) |
+| encoding/csv | latest | Import/export |
 
 ### 6.2 Service Dependencies
 

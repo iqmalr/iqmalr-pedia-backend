@@ -473,16 +473,16 @@ CREATE INDEX idx_auth_logs_created ON auth_audit_logs(created_at);
 
 | Dependency | Version | Purpose |
 |------------|---------|---------|
-| Node.js | 20 LTS | Runtime environment |
-| NestJS | 10.x | Backend framework |
+| Go (Golang) | 1.22+ | Runtime environment |
+| Gin | v1.9+ | Backend framework |
 | PostgreSQL | 15.x | Primary database |
 | Redis | 7.x | Cache, session store |
 | RabbitMQ | 3.12 | Message broker |
 | Kubernetes | 1.28 | Container orchestration |
 | Kong | 3.x | API Gateway |
-| Passport.js | 0.6.x | Authentication middleware |
-| bcrypt | 5.x | Password hashing |
-| jsonwebtoken | 9.x | JWT handling |
+| golang-jwt/jwt | v5 | JWT handling |
+| golang.org/x/crypto | latest | Password hashing (bcrypt) |
+| Google Wire | v0.5 | Dependency injection |
 | class-validator | 0.14.x | Input validation |
 
 ### 6.2 External Services

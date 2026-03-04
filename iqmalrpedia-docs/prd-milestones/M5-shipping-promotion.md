@@ -629,10 +629,10 @@ const validateAndApplyPromo = async (code, cart, user) => {
 | Dependency | Version | Purpose |
 |------------|---------|---------|
 | RajaOngkir API | Starter/Basic/Pro | Shipping rates |
-| NestJS | 10.x | Backend framework |
+| Gin | v1.9+ | Backend framework |
 | PostgreSQL | 15.x | Primary database |
 | Redis | 7.x | Caching, rate limiting |
-| Bull Queue | 4.x | Background jobs |
+| amqp091-go | v1.9 | Background jobs (message queue) |
 
 ### 6.2 Service Dependencies
 

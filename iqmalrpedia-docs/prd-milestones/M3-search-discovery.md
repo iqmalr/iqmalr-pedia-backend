@@ -644,8 +644,8 @@ const buildSearchQuery = (params) => {
 | Dependency | Version | Purpose |
 |------------|---------|---------|
 | Elasticsearch | 8.x | Search engine |
-| NestJS | 10.x | Backend framework |
-| @elastic/elasticsearch | 8.x | ES client |
+| Gin | v1.9+ | Backend framework |
+| elastic/go-elasticsearch | v8.x | ES client |
 | Redis | 7.x | Cache for popular/recent searches |
 | RabbitMQ | 3.12 | Index sync events |
 

@@ -876,11 +876,11 @@ CREATE TABLE stock_reservations (
 | Dependency | Version | Purpose |
 |------------|---------|---------|
 | Midtrans API | v2 | Payment gateway |
-| NestJS | 10.x | Backend framework |
+| Gin | v1.9+ | Backend framework |
 | PostgreSQL | 15.x | Primary database |
 | Redis | 7.x | Cart cache, sessions |
 | RabbitMQ | 3.12 | Event messaging |
-| Bull Queue | 4.x | Background jobs |
+| amqp091-go | v1.9 | Background jobs (message queue) |
 
 ### 6.2 Service Dependencies
 

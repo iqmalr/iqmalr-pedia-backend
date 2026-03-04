@@ -1137,35 +1137,60 @@ service MediaService {
 
 ## Cloudinary SDK Integration
 
-### Node.js Example
+### Go Example
 
-```javascript
-const cloudinary = require('cloudinary').v2;
+```go
+package handler
 
-// Configuration
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET
-});
+import (
+	"context"
+	"os"
+	
+	"github.com/cloudinary/cloudinary-go/v2"
+	"github.com/cloudinary/cloudinary-go/v2/api/uploader"
+)
 
-// Upload
-const result = await cloudinary.uploader.upload(file, {
-  folder: 'iqmalrpedia/products',
-  transformation: [
-    { width: 1000, height: 1000, crop: 'limit' },
-    { quality: 'auto:good' },
-    { format: 'webp' }
-  ]
-});
+// Upload file ke Cloudinary
+func UploadToCloudinary(ctx context.Context, filePath string) (string, error) {
+	cld, _ := cloudinary.NewFromURL(os.Getenv("CLOUDINARY_URL"))
+	
+	uploadResult, err := cld.Upload.Upload(ctx, filePath, uploader.UploadParams{
+		Folder: "iqmalrpedia/products",
+		Transformation: []interface{}{
+			map[string]interface{}{
+				"width":  1000,
+				"height": 1000,
+				"crop":   "limit",
+			},
+			map[string]interface{}{
+				"quality": "auto:good",
+			},
+			map[string]interface{}{
+				"format": "webp",
+			},
+		},
+	})
+	
+	if err != nil {
+		return "", err
+	}
+	
+	return uploadResult.SecureURL, nil
+}
 
-// Transform
-const url = cloudinary.url(publicId, {
-  transformation: [
-    { width: 300, height: 300, crop: 'fill' },
-    { quality: 'auto' }
-  ]
-});
+// Generate transformation URL
+func GenerateTransformURL(cld *cloudinary.Cloudinary, publicID string) string {
+	url, _ := url.UserCacheable(
+		cld.Video.URL(context.Background(), publicID),
+		cld.Video.Transformation().
+			Width(300).
+			Height(300).
+			Crop("fill").
+			Quality("auto").
+			Build(),
+	)
+	return url
+}
 ```
 
 ---

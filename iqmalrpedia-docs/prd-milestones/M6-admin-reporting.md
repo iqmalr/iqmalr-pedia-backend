@@ -591,7 +591,7 @@ class ReportService {
 | Dependency | Version | Purpose |
 |------------|---------|---------|
 | Next.js | 14.x | Admin frontend |
-| NestJS | 10.x | Backend framework |
+| Gin | v1.9+ | Backend framework |
 | PostgreSQL | 15.x | Primary database |
 | ClickHouse | 23.x | Analytics database |
 | Redis | 7.x | Caching |
