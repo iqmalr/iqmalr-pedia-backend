@@ -1,17 +1,19 @@
 # IqmalrPedia - Product Service API Contract
 
-## 📋 Service Information
+## Service Information
 
-| Property | Value |
-|----------|-------|
-| Service Name | Product Service |
-| Port | 8085 |
-| Base URL | `/api/v1/products`, `/api/v1/categories` |
-| Description | Products, variants, images, categories, reviews |
+
+| Property     | Value                                           |
+| ------------ | ----------------------------------------------- |
+| Service Name | Product Service                                 |
+| Port         | 8085                                            |
+| Base URL     | `/api/v1/products`, `/api/v1/categories`        |
+| Description  | Products, variants, images, categories, reviews |
+
 
 ---
 
-## 📂 Categories Endpoints
+## Categories Endpoints
 
 ### 1. List Categories
 
@@ -22,15 +24,19 @@ Daftar kategori produk.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| parent_id | string | Filter by parent category ID |
-| level | int | Filter by level (1, 2, 3) |
-| is_active | bool | Filter active categories |
-| sort | string | Sort field (sort_order, name) |
-| order | string | Sort order (asc, desc) |
+
+
+| Param     | Type   | Description                   |
+| --------- | ------ | ----------------------------- |
+| parent_id | string | Filter by parent category ID  |
+| level     | int    | Filter by level (1, 2, 3)     |
+| is_active | bool   | Filter active categories      |
+| sort      | string | Sort field (sort_order, name) |
+| order     | string | Sort order (asc, desc)        |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -68,6 +74,7 @@ Tree struktur kategori.
 **Authentication:** Optional
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -113,6 +120,7 @@ Detail kategori.
 **Authentication:** Optional
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -153,6 +161,7 @@ Buat kategori baru.
 **Authentication:** Required (Admin)
 
 **Request Body:**
+
 ```json
 {
   "parent_id": "550e8400-e29b-41d4-a716-446655440000",
@@ -166,6 +175,7 @@ Buat kategori baru.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -191,6 +201,7 @@ Update kategori.
 **Authentication:** Required (Admin)
 
 **Request Body:**
+
 ```json
 {
   "name": "Laptop Gaming Updated",
@@ -209,6 +220,7 @@ Hapus kategori.
 **Authentication:** Required (Admin)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -218,7 +230,7 @@ Hapus kategori.
 
 ---
 
-## 📦 Products Endpoints
+## Products Endpoints
 
 ### 7. List Products
 
@@ -229,23 +241,27 @@ Daftar produk dengan filter dan pagination.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| page | int | Page number (default: 1) |
-| limit | int | Items per page (default: 20, max: 100) |
-| search | string | Search by name/description |
-| vendor_id | string | Filter by vendor |
-| category_id | string | Filter by category |
-| min_price | number | Minimum price |
-| max_price | number | Maximum price |
-| status | string | Filter by status (active, draft) |
-| is_featured | bool | Filter featured products |
-| is_published | bool | Filter published products |
-| sort | string | Sort field (created_at, price, rating_avg, sold_count) |
-| order | string | Sort order (asc, desc) |
-| cursor | string | Cursor for cursor-based pagination |
+
+
+| Param        | Type   | Description                                            |
+| ------------ | ------ | ------------------------------------------------------ |
+| page         | int    | Page number (default: 1)                               |
+| limit        | int    | Items per page (default: 20, max: 100)                 |
+| search       | string | Search by name/description                             |
+| vendor_id    | string | Filter by vendor                                       |
+| category_id  | string | Filter by category                                     |
+| min_price    | number | Minimum price                                          |
+| max_price    | number | Maximum price                                          |
+| status       | string | Filter by status (active, draft)                       |
+| is_featured  | bool   | Filter featured products                               |
+| is_published | bool   | Filter published products                              |
+| sort         | string | Sort field (created_at, price, rating_avg, sold_count) |
+| order        | string | Sort order (asc, desc)                                 |
+| cursor       | string | Cursor for cursor-based pagination                     |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -314,6 +330,7 @@ Detail produk lengkap.
 **Authentication:** Optional
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -449,6 +466,7 @@ Buat produk baru.
 **Authentication:** Required (Vendor)
 
 **Request Body:**
+
 ```json
 {
   "name": "Laptop ASUS ROG Strix G15",
@@ -479,6 +497,7 @@ Buat produk baru.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -526,6 +545,7 @@ Update status produk.
 **Authentication:** Required (Admin)
 
 **Request Body:**
+
 ```json
 {
   "status": "active"
@@ -543,6 +563,7 @@ Publish produk.
 **Authentication:** Required (Vendor owner)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -567,7 +588,7 @@ Unpublish produk.
 
 ---
 
-## 🎨 Product Variants
+## Product Variants
 
 ### 17. List Variants
 
@@ -576,6 +597,7 @@ Daftar varian produk.
 **Endpoint:** `GET /products/:id/variants`
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -612,6 +634,7 @@ Tambah varian.
 **Endpoint:** `POST /products/:id/variants`
 
 **Request Body:**
+
 ```json
 {
   "name": "RAM 32GB + SSD 1TB",
@@ -644,7 +667,7 @@ Hapus varian.
 
 ---
 
-## 🖼️ Product Images
+## Product Images
 
 ### 21. List Images
 
@@ -662,14 +685,17 @@ Upload gambar produk.
 
 **Request:** multipart/form-data
 
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| file | file | Yes | Image (jpg, png, webp), max 5MB |
-| alt_text | string | No | Max 255 chars |
-| sort_order | int | No | Sort order |
-| is_primary | bool | No | Set as primary image |
+
+| Field      | Type   | Required | Validation                      |
+| ---------- | ------ | -------- | ------------------------------- |
+| file       | file   | Yes      | Image (jpg, png, webp), max 5MB |
+| alt_text   | string | No       | Max 255 chars                   |
+| sort_order | int    | No       | Sort order                      |
+| is_primary | bool   | No       | Set as primary image            |
+
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -711,7 +737,7 @@ Set gambar utama.
 
 ---
 
-## ⭐ Product Reviews
+## Product Reviews
 
 ### 26. List Reviews
 
@@ -720,15 +746,19 @@ Daftar review produk.
 **Endpoint:** `GET /products/:id/reviews`
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| page | int | Page number |
-| limit | int | Items per page |
-| rating | int | Filter by rating (1-5) |
-| sort | string | Sort field (created_at, rating, helpful_count) |
-| order | string | Sort order |
+
+
+| Param  | Type   | Description                                    |
+| ------ | ------ | ---------------------------------------------- |
+| page   | int    | Page number                                    |
+| limit  | int    | Items per page                                 |
+| rating | int    | Filter by rating (1-5)                         |
+| sort   | string | Sort field (created_at, rating, helpful_count) |
+| order  | string | Sort order                                     |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -798,6 +828,7 @@ Buat review produk.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "rating": 5,
@@ -820,6 +851,7 @@ Tandai review helpful.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -832,20 +864,22 @@ Tandai review helpful.
 
 ---
 
-## 📊 Error Codes
+## Error Codes
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `PRODUCT_NOT_FOUND` | 404 | Product not found |
-| `CATEGORY_NOT_FOUND` | 404 | Category not found |
-| `SLUG_CONFLICT` | 409 | Product slug already exists |
-| `SKU_CONFLICT` | 409 | SKU already exists |
-| `NOT_PRODUCT_OWNER` | 403 | Not the product owner |
-| `VARIANT_NOT_FOUND` | 404 | Variant not found |
-| `REVIEW_NOT_FOUND` | 404 | Review not found |
-| `ALREADY_REVIEWED` | 409 | User already reviewed this product |
-| `IMAGE_LIMIT_EXCEEDED` | 400 | Maximum images limit exceeded |
-| `CATEGORY_HAS_PRODUCTS` | 400 | Cannot delete category with products |
+
+| Code                    | HTTP Status | Description                          |
+| ----------------------- | ----------- | ------------------------------------ |
+| `PRODUCT_NOT_FOUND`     | 404         | Product not found                    |
+| `CATEGORY_NOT_FOUND`    | 404         | Category not found                   |
+| `SLUG_CONFLICT`         | 409         | Product slug already exists          |
+| `SKU_CONFLICT`          | 409         | SKU already exists                   |
+| `NOT_PRODUCT_OWNER`     | 403         | Not the product owner                |
+| `VARIANT_NOT_FOUND`     | 404         | Variant not found                    |
+| `REVIEW_NOT_FOUND`      | 404         | Review not found                     |
+| `ALREADY_REVIEWED`      | 409         | User already reviewed this product   |
+| `IMAGE_LIMIT_EXCEEDED`  | 400         | Maximum images limit exceeded        |
+| `CATEGORY_HAS_PRODUCTS` | 400         | Cannot delete category with products |
+
 
 ---
 

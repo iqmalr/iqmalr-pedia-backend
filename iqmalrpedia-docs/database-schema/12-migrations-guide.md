@@ -132,7 +132,7 @@ CREATE TYPE user_role AS ENUM ('customer', 'vendor', 'admin');
 
 -- Create table
 CREATE TABLE users (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
     role user_role NOT NULL DEFAULT 'customer',
@@ -431,7 +431,7 @@ services/auth/seeds/
 -- Insert admin user
 INSERT INTO users (id, email, password, role, is_verified, full_name)
 VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'admin@iqmalrpedia.com',
     '$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYIBwtk4dca',  -- password: admin123
     'admin',
@@ -442,7 +442,7 @@ VALUES (
 -- Insert test vendor
 INSERT INTO users (id, email, password, role, is_verified, full_name)
 VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'vendor@example.com',
     '$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYIBwtk4dca',
     'vendor',

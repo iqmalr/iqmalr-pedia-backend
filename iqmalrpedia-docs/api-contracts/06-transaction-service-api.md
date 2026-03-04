@@ -1,13 +1,15 @@
 # IqmalrPedia - Transaction Service API Contract
 
-## 📋 Service Information
+## Service Information
 
-| Property | Value |
-|----------|-------|
-| Service Name | Transaction Service |
-| Port | 8087 |
-| Base URL | `/api/v1/cart`, `/api/v1/orders`, `/api/v1/payments` |
-| Description | Shopping cart, orders, payments, transactions, withdrawals |
+
+| Property     | Value                                                      |
+| ------------ | ---------------------------------------------------------- |
+| Service Name | Transaction Service                                        |
+| Port         | 8087                                                       |
+| Base URL     | `/api/v1/cart`, `/api/v1/orders`, `/api/v1/payments`       |
+| Description  | Shopping cart, orders, payments, transactions, withdrawals |
+
 
 ---
 
@@ -22,12 +24,14 @@ Mendapatkan keranjang user.
 **Authentication:** Required (atau Session ID untuk guest)
 
 **Headers:**
+
 ```
 Authorization: Bearer <token>
 X-Session-ID: <session-id>  (untuk guest user)
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -95,6 +99,7 @@ Tambah item ke keranjang.
 **Authentication:** Required (atau Session ID)
 
 **Request Body:**
+
 ```json
 {
   "product_id": "product-id",
@@ -104,6 +109,7 @@ Tambah item ke keranjang.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -127,6 +133,7 @@ Tambah item ke keranjang.
 ```
 
 **Error Response (400 Bad Request - Stock Issue):**
+
 ```json
 {
   "success": false,
@@ -153,6 +160,7 @@ Update quantity item di keranjang.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "quantity": 3
@@ -160,6 +168,7 @@ Update quantity item di keranjang.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -187,6 +196,7 @@ Hapus item dari keranjang.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -211,6 +221,7 @@ Kosongkan keranjang.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -229,6 +240,7 @@ Terapkan kupon ke keranjang.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "code": "DISKON10"
@@ -236,6 +248,7 @@ Terapkan kupon ke keranjang.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -280,6 +293,7 @@ Gabungkan keranjang guest ke user setelah login.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "session_id": "guest-session-id"
@@ -287,6 +301,7 @@ Gabungkan keranjang guest ke user setelah login.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -313,6 +328,7 @@ Validasi keranjang sebelum checkout.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -339,6 +355,7 @@ Validasi keranjang sebelum checkout.
 ```
 
 **Error Response (200 OK - With Issues):**
+
 ```json
 {
   "success": true,
@@ -374,7 +391,7 @@ Validasi keranjang sebelum checkout.
 
 ---
 
-## 📦 Order Endpoints
+## Order Endpoints
 
 ### 10. Create Order
 
@@ -385,6 +402,7 @@ Buat pesanan baru.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "shipping_address_id": "address-id",
@@ -417,6 +435,7 @@ Buat pesanan baru.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -484,6 +503,7 @@ Detail pesanan.
 **Authentication:** Required (Order owner or Admin)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -598,18 +618,22 @@ Daftar pesanan user.
 **Authentication:** Required
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| page | int | Page number |
-| limit | int | Items per page |
-| status | string | Filter by status |
+
+
+| Param          | Type   | Description              |
+| -------------- | ------ | ------------------------ |
+| page           | int    | Page number              |
+| limit          | int    | Items per page           |
+| status         | string | Filter by status         |
 | payment_status | string | Filter by payment status |
-| start_date | date | Filter start date |
-| end_date | date | Filter end date |
-| sort | string | Sort field |
-| order | string | Sort order |
+| start_date     | date   | Filter start date        |
+| end_date       | date   | Filter end date          |
+| sort           | string | Sort field               |
+| order          | string | Sort order               |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -654,6 +678,7 @@ Batalkan pesanan.
 **Authentication:** Required (Order owner)
 
 **Request Body:**
+
 ```json
 {
   "reason": "Changed my mind"
@@ -661,6 +686,7 @@ Batalkan pesanan.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -686,6 +712,7 @@ Update status pesanan.
 **Authentication:** Required (Admin or Vendor)
 
 **Request Body:**
+
 ```json
 {
   "status": "shipped",
@@ -705,13 +732,16 @@ Daftar order items untuk vendor.
 **Authentication:** Required (Vendor)
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| page | int | Page number |
-| limit | int | Items per page |
+
+
+| Param              | Type   | Description                             |
+| ------------------ | ------ | --------------------------------------- |
+| page               | int    | Page number                             |
+| limit              | int    | Items per page                          |
 | fulfillment_status | string | pending, processing, shipped, delivered |
-| start_date | date | Filter start date |
-| end_date | date | Filter end date |
+| start_date         | date   | Filter start date                       |
+| end_date           | date   | Filter end date                         |
+
 
 ---
 
@@ -724,6 +754,7 @@ Update status fulfillment item.
 **Authentication:** Required (Vendor)
 
 **Request Body:**
+
 ```json
 {
   "fulfillment_status": "shipped",
@@ -735,7 +766,7 @@ Update status fulfillment item.
 
 ---
 
-## 💳 Payment Endpoints
+## Payment Endpoints
 
 ### 18. Get Payment Methods
 
@@ -746,6 +777,7 @@ Daftar metode pembayaran.
 **Authentication:** Optional
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -825,6 +857,7 @@ Proses pembayaran.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "order_id": "order-id",
@@ -834,6 +867,7 @@ Proses pembayaran.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -873,6 +907,7 @@ Status pembayaran.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -905,12 +940,15 @@ Upload bukti pembayaran (untuk pembayaran manual).
 
 **Request:** multipart/form-data
 
-| Field | Type | Required |
-|-------|------|----------|
-| file | file | Yes |
-| notes | string | No |
+
+| Field | Type   | Required |
+| ----- | ------ | -------- |
+| file  | file   | Yes      |
+| notes | string | No       |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -924,7 +962,7 @@ Upload bukti pembayaran (untuk pembayaran manual).
 
 ---
 
-## 💰 Transaction & Withdrawal Endpoints
+## Transaction & Withdrawal Endpoints
 
 ### 22. Get Vendor Transactions
 
@@ -935,16 +973,20 @@ Daftar transaksi vendor.
 **Authentication:** Required (Vendor)
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| page | int | Page number |
-| limit | int | Items per page |
-| type | string | sale, refund, commission, withdrawal |
-| status | string | pending, completed, failed |
-| start_date | date | Filter start date |
-| end_date | date | Filter end date |
+
+
+| Param      | Type   | Description                          |
+| ---------- | ------ | ------------------------------------ |
+| page       | int    | Page number                          |
+| limit      | int    | Items per page                       |
+| type       | string | sale, refund, commission, withdrawal |
+| status     | string | pending, completed, failed           |
+| start_date | date   | Filter start date                    |
+| end_date   | date   | Filter end date                      |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -984,6 +1026,7 @@ Ringkasan transaksi vendor.
 **Endpoint:** `GET /vendors/:id/transactions/summary`
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -1011,6 +1054,7 @@ Ajukan penarikan dana.
 **Authentication:** Required (Vendor)
 
 **Request Body:**
+
 ```json
 {
   "bank_account_id": "bank-account-id",
@@ -1020,6 +1064,7 @@ Ajukan penarikan dana.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -1062,6 +1107,7 @@ Proses penarikan dana.
 **Authentication:** Required (Admin)
 
 **Request Body:**
+
 ```json
 {
   "status": "completed",
@@ -1072,26 +1118,28 @@ Proses penarikan dana.
 
 ---
 
-## 📊 Error Codes
+## Error Codes
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `CART_EMPTY` | 400 | Cart is empty |
-| `PRODUCT_UNAVAILABLE` | 400 | Product not available |
-| `INSUFFICIENT_STOCK` | 400 | Not enough stock |
-| `ORDER_NOT_FOUND` | 404 | Order not found |
-| `ORDER_CANNOT_CANCEL` | 400 | Order cannot be cancelled |
-| `PAYMENT_FAILED` | 400 | Payment processing failed |
-| `PAYMENT_EXPIRED` | 400 | Payment has expired |
-| `COUPON_INVALID` | 400 | Invalid coupon code |
-| `COUPON_EXPIRED` | 400 | Coupon has expired |
-| `COUPON_LIMIT_REACHED` | 400 | Coupon usage limit reached |
-| `WITHDRAWAL_INSUFFICIENT_BALANCE` | 400 | Insufficient balance |
-| `WITHDRAWAL_MIN_AMOUNT` | 400 | Below minimum withdrawal |
+
+| Code                              | HTTP Status | Description                |
+| --------------------------------- | ----------- | -------------------------- |
+| `CART_EMPTY`                      | 400         | Cart is empty              |
+| `PRODUCT_UNAVAILABLE`             | 400         | Product not available      |
+| `INSUFFICIENT_STOCK`              | 400         | Not enough stock           |
+| `ORDER_NOT_FOUND`                 | 404         | Order not found            |
+| `ORDER_CANNOT_CANCEL`             | 400         | Order cannot be cancelled  |
+| `PAYMENT_FAILED`                  | 400         | Payment processing failed  |
+| `PAYMENT_EXPIRED`                 | 400         | Payment has expired        |
+| `COUPON_INVALID`                  | 400         | Invalid coupon code        |
+| `COUPON_EXPIRED`                  | 400         | Coupon has expired         |
+| `COUPON_LIMIT_REACHED`            | 400         | Coupon usage limit reached |
+| `WITHDRAWAL_INSUFFICIENT_BALANCE` | 400         | Insufficient balance       |
+| `WITHDRAWAL_MIN_AMOUNT`           | 400         | Below minimum withdrawal   |
+
 
 ---
 
-## 📈 Order Status Flow
+## Order Status Flow
 
 ```
 pending_payment → processing → shipped → delivered

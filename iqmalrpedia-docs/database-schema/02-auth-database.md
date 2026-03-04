@@ -94,7 +94,7 @@ CREATE TYPE user_role AS ENUM ('customer', 'vendor', 'admin');
 -- Create users table
 CREATE TABLE users (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Authentication
     email VARCHAR(255) NOT NULL,
@@ -150,7 +150,7 @@ Menyimpan refresh token untuk JWT authentication.
 ```sql
 CREATE TABLE refresh_tokens (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -199,7 +199,7 @@ Token untuk reset password via email.
 ```sql
 CREATE TABLE password_reset_tokens (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -237,7 +237,7 @@ Token untuk verifikasi email.
 ```sql
 CREATE TABLE email_verification_tokens (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -278,7 +278,7 @@ Tracking login attempts untuk brute force protection.
 ```sql
 CREATE TABLE login_attempts (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- User (optional, bisa email yang tidak exist)
     user_id UUID REFERENCES users(id) ON DELETE SET NULL,
@@ -318,7 +318,7 @@ Active user sessions untuk session management.
 ```sql
 CREATE TABLE user_sessions (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,

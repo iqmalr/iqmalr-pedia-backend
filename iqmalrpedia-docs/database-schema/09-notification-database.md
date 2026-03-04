@@ -150,7 +150,7 @@ CREATE TYPE notification_category AS ENUM (
 -- Create notification_templates table
 CREATE TABLE notification_templates (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Template Identifier
     code VARCHAR(100) NOT NULL UNIQUE,  -- e.g., 'order.created', 'payment.success'
@@ -240,7 +240,7 @@ CREATE TYPE notification_status AS ENUM ('pending', 'sent', 'delivered', 'failed
 -- Create notifications table
 CREATE TABLE notifications (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Template reference
     template_id UUID REFERENCES notification_templates(id) ON DELETE SET NULL,
@@ -315,7 +315,7 @@ Preferensi notifikasi per user.
 ```sql
 CREATE TABLE notification_preferences (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- User reference (no constraint, cross-service)
     user_id UUID NOT NULL UNIQUE,  -- Reference ke auth_db.users.id
@@ -414,7 +414,7 @@ CREATE TYPE device_platform AS ENUM ('ios', 'android', 'web');
 -- Create device_tokens table
 CREATE TABLE device_tokens (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- User reference (no constraint, cross-service)
     user_id UUID NOT NULL,  -- Reference ke auth_db.users.id
@@ -475,7 +475,7 @@ CREATE TYPE email_status AS ENUM ('pending', 'sent', 'delivered', 'opened', 'cli
 -- Create email_logs table
 CREATE TABLE email_logs (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Notification reference
     notification_id UUID,  -- Reference ke notifications.id
@@ -534,7 +534,7 @@ CREATE TYPE push_status AS ENUM ('pending', 'sent', 'delivered', 'opened', 'fail
 -- Create push_notification_logs table
 CREATE TABLE push_notification_logs (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Notification reference
     notification_id UUID,  -- Reference ke notifications.id
@@ -594,7 +594,7 @@ CREATE TYPE sms_status AS ENUM ('pending', 'sent', 'delivered', 'failed');
 -- Create sms_logs table
 CREATE TABLE sms_logs (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Notification reference
     notification_id UUID,  -- Reference ke notifications.id

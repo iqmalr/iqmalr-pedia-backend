@@ -172,7 +172,7 @@ CREATE TYPE provider_integration_type AS ENUM ('api', 'manual', 'hybrid');
 -- Create shipping_providers table
 CREATE TABLE shipping_providers (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Provider Info
     code VARCHAR(50) NOT NULL UNIQUE,           -- jne, jnt, sicepat, pos, tiki, anteraja, ninja, etc.
@@ -256,7 +256,7 @@ CREATE TYPE shipping_service_type AS ENUM (
 -- Create shipping_methods table
 CREATE TABLE shipping_methods (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     provider_id UUID NOT NULL,  -- Reference ke shipping_providers.id
@@ -353,7 +353,7 @@ CREATE TYPE shipping_zone_type AS ENUM (
 -- Create shipping_zones table
 CREATE TABLE shipping_zones (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Zone Info
     code VARCHAR(50) NOT NULL UNIQUE,           -- JABODETABEK, SUMATERA, KALIMANTAN, etc.
@@ -425,7 +425,7 @@ Shipping rates per zone and weight.
 -- Create shipping_rates table
 CREATE TABLE shipping_rates (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     method_id UUID NOT NULL,  -- Reference ke shipping_methods.id
@@ -517,7 +517,7 @@ CREATE TYPE shipment_status AS ENUM (
 -- Create shipments table
 CREATE TABLE shipments (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- References (cross-service, no FK constraint)
     order_id UUID NOT NULL UNIQUE,              -- Reference ke transaction_db.orders.id
@@ -675,7 +675,7 @@ CREATE TYPE tracking_status AS ENUM (
 -- Create shipment_trackings table
 CREATE TABLE shipment_trackings (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     shipment_id UUID NOT NULL,  -- Reference ke shipments.id
@@ -1142,52 +1142,52 @@ ORDER BY shipment_date DESC, provider_name;
 ```sql
 -- Insert shipping providers
 INSERT INTO shipping_providers (id, code, name, logo_url, description, integration_type, api_endpoint, tracking_url_template, is_active, supports_cod, supports_tracking, supports_same_day, supports_next_day) VALUES
-(uuid_generate_v4(), 'jne', 'JNE Express', 'https://storage.example.com/logos/jne.png', 'Jalur Nugraha Ekakurir - Layanan pengiriman terpercaya di Indonesia', 'api', 'https://api.jne.co.id', 'https://track.jne.co.id/{tracking_number}', TRUE, TRUE, TRUE, FALSE, TRUE),
-(uuid_generate_v4(), 'jnt', 'J&T Express', 'https://storage.example.com/logos/jnt.png', 'J&T Express - Jaringan pengiriman terluas di Indonesia', 'api', 'https://api.jtexpress.co.id', 'https://www.jtexpress.co.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, FALSE, FALSE),
-(uuid_generate_v4(), 'sicepat', 'SiCepat Express', 'https://storage.example.com/logos/sicepat.png', 'SiCepat - Solusi cepat untuk pengiriman barang Anda', 'api', 'https://api.sicepat.com', 'https://www.sicepat.com/tracking/{tracking_number}', TRUE, TRUE, TRUE, TRUE, TRUE),
-(uuid_generate_v4(), 'anteraja', 'AnterAja', 'https://storage.example.com/logos/anteraja.png', 'AnterAja - Layanan logistik terpadu dari Telkom', 'api', 'https://api.anteraja.id', 'https://anteraja.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, FALSE, FALSE),
-(uuid_generate_v4(), 'pos', 'Pos Indonesia', 'https://storage.example.com/logos/pos.png', 'Pos Indonesia - Jasa pengiriman nasional', 'manual', NULL, 'https://www.posindonesia.co.id/tracking/{tracking_number}', TRUE, FALSE, TRUE, FALSE, FALSE),
-(uuid_generate_v4(), 'tiki', 'TIKI', 'https://storage.example.com/logos/tiki.png', 'Tiki - Titipan Kilat', 'api', 'https://api.tiki.id', 'https://www.tiki.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, FALSE, TRUE),
-(uuid_generate_v4(), 'ninja', 'Ninja Xpress', 'https://storage.example.com/logos/ninja.png', 'Ninja Xpress - Pengiriman cepat dan terpercaya', 'api', 'https://api.ninjaxpress.co.id', 'https://www.ninjaxpress.co.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, TRUE, FALSE),
-(uuid_generate_v4(), 'gosend', 'GoSend', 'https://storage.example.com/logos/gosend.png', 'GoSend - Instant delivery by Gojek', 'api', 'https://api.gojek.com/gosend', NULL, TRUE, TRUE, FALSE, TRUE, FALSE),
-(uuid_generate_v4(), 'grabexpress', 'GrabExpress', 'https://storage.example.com/logos/grab.png', 'GrabExpress - Instant delivery by Grab', 'api', 'https://api.grab.com/grabexpress', NULL, TRUE, TRUE, FALSE, TRUE, FALSE);
+(uuid_generate_v7(), 'jne', 'JNE Express', 'https://storage.example.com/logos/jne.png', 'Jalur Nugraha Ekakurir - Layanan pengiriman terpercaya di Indonesia', 'api', 'https://api.jne.co.id', 'https://track.jne.co.id/{tracking_number}', TRUE, TRUE, TRUE, FALSE, TRUE),
+(uuid_generate_v7(), 'jnt', 'J&T Express', 'https://storage.example.com/logos/jnt.png', 'J&T Express - Jaringan pengiriman terluas di Indonesia', 'api', 'https://api.jtexpress.co.id', 'https://www.jtexpress.co.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, FALSE, FALSE),
+(uuid_generate_v7(), 'sicepat', 'SiCepat Express', 'https://storage.example.com/logos/sicepat.png', 'SiCepat - Solusi cepat untuk pengiriman barang Anda', 'api', 'https://api.sicepat.com', 'https://www.sicepat.com/tracking/{tracking_number}', TRUE, TRUE, TRUE, TRUE, TRUE),
+(uuid_generate_v7(), 'anteraja', 'AnterAja', 'https://storage.example.com/logos/anteraja.png', 'AnterAja - Layanan logistik terpadu dari Telkom', 'api', 'https://api.anteraja.id', 'https://anteraja.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, FALSE, FALSE),
+(uuid_generate_v7(), 'pos', 'Pos Indonesia', 'https://storage.example.com/logos/pos.png', 'Pos Indonesia - Jasa pengiriman nasional', 'manual', NULL, 'https://www.posindonesia.co.id/tracking/{tracking_number}', TRUE, FALSE, TRUE, FALSE, FALSE),
+(uuid_generate_v7(), 'tiki', 'TIKI', 'https://storage.example.com/logos/tiki.png', 'Tiki - Titipan Kilat', 'api', 'https://api.tiki.id', 'https://www.tiki.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, FALSE, TRUE),
+(uuid_generate_v7(), 'ninja', 'Ninja Xpress', 'https://storage.example.com/logos/ninja.png', 'Ninja Xpress - Pengiriman cepat dan terpercaya', 'api', 'https://api.ninjaxpress.co.id', 'https://www.ninjaxpress.co.id/tracking/{tracking_number}', TRUE, TRUE, TRUE, TRUE, FALSE),
+(uuid_generate_v7(), 'gosend', 'GoSend', 'https://storage.example.com/logos/gosend.png', 'GoSend - Instant delivery by Gojek', 'api', 'https://api.gojek.com/gosend', NULL, TRUE, TRUE, FALSE, TRUE, FALSE),
+(uuid_generate_v7(), 'grabexpress', 'GrabExpress', 'https://storage.example.com/logos/grab.png', 'GrabExpress - Instant delivery by Grab', 'api', 'https://api.grab.com/grabexpress', NULL, TRUE, TRUE, FALSE, TRUE, FALSE);
 
 -- Insert shipping methods for JNE
 INSERT INTO shipping_methods (id, provider_id, code, name, description, service_type, estimated_min_days, estimated_max_days, base_weight_kg, max_weight_kg, is_active, provider_service_code, free_shipping_threshold) VALUES
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'jne'), 'jne-reg', 'JNE Reguler', 'Layanan pengiriman reguler JNE', 'regular', 3, 7, 1.000, 30.000, TRUE, 'REG', 500000),
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'jne'), 'jne-yes', 'JNE YES', 'Yakin Esok Sampai - Pengiriman ekspres JNE', 'next_day', 1, 1, 1.000, 30.000, TRUE, 'YES', NULL),
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'jne'), 'jne-oke', 'JNE OKE', 'Ongkos Kirim Ekonomis - Layanan ekonomis JNE', 'regular', 5, 10, 1.000, 30.000, TRUE, 'OKE', 300000);
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'jne'), 'jne-reg', 'JNE Reguler', 'Layanan pengiriman reguler JNE', 'regular', 3, 7, 1.000, 30.000, TRUE, 'REG', 500000),
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'jne'), 'jne-yes', 'JNE YES', 'Yakin Esok Sampai - Pengiriman ekspres JNE', 'next_day', 1, 1, 1.000, 30.000, TRUE, 'YES', NULL),
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'jne'), 'jne-oke', 'JNE OKE', 'Ongkos Kirim Ekonomis - Layanan ekonomis JNE', 'regular', 5, 10, 1.000, 30.000, TRUE, 'OKE', 300000);
 
 -- Insert shipping methods for J&T
 INSERT INTO shipping_methods (id, provider_id, code, name, description, service_type, estimated_min_days, estimated_max_days, base_weight_kg, max_weight_kg, is_active, provider_service_code) VALUES
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'jnt'), 'jnt-ez', 'J&T EZ', 'Layanan reguler J&T Express', 'regular', 2, 5, 1.000, 50.000, TRUE, 'EZ'),
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'jnt'), 'jnt-sds', 'J&T SDS', 'Same Day Service - Pengiriman di hari yang sama', 'same_day', 0, 0, 1.000, 20.000, TRUE, 'SDS');
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'jnt'), 'jnt-ez', 'J&T EZ', 'Layanan reguler J&T Express', 'regular', 2, 5, 1.000, 50.000, TRUE, 'EZ'),
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'jnt'), 'jnt-sds', 'J&T SDS', 'Same Day Service - Pengiriman di hari yang sama', 'same_day', 0, 0, 1.000, 20.000, TRUE, 'SDS');
 
 -- Insert shipping methods for SiCepat
 INSERT INTO shipping_methods (id, provider_id, code, name, description, service_type, estimated_min_days, estimated_max_days, base_weight_kg, max_weight_kg, is_active, provider_service_code) VALUES
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'sicepat'), 'sicepat-reg', 'SiCepat REG', 'Layanan reguler SiCepat', 'regular', 2, 5, 1.000, 30.000, TRUE, 'REG'),
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'sicepat'), 'sicepat-best', 'SiCepat BEST', 'Bangun Ekonomi Susun Tepat - Layanan ekonomis', 'regular', 3, 7, 1.000, 30.000, TRUE, 'BEST'),
-(uuid_generate_v4(), (SELECT id FROM shipping_providers WHERE code = 'sicepat'), 'sicepat-sds', 'SiCepat SDS', 'Same Day Service', 'same_day', 0, 0, 1.000, 15.000, TRUE, 'SDS');
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'sicepat'), 'sicepat-reg', 'SiCepat REG', 'Layanan reguler SiCepat', 'regular', 2, 5, 1.000, 30.000, TRUE, 'REG'),
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'sicepat'), 'sicepat-best', 'SiCepat BEST', 'Bangun Ekonomi Susun Tepat - Layanan ekonomis', 'regular', 3, 7, 1.000, 30.000, TRUE, 'BEST'),
+(uuid_generate_v7(), (SELECT id FROM shipping_providers WHERE code = 'sicepat'), 'sicepat-sds', 'SiCepat SDS', 'Same Day Service', 'same_day', 0, 0, 1.000, 15.000, TRUE, 'SDS');
 
 -- Insert shipping zones
 INSERT INTO shipping_zones (id, code, name, description, zone_type, zone_group, provinces, is_active) VALUES
-(uuid_generate_v4(), 'JABODETABEK', 'Jabodetabek', 'Jakarta, Bogor, Depok, Tangerang, Bekasi', 'domestic', 'Jawa', '["DKI Jakarta", "Jawa Barat"]', TRUE),
-(uuid_generate_v4(), 'JAWA_BARAT', 'Jawa Barat', 'Provinsi Jawa Barat (luar Jabodetabek)', 'domestic', 'Jawa', '["Jawa Barat"]', TRUE),
-(uuid_generate_v4(), 'JAWA_TENGAH', 'Jawa Tengah', 'Provinsi Jawa Tengah', 'domestic', 'Jawa', '["Jawa Tengah"]', TRUE),
-(uuid_generate_v4(), 'JAWA_TIMUR', 'Jawa Timur', 'Provinsi Jawa Timur', 'domestic', 'Jawa', '["Jawa Timur"]', TRUE),
-(uuid_generate_v4(), 'DIY', 'DI Yogyakarta', 'Daerah Istimewa Yogyakarta', 'domestic', 'Jawa', '["DI Yogyakarta"]', TRUE),
-(uuid_generate_v4(), 'SUMATERA', 'Sumatera', 'Pulau Sumatera', 'domestic', 'Luar Jawa', '["Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Jambi", "Sumatera Selatan", "Bengkulu", "Lampung", "Bangka Belitung", "Kepulauan Riau"]', TRUE),
-(uuid_generate_v4(), 'KALIMANTAN', 'Kalimantan', 'Pulau Kalimantan', 'domestic', 'Luar Jawa', '["Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Selatan", "Kalimantan Timur", "Kalimantan Utara"]', TRUE),
-(uuid_generate_v4(), 'SULAWESI', 'Sulawesi', 'Pulau Sulawesi', 'domestic', 'Luar Jawa', '["Sulawesi Utara", "Sulawesi Tengah", "Sulawesi Selatan", "Sulawesi Tenggara", "Gorontalo", "Sulawesi Barat"]', TRUE),
-(uuid_generate_v4(), 'BALI_NTB', 'Bali & Nusa Tenggara', 'Bali, Nusa Tenggara Barat, Nusa Tenggara Timur', 'domestic', 'Jawa', '["Bali", "Nusa Tenggara Barat", "Nusa Tenggara Timur"]', TRUE),
-(uuid_generate_v4(), 'PAPUA_MALUKU', 'Papua & Maluku', 'Papua, Papua Barat, Maluku, Maluku Utara', 'domestic', 'Timur', '["Papua", "Papua Barat", "Papua Selatan", "Papua Tengah", "Papua Pegunungan", "Maluku", "Maluku Utara"]', TRUE);
+(uuid_generate_v7(), 'JABODETABEK', 'Jabodetabek', 'Jakarta, Bogor, Depok, Tangerang, Bekasi', 'domestic', 'Jawa', '["DKI Jakarta", "Jawa Barat"]', TRUE),
+(uuid_generate_v7(), 'JAWA_BARAT', 'Jawa Barat', 'Provinsi Jawa Barat (luar Jabodetabek)', 'domestic', 'Jawa', '["Jawa Barat"]', TRUE),
+(uuid_generate_v7(), 'JAWA_TENGAH', 'Jawa Tengah', 'Provinsi Jawa Tengah', 'domestic', 'Jawa', '["Jawa Tengah"]', TRUE),
+(uuid_generate_v7(), 'JAWA_TIMUR', 'Jawa Timur', 'Provinsi Jawa Timur', 'domestic', 'Jawa', '["Jawa Timur"]', TRUE),
+(uuid_generate_v7(), 'DIY', 'DI Yogyakarta', 'Daerah Istimewa Yogyakarta', 'domestic', 'Jawa', '["DI Yogyakarta"]', TRUE),
+(uuid_generate_v7(), 'SUMATERA', 'Sumatera', 'Pulau Sumatera', 'domestic', 'Luar Jawa', '["Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Jambi", "Sumatera Selatan", "Bengkulu", "Lampung", "Bangka Belitung", "Kepulauan Riau"]', TRUE),
+(uuid_generate_v7(), 'KALIMANTAN', 'Kalimantan', 'Pulau Kalimantan', 'domestic', 'Luar Jawa', '["Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Selatan", "Kalimantan Timur", "Kalimantan Utara"]', TRUE),
+(uuid_generate_v7(), 'SULAWESI', 'Sulawesi', 'Pulau Sulawesi', 'domestic', 'Luar Jawa', '["Sulawesi Utara", "Sulawesi Tengah", "Sulawesi Selatan", "Sulawesi Tenggara", "Gorontalo", "Sulawesi Barat"]', TRUE),
+(uuid_generate_v7(), 'BALI_NTB', 'Bali & Nusa Tenggara', 'Bali, Nusa Tenggara Barat, Nusa Tenggara Timur', 'domestic', 'Jawa', '["Bali", "Nusa Tenggara Barat", "Nusa Tenggara Timur"]', TRUE),
+(uuid_generate_v7(), 'PAPUA_MALUKU', 'Papua & Maluku', 'Papua, Papua Barat, Maluku, Maluku Utara', 'domestic', 'Timur', '["Papua", "Papua Barat", "Papua Selatan", "Papua Tengah", "Papua Pegunungan", "Maluku", "Maluku Utara"]', TRUE);
 
 -- Insert remote zones
 INSERT INTO shipping_zones (id, code, name, description, zone_type, zone_group, is_active, is_remote, remote_surcharge) VALUES
-(uuid_generate_v4(), 'REMOTE_SUMATERA', 'Remote Sumatera', 'Area terpencil Sumatera', 'special', 'Luar Jawa', TRUE, TRUE, 15000.00),
-(uuid_generate_v4(), 'REMOTE_KALIMANTAN', 'Remote Kalimantan', 'Area terpencil Kalimantan', 'special', 'Luar Jawa', TRUE, TRUE, 20000.00),
-(uuid_generate_v4(), 'REMOTE_SULAWESI', 'Remote Sulawesi', 'Area terpencil Sulawesi', 'special', 'Luar Jawa', TRUE, TRUE, 25000.00),
-(uuid_generate_v4(), 'REMOTE_PAPUA', 'Remote Papua', 'Area terpencil Papua', 'special', 'Timur', TRUE, TRUE, 50000.00);
+(uuid_generate_v7(), 'REMOTE_SUMATERA', 'Remote Sumatera', 'Area terpencil Sumatera', 'special', 'Luar Jawa', TRUE, TRUE, 15000.00),
+(uuid_generate_v7(), 'REMOTE_KALIMANTAN', 'Remote Kalimantan', 'Area terpencil Kalimantan', 'special', 'Luar Jawa', TRUE, TRUE, 20000.00),
+(uuid_generate_v7(), 'REMOTE_SULAWESI', 'Remote Sulawesi', 'Area terpencil Sulawesi', 'special', 'Luar Jawa', TRUE, TRUE, 25000.00),
+(uuid_generate_v7(), 'REMOTE_PAPUA', 'Remote Papua', 'Area terpencil Papua', 'special', 'Timur', TRUE, TRUE, 50000.00);
 
 -- Insert shipping rates for JNE Reguler
 INSERT INTO shipping_rates (method_id, zone_id, min_weight_kg, max_weight_kg, base_rate, per_kg_rate, estimated_days_min, estimated_days_max, is_active) VALUES
@@ -1217,7 +1217,7 @@ INSERT INTO shipments (
     recipient_name, recipient_phone, recipient_address, recipient_city, recipient_province, recipient_postal_code,
     weight_kg, shipping_cost, estimated_delivery_min, estimated_delivery_max
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'order-uuid-here',
     'vendor-uuid-here',
     'user-uuid-here',
@@ -1276,7 +1276,7 @@ CREATE POLICY vendor_shipments_policy ON shipments
 ```sql
 -- Create audit log table
 CREATE TABLE shipping_audit_logs (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     table_name VARCHAR(100) NOT NULL,
     record_id UUID NOT NULL,
     action VARCHAR(20) NOT NULL,

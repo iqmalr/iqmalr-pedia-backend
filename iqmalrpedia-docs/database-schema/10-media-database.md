@@ -128,7 +128,7 @@ Folder organization untuk media files.
 ```sql
 CREATE TABLE media_folders (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Parent folder (for nested folders)
     parent_id UUID REFERENCES media_folders(id) ON DELETE SET NULL,
@@ -179,7 +179,7 @@ CREATE TYPE storage_driver AS ENUM ('local', 's3', 'minio', 'gcs');
 -- Create media_files table
 CREATE TABLE media_files (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Folder reference
     folder_id UUID REFERENCES media_folders(id) ON DELETE SET NULL,
@@ -283,7 +283,7 @@ CREATE TYPE media_variant_type AS ENUM (
 -- Create media_variants table
 CREATE TABLE media_variants (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Parent file
     file_id UUID NOT NULL REFERENCES media_files(id) ON DELETE CASCADE,
@@ -332,7 +332,7 @@ CREATE TYPE media_access_action AS ENUM ('view', 'download', 'share', 'delete');
 -- Create media_access_logs table
 CREATE TABLE media_access_logs (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- File reference
     file_id UUID NOT NULL REFERENCES media_files(id) ON DELETE CASCADE,
@@ -589,13 +589,13 @@ ORDER BY storage_driver, total_size DESC;
 ```sql
 -- System folders
 INSERT INTO media_folders (id, name, path, description, is_public) VALUES
-(uuid_generate_v4(), 'Products', '/products', 'Product images', TRUE),
-(uuid_generate_v4(), 'Vendors', '/vendors', 'Vendor logos and banners', TRUE),
-(uuid_generate_v4(), 'Users', '/users', 'User avatars', TRUE),
-(uuid_generate_v4(), 'Categories', '/categories', 'Category images', TRUE),
-(uuid_generate_v4(), 'Banners', '/banners', 'Promotional banners', TRUE),
-(uuid_generate_v4(), 'Reviews', '/reviews', 'Review images', TRUE),
-(uuid_generate_v4(), 'Temp', '/temp', 'Temporary uploads', FALSE);
+(uuid_generate_v7(), 'Products', '/products', 'Product images', TRUE),
+(uuid_generate_v7(), 'Vendors', '/vendors', 'Vendor logos and banners', TRUE),
+(uuid_generate_v7(), 'Users', '/users', 'User avatars', TRUE),
+(uuid_generate_v7(), 'Categories', '/categories', 'Category images', TRUE),
+(uuid_generate_v7(), 'Banners', '/banners', 'Promotional banners', TRUE),
+(uuid_generate_v7(), 'Reviews', '/reviews', 'Review images', TRUE),
+(uuid_generate_v7(), 'Temp', '/temp', 'Temporary uploads', FALSE);
 ```
 
 ---
@@ -669,7 +669,7 @@ VALUES (
 ```sql
 -- Allowed MIME types
 CREATE TABLE allowed_mime_types (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     mime_type VARCHAR(100) NOT NULL UNIQUE,
     extension VARCHAR(20) NOT NULL,
     category VARCHAR(50) NOT NULL,  -- image, document, video, audio

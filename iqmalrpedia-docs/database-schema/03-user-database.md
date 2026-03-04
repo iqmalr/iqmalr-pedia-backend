@@ -175,7 +175,7 @@ CREATE TYPE address_type AS ENUM ('shipping', 'billing', 'both');
 -- Create user_addresses table
 CREATE TABLE user_addresses (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key (no constraint, reference ke auth_db.users)
     user_id UUID NOT NULL,
@@ -235,7 +235,7 @@ User preferences untuk notifications dan app settings.
 ```sql
 CREATE TABLE user_preferences (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key (no constraint, reference ke auth_db.users)
     user_id UUID NOT NULL UNIQUE,
@@ -288,7 +288,7 @@ User wishlist/favorite products.
 ```sql
 CREATE TABLE user_wishlists (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key (no constraint, reference ke auth_db.users)
     user_id UUID NOT NULL,

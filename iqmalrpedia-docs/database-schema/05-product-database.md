@@ -162,7 +162,7 @@ Kategori produk dengan hierarchy (parent_id) untuk navigasi dan filtering.
 -- Create categories table
 CREATE TABLE categories (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Self-reference untuk hierarchy
     parent_id UUID REFERENCES categories(id) ON DELETE SET NULL,
@@ -241,7 +241,7 @@ CREATE TYPE stock_status AS ENUM ('in_stock', 'low_stock', 'out_of_stock', 'back
 -- Create products table
 CREATE TABLE products (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     category_id UUID REFERENCES categories(id) ON DELETE SET NULL,
@@ -366,7 +366,7 @@ Varian produk untuk produk dengan variasi (warna, ukuran, dll).
 -- Create product_variants table
 CREATE TABLE product_variants (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
@@ -447,7 +447,7 @@ Gambar produk untuk gallery dan display.
 -- Create product_images table
 CREATE TABLE product_images (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
@@ -503,7 +503,7 @@ CREATE TYPE attribute_data_type AS ENUM ('text', 'number', 'boolean', 'date', 'j
 -- Create product_attributes table
 CREATE TABLE product_attributes (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
@@ -561,7 +561,7 @@ CREATE TYPE review_status AS ENUM ('pending', 'approved', 'rejected', 'spam');
 -- Create product_reviews table
 CREATE TABLE product_reviews (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
@@ -648,7 +648,7 @@ Gambar yang di-upload customer untuk review.
 -- Create product_review_images table
 CREATE TABLE product_review_images (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     review_id UUID NOT NULL REFERENCES product_reviews(id) ON DELETE CASCADE,
@@ -694,7 +694,7 @@ Tracking helpful votes untuk review.
 -- Create product_review_helpful table
 CREATE TABLE product_review_helpful (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     review_id UUID NOT NULL REFERENCES product_reviews(id) ON DELETE CASCADE,
@@ -730,7 +730,7 @@ CREATE TYPE outbox_status AS ENUM ('pending', 'published', 'failed', 'cancelled'
 -- Create outbox_events table
 CREATE TABLE outbox_events (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Aggregate Info
     aggregate_type VARCHAR(100) NOT NULL,  -- e.g., "product", "review", "category"
@@ -1461,9 +1461,9 @@ ORDER BY created_at ASC;
 ```sql
 -- Insert categories
 INSERT INTO categories (id, name, slug, description, level, is_active, is_featured) VALUES
-(uuid_generate_v4(), 'Elektronik', 'elektronik', 'Produk elektronik dan gadget', 0, TRUE, TRUE),
-(uuid_generate_v4(), 'Fashion Pria', 'fashion-pria', 'Pakaian dan aksesoris pria', 0, TRUE, TRUE),
-(uuid_generate_v4(), 'Fashion Wanita', 'fashion-wanita', 'Pakaian dan aksesoris wanita', 0, TRUE, TRUE);
+(uuid_generate_v7(), 'Elektronik', 'elektronik', 'Produk elektronik dan gadget', 0, TRUE, TRUE),
+(uuid_generate_v7(), 'Fashion Pria', 'fashion-pria', 'Pakaian dan aksesoris pria', 0, TRUE, TRUE),
+(uuid_generate_v7(), 'Fashion Wanita', 'fashion-wanita', 'Pakaian dan aksesoris wanita', 0, TRUE, TRUE);
 
 -- Insert sub-categories (parent_id will be set to actual parent uuid)
 -- Note: In production, get the parent_id from actual inserted category
@@ -1474,7 +1474,7 @@ INSERT INTO products (
     description, short_desc, price, compare_price, 
     stock_quantity, status, is_featured, brand
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'vendor-uuid-from-vendor-db',
     'category-uuid',
     'iPhone 15 Pro Max 256GB',
@@ -1495,7 +1495,7 @@ INSERT INTO product_variants (
     id, product_id, vendor_id, sku, name, 
     options, price, stock_quantity, is_default
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'product-uuid',
     'vendor-uuid',
     'IPHONE-15PM-256-TB',
@@ -1510,7 +1510,7 @@ INSERT INTO product_variants (
 INSERT INTO product_images (
     id, product_id, image_url, alt_text, position, is_primary
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'product-uuid',
     'https://storage.example.com/products/iphone-15pm-1.jpg',
     'iPhone 15 Pro Max - Depan',
@@ -1523,17 +1523,17 @@ INSERT INTO product_attributes (
     id, product_id, attribute_key, attribute_value, 
     data_type, display_name, display_group, is_public
 ) VALUES 
-(uuid_generate_v4(), 'product-uuid', 'weight', '221', 'number', 'Berat (gram)', 'Spesifikasi', TRUE),
-(uuid_generate_v4(), 'product-uuid', 'dimensions', '{"length": 159.9, "width": 76.7, "height": 8.25}', 'json', 'Dimensi (mm)', 'Spesifikasi', TRUE),
-(uuid_generate_v4(), 'product-uuid', 'warranty', '1 Tahun', 'text', 'Garansi', 'Informasi', TRUE),
-(uuid_generate_v4(), 'product-uuid', 'country_of_origin', 'China', 'text', 'Negara Asal', 'Informasi', TRUE);
+(uuid_generate_v7(), 'product-uuid', 'weight', '221', 'number', 'Berat (gram)', 'Spesifikasi', TRUE),
+(uuid_generate_v7(), 'product-uuid', 'dimensions', '{"length": 159.9, "width": 76.7, "height": 8.25}', 'json', 'Dimensi (mm)', 'Spesifikasi', TRUE),
+(uuid_generate_v7(), 'product-uuid', 'warranty', '1 Tahun', 'text', 'Garansi', 'Informasi', TRUE),
+(uuid_generate_v7(), 'product-uuid', 'country_of_origin', 'China', 'text', 'Negara Asal', 'Informasi', TRUE);
 
 -- Insert product review
 INSERT INTO product_reviews (
     id, product_id, user_id, vendor_id, order_id,
     rating, title, content, is_verified_purchase, status
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'product-uuid',
     'user-uuid',
     'vendor-uuid',
@@ -1549,7 +1549,7 @@ INSERT INTO product_reviews (
 INSERT INTO product_review_images (
     id, review_id, image_url, position, is_approved
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'review-uuid',
     'https://storage.example.com/reviews/review-1.jpg',
     0,
@@ -1560,7 +1560,7 @@ INSERT INTO product_review_images (
 INSERT INTO product_review_helpful (
     id, review_id, user_id, is_helpful
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'review-uuid',
     'another-user-uuid',
     TRUE

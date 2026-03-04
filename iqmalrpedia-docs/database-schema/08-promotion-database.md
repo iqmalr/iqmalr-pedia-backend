@@ -217,7 +217,7 @@ CREATE TYPE coupon_status AS ENUM ('draft', 'active', 'expired', 'disabled');
 -- Create coupons table
 CREATE TABLE coupons (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Code & Name
     code VARCHAR(50) NOT NULL,
@@ -317,7 +317,7 @@ Tracking penggunaan kupon per order untuk analisis dan validasi.
 ```sql
 CREATE TABLE coupon_usages (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     coupon_id UUID NOT NULL REFERENCES coupons(id) ON DELETE RESTRICT,
@@ -374,7 +374,7 @@ CREATE TYPE promotion_status AS ENUM ('draft', 'scheduled', 'active', 'ended', '
 -- Create promotions table
 CREATE TABLE promotions (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Basic Info
     name VARCHAR(255) NOT NULL,
@@ -485,7 +485,7 @@ Produk yang termasuk dalam promosi dengan optional discount override.
 ```sql
 CREATE TABLE promotion_products (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     promotion_id UUID NOT NULL REFERENCES promotions(id) ON DELETE CASCADE,
@@ -545,7 +545,7 @@ CREATE TYPE flash_sale_status AS ENUM ('draft', 'scheduled', 'active', 'ended', 
 -- Create flash_sales table
 CREATE TABLE flash_sales (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Basic Info
     name VARCHAR(255) NOT NULL,
@@ -630,7 +630,7 @@ CREATE TYPE flash_sale_product_status AS ENUM ('active', 'sold_out', 'disabled')
 -- Create flash_sale_products table
 CREATE TABLE flash_sale_products (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     flash_sale_id UUID NOT NULL REFERENCES flash_sales(id) ON DELETE CASCADE,
@@ -712,7 +712,7 @@ CREATE TYPE banner_target_type AS ENUM ('all', 'new_user', 'registered', 'segmen
 -- Create banners table
 CREATE TABLE banners (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Content
     title VARCHAR(255) NOT NULL,
@@ -827,7 +827,7 @@ CREATE TYPE voucher_status AS ENUM ('active', 'used', 'expired', 'cancelled');
 -- Create vouchers table
 CREATE TABLE vouchers (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Code
     code VARCHAR(50) NOT NULL,
@@ -1570,7 +1570,7 @@ func ValidateCouponCode(code string) bool {
 -- Similar to token hashing pattern
 
 CREATE TABLE secure_voucher_codes (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     voucher_id UUID NOT NULL REFERENCES vouchers(id) ON DELETE CASCADE,
     code_hash VARCHAR(255) NOT NULL UNIQUE,  -- SHA256 hash
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -1585,7 +1585,7 @@ CREATE INDEX idx_secure_voucher_codes_hash ON secure_voucher_codes(code_hash);
 ```sql
 -- Track validation attempts
 CREATE TABLE coupon_validation_attempts (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     code VARCHAR(50) NOT NULL,
     ip_address VARCHAR(45) NOT NULL,
     user_id UUID,

@@ -1,17 +1,19 @@
 # IqmalrPedia - Search Service API Contract
 
-## 📋 Service Information
+## Service Information
 
-| Property | Value |
-|----------|-------|
-| Service Name | Search Service |
-| Port | 8086 |
-| Base URL | `/api/v1/search` |
-| Description | Full-text search, autocomplete, aggregations |
+
+| Property     | Value                                        |
+| ------------ | -------------------------------------------- |
+| Service Name | Search Service                               |
+| Port         | 8086                                         |
+| Base URL     | `/api/v1/search`                             |
+| Description  | Full-text search, autocomplete, aggregations |
+
 
 ---
 
-## 📡 Endpoints
+## Endpoints
 
 ### 1. Search Products
 
@@ -22,23 +24,27 @@ Pencarian produk dengan filter dan aggregations.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| q | string | Search query |
-| category_id | string | Filter by category ID |
-| vendor_id | string | Filter by vendor ID |
-| min_price | number | Minimum price |
-| max_price | number | Maximum price |
-| rating_min | number | Minimum rating (1-5) |
-| is_free_shipping | bool | Free shipping filter |
-| is_discounted | bool | Has discount filter |
-| condition | string | new, used, refurbished |
-| location | string | City or province |
-| sort | string | relevance, newest, price_asc, price_desc, best_selling, rating |
-| cursor | string | Cursor for pagination |
-| limit | int | Items per page (default: 20, max: 100) |
+
+
+| Param            | Type   | Description                                                    |
+| ---------------- | ------ | -------------------------------------------------------------- |
+| q                | string | Search query                                                   |
+| category_id      | string | Filter by category ID                                          |
+| vendor_id        | string | Filter by vendor ID                                            |
+| min_price        | number | Minimum price                                                  |
+| max_price        | number | Maximum price                                                  |
+| rating_min       | number | Minimum rating (1-5)                                           |
+| is_free_shipping | bool   | Free shipping filter                                           |
+| is_discounted    | bool   | Has discount filter                                            |
+| condition        | string | new, used, refurbished                                         |
+| location         | string | City or province                                               |
+| sort             | string | relevance, newest, price_asc, price_desc, best_selling, rating |
+| cursor           | string | Cursor for pagination                                          |
+| limit            | int    | Items per page (default: 20, max: 100)                         |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -141,12 +147,16 @@ Autocomplete suggestions untuk search.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| q | string | Search query (min 2 chars) |
-| limit | int | Max suggestions (default: 10) |
+
+
+| Param | Type   | Description                   |
+| ----- | ------ | ----------------------------- |
+| q     | string | Search query (min 2 chars)    |
+| limit | int    | Max suggestions (default: 10) |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -206,18 +216,22 @@ Pencarian vendor/toko.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| q | string | Search query |
-| category | string | Filter by category |
-| location | string | Filter by location |
-| rating_min | number | Minimum rating |
-| is_verified | bool | Verified vendors only |
-| sort | string | relevance, rating, total_sales, newest |
-| page | int | Page number |
-| limit | int | Items per page |
+
+
+| Param       | Type   | Description                            |
+| ----------- | ------ | -------------------------------------- |
+| q           | string | Search query                           |
+| category    | string | Filter by category                     |
+| location    | string | Filter by location                     |
+| rating_min  | number | Minimum rating                         |
+| is_verified | bool   | Verified vendors only                  |
+| sort        | string | relevance, rating, total_sales, newest |
+| page        | int    | Page number                            |
+| limit       | int    | Items per page                         |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -263,12 +277,16 @@ Pencarian kategori.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| q | string | Search query |
-| limit | int | Max results |
+
+
+| Param | Type   | Description  |
+| ----- | ------ | ------------ |
+| q     | string | Search query |
+| limit | int    | Max results  |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -307,12 +325,16 @@ Daftar pencarian populer.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| limit | int | Max results (default: 10) |
-| period | string | day, week, month |
+
+
+| Param  | Type   | Description               |
+| ------ | ------ | ------------------------- |
+| limit  | int    | Max results (default: 10) |
+| period | string | day, week, month          |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -341,11 +363,15 @@ Riwayat pencarian user.
 **Authentication:** Required
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| limit | int | Max results (default: 10) |
+
+
+| Param | Type | Description               |
+| ----- | ---- | ------------------------- |
+| limit | int  | Max results (default: 10) |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -378,6 +404,7 @@ Hapus riwayat pencarian.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -396,13 +423,17 @@ Produk trending.
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
+
+
+| Param       | Type   | Description        |
+| ----------- | ------ | ------------------ |
 | category_id | string | Filter by category |
-| period | string | day, week, month |
-| limit | int | Max results |
+| period      | string | day, week, month   |
+| limit       | int    | Max results        |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -439,6 +470,7 @@ Search dengan filter facets detail.
 **Authentication:** Optional
 
 **Request Body:**
+
 ```json
 {
   "query": "laptop",
@@ -472,6 +504,7 @@ Search dengan filter facets detail.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -510,35 +543,41 @@ Search dengan filter facets detail.
 
 ---
 
-## 📊 Error Codes
+## Error Codes
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `INVALID_QUERY` | 400 | Invalid search query |
-| `QUERY_TOO_SHORT` | 400 | Query too short (min 2 chars) |
-| `INVALID_FILTER` | 400 | Invalid filter parameter |
-| `INDEX_UNAVAILABLE` | 503 | Search index temporarily unavailable |
+
+| Code                | HTTP Status | Description                          |
+| ------------------- | ----------- | ------------------------------------ |
+| `INVALID_QUERY`     | 400         | Invalid search query                 |
+| `QUERY_TOO_SHORT`   | 400         | Query too short (min 2 chars)        |
+| `INVALID_FILTER`    | 400         | Invalid filter parameter             |
+| `INDEX_UNAVAILABLE` | 503         | Search index temporarily unavailable |
+
 
 ---
 
-## ⚡ Performance Notes
+## Performance Notes
 
 ### Response Time Targets
 
-| Endpoint | Target | Max |
-|----------|--------|-----|
+
+| Endpoint        | Target  | Max   |
+| --------------- | ------- | ----- |
 | Search Products | < 100ms | 500ms |
-| Autocomplete | < 50ms | 200ms |
-| Faceted Search | < 150ms | 500ms |
+| Autocomplete    | < 50ms  | 200ms |
+| Faceted Search  | < 150ms | 500ms |
+
 
 ### Caching
 
-| Data | TTL | Cache Layer |
-|------|-----|-------------|
-| Popular searches | 1 hour | Redis |
-| Category facets | 5 minutes | Redis |
-| Product search results | 30 seconds | Redis |
-| Autocomplete | 5 minutes | Redis |
+
+| Data                   | TTL        | Cache Layer |
+| ---------------------- | ---------- | ----------- |
+| Popular searches       | 1 hour     | Redis       |
+| Category facets        | 5 minutes  | Redis       |
+| Product search results | 30 seconds | Redis       |
+| Autocomplete           | 5 minutes  | Redis       |
+
 
 ---
 

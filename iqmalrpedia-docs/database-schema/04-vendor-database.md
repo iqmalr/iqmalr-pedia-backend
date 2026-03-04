@@ -117,7 +117,7 @@ CREATE TYPE business_type AS ENUM ('individual', 'company');
 -- Create vendor_stores table
 CREATE TABLE vendor_stores (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Owner (reference ke auth_db.users.id)
     owner_id UUID NOT NULL UNIQUE,  -- One user can only own one store
@@ -218,7 +218,7 @@ CREATE TYPE vendor_role AS ENUM ('owner', 'admin', 'staff');
 -- Create vendor_users table
 CREATE TABLE vendor_users (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys (no constraint, cross-service reference)
     vendor_id UUID NOT NULL,  -- Reference ke vendor_stores.id
@@ -267,7 +267,7 @@ Store settings dan preferences.
 ```sql
 CREATE TABLE vendor_settings (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key (no constraint)
     vendor_id UUID NOT NULL,
@@ -301,7 +301,7 @@ Bank accounts untuk withdrawal.
 ```sql
 CREATE TABLE vendor_bank_accounts (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key (no constraint)
     vendor_id UUID NOT NULL,
@@ -349,7 +349,7 @@ CREATE TYPE invitation_status AS ENUM ('pending', 'accepted', 'declined', 'expir
 
 CREATE TABLE vendor_invitations (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys (no constraint)
     vendor_id UUID NOT NULL,
@@ -415,7 +415,7 @@ CREATE TYPE document_status AS ENUM ('pending', 'verified', 'rejected');
 
 CREATE TABLE vendor_documents (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key (no constraint)
     vendor_id UUID NOT NULL,
@@ -646,7 +646,7 @@ INSERT INTO vendor_stores (
     id, owner_id, name, slug, description, contact_email, contact_phone,
     business_type, status, address_line1, city, state, postal_code
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'user-uuid-from-auth',
     'Toko Elektronik Jaya',
     'toko-elektronik-jaya',

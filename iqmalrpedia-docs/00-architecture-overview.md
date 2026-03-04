@@ -2,88 +2,88 @@
 
 ## Document Information
 
-| Attribute | Value |
-|-----------|-------|
-| Project Name | IqmalrPedia |
-| Type | Multi-Vendor E-Commerce Platform |
-| Tech Stack | Go (Golang) + Gin Framework |
-| Version | 1.0.0 |
-| Last Updated | 2026-03-03 |
+| Attribute    | Value                            |
+| ------------ | -------------------------------- |
+| Project Name | IqmalrPedia                      |
+| Type         | Multi-Vendor E-Commerce Platform |
+| Tech Stack   | Go (Golang) + Gin Framework      |
+| Version      | 1.0.0                            |
+| Last Updated | 2026-03-03                       |
 
 ---
 
-## 🗺️ Quick Navigation - Cara Membaca Dokumentasi
+## Quick Navigation - Cara Membaca Dokumentasi
 
 ### Urutan Pembacaan untuk Memulai Project
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │  STEP 1: Mulai dari sini (File ini)                             │
-│  👉 Pahami arsitektur keseluruhan & tech stack                  │
+│     Pahami arsitektur keseluruhan & tech stack                  │
 └─────────────────────────────┬───────────────────────────────────┘
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │  STEP 2: Baca Database Schema Overview                          │
-│  📄 database-schema/01-database-schema-overview.md              │
-│  👉 Pahami struktur database & relasi antar service             │
+│     database-schema/01-database-schema-overview.md              │
+│     Pahami struktur database & relasi antar service             │
 └─────────────────────────────┬───────────────────────────────────┘
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │  STEP 3: Baca PRD Milestone M1                                  │
-│  📄 prd-milestones/M1-foundation-auth.md                        │
-│  👉 Pahami scope, user stories, & acceptance criteria           │
+│     prd-milestones/M1-foundation-auth.md                        │
+│     Pahami scope, user stories, & acceptance criteria           │
 └─────────────────────────────┬───────────────────────────────────┘
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │  STEP 4: Baca Detail Database & API per Service                 │
-│  📄 database-schema/02-auth-database.md                         │
-│  📄 api-contracts/01-auth-service-api.md                        │
-│  📄 sequence-diagrams/01-auth-flow-sequence.md                  │
-│  👉 Pelajari detail implementasi per service                    │
+│     database-schema/02-auth-database.md                         │
+│     api-contracts/01-auth-service-api.md                        │
+│     sequence-diagrams/01-auth-flow-sequence.md                  │
+│     Pelajari detail implementasi per service                    │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📋 Daftar Dokumen per Kebutuhan
+## Daftar Dokumen per Kebutuhan
 
 ### Saya mau mulai coding, baca apa?
 
-| Urutan | Dokumen | Keterangan |
-|--------|---------|------------|
-| 1 | **File ini** | Pahami arsitektur |
-| 2 | `database-schema/01-database-schema-overview.md` | Overview database |
-| 3 | `prd-milestones/M1-foundation-auth.md` | Scope milestone pertama |
-| 4 | `database-schema/02-auth-database.md` | Schema Auth Service |
-| 5 | `api-contracts/01-auth-service-api.md` | Endpoints Auth Service |
-| 6 | `sequence-diagrams/01-auth-flow-sequence.md` | Flow diagram Auth |
+| Urutan | Dokumen                                          | Keterangan              |
+| ------ | ------------------------------------------------ | ----------------------- |
+| 1      | **File ini**                                     | Pahami arsitektur       |
+| 2      | `database-schema/01-database-schema-overview.md` | Overview database       |
+| 3      | `prd-milestones/M1-foundation-auth.md`           | Scope milestone pertama |
+| 4      | `database-schema/02-auth-database.md`            | Schema Auth Service     |
+| 5      | `api-contracts/01-auth-service-api.md`           | Endpoints Auth Service  |
+| 6      | `sequence-diagrams/01-auth-flow-sequence.md`     | Flow diagram Auth       |
 
 ### Saya mau setup infrastruktur, baca apa?
 
-| Dokumen | Keterangan |
-|---------|------------|
-| `database-schema/01-database-schema-overview.md` | Database instances |
-| `database-schema/11-search-index.md` | Elasticsearch setup |
-| `prd-milestones/M1-foundation-auth.md` | Infra requirements |
+| Dokumen                                          | Keterangan          |
+| ------------------------------------------------ | ------------------- |
+| `database-schema/01-database-schema-overview.md` | Database instances  |
+| `database-schema/11-search-index.md`             | Elasticsearch setup |
+| `prd-milestones/M1-foundation-auth.md`           | Infra requirements  |
 
 ### Saya mau implementasi fitur tertentu?
 
-| Fitur | Database Schema | API Contract | Sequence Diagram | PRD |
-|-------|-----------------|--------------|------------------|-----|
-| Authentication | `02-auth-database.md` | `01-auth-service-api.md` | `01-auth-flow-sequence.md` | M1 |
-| User Profile | `03-user-database.md` | `02-user-service-api.md` | `01-auth-flow-sequence.md` | M1 |
-| Vendor | `04-vendor-database.md` | `03-vendor-service-api.md` | `02-product-flow-sequence.md` | M2 |
-| Product | `05-product-database.md` | `04-product-service-api.md` | `02-product-flow-sequence.md` | M2 |
-| Search | `11-search-index.md` | `05-search-service-api.md` | `04-search-flow-sequence.md` | M3 |
-| Transaction/Order | `06-transaction-database.md` | `06-transaction-service-api.md` | `03-transaction-flow-sequence.md` | M4 |
-| Shipping | `07-shipping-database.md` | `07-shipping-service-api.md` | `03-transaction-flow-sequence.md` | M5 |
-| Promotion | `08-promotion-database.md` | `08-promotion-service-api.md` | `03-transaction-flow-sequence.md` | M5 |
-| Notification | `09-notification-database.md` | `09-notification-service-api.md` | - | M5 |
-| Media (Cloudinary) | `10-media-database.md` | `10-media-service-api.md` | - | M2 |
+| Fitur              | Database Schema               | API Contract                     | Sequence Diagram                  | PRD |
+| ------------------ | ----------------------------- | -------------------------------- | --------------------------------- | --- |
+| Authentication     | `02-auth-database.md`         | `01-auth-service-api.md`         | `01-auth-flow-sequence.md`        | M1  |
+| User Profile       | `03-user-database.md`         | `02-user-service-api.md`         | `01-auth-flow-sequence.md`        | M1  |
+| Vendor             | `04-vendor-database.md`       | `03-vendor-service-api.md`       | `02-product-flow-sequence.md`     | M2  |
+| Product            | `05-product-database.md`      | `04-product-service-api.md`      | `02-product-flow-sequence.md`     | M2  |
+| Search             | `11-search-index.md`          | `05-search-service-api.md`       | `04-search-flow-sequence.md`      | M3  |
+| Transaction/Order  | `06-transaction-database.md`  | `06-transaction-service-api.md`  | `03-transaction-flow-sequence.md` | M4  |
+| Shipping           | `07-shipping-database.md`     | `07-shipping-service-api.md`     | `03-transaction-flow-sequence.md` | M5  |
+| Promotion          | `08-promotion-database.md`    | `08-promotion-service-api.md`    | `03-transaction-flow-sequence.md` | M5  |
+| Notification       | `09-notification-database.md` | `09-notification-service-api.md` | -                                 | M5  |
+| Media (Cloudinary) | `10-media-database.md`        | `10-media-service-api.md`        | -                                 | M2  |
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ### High-Level Architecture
 
@@ -149,81 +149,82 @@
 
 ### Microservices Overview
 
-| Service | Port | Database | Description |
-|---------|------|----------|-------------|
-| **Auth Service** | 8081 | auth_db | Authentication, authorization, JWT tokens |
-| **User Service** | 8082 | user_db | User profiles, addresses, preferences |
-| **Vendor Service** | 8083 | vendor_db | Vendor management, verification, payouts |
-| **Product Service** | 8084 | product_db | Products, variants, categories, inventory |
-| **Search Service** | 8085 | - | Elasticsearch integration, search API |
-| **Transaction Service** | 8086 | transaction_db | Orders, payments, cart, checkout |
-| **Shipping Service** | 8087 | shipping_db | Shipping rates, tracking, RajaOngkir |
-| **Promotion Service** | 8088 | promotion_db | Promotions, vouchers, loyalty points |
-| **Notification Service** | 8089 | notification_db | Email, push, SMS, in-app notifications |
+| Service                  | Port | Database        | Description                               |
+| ------------------------ | ---- | --------------- | ----------------------------------------- |
+| **Auth Service**         | 8081 | auth_db         | Authentication, authorization, JWT tokens |
+| **User Service**         | 8082 | user_db         | User profiles, addresses, preferences     |
+| **Vendor Service**       | 8083 | vendor_db       | Vendor management, verification, payouts  |
+| **Product Service**      | 8084 | product_db      | Products, variants, categories, inventory |
+| **Search Service**       | 8085 | -               | Elasticsearch integration, search API     |
+| **Transaction Service**  | 8086 | transaction_db  | Orders, payments, cart, checkout          |
+| **Shipping Service**     | 8087 | shipping_db     | Shipping rates, tracking, RajaOngkir      |
+| **Promotion Service**    | 8088 | promotion_db    | Promotions, vouchers, loyalty points      |
+| **Notification Service** | 8089 | notification_db | Email, push, SMS, in-app notifications    |
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Backend (Go Stack)
 
-| Component | Technology | Version | Notes |
-|-----------|------------|---------|-------|
-| **Language** | **Go (Golang)** | **1.22+** | High performance, concurrent |
-| **HTTP Framework** | **Gin** | **v1.9+** | Fast, minimalist web framework |
-| **Database Driver** | **pgx** | v5 | High-performance PostgreSQL driver |
-| **ORM / Query Builder** | **GORM** | v1.25 | (Opsional) Bisa diganti SQLC/Ent |
-| **Dependency Injection** | **Google Wire** | v0.5 | Compile-time dependency injection |
-| **Configuration** | **Viper** | v1.18 | Environment variables, config files |
-| **Validation** | **go-playground/validator** | v10 | Tag-based validation |
-| **Security (Sanitization)** | **Bluemonday** | latest | HTML sanitization (Anti-XSS) |
-| **Security (Rate Limit)** | **uber-go/rate** | latest | Token bucket rate limiter |
-| **HTTP Client** | **Resty / net/http** | latest | Untuk komunikasi antar service |
-| **Database Migration** | **golang-migrate** | v4 | CLI & library migration |
-| **Logging** | **Zap** | latest | Structured, blazing fast logging |
-| **JWT** | **golang-jwt/jwt** | v5 | Auth tokens implementation |
-| **Messaging** | **amqp091-go** | v1.9 | RabbitMQ driver |
+| Component                   | Technology                  | Version   | Notes                               |
+| --------------------------- | --------------------------- | --------- | ----------------------------------- |
+| **Language**                | **Go (Golang)**             | **1.22+** | High performance, concurrent        |
+| **HTTP Framework**          | **Gin**                     | **v1.9+** | Fast, minimalist web framework      |
+| **Database Driver**         | **pgx**                     | v5        | High-performance PostgreSQL driver  |
+| **ORM / Query Builder**     | **GORM**                    | v1.25     | (Opsional) Bisa diganti SQLC/Ent    |
+| **Dependency Injection**    | **Google Wire**             | v0.5      | Compile-time dependency injection   |
+| **Configuration**           | **Viper**                   | v1.18     | Environment variables, config files |
+| **Validation**              | **go-playground/validator** | v10       | Tag-based validation                |
+| **Security (Sanitization)** | **Bluemonday**              | latest    | HTML sanitization (Anti-XSS)        |
+| **Security (Rate Limit)**   | **uber-go/rate**            | latest    | Token bucket rate limiter           |
+| **HTTP Client**             | **Resty / net/http**        | latest    | Untuk komunikasi antar service      |
+| **Database Migration**      | **golang-migrate**          | v4        | CLI & library migration             |
+| **Logging**                 | **Zap**                     | latest    | Structured, blazing fast logging    |
+| **JWT**                     | **golang-jwt/jwt**          | v5        | Auth tokens implementation          |
+| **Messaging**               | **amqp091-go**              | v1.9      | RabbitMQ driver                     |
 
 ### Frontend
 
-| Component | Technology | Version |
-|-----------|------------|---------|
-| Framework | Next.js | 14.x (App Router) |
-| Language | TypeScript | 5.x |
-| Styling | Tailwind CSS | 3.x |
-| UI Components | shadcn/ui | latest |
-| State Management | Zustand | 4.x |
-| Form Handling | React Hook Form | 7.x |
-| Data Fetching | TanStack Query | 5.x |
+| Component        | Technology      | Version           |
+| ---------------- | --------------- | ----------------- |
+| Framework        | Next.js         | 14.x (App Router) |
+| Language         | TypeScript      | 5.x               |
+| Styling          | Tailwind CSS    | 3.x               |
+| UI Components    | shadcn/ui       | latest            |
+| State Management | Zustand         | 4.x               |
+| Form Handling    | React Hook Form | 7.x               |
+| Data Fetching    | TanStack Query  | 5.x               |
 
 ### Infrastructure & Tools
 
-| Component | Technology |
-|-----------|------------|
-| Container Orchestration | Kubernetes |
-| API Gateway | Kong |
-| Media Storage | Cloudinary |
-| Monitoring | Prometheus + Grafana |
-| Logging | Loki + Grafana |
-| Error Tracking | Sentry |
-| CI/CD | GitHub Actions |
-| **Code Quality** | **golangci-lint** |
-| **Load Testing** | **k6** |
+| Component               | Technology           |
+| ----------------------- | -------------------- |
+| Containerization        | Docker               |
+| Container Orchestration | Kubernetes (K3s/K8s) |
+| API Gateway             | Kong                 |
+| Media Storage           | Cloudinary           |
+| Monitoring              | Prometheus + Grafana |
+| Logging                 | Loki + Grafana       |
+| Error Tracking          | Sentry               |
+| CI/CD                   | GitHub Actions       |
+| **Code Quality**        | **golangci-lint**    |
+| **Load Testing**        | **k6**               |
 
 ### External Services
 
-| Service | Purpose |
-|---------|---------|
-| Midtrans | Payment Gateway |
-| RajaOngkir | Shipping Rates |
-| SendGrid | Transactional Email |
-| Twilio | SMS Notifications |
-| Firebase | Push Notifications |
-| Google Analytics | Analytics |
+| Service          | Purpose             |
+| ---------------- | ------------------- |
+| Midtrans         | Payment Gateway     |
+| RajaOngkir       | Shipping Rates      |
+| SendGrid         | Transactional Email |
+| Twilio           | SMS Notifications   |
+| Firebase         | Push Notifications  |
+| Google Analytics | Analytics           |
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ### Go Monorepo Structure (Recommended)
 
@@ -264,7 +265,7 @@ iqmalrpedia/
 ├── infrastructure/
 │   ├── k8s/                   # Kubernetes manifests
 │   ├── docker/                # Dockerfiles
-│   └── terraform/             # Infrastructure as Code
+│   └── ansible/               # Server provisioning (Opsional)
 │
 ├── docs/                      # Documentation
 │
@@ -307,16 +308,16 @@ services/auth-service/
 
 ---
 
-## 🚀 Getting Started Checklist
+## Getting Started Checklist
 
 ### Prerequisites
 
-- [ ] **Go (Golang) 1.22+** installed
-- [ ] Docker & Docker Compose installed
-- [ ] PostgreSQL installed (or use Docker)
-- [ ] Redis installed (or use Docker)
-- [ ] **Make** installed (for running tasks)
-- [ ] IDE (VS Code with Go extension or GoLand)
+- **Go (Golang) 1.22+** installed
+- Docker & Docker Compose installed
+- PostgreSQL installed (or use Docker)
+- Redis installed (or use Docker)
+- **Make** installed (for running tasks)
+- IDE (VS Code with Go extension or GoLand)
 
 ### Development Setup Order
 
@@ -352,12 +353,139 @@ STEP 5: Continue with M2-M8
 
 ---
 
-## 📊 Database Design Decisions
+## Deployment Architecture
+
+Bagian ini menjelaskan strategi deployment menggunakan **VPS (Virtual Private Server)** dengan **Kubernetes** untuk orkestrasi container. Arsitektur ini dirancang untuk mengoptimalkan biaya operasional (OPEX) dengan menghapus ketergantungan pada managed cloud services yang mahal, namun tetap menjaga kualitas dan skalabilitas.
+
+### Kubernetes on VPS
+
+Platform di-deploy menggunakan cluster Kubernetes (disarankan menggunakan **K3s** untuk ringannya atau **Kubeadm** untuk setup standar) di atas VPS (contoh: DigitalOcean, Linode, atau Vultr).
+
+#### Namespace Strategy
+Untuk mengisolasi lingkungan dan resource:
+- `iqmalrpedia-dev`: Lingkungan pengembangan/staging.
+- `iqmalrpedia-prod`: Lingkungan produksi.
+
+#### Workloads & Manifests
+Setiap microservice didefinisikan sebagai **Deployment** object.
+
+**Struktur Manifests (`infrastructure/k8s/`):**
+```text
+infrastructure/k8s/
+├── base/                    # Base manifest
+│   ├── auth-service/
+│   │   ├── deployment.yaml
+│   │   ├── service.yaml
+│   │   └── configmap.yaml
+│   └── kustomization.yaml
+├── overlays/
+│   ├── dev/                 # Patch untuk Dev
+│   └── prod/                # Patch untuk Prod
+```
+
+**Spesifikasi Pod (Contoh):**
+- **Image:** Registry private (Docker Hub/ghcr.io).
+- **Resources Limits:** CPU `500m`, Memory `256Mi`.
+- **Probes:** `livenessProbe` & `readinessProbe` mengarah ke `/health` dan `/ready`.
+
+#### Networking & Ingress
+Karena menggunakan VPS (bukan Cloud Provider Load Balancer), strategi networking adalah:
+1.  **Ingress Controller:** NGINX Ingress Controller.
+2.  **SSL Management:** Cert-Manager (untuk automatis Let's Encrypt SSL).
+3.  **Load Balancing:** Jika hanya 1 Node VPS, Ingress Controller bisa di-expose via `hostPort` atau `NodePort`. Jika multi-node, bisa menggunakan **MetalLB** (Load Balancer bare-metal) untuk mengelola IP eksternal.
+
+### VPS Infrastructure Diagram
+
+Berikut adalah arsitektur fisik pada VPS:
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                           INTERNET (DNS)                            │
+└───────────────────────────────┬─────────────────────────────────────┘
+                                │
+                      ┌─────────▼─────────┐
+                      │   VPS Instance    │
+                      │  (Public IP: X.X) │
+                      │                   │
+                      │ ┌───────────────┐ │
+                      │ │  NGINX/Ingress│ │ (Port 80/443)
+                      │ └───────┬───────┘ │
+                      │         │         │
+                      │ ┌───────▼───────┐ │
+                      │ │  Kubernetes   │ │
+                      │ │   Cluster     │ │
+                      │ │               │ │
+                      │ │ ┌───────────┐ │ │
+                      │ │ │Microservice│ │ │
+                      │ │ │  Pods     │ │ │
+                      │ │ └─────┬─────┘ │ │
+                      │ │       │       │ │
+                      │ │ ┌─────▼─────┐ │ │
+                      │ │ │ Persistent │ │ │
+                      │ │ │  Volumes   │ │ │
+                      │ │ └───────────┘ │ │
+                      │ └───────────────┘ │
+                      │                   │
+                      └───────────────────┘
+```
+
+### Self-Hosted Services on Kubernetes
+
+Menggantikan managed services (AWS RDS/ElastiCache) dengan pod Kubernetes:
+
+1.  **Database (PostgreSQL):**
+    -   Di-deploy sebagai **StatefulSet** untuk memastikan identitas pod dan storage stabil.
+    -   Menggunakan **PersistentVolumeClaim** (PVC) untuk menyimpan data di disk VPS.
+    -   **Backup:** Menggunakan script CronJob Kubernetes untuk `pg_dump` dan upload ke S3-compatible storage (seperti Backblaze B2 atau MinIO di server lain).
+
+2.  **Cache (Redis):**
+    -   Deployment standar dengan persistence enabled (jika diperlukan) menggunakan PVC.
+
+3.  **Message Broker (RabbitMQ):**
+    -   Di-deploy sebagai StatefulSet atau menggunakan Operator RabbitMQ Cluster jika butuh High Availability.
+
+4.  **Storage (Media):**
+    -   Tetap menggunakan **Cloudinary** untuk optimasi bandwidth dan processing gambar. Hanya metadata URL yang disimpan di DB lokal.
+
+### CI/CD Pipeline
+
+Alur otomasi menggunakan GitHub Actions menuju VPS.
+
+#### Pipeline Stages
+```
+┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+│   Commit    │──►│   Build &   │──►│   Push to   │──►│   Deploy    │
+│   (Push)    │   │    Test     │   │  Registry   │   │   (VPS/K8s) │
+└─────────────┘   └─────────────┘   └─────────────┘   └─────────────┘
+```
+
+#### Detail Workflow
+
+**A. Continuous Integration (CI)**
+Trigger: `on: push` ke branch `main`.
+1.  **Linting:** `golangci-lint run`.
+2.  **Testing:** `go test ./...`.
+3.  **Build & Push:** Build Docker image & push ke GitHub Container Registry (`ghcr.io`).
+
+**B. Continuous Deployment (CD)**
+1.  **Trigger:** Setelah CI sukses.
+2.  **Update K8s:**
+    - Runner (bisa self-hosted di VPS atau cloud runner) mengakses Kubeconfig.
+    - Menjalankan `kubectl set image deployment/auth-service auth-service=ghcr.io/username/iqmalrpedia-auth:v1.0.1`.
+    - Strategy: **Rolling Update**.
+
+#### Branching Strategy
+- **`main`**: Kode siap produksi -> Trigger deploy ke **Production**.
+- **`develop`**: Kode pengembangan -> Trigger deploy ke **Development Namespace**.
+
+---
+
+## Database Design Decisions
 
 ### Database per Service Pattern
 
 ```
-✅ KEPUTUSAN: Database-per-Service
+KEPUTUSAN: Database-per-Service
 
 Alasan:
 1. Independent deployment & scaling
@@ -375,7 +503,7 @@ Implementation:
 ### Shared Database Alternative (Simpler for Portfolio)
 
 ```
-⚠️ ALTERNATIF: Single Database dengan Schemas
+ALTERNATIF: Single Database dengan Schemas
 
 Jika ingin lebih simple untuk portfolio:
 - 1 PostgreSQL instance
@@ -399,7 +527,7 @@ Cons:
 
 ---
 
-## 🔄 Service Communication
+## Service Communication
 
 ### Communication Style: REST API (HTTP/JSON)
 
@@ -416,7 +544,7 @@ Komunikasi sinkron dilakukan via HTTP Call menggunakan library seperti `resty` a
 └─────────────┘                    └─────────────┘
                       │
                       ▼ Check stock via REST API
-                      
+
 Use Sync REST for:
 - Stock reservation (real-time check)
 - User validation
@@ -441,7 +569,7 @@ Komunikasi asinkron menggunakan RabbitMQ untuk proses background agar tidak memb
       │ Notification│          │   Product   │          │   Vendor    │
       │   Service   │          │   Service   │          │   Service   │
       └─────────────┘          └─────────────┘          └─────────────┘
-      
+
 Use Events for:
 - Sending Notifications
 - Search indexing (Elasticsearch)
@@ -451,24 +579,25 @@ Use Events for:
 
 ### Event Types
 
-| Event | Publisher | Consumers |
-|-------|-----------|-----------|
-| `user.registered` | Auth Service | Notification, User |
-| `vendor.verified` | Vendor Service | Notification, Product |
-| `product.created` | Product Service | Search, Notification |
-| `product.updated` | Product Service | Search |
-| `order.created` | Transaction Service | Notification, Product, Vendor |
-| `order.paid` | Transaction Service | Notification, Product, Vendor, Shipping |
-| `order.shipped` | Shipping Service | Notification, Transaction |
-| `order.delivered` | Shipping Service | Notification, Transaction, Loyalty |
-| `payment.success` | Transaction Service | Notification, Vendor |
-| `payment.failed` | Transaction Service | Notification |
+| Event             | Publisher           | Consumers                               |
+| ----------------- | ------------------- | --------------------------------------- |
+| `user.registered` | Auth Service        | Notification, User                      |
+| `vendor.verified` | Vendor Service      | Notification, Product                   |
+| `product.created` | Product Service     | Search, Notification                    |
+| `product.updated` | Product Service     | Search                                  |
+| `order.created`   | Transaction Service | Notification, Product, Vendor           |
+| `order.paid`      | Transaction Service | Notification, Product, Vendor, Shipping |
+| `order.shipped`   | Shipping Service    | Notification, Transaction               |
+| `order.delivered` | Shipping Service    | Notification, Transaction, Loyalty      |
+| `payment.success` | Transaction Service | Notification, Vendor                    |
+| `payment.failed`  | Transaction Service | Notification                            |
 
 ---
 
-## 🔐 Security Architecture
+## Security Architecture
 
 ### Input Sanitization (Bluemonday)
+
 Mencegah serangan XSS dengan menyaring input HTML/Script.
 
 ```go
@@ -491,6 +620,7 @@ func SanitizeStrict(input string) string {
 ```
 
 ### Rate Limiting
+
 Membatasi request untuk mencegah DDoS.
 
 ```go
@@ -509,9 +639,11 @@ func RateLimiter() gin.HandlerFunc {
 ```
 
 ### Idempotency Keys (Prevent Double Charge)
+
 Mencegah request ganda yang menyebabkan double charge atau data duplikat, sangat krusial untuk Payment & Order.
 
 **Mechanism:**
+
 1. Client mengirim header unik `X-Idempotency-Key` (UUID) saat hit API POST create order.
 2. Backend cek Redis/DB apakah key tersebut sudah ada.
 3. Jika sudah ada -> Return response sebelumnya (cached) tanpa eksekusi ulang logic.
@@ -584,6 +716,7 @@ func IdempotencyMiddleware() gin.HandlerFunc {
 ```
 
 ### Graceful Shutdown
+
 Memastikan tidak ada request yang terputus saat deploy/restart.
 
 ```go
@@ -608,44 +741,49 @@ srv.Shutdown(ctx)
 
 ### Role-Based Access Control (RBAC)
 
-| Role | Permissions |
-|------|-------------|
-| **customer** | Browse products, manage cart, place orders, manage own profile |
-| **vendor** | Manage own store, products, orders, view own analytics |
-| **admin** | Full platform management, user/vendor management, reports |
-| **super_admin** | Everything admin has + system configuration |
+| Role            | Permissions                                                    |
+| --------------- | -------------------------------------------------------------- |
+| **customer**    | Browse products, manage cart, place orders, manage own profile |
+| **vendor**      | Manage own store, products, orders, view own analytics         |
+| **admin**       | Full platform management, user/vendor management, reports      |
+| **super_admin** | Everything admin has + system configuration                    |
 
 ---
 
-## 🖼️ Media Handling Strategy
+## Media Handling Strategy
 
 ### Presigned URL Upload (Offload Strategy)
+
 Untuk menghindari beban berlebih pada backend Go dan network latency, proses upload file tidak melalui backend stream, melainkan langsung ke Cloudinary Storage.
 
 **Flow:**
+
 1. **Request Upload URL:** Client request ke Backend `POST /api/v1/media/upload-url` dengan payload `{ "filename": "image.jpg", "type": "product" }`.
 2. **Generate Presigned URL:** Backend generate URL sementara (Presigned URL) dari Cloudinary yang hanya valid 15 menit.
 3. **Direct Upload:** Client upload file secara langsung ke URL tersebut (Host: Cloudinary).
 4. **Confirmation:** Client mengirim `public_id` atau URL hasil upload ke Backend untuk disimpan di database.
 
 **Keuntungan:**
+
 - **Performa:** Backend tidak memproses binary file, menghemat memory & CPU.
 - **Keamanan:** URL bersifat sementara (Signed URL).
 - **Scalability:** Trafik upload tidak membebani server Go.
 
 ---
 
-## 🏥 Health Check & Reliability
+## Health Check & Reliability
 
 ### Health Check Endpoints
+
 Untuk kebutuhan orchestration di Kubernetes dan monitoring.
 
-| Endpoint | Purpose | Response |
-|----------|---------|----------|
-| `GET /health` | **Liveness Probe**: Cek apakah service hidup/mati. | `200 OK` (body: `{"status": "ok"}`) |
-| `GET /ready` | **Readiness Probe**: Cek apakah service siap menerima traffic (DB/Redis connected). | `200 OK` atau `503` jika DB down. |
+| Endpoint      | Purpose                                                                             | Response                            |
+| ------------- | ----------------------------------------------------------------------------------- | ----------------------------------- |
+| `GET /health` | **Liveness Probe**: Cek apakah service hidup/mati.                                  | `200 OK` (body: `{"status": "ok"}`) |
+| `GET /ready`  | **Readiness Probe**: Cek apakah service siap menerima traffic (DB/Redis connected). | `200 OK` atau `503` jika DB down.   |
 
 **Implementation Gin:**
+
 ```go
 func HealthCheck(c *gin.Context) {
     c.JSON(200, gin.H{"status": "ok"})
@@ -665,30 +803,30 @@ func ReadinessCheck(db *sql.DB, redis *redis.Client) gin.HandlerFunc {
 
 ---
 
-## 📈 Performance Targets
+## Performance Targets
 
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| API Response Time (p95) | < 500ms | Prometheus |
-| Page Load Time (p95) | < 3s | Lighthouse |
-| Database Query Time | < 100ms | Query logs |
-| Cache Hit Rate | > 90% | Redis metrics |
-| Error Rate | < 0.1% | Monitoring |
-| Uptime | 99.9% | Uptime monitor |
+| Metric                  | Target  | Measurement    |
+| ----------------------- | ------- | -------------- |
+| API Response Time (p95) | < 500ms | Prometheus     |
+| Page Load Time (p95)    | < 3s    | Lighthouse     |
+| Database Query Time     | < 100ms | Query logs     |
+| Cache Hit Rate          | > 90%   | Redis metrics  |
+| Error Rate              | < 0.1%  | Monitoring     |
+| Uptime                  | 99.9%   | Uptime monitor |
 
 ---
 
-## 🧪 Testing Strategy
+## Testing Strategy
 
 ### Tools & Coverage
 
-| Type | Coverage Target | Tools |
-|------|-----------------|-------|
-| Unit Tests | > 80% | `testing`, `testify`, `gomock` |
-| Integration Tests | > 60% | `testcontainers-go` |
-| E2E Tests | Critical flows | Cypress/Playwright |
-| **Load Tests** | **Peak traffic** | **k6** |
-| Security Tests | OWASP Top 10 | OWASP ZAP |
+| Type              | Coverage Target  | Tools                          |
+| ----------------- | ---------------- | ------------------------------ |
+| Unit Tests        | > 80%            | `testing`, `testify`, `gomock` |
+| Integration Tests | > 60%            | `testcontainers-go`            |
+| E2E Tests         | Critical flows   | Cypress/Playwright             |
+| **Load Tests**    | **Peak traffic** | **k6**                         |
+| Security Tests    | OWASP Top 10     | OWASP ZAP                      |
 
 ### Testing Commands (Makefile)
 
@@ -736,7 +874,7 @@ export default function () {
 
 ---
 
-## 📚 Additional Resources
+## Additional Resources
 
 ### Recommended Reading Order for New Team Members
 
@@ -747,30 +885,30 @@ export default function () {
 
 ### External Documentation
 
-| Topic | Resource |
-|-------|----------|
-| Go | https://go.dev/doc/ |
-| Gin | https://gin-gonic.com/docs/ |
-| GORM | https://gorm.io/docs/ |
-| Wire | https://github.com/google/wire |
-| Bluemonday | https://github.com/microcosm-cc/bluemonday |
-| k6 | https://grafana.com/docs/k6/latest/ |
-| Midtrans | https://api-docs.midtrans.com |
-| RajaOngkir | https://rajaongkir.com/dokumentasi |
-| Cloudinary | https://cloudinary.com/documentation |
+| Topic      | Resource                                                                                 |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| Go         | [https://go.dev/doc/](https://go.dev/doc/)                                               |
+| Gin        | [https://gin-gonic.com/docs/](https://gin-gonic.com/docs/)                               |
+| GORM       | [https://gorm.io/docs/](https://gorm.io/docs/)                                           |
+| Wire       | [https://github.com/google/wire](https://github.com/google/wire)                         |
+| Bluemonday | [https://github.com/microcosm-cc/bluemonday](https://github.com/microcosm-cc/bluemonday) |
+| k6         | [https://grafana.com/docs/k6/latest/](https://grafana.com/docs/k6/latest/)               |
+| Midtrans   | [https://api-docs.midtrans.com](https://api-docs.midtrans.com)                           |
+| RajaOngkir | [https://rajaongkir.com/dokumentasi](https://rajaongkir.com/dokumentasi)                 |
+| Cloudinary | [https://cloudinary.com/documentation](https://cloudinary.com/documentation)             |
 
 ---
 
-## 📞 Contact & Support
+## Contact & Support
 
-| Role | Responsibility |
-|------|----------------|
-| Product Manager | Requirements, priorities |
-| Tech Lead | Architecture decisions |
-| DevOps | Infrastructure, deployment |
-| QA | Testing, quality |
+| Role            | Responsibility             |
+| --------------- | -------------------------- |
+| Product Manager | Requirements, priorities   |
+| Tech Lead       | Architecture decisions     |
+| DevOps          | Infrastructure, deployment |
+| QA              | Testing, quality           |
 
 ---
 
-**Last Updated**: 2026-03-03  
+**Last Updated**: 2026-03-03
 **Version**: 1.0.0

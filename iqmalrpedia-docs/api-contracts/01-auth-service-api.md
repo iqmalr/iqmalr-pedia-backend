@@ -1,17 +1,19 @@
 # IqmalrPedia - Auth Service API Contract
 
-## 📋 Service Information
+## Service Information
 
-| Property | Value |
-|----------|-------|
-| Service Name | Auth Service |
-| Port | 8082 |
-| Base URL | `/api/v1/auth` |
-| Description | Authentication, Authorization, Token Management |
+
+| Property     | Value                                           |
+| ------------ | ----------------------------------------------- |
+| Service Name | Auth Service                                    |
+| Port         | 8082                                            |
+| Base URL     | `/api/v1/auth`                                  |
+| Description  | Authentication, Authorization, Token Management |
+
 
 ---
 
-## 🔐 Authentication
+## Authentication
 
 Sebagian besar endpoint memerlukan Bearer token authentication.
 
@@ -21,7 +23,7 @@ Authorization: Bearer <access_token>
 
 ---
 
-## 📐 Standard Response Format
+## Standard Response Format
 
 ### Success Response
 
@@ -56,25 +58,27 @@ Authorization: Bearer <access_token>
 
 ---
 
-## 📊 Error Codes
+## Error Codes
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `VALIDATION_ERROR` | 400 | Request validation failed |
-| `UNAUTHORIZED` | 401 | Authentication required |
-| `TOKEN_EXPIRED` | 401 | Access token has expired |
-| `TOKEN_BLACKLISTED` | 401 | Token has been revoked |
-| `FORBIDDEN` | 403 | Insufficient permissions |
-| `NOT_FOUND` | 404 | Resource not found |
-| `CONFLICT` | 409 | Resource already exists |
-| `ACCOUNT_LOCKED` | 423 | Account is temporarily locked |
-| `INVALID_CREDENTIALS` | 401 | Wrong email or password |
-| `EMAIL_NOT_VERIFIED` | 403 | Email needs verification |
-| `TOO_MANY_REQUESTS` | 429 | Rate limit exceeded |
+
+| Code                  | HTTP Status | Description                   |
+| --------------------- | ----------- | ----------------------------- |
+| `VALIDATION_ERROR`    | 400         | Request validation failed     |
+| `UNAUTHORIZED`        | 401         | Authentication required       |
+| `TOKEN_EXPIRED`       | 401         | Access token has expired      |
+| `TOKEN_BLACKLISTED`   | 401         | Token has been revoked        |
+| `FORBIDDEN`           | 403         | Insufficient permissions      |
+| `NOT_FOUND`           | 404         | Resource not found            |
+| `CONFLICT`            | 409         | Resource already exists       |
+| `ACCOUNT_LOCKED`      | 423         | Account is temporarily locked |
+| `INVALID_CREDENTIALS` | 401         | Wrong email or password       |
+| `EMAIL_NOT_VERIFIED`  | 403         | Email needs verification      |
+| `TOO_MANY_REQUESTS`   | 429         | Rate limit exceeded           |
+
 
 ---
 
-## 📡 Endpoints
+## Endpoints
 
 ### 1. Register User
 
@@ -85,12 +89,14 @@ Mendaftarkan user baru.
 **Authentication:** None (Public)
 
 **Request Headers:**
+
 ```
 Content-Type: application/json
 X-Request-ID: <uuid> (optional)
 ```
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com",
@@ -102,15 +108,19 @@ X-Request-ID: <uuid> (optional)
 ```
 
 **Request Schema:**
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| email | string | Yes | Valid email format, unique |
-| password | string | Yes | Min 8 chars, uppercase, lowercase, number |
-| confirm_password | string | Yes | Must match password |
-| full_name | string | Yes | Min 3 chars, max 255 chars |
-| role | string | No | One of: customer, vendor. Default: customer |
+
+
+| Field            | Type   | Required | Validation                                  |
+| ---------------- | ------ | -------- | ------------------------------------------- |
+| email            | string | Yes      | Valid email format, unique                  |
+| password         | string | Yes      | Min 8 chars, uppercase, lowercase, number   |
+| confirm_password | string | Yes      | Must match password                         |
+| full_name        | string | Yes      | Min 3 chars, max 255 chars                  |
+| role             | string | No       | One of: customer, vendor. Default: customer |
+
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -133,6 +143,7 @@ X-Request-ID: <uuid> (optional)
 ```
 
 **Error Response (409 Conflict):**
+
 ```json
 {
   "success": false,
@@ -154,6 +165,7 @@ X-Request-ID: <uuid> (optional)
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/register \
   -H "Content-Type: application/json" \
@@ -176,6 +188,7 @@ Login user dan mendapatkan access token.
 **Authentication:** None (Public)
 
 **Request Headers:**
+
 ```
 Content-Type: application/json
 X-Request-ID: <uuid> (optional)
@@ -183,6 +196,7 @@ X-Device-ID: <device_identifier> (optional)
 ```
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com",
@@ -192,13 +206,17 @@ X-Device-ID: <device_identifier> (optional)
 ```
 
 **Request Schema:**
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| email | string | Yes | Valid email format |
-| password | string | Yes | Min 1 char |
-| remember_me | boolean | No | Extend refresh token expiry |
+
+
+| Field       | Type    | Required | Validation                  |
+| ----------- | ------- | -------- | --------------------------- |
+| email       | string  | Yes      | Valid email format          |
+| password    | string  | Yes      | Min 1 char                  |
+| remember_me | boolean | No       | Extend refresh token expiry |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -227,6 +245,7 @@ X-Device-ID: <device_identifier> (optional)
 ```
 
 **Error Response (423 Locked - Brute Force Protection):**
+
 ```json
 {
   "success": false,
@@ -247,6 +266,7 @@ X-Device-ID: <device_identifier> (optional)
 ```
 
 **Error Response (401 Unauthorized):**
+
 ```json
 {
   "success": false,
@@ -265,6 +285,7 @@ X-Device-ID: <device_identifier> (optional)
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -285,6 +306,7 @@ Logout user dan invalidate tokens.
 **Authentication:** Required (Bearer Token)
 
 **Request Headers:**
+
 ```
 Authorization: Bearer <access_token>
 Content-Type: application/json
@@ -293,6 +315,7 @@ Content-Type: application/json
 **Request Body:** None
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -306,6 +329,7 @@ Content-Type: application/json
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/logout \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -322,11 +346,13 @@ Mendapatkan access token baru menggunakan refresh token.
 **Authentication:** Required (Refresh Token)
 
 **Request Headers:**
+
 ```
 Content-Type: application/json
 ```
 
 **Request Body:**
+
 ```json
 {
   "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -334,6 +360,7 @@ Content-Type: application/json
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -352,6 +379,7 @@ Content-Type: application/json
 ```
 
 **Error Response (401 Unauthorized):**
+
 ```json
 {
   "success": false,
@@ -367,6 +395,7 @@ Content-Type: application/json
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/refresh \
   -H "Content-Type: application/json" \
@@ -386,6 +415,7 @@ Request reset password link via email.
 **Authentication:** None (Public)
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com"
@@ -393,6 +423,7 @@ Request reset password link via email.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -406,6 +437,7 @@ Request reset password link via email.
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/forgot-password \
   -H "Content-Type: application/json" \
@@ -425,6 +457,7 @@ Reset password menggunakan token dari email.
 **Authentication:** None (Public)
 
 **Request Body:**
+
 ```json
 {
   "token": "reset_token_from_email",
@@ -434,6 +467,7 @@ Reset password menggunakan token dari email.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -447,6 +481,7 @@ Reset password menggunakan token dari email.
 ```
 
 **Error Response (400 Bad Request):**
+
 ```json
 {
   "success": false,
@@ -468,6 +503,7 @@ Reset password menggunakan token dari email.
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/reset-password \
   -H "Content-Type: application/json" \
@@ -489,6 +525,7 @@ Verifikasi email menggunakan token.
 **Authentication:** None (Public)
 
 **Request Body:**
+
 ```json
 {
   "token": "verification_token_from_email"
@@ -496,6 +533,7 @@ Verifikasi email menggunakan token.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -515,6 +553,7 @@ Verifikasi email menggunakan token.
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/verify-email \
   -H "Content-Type: application/json" \
@@ -534,6 +573,7 @@ Kirim ulang email verifikasi.
 **Authentication:** None (Public)
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com"
@@ -541,6 +581,7 @@ Kirim ulang email verifikasi.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -554,6 +595,7 @@ Kirim ulang email verifikasi.
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/auth/resend-verification \
   -H "Content-Type: application/json" \
@@ -573,11 +615,13 @@ Mendapatkan informasi user yang sedang login.
 **Authentication:** Required (Bearer Token)
 
 **Request Headers:**
+
 ```
 Authorization: Bearer <access_token>
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -603,6 +647,7 @@ Authorization: Bearer <access_token>
 ```
 
 **Example:**
+
 ```bash
 curl -X GET https://api.iqmalrpedia.com/api/v1/auth/me \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -610,7 +655,7 @@ curl -X GET https://api.iqmalrpedia.com/api/v1/auth/me \
 
 ---
 
-## 🔑 JWT Token Format
+## JWT Token Format
 
 ### Access Token Payload
 
@@ -636,25 +681,30 @@ curl -X GET https://api.iqmalrpedia.com/api/v1/auth/me \
 
 ### Token Expiration
 
-| Token Type | Expiration | Notes |
-|------------|------------|-------|
-| Access Token | 15 minutes | Short-lived for security |
-| Refresh Token | 30 days | Can be revoked |
-| Remember Me Refresh | 90 days | Extended with remember_me flag |
+
+| Token Type          | Expiration | Notes                          |
+| ------------------- | ---------- | ------------------------------ |
+| Access Token        | 15 minutes | Short-lived for security       |
+| Refresh Token       | 30 days    | Can be revoked                 |
+| Remember Me Refresh | 90 days    | Extended with remember_me flag |
+
 
 ---
 
-## ⏱️ Rate Limiting
+## Rate Limiting
 
-| Endpoint | Limit | Window |
-|----------|-------|--------|
-| POST /auth/login | 5 attempts | 10 minutes |
-| POST /auth/register | 5 requests | 1 hour |
-| POST /auth/forgot-password | 3 requests | 1 hour |
-| POST /auth/resend-verification | 3 requests | 1 hour |
-| Other endpoints | 60 requests | 1 minute |
+
+| Endpoint                       | Limit       | Window     |
+| ------------------------------ | ----------- | ---------- |
+| POST /auth/login               | 5 attempts  | 10 minutes |
+| POST /auth/register            | 5 requests  | 1 hour     |
+| POST /auth/forgot-password     | 3 requests  | 1 hour     |
+| POST /auth/resend-verification | 3 requests  | 1 hour     |
+| Other endpoints                | 60 requests | 1 minute   |
+
 
 **Rate Limit Headers:**
+
 ```
 X-RateLimit-Limit: 60
 X-RateLimit-Remaining: 58
@@ -664,7 +714,7 @@ Retry-After: 600
 
 ---
 
-## 🔒 Security Headers
+## Security Headers
 
 All responses include security headers:
 

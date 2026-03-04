@@ -194,7 +194,7 @@ CREATE TYPE cart_status AS ENUM ('active', 'abandoned', 'converted', 'expired');
 -- Create carts table
 CREATE TABLE carts (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- User reference (nullable untuk guest cart)
     user_id UUID,  -- Reference ke auth_db.users.id
@@ -267,7 +267,7 @@ Item dalam keranjang belanja.
 ```sql
 CREATE TABLE cart_items (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     cart_id UUID NOT NULL,
@@ -361,7 +361,7 @@ CREATE TYPE fulfillment_status AS ENUM (
 -- Create orders table
 CREATE TABLE orders (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- User reference (no FK constraint)
     user_id UUID NOT NULL,  -- Reference ke auth_db.users.id
@@ -504,7 +504,7 @@ CREATE TYPE order_item_status AS ENUM (
 
 CREATE TABLE order_items (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Key
     order_id UUID NOT NULL,
@@ -597,7 +597,7 @@ History perubahan status order.
 ```sql
 CREATE TABLE order_status_history (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     order_id UUID NOT NULL,
@@ -667,7 +667,7 @@ CREATE TYPE payment_type AS ENUM (
 
 CREATE TABLE payments (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Foreign Keys
     order_id UUID NOT NULL,
@@ -784,7 +784,7 @@ CREATE TYPE payment_method_type AS ENUM (
 
 CREATE TABLE payment_methods (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Identification
     code VARCHAR(50) NOT NULL UNIQUE,  -- bca_va, mandiri_va, ovo, gopay, qris, etc.
@@ -884,7 +884,7 @@ CREATE TYPE transaction_status AS ENUM (
 
 CREATE TABLE transactions (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Vendor reference (no FK constraint)
     vendor_id UUID NOT NULL,  -- Reference ke vendor_db.vendor_stores.id
@@ -982,7 +982,7 @@ CREATE TYPE withdrawal_status AS ENUM (
 
 CREATE TABLE withdrawals (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Vendor reference (no FK constraint)
     vendor_id UUID NOT NULL,  -- Reference ke vendor_db.vendor_stores.id
@@ -1095,7 +1095,7 @@ CREATE TYPE coupon_applicability AS ENUM (
 
 CREATE TABLE coupons (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Identification
     code VARCHAR(50) NOT NULL UNIQUE,
@@ -1186,7 +1186,7 @@ Log penggunaan kupon oleh user.
 ```sql
 CREATE TABLE coupon_usages (
     -- Primary Key
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     
     -- Coupon reference
     coupon_id UUID NOT NULL,
@@ -2031,7 +2031,7 @@ INSERT INTO orders (
     id, user_id, status, payment_status,
     shipping_address, subtotal, shipping_cost, total_amount
 ) VALUES (
-    uuid_generate_v4(),
+    uuid_generate_v7(),
     'user-uuid-1',
     'pending',
     'pending',

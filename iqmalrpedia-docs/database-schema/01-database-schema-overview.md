@@ -97,7 +97,7 @@ IqmalrPedia menggunakan arsitektur **Database-per-Service** pattern untuk memast
 -- Example: first_name, created_at, is_active
 
 -- Primary keys: id (UUID)
--- Example: id UUID PRIMARY KEY DEFAULT uuid_generate_v4()
+-- Example: id UUID PRIMARY KEY DEFAULT uuid_generate_v7()
 
 -- Foreign keys: {referenced_table}_id
 -- Example: user_id, vendor_id, product_id
@@ -118,7 +118,7 @@ Setiap tabel harus memiliki kolom standar berikut:
 
 ```sql
 -- Primary Key
-id UUID PRIMARY KEY DEFAULT uuid_generate_v4()
+id UUID PRIMARY KEY DEFAULT uuid_generate_v7()
 
 -- Timestamps
 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

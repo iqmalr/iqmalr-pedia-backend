@@ -1,17 +1,19 @@
 # IqmalrPedia - User Service API Contract
 
-## 📋 Service Information
+## Service Information
 
-| Property | Value |
-|----------|-------|
-| Service Name | User Service |
-| Port | 8083 |
-| Base URL | `/api/v1/users` |
-| Description | User profiles, addresses, wishlists, preferences |
+
+| Property     | Value                                            |
+| ------------ | ------------------------------------------------ |
+| Service Name | User Service                                     |
+| Port         | 8083                                             |
+| Base URL     | `/api/v1/users`                                  |
+| Description  | User profiles, addresses, wishlists, preferences |
+
 
 ---
 
-## 🔐 Authentication
+## Authentication
 
 Semua endpoint memerlukan Bearer token authentication.
 
@@ -21,9 +23,9 @@ Authorization: Bearer <access_token>
 
 ---
 
-## 📡 Endpoints
+## Endpoints
 
-## 🧑 Profile Management
+## Profile Management
 
 ### 1. Get Current User Profile
 
@@ -34,6 +36,7 @@ Mendapatkan profil user yang sedang login.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -63,6 +66,7 @@ Mendapatkan profil user yang sedang login.
 ```
 
 **Example:**
+
 ```bash
 curl -X GET https://api.iqmalrpedia.com/api/v1/users/me \
   -H "Authorization: Bearer <access_token>"
@@ -79,6 +83,7 @@ Update profil user.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "full_name": "John Doe Updated",
@@ -91,16 +96,20 @@ Update profil user.
 ```
 
 **Request Schema:**
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| full_name | string | No | Min 3, max 255 chars |
-| phone | string | No | Valid phone format |
-| birth_date | string | No | Valid date, not in future |
-| gender | string | No | male, female, other, prefer_not_to_say |
-| bio | string | No | Max 500 chars |
-| avatar_url | string | No | Valid URL |
+
+
+| Field      | Type   | Required | Validation                             |
+| ---------- | ------ | -------- | -------------------------------------- |
+| full_name  | string | No       | Min 3, max 255 chars                   |
+| phone      | string | No       | Valid phone format                     |
+| birth_date | string | No       | Valid date, not in future              |
+| gender     | string | No       | male, female, other, prefer_not_to_say |
+| bio        | string | No       | Max 500 chars                          |
+| avatar_url | string | No       | Valid URL                              |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -123,6 +132,7 @@ Update profil user.
 ```
 
 **Example:**
+
 ```bash
 curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me \
   -H "Authorization: Bearer <access_token>" \
@@ -144,6 +154,7 @@ Mengganti password user.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "current_password": "OldPassword123!",
@@ -153,6 +164,7 @@ Mengganti password user.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -166,6 +178,7 @@ Mengganti password user.
 ```
 
 **Error Response (400 Bad Request):**
+
 ```json
 {
   "success": false,
@@ -183,6 +196,7 @@ Mengganti password user.
 ```
 
 **Example:**
+
 ```bash
 curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me/password \
   -H "Authorization: Bearer <access_token>" \
@@ -196,7 +210,7 @@ curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me/password \
 
 ---
 
-## 📍 Address Management
+## Address Management
 
 ### 4. List Addresses
 
@@ -207,6 +221,7 @@ Mendapatkan daftar alamat user.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -242,6 +257,7 @@ Mendapatkan daftar alamat user.
 ```
 
 **Example:**
+
 ```bash
 curl -X GET https://api.iqmalrpedia.com/api/v1/users/me/addresses \
   -H "Authorization: Bearer <access_token>"
@@ -258,6 +274,7 @@ Menambahkan alamat baru.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "label": "Kantor",
@@ -277,23 +294,27 @@ Menambahkan alamat baru.
 ```
 
 **Request Schema:**
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| label | string | No | Max 100 chars |
-| recipient_name | string | Yes | Min 3, max 255 chars |
-| phone | string | Yes | Valid phone format |
-| address_line1 | string | Yes | Min 5, max 500 chars |
-| address_line2 | string | No | Max 500 chars |
-| city | string | Yes | Min 2, max 100 chars |
-| state | string | Yes | Min 2, max 100 chars |
-| postal_code | string | Yes | Min 3, max 10 chars |
-| country | string | No | Default: Indonesia |
-| latitude | number | No | -90 to 90 |
-| longitude | number | No | -180 to 180 |
-| is_default | boolean | No | Default: false |
-| address_type | string | No | shipping, billing, both |
+
+
+| Field          | Type    | Required | Validation              |
+| -------------- | ------- | -------- | ----------------------- |
+| label          | string  | No       | Max 100 chars           |
+| recipient_name | string  | Yes      | Min 3, max 255 chars    |
+| phone          | string  | Yes      | Valid phone format      |
+| address_line1  | string  | Yes      | Min 5, max 500 chars    |
+| address_line2  | string  | No       | Max 500 chars           |
+| city           | string  | Yes      | Min 2, max 100 chars    |
+| state          | string  | Yes      | Min 2, max 100 chars    |
+| postal_code    | string  | Yes      | Min 3, max 10 chars     |
+| country        | string  | No       | Default: Indonesia      |
+| latitude       | number  | No       | -90 to 90               |
+| longitude      | number  | No       | -180 to 180             |
+| is_default     | boolean | No       | Default: false          |
+| address_type   | string  | No       | shipping, billing, both |
+
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -323,6 +344,7 @@ Menambahkan alamat baru.
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/users/me/addresses \
   -H "Authorization: Bearer <access_token>" \
@@ -349,6 +371,7 @@ Mendapatkan detail alamat.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -380,6 +403,7 @@ Mendapatkan detail alamat.
 ```
 
 **Example:**
+
 ```bash
 curl -X GET https://api.iqmalrpedia.com/api/v1/users/me/addresses/550e8400-e29b-41d4-a716-446655440001 \
   -H "Authorization: Bearer <access_token>"
@@ -396,6 +420,7 @@ Update alamat.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "label": "Rumah Utama",
@@ -409,6 +434,7 @@ Update alamat.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -427,6 +453,7 @@ Update alamat.
 ```
 
 **Example:**
+
 ```bash
 curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me/addresses/550e8400-e29b-41d4-a716-446655440001 \
   -H "Authorization: Bearer <access_token>" \
@@ -448,6 +475,7 @@ Hapus alamat.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -461,6 +489,7 @@ Hapus alamat.
 ```
 
 **Example:**
+
 ```bash
 curl -X DELETE https://api.iqmalrpedia.com/api/v1/users/me/addresses/550e8400-e29b-41d4-a716-446655440001 \
   -H "Authorization: Bearer <access_token>"
@@ -479,6 +508,7 @@ Set alamat sebagai default.
 **Request Body:** None
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -495,6 +525,7 @@ Set alamat sebagai default.
 ```
 
 **Example:**
+
 ```bash
 curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me/addresses/550e8400-e29b-41d4-a716-446655440001/default \
   -H "Authorization: Bearer <access_token>"
@@ -502,7 +533,7 @@ curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me/addresses/550e8400-e29b-
 
 ---
 
-## 💜 Wishlist Management
+## Wishlist Management
 
 ### 10. Get Wishlist
 
@@ -513,12 +544,16 @@ Mendapatkan daftar wishlist user.
 **Authentication:** Required
 
 **Query Parameters:**
-| Param | Type | Required | Description |
-|-------|------|----------|-------------|
-| page | int | No | Page number, default 1 |
-| limit | int | No | Items per page, default 20, max 100 |
+
+
+| Param | Type | Required | Description                         |
+| ----- | ---- | -------- | ----------------------------------- |
+| page  | int  | No       | Page number, default 1              |
+| limit | int  | No       | Items per page, default 20, max 100 |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -567,6 +602,7 @@ Mendapatkan daftar wishlist user.
 ```
 
 **Example:**
+
 ```bash
 curl -X GET "https://api.iqmalrpedia.com/api/v1/users/me/wishlists?page=1&limit=20" \
   -H "Authorization: Bearer <access_token>"
@@ -583,6 +619,7 @@ Menambahkan produk ke wishlist.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "product_id": "550e8400-e29b-41d4-a716-446655440020",
@@ -594,15 +631,19 @@ Menambahkan produk ke wishlist.
 ```
 
 **Request Schema:**
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| product_id | string | Yes | Valid product UUID |
-| variant_id | string | No | Valid variant UUID |
-| notes | string | No | Max 500 chars |
-| notify_price_drop | boolean | No | Default: true |
-| target_price | number | No | Positive number |
+
+
+| Field             | Type    | Required | Validation         |
+| ----------------- | ------- | -------- | ------------------ |
+| product_id        | string  | Yes      | Valid product UUID |
+| variant_id        | string  | No       | Valid variant UUID |
+| notes             | string  | No       | Max 500 chars      |
+| notify_price_drop | boolean | No       | Default: true      |
+| target_price      | number  | No       | Positive number    |
+
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -620,6 +661,7 @@ Menambahkan produk ke wishlist.
 ```
 
 **Example:**
+
 ```bash
 curl -X POST https://api.iqmalrpedia.com/api/v1/users/me/wishlists \
   -H "Authorization: Bearer <access_token>" \
@@ -641,6 +683,7 @@ Menghapus dari wishlist.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -654,6 +697,7 @@ Menghapus dari wishlist.
 ```
 
 **Example:**
+
 ```bash
 curl -X DELETE https://api.iqmalrpedia.com/api/v1/users/me/wishlists/550e8400-e29b-41d4-a716-446655440010 \
   -H "Authorization: Bearer <access_token>"
@@ -661,7 +705,7 @@ curl -X DELETE https://api.iqmalrpedia.com/api/v1/users/me/wishlists/550e8400-e2
 
 ---
 
-## ⚙️ Preferences
+## Preferences
 
 ### 13. Get Preferences
 
@@ -672,6 +716,7 @@ Mendapatkan preferensi notifikasi user.
 **Authentication:** Required
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -727,6 +772,7 @@ Mendapatkan preferensi notifikasi user.
 ```
 
 **Example:**
+
 ```bash
 curl -X GET https://api.iqmalrpedia.com/api/v1/users/me/preferences \
   -H "Authorization: Bearer <access_token>"
@@ -743,6 +789,7 @@ Update preferensi user.
 **Authentication:** Required
 
 **Request Body:**
+
 ```json
 {
   "order_updates": {
@@ -767,6 +814,7 @@ Update preferensi user.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -785,6 +833,7 @@ Update preferensi user.
 ```
 
 **Example:**
+
 ```bash
 curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me/preferences \
   -H "Authorization: Bearer <access_token>" \
@@ -802,17 +851,19 @@ curl -X PUT https://api.iqmalrpedia.com/api/v1/users/me/preferences \
 
 ---
 
-## 📊 Error Codes
+## Error Codes
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `VALIDATION_ERROR` | 400 | Request validation failed |
-| `UNAUTHORIZED` | 401 | Authentication required |
-| `FORBIDDEN` | 403 | Access denied |
-| `NOT_FOUND` | 404 | Resource not found |
-| `ADDRESS_NOT_FOUND` | 404 | Address not found |
-| `WISHLIST_ITEM_EXISTS` | 409 | Product already in wishlist |
-| `MAX_ADDRESS_LIMIT` | 400 | Maximum address limit reached |
+
+| Code                   | HTTP Status | Description                   |
+| ---------------------- | ----------- | ----------------------------- |
+| `VALIDATION_ERROR`     | 400         | Request validation failed     |
+| `UNAUTHORIZED`         | 401         | Authentication required       |
+| `FORBIDDEN`            | 403         | Access denied                 |
+| `NOT_FOUND`            | 404         | Resource not found            |
+| `ADDRESS_NOT_FOUND`    | 404         | Address not found             |
+| `WISHLIST_ITEM_EXISTS` | 409         | Product already in wishlist   |
+| `MAX_ADDRESS_LIMIT`    | 400         | Maximum address limit reached |
+
 
 ---
 

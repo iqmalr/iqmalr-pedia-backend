@@ -1,19 +1,21 @@
 # IqmalrPedia - Vendor Service API Contract
 
-## 📋 Service Information
+## Service Information
 
-| Property | Value |
-|----------|-------|
-| Service Name | Vendor Service |
-| Port | 8084 |
-| Base URL | `/api/v1/vendors` |
-| Description | Vendor stores, team management, bank accounts, settings |
+
+| Property     | Value                                                   |
+| ------------ | ------------------------------------------------------- |
+| Service Name | Vendor Service                                          |
+| Port         | 8084                                                    |
+| Base URL     | `/api/v1/vendors`                                       |
+| Description  | Vendor stores, team management, bank accounts, settings |
+
 
 ---
 
-## 📡 Endpoints
+## Endpoints
 
-## 🏪 Vendor Store Management
+## Vendor Store Management
 
 ### 1. Create Vendor Store (Onboarding)
 
@@ -24,6 +26,7 @@ Membuat toko vendor baru.
 **Authentication:** Required (Role: vendor)
 
 **Request Body:**
+
 ```json
 {
   "name": "Toko Elektronik Jaya",
@@ -44,6 +47,7 @@ Membuat toko vendor baru.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -70,16 +74,20 @@ Daftar vendor (public).
 **Authentication:** Optional
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
-| page | int | Page number (default: 1) |
-| limit | int | Items per page (default: 20, max: 100) |
-| search | string | Search by name |
+
+
+| Param  | Type   | Description                                   |
+| ------ | ------ | --------------------------------------------- |
+| page   | int    | Page number (default: 1)                      |
+| limit  | int    | Items per page (default: 20, max: 100)        |
+| search | string | Search by name                                |
 | status | string | Filter by status (active, pending, suspended) |
-| sort | string | Sort field (created_at, name, rating_avg) |
-| order | string | Sort order (asc, desc) |
+| sort   | string | Sort field (created_at, name, rating_avg)     |
+| order  | string | Sort order (asc, desc)                        |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -120,6 +128,7 @@ Detail vendor berdasarkan ID.
 **Authentication:** Optional
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -180,6 +189,7 @@ Update informasi toko.
 **Authentication:** Required (Owner or Admin)
 
 **Request Body:**
+
 ```json
 {
   "name": "Toko Elektronik Jaya Updated",
@@ -190,6 +200,7 @@ Update informasi toko.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -213,6 +224,7 @@ Update status vendor.
 **Authentication:** Required (Admin only)
 
 **Request Body:**
+
 ```json
 {
   "status": "active",
@@ -221,6 +233,7 @@ Update status vendor.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -246,11 +259,14 @@ Upload logo toko.
 
 **Request:** multipart/form-data
 
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| file | file | Yes | Image (jpg, png, webp), max 2MB |
+
+| Field | Type | Required | Validation                      |
+| ----- | ---- | -------- | ------------------------------- |
+| file  | file | Yes      | Image (jpg, png, webp), max 2MB |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -273,11 +289,14 @@ Upload banner toko.
 
 **Request:** multipart/form-data
 
-| Field | Type | Required | Validation |
-|-------|------|----------|------------|
-| file | file | Yes | Image (jpg, png, webp), max 5MB, recommended 1920x400px |
+
+| Field | Type | Required | Validation                                              |
+| ----- | ---- | -------- | ------------------------------------------------------- |
+| file  | file | Yes      | Image (jpg, png, webp), max 5MB, recommended 1920x400px |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -290,7 +309,7 @@ Upload banner toko.
 
 ---
 
-## 👥 Vendor Team Management
+## Vendor Team Management
 
 ### 9. Get Vendor Team
 
@@ -301,6 +320,7 @@ Daftar anggota tim vendor.
 **Authentication:** Required (Team member)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -355,6 +375,7 @@ Undang anggota tim baru.
 **Authentication:** Required (Owner or Admin)
 
 **Request Body:**
+
 ```json
 {
   "email": "newstaff@example.com",
@@ -368,6 +389,7 @@ Undang anggota tim baru.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -396,6 +418,7 @@ Terima undangan bergabung tim.
 **Request Body:** None
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -420,6 +443,7 @@ Update role anggota tim.
 **Authentication:** Required (Owner or Admin)
 
 **Request Body:**
+
 ```json
 {
   "role": "admin",
@@ -433,6 +457,7 @@ Update role anggota tim.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -456,6 +481,7 @@ Hapus anggota tim.
 **Authentication:** Required (Owner or Admin)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -465,7 +491,7 @@ Hapus anggota tim.
 
 ---
 
-## 🏦 Bank Account Management
+## Bank Account Management
 
 ### 14. List Bank Accounts
 
@@ -476,6 +502,7 @@ Daftar rekening bank vendor.
 **Authentication:** Required (Team member)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -509,6 +536,7 @@ Tambah rekening bank.
 **Authentication:** Required (Owner or Admin)
 
 **Request Body:**
+
 ```json
 {
   "bank_name": "Bank Mandiri",
@@ -520,6 +548,7 @@ Tambah rekening bank.
 ```
 
 **Success Response (201 Created):**
+
 ```json
 {
   "success": true,
@@ -545,6 +574,7 @@ Update rekening bank.
 **Authentication:** Required (Owner or Admin)
 
 **Request Body:**
+
 ```json
 {
   "account_holder": "PT Toko Elektronik Jaya Updated"
@@ -552,6 +582,7 @@ Update rekening bank.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -570,6 +601,7 @@ Hapus rekening bank.
 **Authentication:** Required (Owner or Admin)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -588,6 +620,7 @@ Set rekening utama.
 **Authentication:** Required (Owner or Admin)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -597,7 +630,7 @@ Set rekening utama.
 
 ---
 
-## ⚙️ Vendor Settings
+## Vendor Settings
 
 ### 19. Get Vendor Settings
 
@@ -608,6 +641,7 @@ Daftar pengaturan vendor.
 **Authentication:** Required (Team member)
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -642,6 +676,7 @@ Update pengaturan.
 **Authentication:** Required (Owner or Admin)
 
 **Request Body:**
+
 ```json
 {
   "setting_value": ["email", "push", "sms"]
@@ -649,6 +684,7 @@ Update pengaturan.
 ```
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -663,7 +699,7 @@ Update pengaturan.
 
 ---
 
-## 📊 Vendor Dashboard
+## Vendor Dashboard
 
 ### 21. Get Vendor Dashboard Stats
 
@@ -674,12 +710,16 @@ Statistik dashboard vendor.
 **Authentication:** Required (Team member)
 
 **Query Parameters:**
-| Param | Type | Description |
-|-------|------|-------------|
+
+
+| Param      | Type | Description       |
+| ---------- | ---- | ----------------- |
 | start_date | date | Start date filter |
-| end_date | date | End date filter |
+| end_date   | date | End date filter   |
+
 
 **Success Response (200 OK):**
+
 ```json
 {
   "success": true,
@@ -737,19 +777,21 @@ Statistik dashboard vendor.
 
 ---
 
-## 📊 Error Codes
+## Error Codes
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `VENDOR_NOT_FOUND` | 404 | Vendor not found |
-| `STORE_NAME_EXISTS` | 409 | Store name already taken |
-| `ALREADY_VENDOR` | 409 | User already has a store |
-| `NOT_VENDOR_OWNER` | 403 | Not the vendor owner |
-| `TEAM_MEMBER_NOT_FOUND` | 404 | Team member not found |
-| `CANNOT_REMOVE_OWNER` | 400 | Cannot remove owner from team |
-| `BANK_ACCOUNT_NOT_FOUND` | 404 | Bank account not found |
-| `INVITATION_EXPIRED` | 400 | Invitation has expired |
-| `INVITATION_ALREADY_ACCEPTED` | 400 | Invitation already accepted |
+
+| Code                          | HTTP Status | Description                   |
+| ----------------------------- | ----------- | ----------------------------- |
+| `VENDOR_NOT_FOUND`            | 404         | Vendor not found              |
+| `STORE_NAME_EXISTS`           | 409         | Store name already taken      |
+| `ALREADY_VENDOR`              | 409         | User already has a store      |
+| `NOT_VENDOR_OWNER`            | 403         | Not the vendor owner          |
+| `TEAM_MEMBER_NOT_FOUND`       | 404         | Team member not found         |
+| `CANNOT_REMOVE_OWNER`         | 400         | Cannot remove owner from team |
+| `BANK_ACCOUNT_NOT_FOUND`      | 404         | Bank account not found        |
+| `INVITATION_EXPIRED`          | 400         | Invitation has expired        |
+| `INVITATION_ALREADY_ACCEPTED` | 400         | Invitation already accepted   |
+
 
 ---
 
