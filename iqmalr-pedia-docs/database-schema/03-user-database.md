@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `user_db` |
 | Service | User Service |
-| Port | 5434 |
+| Port | 5432 |
 | Purpose | User profiles, addresses, preferences |
 
 ---

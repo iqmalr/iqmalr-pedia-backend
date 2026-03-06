@@ -1,0 +1,78 @@
+package main
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/handler"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/server"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/database"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
+)
+
+func main() {
+	cfg, err := config.Load()
+	if err != nil {
+		log.Fatalf("load config: %v", err)
+	}
+
+	if cfg.Server.Env == "production" {
+		gin.SetMode(gin.ReleaseMode)
+	}
+
+	ctx := context.Background()
+	pool, err := database.Connect(ctx, cfg.Database)
+	if err != nil {
+		log.Fatalf("database: %v", err)
+	}
+	defer pool.Close()
+
+	accessExp, err := jwt.ParseExpiry(cfg.JWT.AccessExpiry)
+	if err != nil {
+		log.Fatalf("jwt access expiry: %v", err)
+	}
+	refreshExp, err := jwt.ParseExpiry(cfg.JWT.RefreshExpiry)
+	if err != nil {
+		log.Fatalf("jwt refresh expiry: %v", err)
+	}
+	jwtMgr := jwt.NewManager(cfg.JWT.AccessSecret, cfg.JWT.RefreshSecret, accessExp, refreshExp)
+
+	userRepo := repository.NewUserRepository(pool.Pool)
+	refreshRepo := repository.NewRefreshTokenRepository(pool.Pool)
+	authSvc := service.NewAuthService(userRepo, refreshRepo, jwtMgr)
+	authHandler := handler.NewAuthHandler(authSvc)
+
+	router := gin.New()
+	router.Use(gin.Recovery())
+	handler.RegisterRoutes(router, authHandler)
+
+	srv := server.New(router, ":"+cfg.Server.Port)
+
+	go func() {
+		log.Printf("auth-service listening on %s", srv.Addr)
+		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			log.Fatalf("listen: %v", err)
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	log.Println("shutting down server...")
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(shutdownCtx); err != nil {
+		log.Fatalf("server shutdown: %v", err)
+	}
+	log.Println("server stopped")
+}

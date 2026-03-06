@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `promotion_db` |
 | Service | Promotion Service |
-| Port | 5439 |
+| Port | 5432 |
 | Purpose | Coupons, promotions, flash sales, banners, vouchers |
 
 ---

@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `shipping_db` |
 | Service | Shipping Service |
-| Port | 5438 |
+| Port | 5432 |
 | Purpose | Shipping methods, zones, rates, tracking |
 
 ---

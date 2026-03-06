@@ -11,7 +11,7 @@ IqmalrPedia menggunakan arsitektur **Database-per-Service** pattern untuk memast
 │                                                                      │
 │  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐          │
 │  │   auth_db    │    │   user_db    │    │  vendor_db   │          │
-│  │   :5433      │    │   :5434      │    │   :5435      │          │
+│  │   :5432      │    │   :5432      │    │   :5432      │          │
 │  │              │    │              │    │              │          │
 │  │ - users      │    │ - user_      │    │ - vendor_    │          │
 │  │ - refresh_   │    │   profiles   │    │   stores     │          │
@@ -26,7 +26,7 @@ IqmalrPedia menggunakan arsitektur **Database-per-Service** pattern untuk memast
 │                                                                      │
 │  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐          │
 │  │ product_db   │    │transaction_db│    │ search_db    │          │
-│  │   :5436      │    │   :5437      │    │ (Elasticsearch)         │
+│  │   :5432      │    │   :5432      │    │ (Elasticsearch)         │
 │  │              │    │              │    │   :9200      │          │
 │  │ - products   │    │ - carts      │    │              │          │
 │  │ - product_   │    │ - cart_items │    │ - products   │          │
@@ -45,7 +45,7 @@ IqmalrPedia menggunakan arsitektur **Database-per-Service** pattern untuk memast
 │                                                                      │
 │  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐          │
 │  │ shipping_db  │    │ promotion_db │    │notification_db│          │
-│  │   :5438      │    │   :5439      │    │   :5440      │          │
+│  │   :5432      │    │   :5432      │    │   :5432      │          │
 │  │              │    │              │    │              │          │
 │  │ - shipping_  │    │ - coupons    │    │ - notifica-  │          │
 │  │   methods    │    │ - promo-     │    │   tions      │          │
@@ -57,7 +57,7 @@ IqmalrPedia menggunakan arsitektur **Database-per-Service** pattern untuk memast
 │                                                                      │
 │  ┌──────────────┐                                                    │
 │  │   media_db   │    ┌────────────────────────────────────┐         │
-│  │   :5441      │    │         Shared Infrastructure       │         │
+│  │   :5432      │    │         Shared Infrastructure       │         │
 │  │              │    │                                     │         │
 │  │ - media_     │    │  Redis (Cache & Session)           │         │
 │  │   files      │    │  MinIO (Object Storage)            │         │
@@ -73,15 +73,15 @@ IqmalrPedia menggunakan arsitektur **Database-per-Service** pattern untuk memast
 
 | Database Name | Service | Port | Purpose |
 |---------------|---------|------|---------|
-| `auth_db` | Auth Service | 5433 | Authentication, authorization, token management |
-| `user_db` | User Service | 5434 | User profiles, addresses |
-| `vendor_db` | Vendor Service | 5435 | Vendor stores, team management, bank accounts |
-| `product_db` | Product Service | 5436 | Products, variants, images, categories, reviews |
-| `transaction_db` | Transaction Service | 5437 | Cart, orders, payments, withdrawals |
-| `shipping_db` | Shipping Service | 5438 | Shipping methods, zones, rates |
-| `promotion_db` | Promotion Service | 5439 | Coupons, promotions, flash sales |
-| `notification_db` | Notification Service | 5440 | Notifications, templates |
-| `media_db` | Media Service | 5441 | Media files metadata |
+| `auth_db` | Auth Service | 5432 | Authentication, authorization, token management |
+| `user_db` | User Service | 5432 | User profiles, addresses |
+| `vendor_db` | Vendor Service | 5432 | Vendor stores, team management, bank accounts |
+| `product_db` | Product Service | 5432 | Products, variants, images, categories, reviews |
+| `transaction_db` | Transaction Service | 5432 | Cart, orders, payments, withdrawals |
+| `shipping_db` | Shipping Service | 5432 | Shipping methods, zones, rates |
+| `promotion_db` | Promotion Service | 5432 | Coupons, promotions, flash sales |
+| `notification_db` | Notification Service | 5432 | Notifications, templates |
+| `media_db` | Media Service | 5432 | Media files metadata |
 
 ---
 

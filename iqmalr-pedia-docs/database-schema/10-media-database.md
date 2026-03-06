@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `media_db` |
 | Service | Media Service |
-| Port | 5441 |
+| Port | 5432 |
 | Purpose | Media files metadata, image variants, storage management |
 
 ---
