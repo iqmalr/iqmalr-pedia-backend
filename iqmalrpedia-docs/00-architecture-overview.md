@@ -5,6 +5,10 @@
 | Attribute    | Value                            |
 | ------------ | -------------------------------- |
 | Project Name | IqmalrPedia                      |
+| Repo BE         | https://github.com/iqmalr/iqmalr-pedia-backend      |
+| Repo FE (Vendor)         | https://github.com/iqmalr/      |
+| Repo FE ()         | https://github.com/iqmalr/      |
+| Repo FE ()         | https://github.com/iqmalr/      |
 | Type         | Multi-Vendor E-Commerce Platform |
 | Tech Stack   | Go (Golang) + Gin Framework      |
 | Version      | 1.0.0                            |
