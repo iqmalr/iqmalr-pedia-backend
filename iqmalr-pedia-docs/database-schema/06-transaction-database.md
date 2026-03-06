@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `transaction_db` |
 | Service | Transaction Service |
-| Port | 5437 |
+| Port | 5432 |
 | Purpose | Cart, orders, payments, transactions, withdrawals |
 
 ---

@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `notification_db` |
 | Service | Notification Service |
-| Port | 5440 |
+| Port | 5432 |
 | Purpose | Notifications, templates, device tokens, email logs |
 
 ---

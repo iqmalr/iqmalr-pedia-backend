@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `vendor_db` |
 | Service | Vendor Service |
-| Port | 5435 |
+| Port | 5432 |
 | Purpose | Vendor stores, team management, bank accounts, settings |
 
 ---

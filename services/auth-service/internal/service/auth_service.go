@@ -8,8 +8,6 @@ import (
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/dto"
-	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/repository"
-	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/tokenhash"
 	"github.com/jackc/pgx/v5"
@@ -24,15 +22,15 @@ var (
 var emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`)
 
 type AuthService struct {
-	userRepo    *repository.UserRepository
-	refreshRepo *repository.RefreshTokenRepository
-	jwt         *jwt.Manager
+	userRepo    UserRepository
+	refreshRepo RefreshTokenRepository
+	jwt         JWTManager
 }
 
 func NewAuthService(
-	userRepo *repository.UserRepository,
-	refreshRepo *repository.RefreshTokenRepository,
-	jwtMgr *jwt.Manager,
+	userRepo UserRepository,
+	refreshRepo RefreshTokenRepository,
+	jwtMgr JWTManager,
 ) *AuthService {
 	return &AuthService{userRepo: userRepo, refreshRepo: refreshRepo, jwt: jwtMgr}
 }

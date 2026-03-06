@@ -6,7 +6,7 @@
 |----------|-------|
 | Database Name | `product_db` |
 | Service | Product Service |
-| Port | 5436 |
+| Port | 5432 |
 | Purpose | Products, variants, images, categories, reviews, outbox pattern |
 
 ---
