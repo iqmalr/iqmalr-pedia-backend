@@ -1,3 +1,22 @@
+// @title           User Service API
+// @version         1.0
+// @description     Layanan manajemen profil pengguna untuk iqmalr-pedia. Mengelola profil dan alamat pengguna.
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name   iqmalr
+// @contact.url    https://github.com/iqmalr
+
+// @license.name  MIT
+// @license.url   https://opensource.org/licenses/MIT
+
+// @host      localhost:8000
+// @BasePath  /api/v1
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Masukkan token dalam format: Bearer {token}
+
 package main
 
 import (
@@ -11,6 +30,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/user-service/config"
+	_ "github.com/iqmalr/iqmalr-pedia/user-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/server"

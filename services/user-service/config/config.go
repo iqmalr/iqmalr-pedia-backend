@@ -2,6 +2,8 @@ package config
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/spf13/viper"
@@ -41,6 +43,12 @@ func (d DatabaseConfig) DSN() string {
 func Load() (*Config, error) {
 	viper.SetConfigName(".env")
 	viper.SetConfigType("env")
+	// Cari .env relatif ke executable (penting saat dijalankan oleh Air: binary di tmp/, .env di service root)
+	if exe, err := os.Executable(); err == nil {
+		exeDir := filepath.Dir(exe)
+		viper.AddConfigPath(exeDir)
+		viper.AddConfigPath(filepath.Join(exeDir, ".."))
+	}
 	viper.AddConfigPath(".")
 	viper.AddConfigPath("./..")
 	viper.AutomaticEnv()
@@ -59,9 +67,9 @@ func Load() (*Config, error) {
 		},
 		Database: DatabaseConfig{
 			Host:     getEnv("DB_HOST", "localhost"),
-			Port:     getEnvInt("DB_PORT", 5434),
+			Port:     getEnvInt("DB_PORT", 5432),
 			User:     getEnv("DB_USER", "postgres"),
-			Password: getEnv("DB_PASSWORD", ""),
+			Password: getEnv("DB_PASSWORD", "iqmalr"),
 			DBName:   getEnv("DB_NAME", "user_db"),
 			SSLMode:  getEnv("DB_SSLMODE", "disable"),
 		},

@@ -5,9 +5,10 @@ root = "."
 tmp_dir = "tmp"
 
 [build]
-  cmd = "go build -o ./tmp/main ./cmd"
-  bin = "./tmp/main"
-  full_bin = "./tmp/main"
+  # Windows: pakai .exe supaya binary bisa dijalankan; PowerShell butuh path .\ 
+  cmd = "go build -o ./tmp/main.exe ./cmd"
+  bin = "tmp/main.exe"
+  full_bin = ".\\tmp\\main.exe"
   include_ext = ["go", "env", "toml"]
   exclude_dir = ["tmp", "vendor", "node_modules", ".git"]
   exclude_regex = ["_test\\.go"]

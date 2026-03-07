@@ -4,9 +4,14 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	swaggerfiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 func RegisterRoutes(r *gin.Engine, uh *UserHandler) {
+	r.GET("/swagger/users/*any", ginSwagger.WrapHandler(swaggerfiles.Handler,
+		ginSwagger.URL("/swagger/users/doc.json"),
+	))
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
 
@@ -27,10 +32,24 @@ func RegisterRoutes(r *gin.Engine, uh *UserHandler) {
 	}
 }
 
+// healthCheck godoc
+// @Summary      Health check
+// @Description  Memeriksa apakah service berjalan
+// @Tags         System
+// @Produce      json
+// @Success      200  {object}  map[string]string
+// @Router       /health [get]
 func healthCheck(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"status": "ok"})
 }
 
+// readyCheck godoc
+// @Summary      Readiness check
+// @Description  Memeriksa apakah service siap menerima traffic
+// @Tags         System
+// @Produce      json
+// @Success      200  {object}  map[string]string
+// @Router       /ready [get]
 func readyCheck(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"status": "ready"})
 }

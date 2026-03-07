@@ -22,7 +22,6 @@ func NewUserHandler(svc *service.UserService, jwtSecret string) *UserHandler {
 	return &UserHandler{svc: svc, jwtSecret: []byte(jwtSecret)}
 }
 
-// userIDFromBearer extracts and validates Bearer token, returns user ID or error.
 func (h *UserHandler) userIDFromBearer(c *gin.Context) (uuid.UUID, bool) {
 	auth := c.GetHeader("Authorization")
 	if auth == "" {
@@ -47,7 +46,18 @@ func (h *UserHandler) userIDFromBearer(c *gin.Context) (uuid.UUID, bool) {
 	return id, true
 }
 
-// GetMe returns the current user's profile (GET /users/me).
+// GetMe godoc
+// @Summary      Ambil profil sendiri
+// @Description  Mengambil profil pengguna yang sedang login berdasarkan Bearer token
+// @Tags         Users
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Success      200  {object}  dto.GetProfileSuccessResponse  "Profil berhasil diambil"
+// @Failure      401  {object}  dto.SwaggerErrorResponse       "Tidak terautentikasi"
+// @Failure      404  {object}  dto.SwaggerErrorResponse       "Profil tidak ditemukan"
+// @Failure      500  {object}  dto.SwaggerErrorResponse       "Error server"
+// @Router       /users/me [get]
 func (h *UserHandler) GetMe(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {
@@ -65,7 +75,20 @@ func (h *UserHandler) GetMe(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Profile retrieved successfully", profile)
 }
 
-// GetByID returns a user profile by ID (GET /users/:id).
+// GetByID godoc
+// @Summary      Ambil profil pengguna berdasarkan ID
+// @Description  Mengambil profil pengguna berdasarkan UUID. Memerlukan autentikasi.
+// @Tags         Users
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id   path      string                         true  "User ID (UUID)"
+// @Success      200  {object}  dto.GetProfileSuccessResponse  "Profil berhasil diambil"
+// @Failure      400  {object}  dto.SwaggerErrorResponse       "ID tidak valid"
+// @Failure      401  {object}  dto.SwaggerErrorResponse       "Tidak terautentikasi"
+// @Failure      404  {object}  dto.SwaggerErrorResponse       "Profil tidak ditemukan"
+// @Failure      500  {object}  dto.SwaggerErrorResponse       "Error server"
+// @Router       /users/{id} [get]
 func (h *UserHandler) GetByID(c *gin.Context) {
 	if _, ok := h.userIDFromBearer(c); !ok {
 		return
@@ -88,7 +111,21 @@ func (h *UserHandler) GetByID(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Profile retrieved successfully", profile)
 }
 
-// PutByID updates a user profile (PUT /users/:id). Caller must own the profile.
+// PutByID godoc
+// @Summary      Update profil pengguna berdasarkan ID
+// @Description  Memperbarui profil pengguna. Pengguna hanya dapat mengupdate profil miliknya sendiri.
+// @Tags         Users
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id       path      string                         true  "User ID (UUID)"
+// @Param        request  body      dto.UpdateProfileRequest       true  "Data profil yang diupdate"
+// @Success      200      {object}  dto.GetProfileSuccessResponse  "Profil berhasil diupdate"
+// @Failure      400      {object}  dto.SwaggerErrorResponse       "ID tidak valid atau validasi gagal"
+// @Failure      401      {object}  dto.SwaggerErrorResponse       "Tidak terautentikasi"
+// @Failure      403      {object}  dto.SwaggerErrorResponse       "Tidak diizinkan mengupdate profil orang lain"
+// @Failure      500      {object}  dto.SwaggerErrorResponse       "Error server"
+// @Router       /users/{id} [put]
 func (h *UserHandler) PutByID(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {
@@ -117,7 +154,19 @@ func (h *UserHandler) PutByID(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Profile updated successfully", profile)
 }
 
-// PutMe updates the current user's profile (PUT /users/me). Same as PutByID with id = token user.
+// PutMe godoc
+// @Summary      Update profil sendiri
+// @Description  Memperbarui profil pengguna yang sedang login
+// @Tags         Users
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        request  body      dto.UpdateProfileRequest       true  "Data profil yang diupdate"
+// @Success      200      {object}  dto.GetProfileSuccessResponse  "Profil berhasil diupdate"
+// @Failure      400      {object}  dto.SwaggerErrorResponse       "Validasi gagal"
+// @Failure      401      {object}  dto.SwaggerErrorResponse       "Tidak terautentikasi"
+// @Failure      500      {object}  dto.SwaggerErrorResponse       "Error server"
+// @Router       /users/me [put]
 func (h *UserHandler) PutMe(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {
@@ -140,7 +189,17 @@ func validAddressType(t string) bool {
 	return t == "shipping" || t == "billing" || t == "both"
 }
 
-// ListAddresses returns addresses for the current user (GET /users/me/addresses).
+// ListAddresses godoc
+// @Summary      List semua alamat
+// @Description  Mengambil semua alamat milik pengguna yang sedang login
+// @Tags         Addresses
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Success      200  {object}  dto.ListAddressSuccessResponse  "Daftar alamat berhasil diambil"
+// @Failure      401  {object}  dto.SwaggerErrorResponse        "Tidak terautentikasi"
+// @Failure      500  {object}  dto.SwaggerErrorResponse        "Error server"
+// @Router       /users/me/addresses [get]
 func (h *UserHandler) ListAddresses(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {
@@ -157,7 +216,19 @@ func (h *UserHandler) ListAddresses(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Addresses retrieved successfully", gin.H{"addresses": addrs, "total": len(addrs)})
 }
 
-// CreateAddress creates a new address for the current user (POST /users/me/addresses).
+// CreateAddress godoc
+// @Summary      Buat alamat baru
+// @Description  Membuat alamat pengiriman/penagihan baru untuk pengguna yang sedang login
+// @Tags         Addresses
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        request  body      dto.CreateAddressRequest        true  "Data alamat baru"
+// @Success      201      {object}  dto.CreateAddressSuccessResponse "Alamat berhasil dibuat"
+// @Failure      400      {object}  dto.SwaggerErrorResponse         "Validasi gagal"
+// @Failure      401      {object}  dto.SwaggerErrorResponse         "Tidak terautentikasi"
+// @Failure      500      {object}  dto.SwaggerErrorResponse         "Error server"
+// @Router       /users/me/addresses [post]
 func (h *UserHandler) CreateAddress(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {
@@ -177,7 +248,7 @@ func (h *UserHandler) CreateAddress(c *gin.Context) {
 		RecipientName: req.RecipientName,
 		Phone:         req.Phone,
 		AddressLine1:  req.AddressLine1,
-		AddressLine2: req.AddressLine2,
+		AddressLine2:  req.AddressLine2,
 		City:          req.City,
 		State:         req.State,
 		PostalCode:    req.PostalCode,
@@ -201,7 +272,20 @@ func (h *UserHandler) CreateAddress(c *gin.Context) {
 	SuccessResponse(c, http.StatusCreated, "Address created successfully", created)
 }
 
-// GetAddress returns one address by ID for the current user (GET /users/me/addresses/:id).
+// GetAddress godoc
+// @Summary      Ambil alamat berdasarkan ID
+// @Description  Mengambil detail satu alamat milik pengguna yang sedang login
+// @Tags         Addresses
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id   path      string                         true  "Address ID (UUID)"
+// @Success      200  {object}  dto.GetAddressSuccessResponse  "Alamat berhasil diambil"
+// @Failure      400  {object}  dto.SwaggerErrorResponse       "ID tidak valid"
+// @Failure      401  {object}  dto.SwaggerErrorResponse       "Tidak terautentikasi"
+// @Failure      404  {object}  dto.SwaggerErrorResponse       "Alamat tidak ditemukan"
+// @Failure      500  {object}  dto.SwaggerErrorResponse       "Error server"
+// @Router       /users/me/addresses/{id} [get]
 func (h *UserHandler) GetAddress(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {
@@ -225,7 +309,21 @@ func (h *UserHandler) GetAddress(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Address retrieved successfully", addr)
 }
 
-// UpdateAddress updates an address (PUT /users/me/addresses/:id).
+// UpdateAddress godoc
+// @Summary      Update alamat
+// @Description  Memperbarui alamat milik pengguna yang sedang login berdasarkan ID
+// @Tags         Addresses
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id       path      string                         true  "Address ID (UUID)"
+// @Param        request  body      dto.UpdateAddressRequest       true  "Data alamat yang diupdate"
+// @Success      200      {object}  dto.GetAddressSuccessResponse  "Alamat berhasil diupdate"
+// @Failure      400      {object}  dto.SwaggerErrorResponse       "ID tidak valid atau validasi gagal"
+// @Failure      401      {object}  dto.SwaggerErrorResponse       "Tidak terautentikasi"
+// @Failure      404      {object}  dto.SwaggerErrorResponse       "Alamat tidak ditemukan"
+// @Failure      500      {object}  dto.SwaggerErrorResponse       "Error server"
+// @Router       /users/me/addresses/{id} [put]
 func (h *UserHandler) UpdateAddress(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {
@@ -258,7 +356,20 @@ func (h *UserHandler) UpdateAddress(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Address updated successfully", addr)
 }
 
-// DeleteAddress soft-deletes an address (DELETE /users/me/addresses/:id).
+// DeleteAddress godoc
+// @Summary      Hapus alamat
+// @Description  Menghapus alamat milik pengguna yang sedang login (soft delete)
+// @Tags         Addresses
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id   path  string  true  "Address ID (UUID)"
+// @Success      204  "Alamat berhasil dihapus"
+// @Failure      400  {object}  dto.SwaggerErrorResponse  "ID tidak valid"
+// @Failure      401  {object}  dto.SwaggerErrorResponse  "Tidak terautentikasi"
+// @Failure      404  {object}  dto.SwaggerErrorResponse  "Alamat tidak ditemukan"
+// @Failure      500  {object}  dto.SwaggerErrorResponse  "Error server"
+// @Router       /users/me/addresses/{id} [delete]
 func (h *UserHandler) DeleteAddress(c *gin.Context) {
 	userID, ok := h.userIDFromBearer(c)
 	if !ok {

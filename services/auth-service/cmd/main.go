@@ -1,3 +1,22 @@
+// @title           Auth Service API
+// @version         1.0
+// @description     Layanan autentikasi untuk iqmalr-pedia. Mengelola registrasi, login, refresh token, dan verifikasi email.
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name   iqmalr
+// @contact.url    https://github.com/iqmalr
+
+// @license.name  MIT
+// @license.url   https://opensource.org/licenses/MIT
+
+// @host      localhost:8000
+// @BasePath  /api/v1
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Masukkan token dalam format: Bearer {token}
+
 package main
 
 import (
@@ -11,6 +30,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
+	_ "github.com/iqmalr/iqmalr-pedia/auth-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/server"
