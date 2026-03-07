@@ -355,6 +355,16 @@ STEP 5: Continue with M2-M8
 └── Follow PRD milestones sequentially
 ```
 
+### API Gateway (Kong)
+
+Setelah Auth dan User service berjalan, satu entry point bisa dipakai via Kong:
+
+1. **Jalankan Kong:** dari root repo, `docker compose up -d`.
+2. **Entry point:** http://localhost:8000 — request ke `/api/v1/auth` dan `/api/v1/users` di-proxy ke auth-service (8081) dan user-service (8082).
+3. **Detail:** lihat `infrastructure/docker/README.md` di repo untuk cara menjalankan dan testing.
+
+Konfigurasi deklaratif: `infrastructure/docker/kong/kong.yml`.
+
 ---
 
 ## Deployment Architecture

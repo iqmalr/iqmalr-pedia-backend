@@ -1,0 +1,95 @@
+# Kong declarative config (db-less)
+# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service
+# Swagger UI: /swagger/auth/* -> auth-service, /swagger/users/* -> user-service
+# Docs portal (Opsi C): http://localhost:8000/docs -> Swagger UI via Kong plugin
+_format_version: "3.0"
+
+services:
+  - name: auth-service
+    url: http://host.docker.internal:8081
+    routes:
+      - name: auth-route
+        paths:
+          - /api/v1/auth
+        strip_path: false
+      - name: auth-swagger-route
+        paths:
+          - /swagger/auth
+        strip_path: false
+
+  - name: user-service
+    url: http://host.docker.internal:8082
+    routes:
+      - name: user-route
+        paths:
+          - /api/v1/users
+        strip_path: false
+      - name: user-swagger-route
+        paths:
+          - /swagger/users
+        strip_path: false
+
+  # Opsi C: Kong serve Swagger UI langsung via serverless plugin
+  # Akses: http://localhost:8000/docs
+  - name: swagger-portal
+    url: http://host.docker.internal:8081  # dummy upstream, tidak dipakai (diintersep plugin)
+    routes:
+      - name: docs-route
+        paths:
+          - /docs
+        strip_path: false
+    plugins:
+      - name: pre-function
+        config:
+          access:
+            - |
+              local html = [[<!DOCTYPE html>
+              <html lang="id">
+              <head>
+                <meta charset="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <title>IqmalrPedia API Docs</title>
+                <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+                <style>
+                  body { margin: 0; background: #fafafa; }
+                  .topbar { background: #1b1b1b !important; }
+                  .topbar-wrapper img { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'%3E%3Ctext y='22' font-size='18' fill='white' font-family='sans-serif'%3EIqmalrPedia API%3C/text%3E%3C/svg%3E"); height: 30px; }
+                  #service-selector { display:flex; gap:8px; padding:10px 20px; background:#1b1b1b; }
+                  #service-selector button { padding:6px 16px; border:2px solid #49cc90; background:transparent; color:#49cc90; border-radius:4px; cursor:pointer; font-weight:bold; font-size:13px; }
+                  #service-selector button.active { background:#49cc90; color:#1b1b1b; }
+                </style>
+              </head>
+              <body>
+                <div id="service-selector">
+                  <button class="active" onclick="loadSpec('auth')">Auth Service</button>
+                  <button onclick="loadSpec('users')">User Service</button>
+                </div>
+                <div id="swagger-ui"></div>
+                <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+                <script>
+                  var ui;
+                  var btns = document.querySelectorAll('#service-selector button');
+                  function loadSpec(name) {
+                    btns.forEach(function(b){ b.classList.remove('active'); });
+                    event.target.classList.add('active');
+                    var url = '/swagger/' + name + '/doc.json';
+                    if (ui) {
+                      ui.specActions.updateUrl(url);
+                      ui.specActions.download(url);
+                    } else {
+                      ui = SwaggerUIBundle({
+                        url: url,
+                        dom_id: '#swagger-ui',
+                        presets: [SwaggerUIBundle.presets.apis, SwaggerUIBundle.SwaggerUIStandalonePreset],
+                        layout: 'StandaloneLayout',
+                        tryItOutEnabled: true,
+                        displayRequestDuration: true,
+                        filter: true
+                      });
+                    }
+                  }
+                  loadSpec('auth');
+                </script>
+              </body>
+              </html>]]
+              kong.response.exit(200, html, {["Content-Type"] = "text/html; charset=utf-8"})
