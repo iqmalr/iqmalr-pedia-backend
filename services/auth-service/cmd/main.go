@@ -17,6 +17,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/migrate"
 )
 
 func main() {
@@ -27,6 +28,11 @@ func main() {
 
 	if cfg.Server.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
+	}
+
+	// Run database migrations (golang-migrate library)
+	if err := migrate.Up(cfg.Database.DSN(), "file://migrations"); err != nil {
+		log.Fatalf("migrate up: %v", err)
 	}
 
 	ctx := context.Background()

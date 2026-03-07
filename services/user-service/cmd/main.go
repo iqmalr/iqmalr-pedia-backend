@@ -16,6 +16,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/user-service/pkg/database"
+	"github.com/iqmalr/iqmalr-pedia/user-service/pkg/migrate"
 )
 
 func main() {
@@ -28,6 +29,11 @@ func main() {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
+	// Run database migrations (golang-migrate library)
+	if err := migrate.Up(cfg.Database.DSN(), "file://migrations"); err != nil {
+		log.Fatalf("migrate up: %v", err)
+	}
+
 	ctx := context.Background()
 	pool, err := database.Connect(ctx, cfg.Database)
 	if err != nil {
@@ -35,8 +41,9 @@ func main() {
 	}
 	defer pool.Close()
 
-	repo := repository.NewProfileRepository(pool.Pool)
-	svc := service.NewUserService(repo)
+	profileRepo := repository.NewProfileRepository(pool.Pool)
+	addressRepo := repository.NewAddressRepository(pool.Pool)
+	svc := service.NewUserService(profileRepo, addressRepo)
 	uh := handler.NewUserHandler(svc, cfg.JWT.AccessSecret)
 
 	router := gin.New()
