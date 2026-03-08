@@ -26,3 +26,7 @@ type ResendVerificationRequest struct {
 	Email string `json:"email" binding:"required,email" example:"user@example.com"`
 }
 
+type VerifyEmailRequest struct {
+	Token string `json:"token" binding:"required" example:"verification_token_from_email"`
+}
+

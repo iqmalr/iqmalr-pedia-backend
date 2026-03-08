@@ -13,6 +13,14 @@ type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
 	JWT      JWTConfig
+	Google   GoogleOAuthConfig
+}
+
+type GoogleOAuthConfig struct {
+	ClientID     string
+	ClientSecret string
+	RedirectURL  string
+	FrontendURL  string // Redirect after login success (tokens in query)
 }
 
 type JWTConfig struct {
@@ -77,6 +85,12 @@ func Load() (*Config, error) {
 			RefreshSecret: getEnv("JWT_REFRESH_SECRET", "change-me-refresh-secret-min-32-chars"),
 			AccessExpiry:  getEnv("JWT_ACCESS_EXPIRY", "15m"),
 			RefreshExpiry: getEnv("JWT_REFRESH_EXPIRY", "168h"),
+		},
+		Google: GoogleOAuthConfig{
+			ClientID:     getEnv("GOOGLE_CLIENT_ID", ""),
+			ClientSecret: getEnv("GOOGLE_CLIENT_SECRET", ""),
+			RedirectURL:  getEnv("GOOGLE_REDIRECT_URL", "http://localhost:8081/api/v1/auth/google/callback"),
+			FrontendURL:  getEnv("GOOGLE_FRONTEND_URL", "http://localhost:3000"),
 		},
 	}
 	return cfg, nil

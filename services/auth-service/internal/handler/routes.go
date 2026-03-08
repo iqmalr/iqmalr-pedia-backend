@@ -27,6 +27,8 @@ func RegisterRoutes(r *gin.Engine, authHandler *AuthHandler) {
 			v1.POST("/verify-email", authHandler.VerifyEmail)
 			v1.POST("/resend-verification", authHandler.ResendVerification)
 			v1.GET("/me", authHandler.Me)
+			v1.GET("/google", authHandler.GoogleInit)
+			v1.GET("/google/callback", authHandler.GoogleCallback)
 		} else {
 			v1.POST("/register", notImplemented)
 			v1.POST("/login", notImplemented)
@@ -37,6 +39,8 @@ func RegisterRoutes(r *gin.Engine, authHandler *AuthHandler) {
 			v1.POST("/verify-email", notImplemented)
 			v1.POST("/resend-verification", notImplemented)
 			v1.GET("/me", notImplemented)
+			v1.GET("/google", notImplemented)
+			v1.GET("/google/callback", notImplemented)
 		}
 	}
 }

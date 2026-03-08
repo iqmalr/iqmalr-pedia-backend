@@ -1,21 +1,31 @@
 package handler
 
 import (
+	"encoding/json"
 	"errors"
+	"fmt"
+	"io"
 	"net/http"
+	"net/url"
 	"strings"
 
 	"github.com/gin-gonic/gin"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/oauthstate"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/randtoken"
+	"golang.org/x/oauth2"
+	"golang.org/x/oauth2/google"
 )
 
 type AuthHandler struct {
 	auth *service.AuthService
+	cfg  *config.Config
 }
 
-func NewAuthHandler(auth *service.AuthService) *AuthHandler {
-	return &AuthHandler{auth: auth}
+func NewAuthHandler(auth *service.AuthService, cfg *config.Config) *AuthHandler {
+	return &AuthHandler{auth: auth, cfg: cfg}
 }
 
 // Register godoc
@@ -174,26 +184,56 @@ func (h *AuthHandler) ResetPassword(c *gin.Context) {
 
 // VerifyEmail godoc
 // @Summary      Verifikasi email
-// @Description  Verifikasi email menggunakan token verifikasi (belum diimplementasikan)
+// @Description  Verifikasi email menggunakan token dari link email
 // @Tags         Auth
 // @Accept       json
 // @Produce      json
-// @Success      501  {object}  dto.SwaggerErrorResponse  "Belum diimplementasikan"
+// @Param        request  body      dto.VerifyEmailRequest  true  "Token verifikasi"
+// @Success      200      {object}  dto.SwaggerSuccessResponse  "Email terverifikasi"
+// @Failure      400      {object}  dto.SwaggerErrorResponse    "Token tidak valid"
+// @Failure      410      {object}  dto.SwaggerErrorResponse    "Token kedaluwarsa"
 // @Router       /auth/verify-email [post]
 func (h *AuthHandler) VerifyEmail(c *gin.Context) {
-	ErrorResponse(c, http.StatusNotImplemented, "NOT_IMPLEMENTED", "Not implemented", nil)
+	var req dto.VerifyEmailRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), validationDetails(err))
+		return
+	}
+	user, err := h.auth.VerifyEmail(c.Request.Context(), req.Token)
+	if err != nil {
+		if errors.Is(err, service.ErrInvalidVerifyToken) {
+			ErrorResponse(c, http.StatusBadRequest, "INVALID_TOKEN", "Invalid verification token", []ErrorDetail{{Field: "token", Message: "Token is invalid or already used"}})
+			return
+		}
+		if errors.Is(err, service.ErrVerifyTokenExpired) {
+			ErrorResponse(c, http.StatusGone, "TOKEN_EXPIRED", "Verification link has expired. Please request a new one.", []ErrorDetail{{Field: "token", Message: "Token has expired"}})
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Verification failed", nil)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Email verified successfully", gin.H{"user": user})
 }
 
 // ResendVerification godoc
 // @Summary      Kirim ulang email verifikasi
-// @Description  Mengirim ulang email verifikasi jika belum terverifikasi (stub)
+// @Description  Mengirim ulang email verifikasi jika email terdaftar dan belum terverifikasi
 // @Tags         Auth
 // @Accept       json
 // @Produce      json
-// @Param        request  body      dto.ResendVerificationRequest  false  "Email pengguna"
-// @Success      200      {object}  dto.SwaggerSuccessResponse     "Email verifikasi dikirim"
+// @Param        request  body      dto.ResendVerificationRequest  true  "Email pengguna"
+// @Success      200      {object}  dto.SwaggerSuccessResponse     "Jika email ada dan belum terverifikasi, email verifikasi dikirim"
 // @Router       /auth/resend-verification [post]
 func (h *AuthHandler) ResendVerification(c *gin.Context) {
+	var req dto.ResendVerificationRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), validationDetails(err))
+		return
+	}
+	if err := h.auth.ResendVerification(c.Request.Context(), req.Email); err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Failed to resend verification email", nil)
+		return
+	}
 	SuccessResponse(c, http.StatusOK, "If the email exists and is not verified, a verification email has been sent", nil)
 }
 
@@ -224,4 +264,122 @@ func (h *AuthHandler) Me(c *gin.Context) {
 		return
 	}
 	SuccessResponse(c, http.StatusOK, "User retrieved successfully", gin.H{"user": user})
+}
+
+// googleUserInfo response dari Google OAuth2 userinfo endpoint
+type googleUserInfo struct {
+	Sub            string `json:"sub"`
+	Email          string `json:"email"`
+	EmailVerified  bool   `json:"email_verified"`
+	Name           string `json:"name"`
+	Picture        string `json:"picture"`
+	GivenName      string `json:"given_name"`
+	FamilyName     string `json:"family_name"`
+}
+
+// GoogleInit godoc
+// @Summary      Inisiasi login Google
+// @Description  Redirect ke Google OAuth consent screen
+// @Tags         Auth
+// @Produce      json
+// @Success      302  "Redirect ke Google"
+// @Failure      502  "Google OAuth tidak dikonfigurasi"
+// @Router       /auth/google [get]
+func (h *AuthHandler) GoogleInit(c *gin.Context) {
+	if h.cfg.Google.ClientID == "" || h.cfg.Google.ClientSecret == "" {
+		ErrorResponse(c, http.StatusBadGateway, "OAUTH_NOT_CONFIGURED", "Google OAuth is not configured", nil)
+		return
+	}
+	state, err := randtoken.GenerateHex(16)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Failed to generate state", nil)
+		return
+	}
+	oauthstate.Save(state)
+	conf := &oauth2.Config{
+		ClientID:     h.cfg.Google.ClientID,
+		ClientSecret: h.cfg.Google.ClientSecret,
+		RedirectURL:  h.cfg.Google.RedirectURL,
+		Scopes:       []string{"openid", "email", "profile"},
+		Endpoint:     google.Endpoint,
+	}
+	url := conf.AuthCodeURL(state, oauth2.AccessTypeOffline, oauth2.SetAuthURLParam("prompt", "consent"))
+	c.Redirect(http.StatusFound, url)
+}
+
+// GoogleCallback godoc
+// @Summary      Callback Google OAuth
+// @Description  Menangani callback dari Google, tukar code dengan token, buat/link user, redirect ke frontend dengan tokens
+// @Tags         Auth
+// @Param        code   query  string  true   "Authorization code dari Google"
+// @Param        state  query  string  true   "State untuk CSRF"
+// @Success      302  "Redirect ke frontend dengan access_token, refresh_token"
+// @Failure      400  "Invalid state atau code"
+// @Router       /auth/google/callback [get]
+func (h *AuthHandler) GoogleCallback(c *gin.Context) {
+	code := c.Query("code")
+	state := c.Query("state")
+	if code == "" || state == "" {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Missing code or state", nil)
+		return
+	}
+	if !oauthstate.Consume(state) {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_STATE", "Invalid or expired state token", nil)
+		return
+	}
+	if h.cfg.Google.ClientID == "" || h.cfg.Google.ClientSecret == "" {
+		ErrorResponse(c, http.StatusBadGateway, "OAUTH_NOT_CONFIGURED", "Google OAuth is not configured", nil)
+		return
+	}
+	conf := &oauth2.Config{
+		ClientID:     h.cfg.Google.ClientID,
+		ClientSecret: h.cfg.Google.ClientSecret,
+		RedirectURL:  h.cfg.Google.RedirectURL,
+		Scopes:       []string{"openid", "email", "profile"},
+		Endpoint:     google.Endpoint,
+	}
+	tok, err := conf.Exchange(c.Request.Context(), code)
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "OAUTH_EXCHANGE_FAILED", "Failed to exchange code for token", nil)
+		return
+	}
+	client := conf.Client(c.Request.Context(), tok)
+	resp, err := client.Get("https://www.googleapis.com/oauth2/v3/userinfo")
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Failed to get user info", nil)
+		return
+	}
+	defer resp.Body.Close()
+	body, _ := io.ReadAll(resp.Body)
+	var info googleUserInfo
+	if err := json.Unmarshal(body, &info); err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Invalid user info response", nil)
+		return
+	}
+	if info.Sub == "" || info.Email == "" {
+		ErrorResponse(c, http.StatusBadRequest, "OAUTH_INVALID_PROFILE", "Google profile missing sub or email", nil)
+		return
+	}
+	device := &service.DeviceInfo{}
+	if ip := c.ClientIP(); ip != "" {
+		device.IPAddress = &ip
+	}
+	if ua := c.GetHeader("User-Agent"); ua != "" {
+		device.UserAgent = &ua
+	}
+	out, err := h.auth.GoogleLoginOrRegister(c.Request.Context(), info.Sub, info.Email, info.Name, info.Picture, device)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Login failed", nil)
+		return
+	}
+	frontendURL := h.cfg.Google.FrontendURL
+	if frontendURL == "" {
+		frontendURL = "http://localhost:3000"
+	}
+	q := url.Values{}
+	q.Set("access_token", out.Tokens.AccessToken)
+	q.Set("refresh_token", out.Tokens.RefreshToken)
+	q.Set("expires_in", fmt.Sprintf("%d", out.Tokens.ExpiresIn))
+	redirectURL := frontendURL + "?" + q.Encode()
+	c.Redirect(http.StatusFound, redirectURL)
 }
