@@ -10,8 +10,10 @@ Panduan ini menjelaskan strategi dan prosedur untuk melakukan database migration
 
 ### Primary Tool: golang-migrate
 
+golang-migrate dipakai sebagai **CLI** untuk menjalankan migrasi manual dan sebagai **library Go** di Auth Service dan User Service (migrasi otomatis saat startup). Detail pemakaian library ada di bagian [Programmatic migrations (Go library) – Auth & User](#programmatic-migrations-go-library--auth--user).
+
 ```bash
-# Install golang-migrate
+# Install golang-migrate CLI
 # macOS
 brew install golang-migrate
 
@@ -259,6 +261,38 @@ migrate-version:
 	@echo "auth_db:" && migrate -path services/auth/migrations -database "$(AUTH_DB_URL)" version
 	@echo "user_db:" && migrate -path services/user/migrations -database "$(USER_DB_URL)" version
 ```
+
+### Programmatic migrations (Go library) – Auth & User
+
+Auth Service dan User Service memakai **library** golang-migrate di dalam aplikasi. Migrasi dijalankan otomatis saat service start (sebelum koneksi pool dipakai), sehingga tidak perlu menjalankan CLI `migrate` secara manual di lingkungan dev.
+
+**Dependency (sudah ditambahkan di `go.mod`):**
+
+```bash
+# Di dalam services/auth-service atau services/user-service
+go get github.com/golang-migrate/migrate/v4
+go get github.com/golang-migrate/migrate/v4/database/postgres
+go get github.com/golang-migrate/migrate/v4/source/file
+```
+
+**Lokasi kode:**
+
+| Service        | Package migrasi     | Pemanggilan di main                    |
+|----------------|--------------------|----------------------------------------|
+| Auth Service   | `pkg/migrate`      | `migrate.Up(cfg.Database.DSN(), "file://migrations")` sebelum `database.Connect` |
+| User Service   | `pkg/migrate`      | Sama seperti Auth Service             |
+
+**Alur saat service start:**
+
+1. Load config (termasuk DSN database).
+2. Panggil `migrate.Up(dsn, "file://migrations")` — semua migrasi yang belum jalan akan di-apply.
+3. Bila tidak ada migrasi baru, `ErrNoChange` diabaikan (dianggap sukses).
+4. Setelah itu koneksi pool ke database dibuat dan server HTTP dijalankan.
+
+**Catatan:**
+
+- Jalankan binary dari **root folder service** (mis. `services/auth-service` atau `services/user-service`) agar path `file://migrations` mengarah ke folder `migrations` yang benar.
+- Di production, jika ingin migrasi dijalankan terpisah (mis. lewat job/CI), bisa nonaktifkan pemanggilan `migrate.Up` di main (env var atau build tag) dan tetap pakai CLI `migrate` seperti di bagian "Running Migrations" di atas.
 
 ---
 

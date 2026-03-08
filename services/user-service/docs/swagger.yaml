@@ -1,0 +1,659 @@
+basePath: /api/v1
+definitions:
+  dto.AddressResponse:
+    properties:
+      address_line1:
+        example: Jl. Sudirman No. 1
+        type: string
+      address_line2:
+        example: Lantai 5
+        type: string
+      address_type:
+        example: shipping
+        type: string
+      city:
+        example: Jakarta
+        type: string
+      country:
+        example: Indonesia
+        type: string
+      created_at:
+        type: string
+      full_address:
+        example: Jl. Sudirman No. 1, Jakarta, DKI Jakarta, 10110, Indonesia
+        type: string
+      id:
+        example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        type: string
+      is_default:
+        example: true
+        type: boolean
+      label:
+        example: Rumah
+        type: string
+      latitude:
+        example: -6.2088
+        type: number
+      longitude:
+        example: 106.8456
+        type: number
+      phone:
+        example: "081234567890"
+        type: string
+      postal_code:
+        example: "10110"
+        type: string
+      recipient_name:
+        example: Budi Santoso
+        type: string
+      state:
+        example: DKI Jakarta
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        type: string
+    type: object
+  dto.CreateAddressRequest:
+    properties:
+      address_line1:
+        example: Jl. Sudirman No. 1
+        maxLength: 500
+        minLength: 5
+        type: string
+      address_line2:
+        example: Lantai 5
+        type: string
+      address_type:
+        example: shipping
+        type: string
+      city:
+        example: Jakarta
+        maxLength: 100
+        minLength: 2
+        type: string
+      country:
+        example: Indonesia
+        type: string
+      is_default:
+        example: false
+        type: boolean
+      label:
+        example: Rumah
+        type: string
+      latitude:
+        example: -6.2088
+        type: number
+      longitude:
+        example: 106.8456
+        type: number
+      phone:
+        example: "081234567890"
+        type: string
+      postal_code:
+        example: "10110"
+        maxLength: 10
+        minLength: 3
+        type: string
+      recipient_name:
+        example: Budi Santoso
+        maxLength: 255
+        minLength: 3
+        type: string
+      state:
+        example: DKI Jakarta
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - address_line1
+    - city
+    - phone
+    - postal_code
+    - recipient_name
+    - state
+    type: object
+  dto.CreateAddressSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.AddressResponse'
+      message:
+        example: Address created successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.GetAddressSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.AddressResponse'
+      message:
+        example: Address retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.GetProfileSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ProfileResponse'
+      message:
+        example: Profile retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.ListAddressSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.SwaggerAddressList'
+      message:
+        example: Addresses retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.ProfileResponse:
+    properties:
+      avatar_url:
+        example: https://example.com/avatar.jpg
+        type: string
+      created_at:
+        type: string
+      email:
+        example: user@example.com
+        type: string
+      full_name:
+        example: Budi Santoso
+        type: string
+      id:
+        example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.SwaggerAddressList:
+    properties:
+      addresses:
+        items:
+          $ref: '#/definitions/dto.AddressResponse'
+        type: array
+      total:
+        example: 2
+        type: integer
+    type: object
+  dto.SwaggerError:
+    properties:
+      code:
+        example: VALIDATION_ERROR
+        type: string
+      message:
+        example: Validation failed
+        type: string
+    type: object
+  dto.SwaggerErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/dto.SwaggerError'
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: false
+        type: boolean
+    type: object
+  dto.SwaggerMeta:
+    properties:
+      request_id:
+        example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        type: string
+      timestamp:
+        type: string
+    type: object
+  dto.UpdateAddressRequest:
+    properties:
+      address_line1:
+        example: Jl. Thamrin No. 5
+        type: string
+      address_line2:
+        example: Lantai 3
+        type: string
+      address_type:
+        example: billing
+        type: string
+      city:
+        example: Jakarta
+        type: string
+      country:
+        example: Indonesia
+        type: string
+      is_default:
+        example: true
+        type: boolean
+      label:
+        example: Kantor
+        type: string
+      latitude:
+        example: -6.1944
+        type: number
+      longitude:
+        example: 106.8229
+        type: number
+      phone:
+        example: "081234567890"
+        type: string
+      postal_code:
+        example: "10350"
+        type: string
+      recipient_name:
+        example: Budi Santoso
+        type: string
+      state:
+        example: DKI Jakarta
+        type: string
+    type: object
+  dto.UpdateProfileRequest:
+    properties:
+      avatar_url:
+        example: https://example.com/avatar.jpg
+        type: string
+      email:
+        example: user@example.com
+        type: string
+      full_name:
+        example: Budi Santoso
+        type: string
+    type: object
+host: localhost:8000
+info:
+  contact:
+    name: iqmalr
+    url: https://github.com/iqmalr
+  description: Layanan manajemen profil pengguna untuk iqmalr-pedia. Mengelola profil
+    dan alamat pengguna.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: User Service API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Memeriksa apakah service berjalan
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - System
+  /ready:
+    get:
+      description: Memeriksa apakah service siap menerima traffic
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Readiness check
+      tags:
+      - System
+  /users/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Mengambil profil pengguna berdasarkan UUID. Memerlukan autentikasi.
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Profil berhasil diambil
+          schema:
+            $ref: '#/definitions/dto.GetProfileSuccessResponse'
+        "400":
+          description: ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Profil tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Ambil profil pengguna berdasarkan ID
+      tags:
+      - Users
+    put:
+      consumes:
+      - application/json
+      description: Memperbarui profil pengguna. Pengguna hanya dapat mengupdate profil
+        miliknya sendiri.
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data profil yang diupdate
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Profil berhasil diupdate
+          schema:
+            $ref: '#/definitions/dto.GetProfileSuccessResponse'
+        "400":
+          description: ID tidak valid atau validasi gagal
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Tidak diizinkan mengupdate profil orang lain
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update profil pengguna berdasarkan ID
+      tags:
+      - Users
+  /users/me:
+    get:
+      consumes:
+      - application/json
+      description: Mengambil profil pengguna yang sedang login berdasarkan Bearer
+        token
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Profil berhasil diambil
+          schema:
+            $ref: '#/definitions/dto.GetProfileSuccessResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Profil tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Ambil profil sendiri
+      tags:
+      - Users
+    put:
+      consumes:
+      - application/json
+      description: Memperbarui profil pengguna yang sedang login
+      parameters:
+      - description: Data profil yang diupdate
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Profil berhasil diupdate
+          schema:
+            $ref: '#/definitions/dto.GetProfileSuccessResponse'
+        "400":
+          description: Validasi gagal
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update profil sendiri
+      tags:
+      - Users
+  /users/me/addresses:
+    get:
+      consumes:
+      - application/json
+      description: Mengambil semua alamat milik pengguna yang sedang login
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Daftar alamat berhasil diambil
+          schema:
+            $ref: '#/definitions/dto.ListAddressSuccessResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List semua alamat
+      tags:
+      - Addresses
+    post:
+      consumes:
+      - application/json
+      description: Membuat alamat pengiriman/penagihan baru untuk pengguna yang sedang
+        login
+      parameters:
+      - description: Data alamat baru
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Alamat berhasil dibuat
+          schema:
+            $ref: '#/definitions/dto.CreateAddressSuccessResponse'
+        "400":
+          description: Validasi gagal
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Buat alamat baru
+      tags:
+      - Addresses
+  /users/me/addresses/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Menghapus alamat milik pengguna yang sedang login (soft delete)
+      parameters:
+      - description: Address ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Alamat berhasil dihapus
+        "400":
+          description: ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Alamat tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Hapus alamat
+      tags:
+      - Addresses
+    get:
+      consumes:
+      - application/json
+      description: Mengambil detail satu alamat milik pengguna yang sedang login
+      parameters:
+      - description: Address ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Alamat berhasil diambil
+          schema:
+            $ref: '#/definitions/dto.GetAddressSuccessResponse'
+        "400":
+          description: ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Alamat tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Ambil alamat berdasarkan ID
+      tags:
+      - Addresses
+    put:
+      consumes:
+      - application/json
+      description: Memperbarui alamat milik pengguna yang sedang login berdasarkan
+        ID
+      parameters:
+      - description: Address ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data alamat yang diupdate
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Alamat berhasil diupdate
+          schema:
+            $ref: '#/definitions/dto.GetAddressSuccessResponse'
+        "400":
+          description: ID tidak valid atau validasi gagal
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Tidak terautentikasi
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Alamat tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update alamat
+      tags:
+      - Addresses
+securityDefinitions:
+  BearerAuth:
+    description: 'Masukkan token dalam format: Bearer {token}'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

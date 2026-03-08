@@ -18,6 +18,18 @@ func NewAuthHandler(auth *service.AuthService) *AuthHandler {
 	return &AuthHandler{auth: auth}
 }
 
+// Register godoc
+// @Summary      Registrasi pengguna baru
+// @Description  Mendaftarkan pengguna baru dengan email, password, dan nama lengkap
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Param        request  body      dto.RegisterRequest          true  "Data registrasi"
+// @Success      201      {object}  dto.RegisterSuccessResponse  "Registrasi berhasil"
+// @Failure      400      {object}  dto.SwaggerErrorResponse     "Validasi gagal"
+// @Failure      409      {object}  dto.SwaggerErrorResponse     "Email sudah terdaftar"
+// @Failure      500      {object}  dto.SwaggerErrorResponse     "Error server"
+// @Router       /auth/register [post]
 func (h *AuthHandler) Register(c *gin.Context) {
 	var req dto.RegisterRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -43,6 +55,18 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	SuccessResponse(c, http.StatusCreated, "Registration successful. Please verify your email.", gin.H{"user": out.User})
 }
 
+// Login godoc
+// @Summary      Login pengguna
+// @Description  Login dengan email dan password, mendapatkan access token dan refresh token
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Param        request  body      dto.LoginRequest          true  "Kredensial login"
+// @Success      200      {object}  dto.LoginSuccessResponse  "Login berhasil"
+// @Failure      400      {object}  dto.SwaggerErrorResponse  "Validasi gagal"
+// @Failure      401      {object}  dto.SwaggerErrorResponse  "Kredensial tidak valid"
+// @Failure      500      {object}  dto.SwaggerErrorResponse  "Error server"
+// @Router       /auth/login [post]
 func (h *AuthHandler) Login(c *gin.Context) {
 	var req dto.LoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -73,6 +97,18 @@ func (h *AuthHandler) Login(c *gin.Context) {
 	})
 }
 
+// Refresh godoc
+// @Summary      Refresh access token
+// @Description  Memperbarui access token menggunakan refresh token (token rotation)
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Param        request  body      dto.RefreshRequest           true  "Refresh token"
+// @Success      200      {object}  dto.RefreshSuccessResponse   "Token berhasil diperbarui"
+// @Failure      400      {object}  dto.SwaggerErrorResponse     "Validasi gagal"
+// @Failure      401      {object}  dto.SwaggerErrorResponse     "Refresh token tidak valid atau sudah kedaluwarsa"
+// @Failure      500      {object}  dto.SwaggerErrorResponse     "Error server"
+// @Router       /auth/refresh [post]
 func (h *AuthHandler) Refresh(c *gin.Context) {
 	var req dto.RefreshRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -97,26 +133,80 @@ func (h *AuthHandler) Refresh(c *gin.Context) {
 	})
 }
 
+// Logout godoc
+// @Summary      Logout pengguna
+// @Description  Logout dari sesi aktif (stub - akan mencabut refresh token)
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Success      200  {object}  dto.SwaggerSuccessResponse  "Logout berhasil"
+// @Failure      401  {object}  dto.SwaggerErrorResponse    "Tidak terautentikasi"
+// @Router       /auth/logout [post]
 func (h *AuthHandler) Logout(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Logout successful", nil)
 }
 
+// ForgotPassword godoc
+// @Summary      Lupa password
+// @Description  Meminta link reset password dikirim ke email (stub)
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Param        request  body      dto.ForgotPasswordRequest   false  "Email pengguna"
+// @Success      200      {object}  dto.SwaggerSuccessResponse  "Email reset password dikirim jika terdaftar"
+// @Router       /auth/forgot-password [post]
 func (h *AuthHandler) ForgotPassword(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "If the email exists, a password reset link has been sent", nil)
 }
 
+// ResetPassword godoc
+// @Summary      Reset password
+// @Description  Reset password menggunakan token yang dikirim ke email (belum diimplementasikan)
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Success      501  {object}  dto.SwaggerErrorResponse  "Belum diimplementasikan"
+// @Router       /auth/reset-password [post]
 func (h *AuthHandler) ResetPassword(c *gin.Context) {
 	ErrorResponse(c, http.StatusNotImplemented, "NOT_IMPLEMENTED", "Not implemented", nil)
 }
 
+// VerifyEmail godoc
+// @Summary      Verifikasi email
+// @Description  Verifikasi email menggunakan token verifikasi (belum diimplementasikan)
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Success      501  {object}  dto.SwaggerErrorResponse  "Belum diimplementasikan"
+// @Router       /auth/verify-email [post]
 func (h *AuthHandler) VerifyEmail(c *gin.Context) {
 	ErrorResponse(c, http.StatusNotImplemented, "NOT_IMPLEMENTED", "Not implemented", nil)
 }
 
+// ResendVerification godoc
+// @Summary      Kirim ulang email verifikasi
+// @Description  Mengirim ulang email verifikasi jika belum terverifikasi (stub)
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Param        request  body      dto.ResendVerificationRequest  false  "Email pengguna"
+// @Success      200      {object}  dto.SwaggerSuccessResponse     "Email verifikasi dikirim"
+// @Router       /auth/resend-verification [post]
 func (h *AuthHandler) ResendVerification(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "If the email exists and is not verified, a verification email has been sent", nil)
 }
 
+// Me godoc
+// @Summary      Ambil data pengguna saat ini
+// @Description  Mengambil data pengguna berdasarkan Bearer token yang diberikan
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Success      200  {object}  dto.MeSuccessResponse       "Data pengguna berhasil diambil"
+// @Failure      401  {object}  dto.SwaggerErrorResponse    "Token tidak valid atau kedaluwarsa"
+// @Router       /auth/me [get]
 func (h *AuthHandler) Me(c *gin.Context) {
 	authHeader := c.GetHeader("Authorization")
 	if authHeader == "" {

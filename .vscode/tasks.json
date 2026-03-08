@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev: auth-service (air)",
+      "type": "shell",
+      "command": "air",
+      "options": {
+        "cwd": "${workspaceFolder}/services/auth-service",
+        "env": {
+          "Path": "${env:Path};${env:USERPROFILE}\\go\\bin"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "dev-services"
+      }
+    },
+    {
+      "label": "Dev: user-service (air)",
+      "type": "shell",
+      "command": "air",
+      "options": {
+        "cwd": "${workspaceFolder}/services/user-service",
+        "env": {
+          "Path": "${env:Path};${env:USERPROFILE}\\go\\bin"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "dev-services"
+      }
+    },
+    {
+      "label": "Dev: semua service (air)",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "Dev: auth-service (air)",
+        "Dev: user-service (air)"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
