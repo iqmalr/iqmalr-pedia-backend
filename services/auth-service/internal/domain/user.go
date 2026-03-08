@@ -22,6 +22,7 @@ type User struct {
 	IsVerified   bool       `json:"is_verified"`
 	IsActive     bool       `json:"is_active"`
 	FullName     *string    `json:"full_name"`
+	GoogleID     *string    `json:"-"` // OAuth Google sub
 	LastLoginAt  *time.Time `json:"last_login_at"`
 	LoginCount   int        `json:"login_count"`
 	CreatedAt    time.Time  `json:"created_at"`

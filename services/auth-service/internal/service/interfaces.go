@@ -14,7 +14,19 @@ type UserRepository interface {
 	Create(ctx context.Context, u *domain.User) error
 	GetByEmail(ctx context.Context, email string) (*domain.User, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*domain.User, error)
+	GetByGoogleID(ctx context.Context, googleID string) (*domain.User, error)
 	UpdateLastLogin(ctx context.Context, id uuid.UUID) error
+	UpdateVerified(ctx context.Context, id uuid.UUID, verified bool) error
+	UpdateGoogleID(ctx context.Context, userID uuid.UUID, googleID string) error
+}
+
+// EmailVerificationRepository untuk token verifikasi email.
+type EmailVerificationRepository interface {
+	Create(ctx context.Context, t *domain.EmailVerificationToken) error
+	GetByTokenHash(ctx context.Context, tokenHash string) (*domain.EmailVerificationToken, error)
+	MarkUsed(ctx context.Context, id uuid.UUID, ipAddress *string) error
+	DeleteByUserID(ctx context.Context, userID uuid.UUID) error
+	DeleteByID(ctx context.Context, id uuid.UUID) error
 }
 
 // RefreshTokenRepository mendefinisikan operasi refresh token untuk keperluan testing/mock.

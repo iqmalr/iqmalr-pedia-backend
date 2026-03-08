@@ -74,8 +74,9 @@ func main() {
 
 	userRepo := repository.NewUserRepository(pool.Pool)
 	refreshRepo := repository.NewRefreshTokenRepository(pool.Pool)
-	authSvc := service.NewAuthService(userRepo, refreshRepo, jwtMgr)
-	authHandler := handler.NewAuthHandler(authSvc)
+	evRepo := repository.NewEmailVerificationRepository(pool.Pool)
+	authSvc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	authHandler := handler.NewAuthHandler(authSvc, cfg)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
