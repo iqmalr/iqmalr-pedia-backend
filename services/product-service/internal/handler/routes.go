@@ -1,0 +1,34 @@
+package handler
+
+import (
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+)
+
+func RegisterRoutes(r *gin.Engine, ch *CategoryHandler) {
+	r.GET("/health", healthCheck)
+	r.GET("/ready", readyCheck)
+
+	api := r.Group("/api/v1")
+	{
+		categories := api.Group("/categories")
+		{
+			categories.GET("", ch.List)
+			categories.GET("/tree", ch.GetTree)
+			categories.GET("/slug/:slug", ch.GetBySlug)
+			categories.GET("/:id", ch.GetByID)
+			categories.POST("", ch.Create)
+			categories.PUT("/:id", ch.Update)
+			categories.DELETE("/:id", ch.Delete)
+		}
+	}
+}
+
+func healthCheck(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{"status": "ok"})
+}
+
+func readyCheck(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{"status": "ready"})
+}
