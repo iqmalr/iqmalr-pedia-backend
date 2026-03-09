@@ -232,7 +232,7 @@ sequenceDiagram
     end
 ```
 
-## 4. Payment Processing Flow (Midtrans Integration)
+## 4. Payment Processing Flow (Stripe Integration)
 
 ```mermaid
 sequenceDiagram
@@ -240,7 +240,7 @@ sequenceDiagram
     participant C as Customer App
     participant AG as API Gateway
     participant TS as Transaction Service
-    participant PS as Payment Gateway (Midtrans)
+    participant PS as Payment Gateway (Stripe)
     participant PS_SVC as Product Service
     participant RDS as Redis Cache
     participant DB as Transaction Database
@@ -299,7 +299,7 @@ sequenceDiagram
     
     rect rgb(255, 250, 240)
         Note over C,RMQ: Payment Callback (Webhook)
-        PS->>AG: POST /api/v1/payments/webhook/midtrans
+        PS->>AG: POST /api/v1/payments/webhook/stripe
         Note over PS,AG: Signature verified
         
         AG->>TS: Forward Request

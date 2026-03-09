@@ -17,7 +17,7 @@
 
 Milestone M4 adalah fase kritis yang mencakup seluruh inti transaksi e-commerce: shopping cart, checkout, pembayaran, dan manajemen pesanan. Ini adalah milestone terpanjang (4 minggu) karena kompleksitas dan kekritisan fitur yang dikembangkan. Kesalahan dalam sistem transaksi dapat berdampak langsung pada pendapatan dan kepercayaan user.
 
-Milestone ini mengintegrasikan Transaction Service dengan Payment Gateway (Midtrans), Shipping Service untuk kalkulasi ongkos kirim, dan Promotion Service untuk diskon. Arsitektur event-driven memastikan konsistensi data antar service dan memungkinkan flow yang reliable meskipun ada kegagalan partial.
+Milestone ini mengintegrasikan Transaction Service dengan Payment Gateway (Stripe), Shipping Service untuk kalkulasi ongkos kirim, dan Promotion Service untuk diskon. Arsitektur event-driven memastikan konsistensi data antar service dan memungkinkan flow yang reliable meskipun ada kegagalan partial.
 
 ---
 
@@ -29,7 +29,7 @@ Milestone ini mengintegrasikan Transaction Service dengan Payment Gateway (Midtr
 |------|-------------|------------------|
 | G1 | Shopping cart system | Persistent cart with stock reservation |
 | G2 | Checkout flow | Multi-step checkout with validation |
-| G3 | Payment integration | Midtrans integration (all payment methods) |
+| G3 | Payment integration | Stripe integration (all payment methods) |
 | G4 | Order management | Complete order lifecycle management |
 
 ### 2.2 Technical Objectives
@@ -64,7 +64,7 @@ Milestone ini mengintegrasikan Transaction Service dengan Payment Gateway (Midtr
 - Promo code application
 - Stock reservation during checkout
 
-#### Payment (Midtrans Integration)
+#### Payment (Stripe Integration)
 - Bank transfer (VA)
 - Credit/debit card
 - E-wallet (GoPay, OVO, Dana, ShopeePay)
@@ -642,7 +642,7 @@ AND I can export to CSV
 ┌───────┐ ┌───────┐    ┌──────────┐    ┌──────────┐ ┌───────┐
 │ Cart/ │ │Shipping│    │Transaction│   │ Promotion│ │Payment│
 │Order  │ │Service │    │ Service  │    │ Service  │ │Gateway│
-└───┬───┘ └───┬───┘    └────┬─────┘    └────┬─────┘ │(Midtrans)
+└───┬───┘ └───┬───┘    └────┬─────┘    └────┬─────┘ │(Stripe)
     │         │             │               │       └───┬───┘
     └─────────┼─────────────┼───────────────┼───────────┘
               │             │               │
@@ -863,7 +863,7 @@ CREATE TABLE stock_reservations (
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/payments/webhook/midtrans | Midtrans callback |
+| POST | /api/v1/payments/webhook/stripe | Stripe callback |
 | GET | /api/v1/payments/{id} | Get payment detail |
 | POST | /api/v1/payments/{id}/retry | Retry payment |
 
@@ -875,7 +875,7 @@ CREATE TABLE stock_reservations (
 
 | Dependency | Version | Purpose |
 |------------|---------|---------|
-| Midtrans API | v2 | Payment gateway |
+| Stripe API | v2 | Payment gateway |
 | Gin | v1.9+ | Backend framework |
 | PostgreSQL | 15.x | Primary database |
 | Redis | 7.x | Cart cache, sessions |
@@ -899,7 +899,7 @@ CREATE TABLE stock_reservations (
 |------|----------------|--------------|
 | Backend Engineer (3) | Transaction, Payment | Full |
 | Frontend Engineer (2) | Cart, Checkout UI | Full |
-| DevOps Engineer | Midtrans setup | 25% |
+| DevOps Engineer | Stripe setup | 25% |
 | QA Engineer | Testing | Week 11-12 |
 
 ---
@@ -936,7 +936,7 @@ CREATE TABLE stock_reservations (
 - Day 5: Address management integration
 
 ### Week 10: Payment Integration
-- Day 1-2: Midtrans sandbox setup, VA payment
+- Day 1-2: Stripe sandbox setup, VA payment
 - Day 3: E-wallet integration
 - Day 4-5: Payment webhook, status handling
 
@@ -961,8 +961,8 @@ CREATE TABLE stock_reservations (
 - [ ] Multi-step checkout flow
 - [ ] Shipping address selection
 - [ ] Shipping method selection
-- [ ] Midtrans Bank Transfer (VA)
-- [ ] Midtrans E-wallet (GoPay, OVO)
+- [ ] Stripe Bank Transfer (VA)
+- [ ] Stripe E-wallet (GoPay, OVO)
 - [ ] Order creation after payment
 - [ ] Order listing and details
 - [ ] Vendor order notifications

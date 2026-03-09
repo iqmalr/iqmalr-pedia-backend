@@ -11,8 +11,8 @@
 | Repo FE ()         | https://github.com/iqmalr/      |
 | Type         | Multi-Vendor E-Commerce Platform |
 | Tech Stack   | Go (Golang) + Gin Framework      |
-| Version      | 1.0.0                            |
-| Last Updated | 2026-03-03                       |
+| Version      | 1.0.1                            |
+| Last Updated | 2026-09-03                       |
 
 ---
 
@@ -153,17 +153,17 @@
 
 ### Microservices Overview
 
-| Service                  | Port | Database        | Description                               |
-| ------------------------ | ---- | --------------- | ----------------------------------------- |
-| **Auth Service**         | 8081 | auth_db         | Authentication, authorization, JWT tokens |
-| **User Service**         | 8082 | user_db         | User profiles, addresses, preferences     |
-| **Vendor Service**       | 8083 | vendor_db       | Vendor management, verification, payouts  |
-| **Product Service**      | 8084 | product_db      | Products, variants, categories, inventory |
-| **Search Service**       | 8085 | -               | Elasticsearch integration, search API     |
-| **Transaction Service**  | 8086 | transaction_db  | Orders, payments, cart, checkout          |
-| **Shipping Service**     | 8087 | shipping_db     | Shipping rates, tracking, RajaOngkir      |
-| **Promotion Service**    | 8088 | promotion_db    | Promotions, vouchers, loyalty points      |
-| **Notification Service** | 8089 | notification_db | Email, push, SMS, in-app notifications    |
+| Service                  | Port | Database        | Description                                    |
+| ------------------------ | ---- | --------------- | ---------------------------------------------- |
+| **Auth Service**         | 8081 | auth_db         | Authentication, authorization, JWT tokens      |
+| **User Service**         | 8082 | user_db         | User profiles, addresses, preferences          |
+| **Vendor Service**       | 8083 | vendor_db       | Vendor management, verification, payouts       |
+| **Product Service**      | 8084 | product_db      | Products, variants, categories, inventory      |
+| **Search Service**       | 8085 | -               | Elasticsearch integration, search API          |
+| **Transaction Service**  | 8086 | transaction_db  | Orders, international payments, cart, checkout |
+| **Shipping Service**     | 8087 | shipping_db     | International rates, FedEx tracking, customs   |
+| **Promotion Service**    | 8088 | promotion_db    | Promotions, vouchers, loyalty points           |
+| **Notification Service** | 8089 | notification_db | Email, push, SMS, in-app notifications         |
 
 ---
 
@@ -217,14 +217,14 @@
 
 ### External Services
 
-| Service          | Purpose             |
-| ---------------- | ------------------- |
-| Midtrans         | Payment Gateway     |
-| RajaOngkir       | Shipping Rates      |
-| SendGrid         | Transactional Email |
-| Twilio           | SMS Notifications   |
-| Firebase         | Push Notifications  |
-| Google Analytics | Analytics           |
+| Service                           | Purpose                        |
+| --------------------------------- | ------------------------------ |
+| International Payment (Stripe)    | Global Payment Gateway         |
+| FedEx                             | International Shipping & Rates |
+| SendGrid                          | Transactional Email            |
+| Twilio                            | SMS Notifications              |
+| Firebase                          | Push Notifications             |
+| Google Analytics                  | Analytics                      |
 
 ---
 
@@ -907,8 +907,8 @@ export default function () {
 | Wire       | [https://github.com/google/wire](https://github.com/google/wire)                         |
 | Bluemonday | [https://github.com/microcosm-cc/bluemonday](https://github.com/microcosm-cc/bluemonday) |
 | k6         | [https://grafana.com/docs/k6/latest/](https://grafana.com/docs/k6/latest/)               |
-| Midtrans   | [https://api-docs.midtrans.com](https://api-docs.midtrans.com)                           |
-| RajaOngkir | [https://rajaongkir.com/dokumentasi](https://rajaongkir.com/dokumentasi)                 |
+| Stripe     | [https://docs.stripe.com/api](https://docs.stripe.com/api)                               |
+| FedEx      | [https://developer.fedex.com/api/](https://developer.fedex.com/api/)                     |
 | Cloudinary | [https://cloudinary.com/documentation](https://cloudinary.com/documentation)             |
 
 ---
@@ -924,5 +924,5 @@ export default function () {
 
 ---
 
-**Last Updated**: 2026-03-03
-**Version**: 1.0.0
+**Last Updated**: 2026-09-03
+**Version**: 1.0.1

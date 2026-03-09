@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary
 
-Milestone M7 berfokus pada integrasi dengan layanan eksternal untuk melengkapi fitur platform. Integrasi utama mencakup Midtrans untuk pembayaran (diperdalam dari M4), RajaOngkir untuk shipping (diperdalam dari M5), dan layanan pendukung seperti analytics, error monitoring, dan customer support tools. Milestone ini juga mencakup persiapan untuk integrasi tambahan di masa depan.
+Milestone M7 berfokus pada integrasi dengan layanan eksternal untuk melengkapi fitur platform. Integrasi utama mencakup Stripe untuk pembayaran (diperdalam dari M4), RajaOngkir untuk shipping (diperdalam dari M5), dan layanan pendukung seperti analytics, error monitoring, dan customer support tools. Milestone ini juga mencakup persiapan untuk integrasi tambahan di masa depan.
 
 Keberhasilan integrasi eksternal sangat penting untuk operasional platform. Pembayaran yang reliable, tracking yang akurat, dan monitoring yang komprehensif akan memastikan platform dapat berjalan dengan lancar dan memberikan pengalaman terbaik bagi pengguna.
 
@@ -27,7 +27,7 @@ Keberhasilan integrasi eksternal sangat penting untuk operasional platform. Pemb
 
 | Goal | Description | Success Criteria |
 |------|-------------|------------------|
-| G1 | Complete Midtrans integration | All payment methods functional in production |
+| G1 | Complete Stripe integration | All payment methods functional in production |
 | G2 | Complete RajaOngkir integration | All couriers working with real API |
 | G3 | Analytics & monitoring setup | Full observability |
 | G4 | Support tools integration | Customer support workflow ready |
@@ -48,7 +48,7 @@ Keberhasilan integrasi eksternal sangat penting untuk operasional platform. Pemb
 
 ### 3.1 In Scope
 
-#### Payment Integration (Midtrans - Production)
+#### Payment Integration (Stripe - Production)
 - Production environment setup
 - All payment methods:
   - Bank Transfer (VA) - BCA, Mandiri, BNI, BRI, Permata
@@ -120,7 +120,7 @@ Keberhasilan integrasi eksternal sangat penting untuk operasional platform. Pemb
 
 **Acceptance Criteria:**
 ```
-GIVEN Midtrans production credentials
+GIVEN Stripe production credentials
 WHEN I configure payment service
 THEN:
   - Production API keys are stored securely
@@ -201,7 +201,7 @@ THEN:
 
 **Acceptance Criteria:**
 ```
-GIVEN payment webhook is received from Midtrans
+GIVEN payment webhook is received from Stripe
 WHEN system processes the notification
 THEN:
   - Signature is verified
@@ -226,7 +226,7 @@ GIVEN order needs refund
 WHEN I process refund
 THEN:
   - Refund amount is calculated
-  - Refund is sent to Midtrans API
+  - Refund is sent to Stripe API
   - Original payment method is used
   - Refund status is tracked
   - Customer is notified
@@ -459,7 +459,7 @@ THEN:
          │                    │                    │
          ▼                    ▼                    ▼
 ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-│    Midtrans     │  │   RajaOngkir    │  │  Google/GTM     │
+│    Stripe     │  │   RajaOngkir    │  │  Google/GTM     │
 │  (Payment)      │  │  (Shipping)     │  │  (Analytics)    │
 └─────────────────┘  └─────────────────┘  └─────────────────┘
          │                    │                    │
@@ -477,14 +477,14 @@ THEN:
 └─────────────────┘  └─────────────────┘
 ```
 
-### 5.2 Midtrans Configuration
+### 5.2 Stripe Configuration
 
 ```javascript
-// Midtrans client configuration
-const midtransClient = new midtransClient.Snap({
+// Stripe client configuration
+const stripeClient = new stripeClient.Snap({
   isProduction: true,
-  serverKey: process.env.MIDTRANS_SERVER_KEY,
-  clientKey: process.env.MIDTRANS_CLIENT_KEY
+  serverKey: process.env.STRIPE_SERVER_KEY,
+  clientKey: process.env.STRIPE_CLIENT_KEY
 });
 
 // Payment creation
@@ -510,7 +510,7 @@ const createTransaction = async (order) => {
     }
   };
   
-  return await midtransClient.createTransaction(parameter);
+  return await stripeClient.createTransaction(parameter);
 };
 ```
 
@@ -547,8 +547,8 @@ const calculateShipping = async (origin, destination, weight) => {
 ### 5.4 Webhook Handling
 
 ```javascript
-// Midtrans webhook handler
-router.post('/webhooks/midtrans', async (req, res) => {
+// Stripe webhook handler
+router.post('/webhooks/stripe', async (req, res) => {
   try {
     // Verify signature
     const signatureKey = crypto.createHash('sha512')
@@ -579,7 +579,7 @@ router.post('/webhooks/midtrans', async (req, res) => {
 ### 5.5 Integration Checklist
 
 ```markdown
-## Midtrans Production Checklist
+## Stripe Production Checklist
 - [ ] Production account approved
 - [ ] API keys obtained
 - [ ] Server key stored securely (env var)
@@ -624,7 +624,7 @@ router.post('/webhooks/midtrans', async (req, res) => {
 
 | Service | Purpose | Plan |
 |---------|---------|------|
-| Midtrans | Payment gateway | Pro plan |
+| Stripe | Payment gateway | Pro plan |
 | RajaOngkir | Shipping rates | Pro plan |
 | SendGrid | Email | Essentials |
 | Twilio | SMS | Pay-as-you-go |
@@ -658,7 +658,7 @@ router.post('/webhooks/midtrans', async (req, res) => {
 
 | Metric | Target | Measurement |
 |--------|--------|-------------|
-| Payment success rate | > 99% | Midtrans dashboard |
+| Payment success rate | > 99% | Stripe dashboard |
 | Webhook processing time | < 1 second | Monitoring |
 | Email deliverability | > 98% | SendGrid metrics |
 | Error detection time | < 1 minute | Sentry alerts |
@@ -668,7 +668,7 @@ router.post('/webhooks/midtrans', async (req, res) => {
 ## 9. Timeline
 
 ### Week 17: Payment Integration
-- Day 1-2: Midtrans production setup
+- Day 1-2: Stripe production setup
 - Day 3: E-wallet & card integration
 - Day 4: Webhook handling, refunds
 - Day 5: Testing & validation
@@ -684,7 +684,7 @@ router.post('/webhooks/midtrans', async (req, res) => {
 ## 10. Acceptance Criteria
 
 ### Must Have (P0)
-- [ ] Midtrans production ready (VA, E-wallet, Card)
+- [ ] Stripe production ready (VA, E-wallet, Card)
 - [ ] Payment webhooks working
 - [ ] RajaOngkir production API working
 - [ ] Error monitoring (Sentry)

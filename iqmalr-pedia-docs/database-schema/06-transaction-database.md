@@ -682,7 +682,7 @@ CREATE TABLE payments (
     payment_method_name VARCHAR(100) NOT NULL,  -- Name snapshot
     
     -- Payment provider
-    provider VARCHAR(50) NOT NULL,  -- midtrans, xendit, doku, manual
+    provider VARCHAR(50) NOT NULL,  -- stripe, xendit, doku, manual
     provider_payment_id VARCHAR(255),  -- ID from payment provider
     provider_response JSONB,  -- Full response from provider
     
@@ -746,7 +746,7 @@ COMMENT ON COLUMN payments.payment_number IS 'Human-readable payment number form
 COMMENT ON COLUMN payments.reference_number IS 'External reference from payment gateway';
 COMMENT ON COLUMN payments.order_id IS 'Reference ke orders.id';
 COMMENT ON COLUMN payments.payment_method_id IS 'Reference ke payment_methods.id';
-COMMENT ON COLUMN payments.provider IS 'Payment gateway provider: midtrans, xendit, doku, manual';
+COMMENT ON COLUMN payments.provider IS 'Payment gateway provider: stripe, xendit, doku, manual';
 COMMENT ON COLUMN payments.type IS 'Payment type: payment, refund, partial_refund, chargeback';
 COMMENT ON COLUMN payments.payment_details IS 'JSON details specific to payment method (VA number, QR string, etc.)';
 COMMENT ON COLUMN payments.provider_response IS 'Full response from payment provider for debugging';
@@ -794,7 +794,7 @@ CREATE TABLE payment_methods (
     type payment_method_type NOT NULL,
     
     -- Provider
-    provider VARCHAR(50) NOT NULL,  -- midtrans, xendit, doku, internal
+    provider VARCHAR(50) NOT NULL,  -- stripe, xendit, doku, internal
     
     -- Fee structure
     fee_type VARCHAR(20) NOT NULL DEFAULT 'percentage',  -- percentage, fixed, mixed
@@ -845,7 +845,7 @@ CREATE TABLE payment_methods (
 COMMENT ON TABLE payment_methods IS 'Metode pembayaran yang tersedia';
 COMMENT ON COLUMN payment_methods.code IS 'Unique code for payment method: bca_va, mandiri_va, ovo, gopay, qris';
 COMMENT ON COLUMN payment_methods.type IS 'Payment method type: bank_transfer, e_wallet, qris, credit_card, etc.';
-COMMENT ON COLUMN payment_methods.provider IS 'Payment gateway provider: midtrans, xendit, doku';
+COMMENT ON COLUMN payment_methods.provider IS 'Payment gateway provider: stripe, xendit, doku';
 COMMENT ON COLUMN payment_methods.fee_type IS 'Fee calculation type: percentage, fixed, mixed';
 COMMENT ON COLUMN payment_methods.config IS 'JSON configuration for payment method';
 COMMENT ON COLUMN payment_methods.instructions IS 'Payment instructions shown to customer';
@@ -2003,14 +2003,14 @@ ON transactions(vendor_id, type, created_at);
 ```sql
 -- Insert payment methods
 INSERT INTO payment_methods (code, name, type, provider, fee_type, fee_percentage, min_amount, max_amount, icon_url, sort_order) VALUES
-('bca_va', 'BCA Virtual Account', 'virtual_account', 'midtrans', 'fixed', 0, 4000, 50000000, 'https://static.example.com/bank/bca.png', 1),
-('mandiri_va', 'Mandiri Virtual Account', 'virtual_account', 'midtrans', 'fixed', 0, 4000, 50000000, 'https://static.example.com/bank/mandiri.png', 2),
-('bni_va', 'BNI Virtual Account', 'virtual_account', 'midtrans', 'fixed', 0, 4000, 50000000, 'https://static.example.com/bank/bni.png', 3),
-('gopay', 'GoPay', 'e_wallet', 'midtrans', 'percentage', 2, 0, 10000000, 'https://static.example.com/ewallet/gopay.png', 10),
+('bca_va', 'BCA Virtual Account', 'virtual_account', 'stripe', 'fixed', 0, 4000, 50000000, 'https://static.example.com/bank/bca.png', 1),
+('mandiri_va', 'Mandiri Virtual Account', 'virtual_account', 'stripe', 'fixed', 0, 4000, 50000000, 'https://static.example.com/bank/mandiri.png', 2),
+('bni_va', 'BNI Virtual Account', 'virtual_account', 'stripe', 'fixed', 0, 4000, 50000000, 'https://static.example.com/bank/bni.png', 3),
+('gopay', 'GoPay', 'e_wallet', 'stripe', 'percentage', 2, 0, 10000000, 'https://static.example.com/ewallet/gopay.png', 10),
 ('ovo', 'OVO', 'e_wallet', 'xendit', 'percentage', 1.5, 0, 10000000, 'https://static.example.com/ewallet/ovo.png', 11),
 ('dana', 'DANA', 'e_wallet', 'xendit', 'percentage', 1.5, 0, 10000000, 'https://static.example.com/ewallet/dana.png', 12),
 ('qris', 'QRIS', 'qris', 'xendit', 'percentage', 0.7, 0, 5000000, 'https://static.example.com/qris.png', 20),
-('credit_card', 'Kartu Kredit', 'credit_card', 'midtrans', 'percentage', 2.9, 0, 50000000, 'https://static.example.com/card/visa.png', 30);
+('credit_card', 'Kartu Kredit', 'credit_card', 'stripe', 'percentage', 2.9, 0, 50000000, 'https://static.example.com/card/visa.png', 30);
 
 -- Insert coupon
 INSERT INTO coupons (code, name, description, type, value, min_order_amount, max_discount, usage_limit, usage_per_user, valid_from, valid_until, created_by) VALUES
@@ -2047,7 +2047,7 @@ INSERT INTO order_items (order_id, product_id, variant_id, vendor_id, product_na
 
 -- Insert payment
 INSERT INTO payments (order_id, payment_method_id, payment_method_code, payment_method_name, provider, amount, net_amount, status, payment_details) VALUES
-('order-uuid-1', 'payment-method-uuid-bca', 'bca_va', 'BCA Virtual Account', 'midtrans', 18999000, 18999000, 'pending', '{"va_number": "8810123456789012", "bank": "BCA", "expiration_time": "2025-01-19T00:00:00Z"}');
+('order-uuid-1', 'payment-method-uuid-bca', 'bca_va', 'BCA Virtual Account', 'stripe', 18999000, 18999000, 'pending', '{"va_number": "8810123456789012", "bank": "BCA", "expiration_time": "2025-01-19T00:00:00Z"}');
 
 -- Insert coupon usage
 INSERT INTO coupon_usages (coupon_id, order_id, user_id, discount_amount, discount_type, discount_value, order_amount) VALUES
