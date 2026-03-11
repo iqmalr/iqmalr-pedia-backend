@@ -130,6 +130,15 @@ func (r *ProductRepository) getOne(ctx context.Context, query string, args ...in
 	return &p, nil
 }
 
+func (r *ProductRepository) CountByCategoryID(ctx context.Context, categoryID uuid.UUID) (int, error) {
+	var n int
+	err := r.pool.QueryRow(ctx,
+		`SELECT COUNT(*) FROM products WHERE category_id = $1 AND deleted_at IS NULL`,
+		categoryID,
+	).Scan(&n)
+	return n, err
+}
+
 func (r *ProductRepository) ExistsSlugForVendor(ctx context.Context, slug string, vendorID uuid.UUID, excludeID *uuid.UUID) (bool, error) {
 	query := `SELECT 1 FROM products WHERE slug = $1 AND vendor_id = $2 AND deleted_at IS NULL`
 	args := []interface{}{slug, vendorID}

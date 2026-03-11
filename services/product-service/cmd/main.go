@@ -42,7 +42,7 @@ func main() {
 
 	categoryRepo := repository.NewCategoryRepository(pool.Pool)
 	productRepo := repository.NewProductRepository(pool.Pool)
-	categorySvc := service.NewCategoryService(categoryRepo)
+	categorySvc := service.NewCategoryService(categoryRepo, productRepo)
 	productSvc := service.NewProductService(productRepo, categoryRepo)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)

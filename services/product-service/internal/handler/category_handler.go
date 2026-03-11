@@ -19,7 +19,6 @@ func NewCategoryHandler(svc *service.CategoryService) *CategoryHandler {
 	return &CategoryHandler{svc: svc}
 }
 
-// List categories (optional filters: parent_id, level, is_active, sort, order)
 func (h *CategoryHandler) List(c *gin.Context) {
 	var parentID *uuid.UUID
 	if p := c.Query("parent_id"); p != "" {
@@ -54,7 +53,6 @@ func (h *CategoryHandler) List(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Categories retrieved successfully", gin.H{"categories": list})
 }
 
-// GetTree returns category tree
 func (h *CategoryHandler) GetTree(c *gin.Context) {
 	activeOnly := c.Query("is_active") != "false"
 	tree, err := h.svc.GetTree(c.Request.Context(), activeOnly)
@@ -65,7 +63,6 @@ func (h *CategoryHandler) GetTree(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Category tree retrieved successfully", gin.H{"categories": tree})
 }
 
-// GetByID returns category by ID
 func (h *CategoryHandler) GetByID(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := uuid.Parse(idStr)
@@ -76,7 +73,7 @@ func (h *CategoryHandler) GetByID(c *gin.Context) {
 	cat, err := h.svc.GetByID(c.Request.Context(), id)
 	if err != nil {
 		if err == service.ErrCategoryNotFound {
-			ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "Category not found")
+			ErrorResponse(c, http.StatusNotFound, "CATEGORY_NOT_FOUND", "Category not found")
 			return
 		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
@@ -85,7 +82,6 @@ func (h *CategoryHandler) GetByID(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Category retrieved successfully", cat)
 }
 
-// GetBySlug returns category by slug
 func (h *CategoryHandler) GetBySlug(c *gin.Context) {
 	slugStr := c.Param("slug")
 	if slugStr == "" {
@@ -95,7 +91,7 @@ func (h *CategoryHandler) GetBySlug(c *gin.Context) {
 	cat, err := h.svc.GetBySlug(c.Request.Context(), slugStr)
 	if err != nil {
 		if err == service.ErrCategoryNotFound {
-			ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "Category not found")
+			ErrorResponse(c, http.StatusNotFound, "CATEGORY_NOT_FOUND", "Category not found")
 			return
 		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
@@ -104,7 +100,6 @@ func (h *CategoryHandler) GetBySlug(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Category retrieved successfully", cat)
 }
 
-// Create category (Admin)
 func (h *CategoryHandler) Create(c *gin.Context) {
 	var req dto.CreateCategoryRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -125,15 +120,14 @@ func (h *CategoryHandler) Create(c *gin.Context) {
 		return
 	}
 	SuccessResponse(c, http.StatusCreated, "Category created successfully", gin.H{
-		"id":     cat.ID,
-		"name":   cat.Name,
-		"slug":   cat.Slug,
-		"level":  cat.Level,
-		"path":   cat.Path,
+		"id":    cat.ID,
+		"name":  cat.Name,
+		"slug":  cat.Slug,
+		"level": cat.Level,
+		"path":  cat.Path,
 	})
 }
 
-// Update category (Admin)
 func (h *CategoryHandler) Update(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := uuid.Parse(idStr)
@@ -149,7 +143,7 @@ func (h *CategoryHandler) Update(c *gin.Context) {
 	cat, err := h.svc.Update(c.Request.Context(), id, req)
 	if err != nil {
 		if err == service.ErrCategoryNotFound {
-			ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "Category not found")
+			ErrorResponse(c, http.StatusNotFound, "CATEGORY_NOT_FOUND", "Category not found")
 			return
 		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
@@ -158,7 +152,6 @@ func (h *CategoryHandler) Update(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Category updated successfully", categoryToDTO(cat))
 }
 
-// Delete category (Admin)
 func (h *CategoryHandler) Delete(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := uuid.Parse(idStr)
@@ -168,7 +161,11 @@ func (h *CategoryHandler) Delete(c *gin.Context) {
 	}
 	if err := h.svc.Delete(c.Request.Context(), id); err != nil {
 		if err == service.ErrCategoryNotFound {
-			ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "Category not found")
+			ErrorResponse(c, http.StatusNotFound, "CATEGORY_NOT_FOUND", "Category not found")
+			return
+		}
+		if err == service.ErrCategoryHasProducts {
+			ErrorResponse(c, http.StatusBadRequest, "CATEGORY_HAS_PRODUCTS", "Cannot delete category with products")
 			return
 		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
@@ -179,20 +176,20 @@ func (h *CategoryHandler) Delete(c *gin.Context) {
 
 func categoryToDTO(c *domain.Category) *dto.CategoryResponse {
 	return &dto.CategoryResponse{
-		ID:             c.ID,
-		ParentID:       c.ParentID,
-		Name:           c.Name,
-		Slug:           c.Slug,
-		Description:    c.Description,
-		IconURL:        c.IconURL,
-		ImageURL:       c.ImageURL,
-		Level:          c.Level,
-		Path:           c.Path,
-		SortOrder:      c.Position,
-		IsActive:       c.IsActive,
-		IsFeatured:     c.IsFeatured,
-		ProductCount:   c.TotalProducts,
-		ChildrenCount:  c.TotalChildren,
-		CreatedAt:      c.CreatedAt,
+		ID:            c.ID,
+		ParentID:      c.ParentID,
+		Name:          c.Name,
+		Slug:          c.Slug,
+		Description:   c.Description,
+		IconURL:       c.IconURL,
+		ImageURL:      c.ImageURL,
+		Level:         c.Level,
+		Path:          c.Path,
+		SortOrder:     c.Position,
+		IsActive:      c.IsActive,
+		IsFeatured:    c.IsFeatured,
+		ProductCount:  c.TotalProducts,
+		ChildrenCount: c.TotalChildren,
+		CreatedAt:     c.CreatedAt,
 	}
 }

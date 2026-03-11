@@ -14,16 +14,18 @@ import (
 )
 
 var (
-	ErrCategoryNotFound = errors.New("category not found")
-	ErrCategorySlugExists = errors.New("category slug already exists")
+	ErrCategoryNotFound     = errors.New("category not found")
+	ErrCategorySlugExists   = errors.New("category slug already exists")
+	ErrCategoryHasProducts  = errors.New("cannot delete category that has products")
 )
 
 type CategoryService struct {
-	repo *repository.CategoryRepository
+	repo        *repository.CategoryRepository
+	productRepo *repository.ProductRepository
 }
 
-func NewCategoryService(repo *repository.CategoryRepository) *CategoryService {
-	return &CategoryService{repo: repo}
+func NewCategoryService(repo *repository.CategoryRepository, productRepo *repository.ProductRepository) *CategoryService {
+	return &CategoryService{repo: repo, productRepo: productRepo}
 }
 
 func (s *CategoryService) List(ctx context.Context, parentID *uuid.UUID, level *int, isActive *bool, sort, order string) ([]*dto.CategoryResponse, error) {
@@ -231,6 +233,13 @@ func (s *CategoryService) Delete(ctx context.Context, id uuid.UUID) error {
 			return ErrCategoryNotFound
 		}
 		return err
+	}
+	count, err := s.productRepo.CountByCategoryID(ctx, id)
+	if err != nil {
+		return err
+	}
+	if count > 0 {
+		return ErrCategoryHasProducts
 	}
 	return s.repo.SoftDelete(ctx, id)
 }
