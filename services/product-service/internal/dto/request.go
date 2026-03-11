@@ -3,14 +3,14 @@ package dto
 import "github.com/google/uuid"
 
 type CreateCategoryRequest struct {
-	ParentID   *uuid.UUID `json:"parent_id"`
-	Name       string     `json:"name" binding:"required,min=2,max=255"`
-	Description *string   `json:"description"`
-	IconURL    *string    `json:"icon_url"`
-	ImageURL   *string    `json:"image_url"`
-	Position   int        `json:"position"`
-	IsActive   *bool      `json:"is_active"`
-	IsFeatured *bool      `json:"is_featured"`
+	ParentID    *uuid.UUID `json:"parent_id"`
+	Name        string     `json:"name" binding:"required,min=2,max=255"`
+	Description *string    `json:"description"`
+	IconURL     *string    `json:"icon_url"`
+	ImageURL    *string    `json:"image_url"`
+	Position    int        `json:"position"`
+	IsActive    *bool      `json:"is_active"`
+	IsFeatured  *bool      `json:"is_featured"`
 }
 
 type UpdateCategoryRequest struct {
@@ -21,4 +21,26 @@ type UpdateCategoryRequest struct {
 	Position    *int    `json:"position"`
 	IsActive    *bool   `json:"is_active"`
 	IsFeatured  *bool   `json:"is_featured"`
+}
+
+type CreateProductRequest struct {
+	Name              string   `json:"name" binding:"required,min=3,max=255"`
+	Description       *string  `json:"description"`
+	ShortDescription  *string  `json:"short_description"`
+	CategoryID        *string  `json:"category_id"`
+	VendorID          string   `json:"vendor_id" binding:"required"`
+	Price             float64  `json:"price" binding:"required,min=0"`
+	ComparePrice      *float64 `json:"compare_price"`
+	CostPrice         *float64 `json:"cost_price"`
+	Stock             int      `json:"stock" binding:"min=0"`
+	LowStockThreshold *int     `json:"low_stock_threshold"`
+	SKU               *string  `json:"sku"`
+	Weight            *float64 `json:"weight"`
+	WeightUnit        *string  `json:"weight_unit"`
+	Status            *string  `json:"status"`
+	IsFeatured        *bool    `json:"is_featured"`
+	Brand             *string  `json:"brand"`
+	MetaTitle         *string  `json:"meta_title"`
+	MetaDescription   *string  `json:"meta_description"`
+	Tags              []string `json:"tags"`
 }

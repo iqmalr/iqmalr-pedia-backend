@@ -1,7 +1,7 @@
 # Kong declarative config (db-less)
-# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service
-# Swagger UI: /swagger/auth/* -> auth-service, /swagger/users/* -> user-service
-# Docs portal (Opsi C): http://localhost:8000/docs -> Swagger UI via Kong plugin
+# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/products -> product-service, /api/v1/categories -> product-service
+# Run product-service on host (e.g. port 8085). Swagger UI: /swagger/auth/*, /swagger/users/*
+# Docs portal: http://localhost:8000/docs
 _format_version: "3.0"
 
 services:
@@ -27,6 +27,16 @@ services:
       - name: user-swagger-route
         paths:
           - /swagger/users
+        strip_path: false
+
+  # Product service: products + categories (default port 8085 per API contract; set SERVER_PORT=8085)
+  - name: product-service
+    url: http://host.docker.internal:8085
+    routes:
+      - name: product-route
+        paths:
+          - /api/v1/products
+          - /api/v1/categories
         strip_path: false
 
   # Opsi C: Kong serve Swagger UI langsung via serverless plugin

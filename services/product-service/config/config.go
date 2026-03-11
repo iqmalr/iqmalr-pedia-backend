@@ -53,7 +53,7 @@ func Load() (*Config, error) {
 
 	cfg := &Config{
 		Server: ServerConfig{
-			Port: getEnv("SERVER_PORT", "8084"),
+			Port: getEnv("SERVER_PORT", "8085"),
 			Env:  getEnv("SERVER_ENV", "development"),
 		},
 		Database: DatabaseConfig{

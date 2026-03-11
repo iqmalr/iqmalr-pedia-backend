@@ -6,7 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RegisterRoutes(r *gin.Engine, ch *CategoryHandler) {
+func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
 
@@ -21,6 +21,12 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler) {
 			categories.POST("", ch.Create)
 			categories.PUT("/:id", ch.Update)
 			categories.DELETE("/:id", ch.Delete)
+		}
+		products := api.Group("/products")
+		{
+			products.POST("", ph.Create)
+			products.GET("/slug/:slug", ph.GetBySlug)
+			products.GET("/:id", ph.GetByID)
 		}
 	}
 }

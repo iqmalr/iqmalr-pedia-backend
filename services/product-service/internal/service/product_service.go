@@ -1,0 +1,194 @@
+package service
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+
+	"github.com/google/uuid"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/domain"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/slug"
+	"github.com/jackc/pgx/v5"
+)
+
+var (
+	ErrProductNotFound   = errors.New("product not found")
+	ErrProductSlugExists = errors.New("product slug already exists for this vendor")
+)
+
+type ProductService struct {
+	repo         *repository.ProductRepository
+	categoryRepo *repository.CategoryRepository
+}
+
+func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository) *ProductService {
+	return &ProductService{repo: repo, categoryRepo: categoryRepo}
+}
+
+func (s *ProductService) Create(ctx context.Context, req dto.CreateProductRequest) (*domain.Product, error) {
+	vendorID, err := uuid.Parse(req.VendorID)
+	if err != nil {
+		return nil, fmt.Errorf("invalid vendor_id: %w", err)
+	}
+
+	var categoryID *uuid.UUID
+	if req.CategoryID != nil && *req.CategoryID != "" {
+		cid, err := uuid.Parse(*req.CategoryID)
+		if err != nil {
+			return nil, fmt.Errorf("invalid category_id: %w", err)
+		}
+		_, err = s.categoryRepo.GetByID(ctx, cid)
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil, ErrCategoryNotFound
+			}
+			return nil, err
+		}
+		categoryID = &cid
+	}
+
+	slugStr := slug.From(req.Name)
+	if slugStr == "" {
+		return nil, fmt.Errorf("invalid name for slug")
+	}
+	exists, err := s.repo.ExistsSlugForVendor(ctx, slugStr, vendorID, nil)
+	if err != nil {
+		return nil, err
+	}
+	if exists {
+		return nil, ErrProductSlugExists
+	}
+
+	status := "draft"
+	if req.Status != nil && *req.Status != "" {
+		status = *req.Status
+	}
+	stockStatus := "in_stock"
+	if req.Stock == 0 {
+		stockStatus = "out_of_stock"
+	}
+
+	lowStock := 5
+	if req.LowStockThreshold != nil {
+		lowStock = *req.LowStockThreshold
+	}
+	weightUnit := "kg"
+	if req.WeightUnit != nil {
+		weightUnit = *req.WeightUnit
+	}
+
+	tagsJSON := []byte("[]")
+	if len(req.Tags) > 0 {
+		tagsJSON, _ = json.Marshal(req.Tags)
+	}
+
+	p := &domain.Product{
+		ID:                uuid.Must(uuid.NewV7()),
+		CategoryID:        categoryID,
+		VendorID:          vendorID,
+		Name:              req.Name,
+		Slug:              slugStr,
+		SKU:               req.SKU,
+		Description:       req.Description,
+		ShortDesc:         req.ShortDescription,
+		Price:             req.Price,
+		ComparePrice:      req.ComparePrice,
+		CostPrice:         req.CostPrice,
+		Currency:          "IDR",
+		StockQuantity:     req.Stock,
+		StockStatus:       stockStatus,
+		LowStockThreshold: lowStock,
+		TrackInventory:    true,
+		AllowBackorder:    false,
+		Weight:            req.Weight,
+		WeightUnit:        weightUnit,
+		Status:            status,
+		IsFeatured:        req.IsFeatured != nil && *req.IsFeatured,
+		IsDigital:         false,
+		RequiresShipping:  true,
+		Brand:             req.Brand,
+		Tags:              tagsJSON,
+		MetaTitle:         req.MetaTitle,
+		MetaDescription:   req.MetaDescription,
+	}
+	if err := s.repo.Create(ctx, p); err != nil {
+		return nil, err
+	}
+	return p, nil
+}
+
+func (s *ProductService) GetByID(ctx context.Context, id uuid.UUID) (*dto.ProductDetailResponse, error) {
+	p, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, ErrProductNotFound
+		}
+		return nil, err
+	}
+	return s.productToDetailResponse(ctx, p)
+}
+
+func (s *ProductService) GetBySlug(ctx context.Context, slugStr string) (*dto.ProductDetailResponse, error) {
+	p, err := s.repo.GetBySlug(ctx, slugStr, nil)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, ErrProductNotFound
+		}
+		return nil, err
+	}
+	return s.productToDetailResponse(ctx, p)
+}
+
+func (s *ProductService) productToDetailResponse(ctx context.Context, p *domain.Product) (*dto.ProductDetailResponse, error) {
+	resp := &dto.ProductDetailResponse{
+		ID:                p.ID.String(),
+		VendorID:          p.VendorID.String(),
+		Name:              p.Name,
+		Slug:              p.Slug,
+		SKU:               p.SKU,
+		Description:       p.Description,
+		ShortDescription:  p.ShortDesc,
+		Price:             p.Price,
+		ComparePrice:      p.ComparePrice,
+		CostPrice:         p.CostPrice,
+		Stock:             p.StockQuantity,
+		StockStatus:       p.StockStatus,
+		LowStockThreshold: p.LowStockThreshold,
+		TrackInventory:    p.TrackInventory,
+		AllowBackorder:    p.AllowBackorder,
+		Weight:            p.Weight,
+		WeightUnit:        p.WeightUnit,
+		Status:            p.Status,
+		IsFeatured:        p.IsFeatured,
+		PublishedAt:       p.PublishedAt,
+		MetaTitle:         p.MetaTitle,
+		MetaDescription:   p.MetaDescription,
+		RatingAvg:         p.RatingAvg,
+		ReviewCount:       p.TotalReviews,
+		ViewCount:         p.ViewCount,
+		SoldCount:         p.TotalSold,
+		CreatedAt:         p.CreatedAt,
+		UpdatedAt:         p.UpdatedAt,
+	}
+	if p.ComparePrice != nil && *p.ComparePrice > p.Price && *p.ComparePrice > 0 {
+		resp.DiscountPercentage = int((1 - p.Price/(*p.ComparePrice)) * 100)
+	}
+	if len(p.Tags) > 0 {
+		_ = json.Unmarshal(p.Tags, &resp.Tags)
+	}
+	if p.CategoryID != nil {
+		cat, err := s.categoryRepo.GetByID(ctx, *p.CategoryID)
+		if err == nil && cat != nil {
+			resp.Categories = []dto.CategorySummary{{
+				ID:   cat.ID.String(),
+				Name: cat.Name,
+				Slug: cat.Slug,
+				Path: cat.Path,
+			}}
+		}
+	}
+	return resp, nil
+}
