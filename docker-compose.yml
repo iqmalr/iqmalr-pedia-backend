@@ -1,10 +1,8 @@
 # IqmalrPedia - API Gateway (Kong) + optional services
-# Run auth-service (port 8081) and user-service (port 8082) on host, then:
-#   docker compose up -d
-# Single entry point : http://localhost:8000/api/v1/auth/* and /api/v1/users/*
-# Swagger UI (single): http://localhost:8080
-# Swagger via Kong   : http://localhost:8000/swagger/auth/index.html
-#                      http://localhost:8000/swagger/users/index.html
+# Run on host: auth (8081), user (8082), product-service (8085). Then: docker compose up -d
+# Single entry: http://localhost:8000/api/v1/auth, /api/v1/users, /api/v1/products, /api/v1/categories
+# Swagger UI: http://localhost:8080
+# Kong Swagger: http://localhost:8000/swagger/auth, /swagger/users
 
 services:
   kong:

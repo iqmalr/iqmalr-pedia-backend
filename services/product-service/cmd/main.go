@@ -41,12 +41,15 @@ func main() {
 	defer pool.Close()
 
 	categoryRepo := repository.NewCategoryRepository(pool.Pool)
-	categorySvc := service.NewCategoryService(categoryRepo)
+	productRepo := repository.NewProductRepository(pool.Pool)
+	categorySvc := service.NewCategoryService(categoryRepo, productRepo)
+	productSvc := service.NewProductService(productRepo, categoryRepo)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
+	productHandler := handler.NewProductHandler(productSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, categoryHandler)
+	handler.RegisterRoutes(router, categoryHandler, productHandler)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 
