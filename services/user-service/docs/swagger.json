@@ -1,0 +1,969 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Layanan manajemen profil pengguna untuk iqmalr-pedia. Mengelola profil dan alamat pengguna.",
+        "title": "User Service API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "iqmalr",
+            "url": "https://github.com/iqmalr"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8000",
+    "basePath": "/api/v1",
+    "paths": {
+        "/health": {
+            "get": {
+                "description": "Memeriksa apakah service berjalan",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "System"
+                ],
+                "summary": "Health check",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/ready": {
+            "get": {
+                "description": "Memeriksa apakah service siap menerima traffic",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "System"
+                ],
+                "summary": "Readiness check",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/users/me": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Mengambil profil pengguna yang sedang login berdasarkan Bearer token",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Ambil profil sendiri",
+                "responses": {
+                    "200": {
+                        "description": "Profil berhasil diambil",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetProfileSuccessResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Profil tidak ditemukan",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Memperbarui profil pengguna yang sedang login",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Update profil sendiri",
+                "parameters": [
+                    {
+                        "description": "Data profil yang diupdate",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UpdateProfileRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Profil berhasil diupdate",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetProfileSuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Validasi gagal",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/me/addresses": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Mengambil semua alamat milik pengguna yang sedang login",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Addresses"
+                ],
+                "summary": "List semua alamat",
+                "responses": {
+                    "200": {
+                        "description": "Daftar alamat berhasil diambil",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ListAddressSuccessResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Membuat alamat pengiriman/penagihan baru untuk pengguna yang sedang login",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Addresses"
+                ],
+                "summary": "Buat alamat baru",
+                "parameters": [
+                    {
+                        "description": "Data alamat baru",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.CreateAddressRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Alamat berhasil dibuat",
+                        "schema": {
+                            "$ref": "#/definitions/dto.CreateAddressSuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Validasi gagal",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/me/addresses/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Mengambil detail satu alamat milik pengguna yang sedang login",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Addresses"
+                ],
+                "summary": "Ambil alamat berdasarkan ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Address ID (UUID)",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Alamat berhasil diambil",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetAddressSuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "ID tidak valid",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Alamat tidak ditemukan",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Memperbarui alamat milik pengguna yang sedang login berdasarkan ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Addresses"
+                ],
+                "summary": "Update alamat",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Address ID (UUID)",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Data alamat yang diupdate",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UpdateAddressRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Alamat berhasil diupdate",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetAddressSuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "ID tidak valid atau validasi gagal",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Alamat tidak ditemukan",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Menghapus alamat milik pengguna yang sedang login (soft delete)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Addresses"
+                ],
+                "summary": "Hapus alamat",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Address ID (UUID)",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Alamat berhasil dihapus"
+                    },
+                    "400": {
+                        "description": "ID tidak valid",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Alamat tidak ditemukan",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Mengambil profil pengguna berdasarkan UUID. Memerlukan autentikasi.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Ambil profil pengguna berdasarkan ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID (UUID)",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Profil berhasil diambil",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetProfileSuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "ID tidak valid",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Profil tidak ditemukan",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Memperbarui profil pengguna. Pengguna hanya dapat mengupdate profil miliknya sendiri.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Update profil pengguna berdasarkan ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID (UUID)",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Data profil yang diupdate",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UpdateProfileRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Profil berhasil diupdate",
+                        "schema": {
+                            "$ref": "#/definitions/dto.GetProfileSuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "ID tidak valid atau validasi gagal",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Tidak terautentikasi",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "403": {
+                        "description": "Tidak diizinkan mengupdate profil orang lain",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Error server",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SwaggerErrorResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "dto.AddressResponse": {
+            "type": "object",
+            "properties": {
+                "address_line1": {
+                    "type": "string",
+                    "example": "Jl. Sudirman No. 1"
+                },
+                "address_line2": {
+                    "type": "string",
+                    "example": "Lantai 5"
+                },
+                "address_type": {
+                    "type": "string",
+                    "example": "shipping"
+                },
+                "city": {
+                    "type": "string",
+                    "example": "Jakarta"
+                },
+                "country": {
+                    "type": "string",
+                    "example": "Indonesia"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "full_address": {
+                    "type": "string",
+                    "example": "Jl. Sudirman No. 1, Jakarta, DKI Jakarta, 10110, Indonesia"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+                },
+                "is_default": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "label": {
+                    "type": "string",
+                    "example": "Rumah"
+                },
+                "latitude": {
+                    "type": "number",
+                    "example": -6.2088
+                },
+                "longitude": {
+                    "type": "number",
+                    "example": 106.8456
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "081234567890"
+                },
+                "postal_code": {
+                    "type": "string",
+                    "example": "10110"
+                },
+                "recipient_name": {
+                    "type": "string",
+                    "example": "Budi Santoso"
+                },
+                "state": {
+                    "type": "string",
+                    "example": "DKI Jakarta"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string",
+                    "example": "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+                }
+            }
+        },
+        "dto.CreateAddressRequest": {
+            "type": "object",
+            "required": [
+                "address_line1",
+                "city",
+                "phone",
+                "postal_code",
+                "recipient_name",
+                "state"
+            ],
+            "properties": {
+                "address_line1": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "minLength": 5,
+                    "example": "Jl. Sudirman No. 1"
+                },
+                "address_line2": {
+                    "type": "string",
+                    "example": "Lantai 5"
+                },
+                "address_type": {
+                    "type": "string",
+                    "example": "shipping"
+                },
+                "city": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 2,
+                    "example": "Jakarta"
+                },
+                "country": {
+                    "type": "string",
+                    "example": "Indonesia"
+                },
+                "is_default": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "label": {
+                    "type": "string",
+                    "example": "Rumah"
+                },
+                "latitude": {
+                    "type": "number",
+                    "example": -6.2088
+                },
+                "longitude": {
+                    "type": "number",
+                    "example": 106.8456
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "081234567890"
+                },
+                "postal_code": {
+                    "type": "string",
+                    "maxLength": 10,
+                    "minLength": 3,
+                    "example": "10110"
+                },
+                "recipient_name": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "minLength": 3,
+                    "example": "Budi Santoso"
+                },
+                "state": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 2,
+                    "example": "DKI Jakarta"
+                }
+            }
+        },
+        "dto.CreateAddressSuccessResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.AddressResponse"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "Address created successfully"
+                },
+                "meta": {
+                    "$ref": "#/definitions/dto.SwaggerMeta"
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "dto.GetAddressSuccessResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.AddressResponse"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "Address retrieved successfully"
+                },
+                "meta": {
+                    "$ref": "#/definitions/dto.SwaggerMeta"
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "dto.GetProfileSuccessResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.ProfileResponse"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "Profile retrieved successfully"
+                },
+                "meta": {
+                    "$ref": "#/definitions/dto.SwaggerMeta"
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "dto.ListAddressSuccessResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.SwaggerAddressList"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "Addresses retrieved successfully"
+                },
+                "meta": {
+                    "$ref": "#/definitions/dto.SwaggerMeta"
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": true
+                }
+            }
+        },
+        "dto.ProfileResponse": {
+            "type": "object",
+            "properties": {
+                "avatar_url": {
+                    "type": "string",
+                    "example": "https://example.com/avatar.jpg"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "user@example.com"
+                },
+                "full_name": {
+                    "type": "string",
+                    "example": "Budi Santoso"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.SwaggerAddressList": {
+            "type": "object",
+            "properties": {
+                "addresses": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.AddressResponse"
+                    }
+                },
+                "total": {
+                    "type": "integer",
+                    "example": 2
+                }
+            }
+        },
+        "dto.SwaggerError": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "Validation failed"
+                }
+            }
+        },
+        "dto.SwaggerErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "$ref": "#/definitions/dto.SwaggerError"
+                },
+                "meta": {
+                    "$ref": "#/definitions/dto.SwaggerMeta"
+                },
+                "success": {
+                    "type": "boolean",
+                    "example": false
+                }
+            }
+        },
+        "dto.SwaggerMeta": {
+            "type": "object",
+            "properties": {
+                "request_id": {
+                    "type": "string",
+                    "example": "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+                },
+                "timestamp": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.UpdateAddressRequest": {
+            "type": "object",
+            "properties": {
+                "address_line1": {
+                    "type": "string",
+                    "example": "Jl. Thamrin No. 5"
+                },
+                "address_line2": {
+                    "type": "string",
+                    "example": "Lantai 3"
+                },
+                "address_type": {
+                    "type": "string",
+                    "example": "billing"
+                },
+                "city": {
+                    "type": "string",
+                    "example": "Jakarta"
+                },
+                "country": {
+                    "type": "string",
+                    "example": "Indonesia"
+                },
+                "is_default": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "label": {
+                    "type": "string",
+                    "example": "Kantor"
+                },
+                "latitude": {
+                    "type": "number",
+                    "example": -6.1944
+                },
+                "longitude": {
+                    "type": "number",
+                    "example": 106.8229
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "081234567890"
+                },
+                "postal_code": {
+                    "type": "string",
+                    "example": "10350"
+                },
+                "recipient_name": {
+                    "type": "string",
+                    "example": "Budi Santoso"
+                },
+                "state": {
+                    "type": "string",
+                    "example": "DKI Jakarta"
+                }
+            }
+        },
+        "dto.UpdateProfileRequest": {
+            "type": "object",
+            "properties": {
+                "avatar_url": {
+                    "type": "string",
+                    "example": "https://example.com/avatar.jpg"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "user@example.com"
+                },
+                "full_name": {
+                    "type": "string",
+                    "example": "Budi Santoso"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "description": "Masukkan token dalam format: Bearer {token}",
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

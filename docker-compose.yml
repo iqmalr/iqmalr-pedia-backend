@@ -1,0 +1,50 @@
+# IqmalrPedia - API Gateway (Kong) + optional services
+# Run on host: auth (8081), user (8082), product-service (8085). Then: docker compose up -d
+# Single entry: http://localhost:8000/api/v1/auth, /api/v1/users, /api/v1/products, /api/v1/categories
+# Swagger UI: http://localhost:8080
+# Kong Swagger: http://localhost:8000/swagger/auth, /swagger/users
+
+services:
+  kong:
+    image: kong:3.4
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+    ports:
+      - "8000:8000"
+      - "8443:8443"
+    volumes:
+      - ./infrastructure/docker/kong/kong.yml:/kong/declarative/kong.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Opsi A: Swagger UI standalone — tampilkan docs auth & user dalam satu UI
+  # Akses: http://localhost:8080
+  # Gunakan dropdown di kanan atas untuk beralih antar service
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8080:8080"
+    environment:
+      # Daftar spec yang tersedia di dropdown Swagger UI
+      URLS: >-
+        [
+          {"url": "http://localhost:8000/swagger/auth/doc.json", "name": "Auth Service"},
+          {"url": "http://localhost:8000/swagger/users/doc.json", "name": "User Service"}
+        ]
+      URLS_PRIMARY_NAME: "Auth Service"
+      # Aktifkan fitur "Try it out" dan tampilkan request duration
+      TRY_IT_OUT_ENABLED: "true"
+      DISPLAY_REQUEST_DURATION: "true"
+    depends_on:
+      kong:
+        condition: service_healthy

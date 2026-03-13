@@ -1,0 +1,27 @@
+# API Gateway (Kong) - M1
+# Auth & User services run on host (ports 8081, 8082). Kong proxies to host.docker.internal.
+# Run: docker compose -f infrastructure/docker/docker-compose.yml up -d
+# Test: curl http://localhost:8000/api/v1/auth/health (proxied to auth-service)
+
+services:
+  kong:
+    image: kong:3.4
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+    ports:
+      - "8000:8000"   # proxy (HTTP)
+      - "8443:8443"   # proxy (HTTPS)
+    volumes:
+      - ./kong/kong.yml:/kong/declarative/kong.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
