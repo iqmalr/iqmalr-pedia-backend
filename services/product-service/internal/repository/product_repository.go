@@ -130,6 +130,37 @@ func (r *ProductRepository) getOne(ctx context.Context, query string, args ...in
 	return &p, nil
 }
 
+func (r *ProductRepository) Update(ctx context.Context, p *domain.Product) error {
+	query := `
+		UPDATE products SET
+			category_id = $1, name = $2, slug = $3, sku = $4,
+			description = $5, short_desc = $6,
+			price = $7, compare_price = $8, cost_price = $9, currency = $10,
+			stock_quantity = $11, stock_status = $12, low_stock_threshold = $13, track_inventory = $14, allow_backorder = $15,
+			weight = $16, weight_unit = $17, dimensions = $18,
+			status = $19, is_featured = $20, is_digital = $21, requires_shipping = $22,
+			brand = $23, tags = $24, meta_title = $25, meta_description = $26, meta_keywords = $27,
+			updated_at = NOW()
+		WHERE id = $28 AND deleted_at IS NULL
+	`
+	_, err := r.pool.Exec(ctx, query,
+		p.CategoryID, p.Name, p.Slug, p.SKU,
+		p.Description, p.ShortDesc,
+		p.Price, p.ComparePrice, p.CostPrice, p.Currency,
+		p.StockQuantity, p.StockStatus, p.LowStockThreshold, p.TrackInventory, p.AllowBackorder,
+		p.Weight, p.WeightUnit, p.Dimensions,
+		p.Status, p.IsFeatured, p.IsDigital, p.RequiresShipping,
+		p.Brand, p.Tags, p.MetaTitle, p.MetaDescription, p.MetaKeywords,
+		p.ID,
+	)
+	return err
+}
+
+func (r *ProductRepository) SoftDelete(ctx context.Context, id uuid.UUID) error {
+	_, err := r.pool.Exec(ctx, `UPDATE products SET deleted_at = NOW(), updated_at = NOW() WHERE id = $1 AND deleted_at IS NULL`, id)
+	return err
+}
+
 func (r *ProductRepository) CountByCategoryID(ctx context.Context, categoryID uuid.UUID) (int, error) {
 	var n int
 	err := r.pool.QueryRow(ctx,

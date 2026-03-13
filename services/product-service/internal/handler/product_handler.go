@@ -81,3 +81,53 @@ func (h *ProductHandler) GetBySlug(c *gin.Context) {
 	}
 	SuccessResponse(c, http.StatusOK, "Product retrieved successfully", product)
 }
+
+func (h *ProductHandler) Update(c *gin.Context) {
+	idStr := c.Param("id")
+	id, err := uuid.Parse(idStr)
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "invalid product id")
+		return
+	}
+	var req dto.UpdateProductRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	product, err := h.svc.Update(c.Request.Context(), id, req)
+	if err != nil {
+		if err == service.ErrProductNotFound {
+			ErrorResponse(c, http.StatusNotFound, "PRODUCT_NOT_FOUND", "Product not found")
+			return
+		}
+		if err == service.ErrCategoryNotFound {
+			ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "category not found")
+			return
+		}
+		if err == service.ErrProductSlugExists {
+			ErrorResponse(c, http.StatusConflict, "SLUG_CONFLICT", "Product with this name/slug already exists for this vendor")
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Product updated successfully", product)
+}
+
+func (h *ProductHandler) Delete(c *gin.Context) {
+	idStr := c.Param("id")
+	id, err := uuid.Parse(idStr)
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "invalid product id")
+		return
+	}
+	if err := h.svc.Delete(c.Request.Context(), id); err != nil {
+		if err == service.ErrProductNotFound {
+			ErrorResponse(c, http.StatusNotFound, "PRODUCT_NOT_FOUND", "Product not found")
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Product deleted successfully", nil)
+}

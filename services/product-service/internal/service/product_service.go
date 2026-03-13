@@ -142,6 +142,119 @@ func (s *ProductService) GetBySlug(ctx context.Context, slugStr string) (*dto.Pr
 	return s.productToDetailResponse(ctx, p)
 }
 
+func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.UpdateProductRequest) (*dto.ProductDetailResponse, error) {
+	p, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, ErrProductNotFound
+		}
+		return nil, err
+	}
+	// Apply partial update
+	if req.Name != nil && *req.Name != "" {
+		p.Name = *req.Name
+		slugStr := slug.From(p.Name)
+		if slugStr != "" {
+			exists, err := s.repo.ExistsSlugForVendor(ctx, slugStr, p.VendorID, &p.ID)
+			if err != nil {
+				return nil, err
+			}
+			if exists {
+				return nil, ErrProductSlugExists
+			}
+			p.Slug = slugStr
+		}
+	}
+	if req.Description != nil {
+		p.Description = req.Description
+	}
+	if req.ShortDescription != nil {
+		p.ShortDesc = req.ShortDescription
+	}
+	if req.CategoryID != nil {
+		if *req.CategoryID == "" {
+			p.CategoryID = nil
+		} else {
+			cid, err := uuid.Parse(*req.CategoryID)
+			if err != nil {
+				return nil, fmt.Errorf("invalid category_id: %w", err)
+			}
+			_, err = s.categoryRepo.GetByID(ctx, cid)
+			if err != nil {
+				if errors.Is(err, pgx.ErrNoRows) {
+					return nil, ErrCategoryNotFound
+				}
+				return nil, err
+			}
+			p.CategoryID = &cid
+		}
+	}
+	if req.Price != nil && *req.Price >= 0 {
+		p.Price = *req.Price
+	}
+	if req.ComparePrice != nil {
+		p.ComparePrice = req.ComparePrice
+	}
+	if req.CostPrice != nil {
+		p.CostPrice = req.CostPrice
+	}
+	if req.Stock != nil && *req.Stock >= 0 {
+		p.StockQuantity = *req.Stock
+		if p.StockQuantity == 0 {
+			p.StockStatus = "out_of_stock"
+		} else {
+			p.StockStatus = "in_stock"
+		}
+	}
+	if req.LowStockThreshold != nil {
+		p.LowStockThreshold = *req.LowStockThreshold
+	}
+	if req.SKU != nil {
+		p.SKU = req.SKU
+	}
+	if req.Weight != nil {
+		p.Weight = req.Weight
+	}
+	if req.WeightUnit != nil {
+		p.WeightUnit = *req.WeightUnit
+	}
+	if req.Status != nil && *req.Status != "" {
+		p.Status = *req.Status
+	}
+	if req.IsFeatured != nil {
+		p.IsFeatured = *req.IsFeatured
+	}
+	if req.Brand != nil {
+		p.Brand = req.Brand
+	}
+	if req.MetaTitle != nil {
+		p.MetaTitle = req.MetaTitle
+	}
+	if req.MetaDescription != nil {
+		p.MetaDescription = req.MetaDescription
+	}
+	if req.Tags != nil {
+		tagsJSON, _ := json.Marshal(req.Tags)
+		p.Tags = tagsJSON
+	}
+	if err := s.repo.Update(ctx, p); err != nil {
+		return nil, err
+	}
+	// Reload from DB for correct updated_at and any trigger values
+	return s.GetByID(ctx, id)
+}
+
+func (s *ProductService) Delete(ctx context.Context, id uuid.UUID) error {
+	_, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return ErrProductNotFound
+		}
+		return err
+	}
+	return s.repo.SoftDelete(ctx, id)
+}
+
 func (s *ProductService) productToDetailResponse(ctx context.Context, p *domain.Product) (*dto.ProductDetailResponse, error) {
 	resp := &dto.ProductDetailResponse{
 		ID:                p.ID.String(),

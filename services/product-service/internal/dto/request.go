@@ -44,3 +44,25 @@ type CreateProductRequest struct {
 	MetaDescription   *string  `json:"meta_description"`
 	Tags              []string `json:"tags"`
 }
+
+// UpdateProductRequest for PUT /products/:id (partial update, all optional)
+type UpdateProductRequest struct {
+	Name              *string   `json:"name"`
+	Description       *string   `json:"description"`
+	ShortDescription  *string   `json:"short_description"`
+	CategoryID        *string   `json:"category_id"`
+	Price             *float64  `json:"price"`
+	ComparePrice      *float64  `json:"compare_price"`
+	CostPrice         *float64  `json:"cost_price"`
+	Stock             *int      `json:"stock"`
+	LowStockThreshold *int      `json:"low_stock_threshold"`
+	SKU               *string   `json:"sku"`
+	Weight            *float64  `json:"weight"`
+	WeightUnit        *string   `json:"weight_unit"`
+	Status            *string   `json:"status"`
+	IsFeatured        *bool     `json:"is_featured"`
+	Brand             *string   `json:"brand"`
+	MetaTitle         *string   `json:"meta_title"`
+	MetaDescription   *string   `json:"meta_description"`
+	Tags              []string  `json:"tags"`
+}

@@ -27,6 +27,8 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler) {
 			products.POST("", ph.Create)
 			products.GET("/slug/:slug", ph.GetBySlug)
 			products.GET("/:id", ph.GetByID)
+			products.PUT("/:id", ph.Update)
+			products.DELETE("/:id", ph.Delete)
 		}
 	}
 }
