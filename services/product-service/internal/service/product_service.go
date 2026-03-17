@@ -28,6 +28,114 @@ func NewProductService(repo *repository.ProductRepository, categoryRepo *reposit
 	return &ProductService{repo: repo, categoryRepo: categoryRepo}
 }
 
+// ListProductsParams for GET /products query
+type ListProductsParams struct {
+	Page        int
+	Limit       int
+	Search      string
+	VendorID    *uuid.UUID
+	CategoryID  *uuid.UUID
+	MinPrice    *float64
+	MaxPrice    *float64
+	Status      *string
+	IsFeatured  *bool
+	IsPublished *bool
+	Sort        string
+	Order       string
+}
+
+func (s *ProductService) List(ctx context.Context, params ListProductsParams) ([]*dto.ProductListResponse, *dto.Pagination, error) {
+	limit := params.Limit
+	if limit <= 0 {
+		limit = 20
+	}
+	if limit > 100 {
+		limit = 100
+	}
+	page := params.Page
+	if page < 1 {
+		page = 1
+	}
+	offset := (page - 1) * limit
+
+	f := repository.ListProductsFilter{
+		Search:      params.Search,
+		VendorID:    params.VendorID,
+		CategoryID:  params.CategoryID,
+		MinPrice:    params.MinPrice,
+		MaxPrice:    params.MaxPrice,
+		Status:      params.Status,
+		IsFeatured:  params.IsFeatured,
+		IsPublished: params.IsPublished,
+		Sort:        params.Sort,
+		Order:       params.Order,
+		Limit:       limit,
+		Offset:      offset,
+	}
+
+	products, total, err := s.repo.List(ctx, f)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	out := make([]*dto.ProductListResponse, 0, len(products))
+	for _, p := range products {
+		item := s.productToListResponse(ctx, p)
+		out = append(out, item)
+	}
+
+	totalPages := int(total) / limit
+	if int(total)%limit > 0 {
+		totalPages++
+	}
+	pagination := &dto.Pagination{
+		Total:      total,
+		Page:       page,
+		Limit:      limit,
+		TotalPages: totalPages,
+	}
+
+	return out, pagination, nil
+}
+
+func (s *ProductService) productToListResponse(ctx context.Context, p *domain.Product) *dto.ProductListResponse {
+	resp := &dto.ProductListResponse{
+		ID:           p.ID.String(),
+		VendorID:     p.VendorID.String(),
+		Name:         p.Name,
+		Slug:         p.Slug,
+		SKU:          p.SKU,
+		ShortDescription: p.ShortDesc,
+		Price:        p.Price,
+		ComparePrice: p.ComparePrice,
+		Stock:        p.StockQuantity,
+		StockStatus:  p.StockStatus,
+		Status:       p.Status,
+		IsPublished:  p.PublishedAt != nil,
+		IsFeatured:  p.IsFeatured,
+		RatingAvg:    p.RatingAvg,
+		ReviewCount:  p.TotalReviews,
+		SoldCount:    p.TotalSold,
+		CreatedAt:    p.CreatedAt,
+	}
+	resp.Vendor = &dto.VendorSummary{ID: p.VendorID.String()}
+	if p.ComparePrice != nil && *p.ComparePrice > p.Price && *p.ComparePrice > 0 {
+		resp.DiscountPercentage = int((1 - p.Price/(*p.ComparePrice)) * 100)
+	}
+	if p.CategoryID != nil {
+		cat, err := s.categoryRepo.GetByID(ctx, *p.CategoryID)
+		if err == nil && cat != nil {
+			resp.Categories = []dto.CategorySummary{{
+				ID:   cat.ID.String(),
+				Name: cat.Name,
+				Slug: cat.Slug,
+				Path: cat.Path,
+			}}
+		}
+	}
+	return resp
+}
+
 func (s *ProductService) Create(ctx context.Context, req dto.CreateProductRequest) (*domain.Product, error) {
 	vendorID, err := uuid.Parse(req.VendorID)
 	if err != nil {

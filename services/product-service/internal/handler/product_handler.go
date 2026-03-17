@@ -2,6 +2,7 @@ package handler
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
@@ -15,6 +16,80 @@ type ProductHandler struct {
 
 func NewProductHandler(svc *service.ProductService) *ProductHandler {
 	return &ProductHandler{svc: svc}
+}
+
+func (h *ProductHandler) List(c *gin.Context) {
+	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
+	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "20"))
+	search := c.Query("search")
+	sort := c.DefaultQuery("sort", "created_at")
+	order := c.DefaultQuery("order", "desc")
+
+	var vendorID, categoryID *uuid.UUID
+	if v := c.Query("vendor_id"); v != "" {
+		if id, err := uuid.Parse(v); err == nil {
+			vendorID = &id
+		}
+	}
+	if v := c.Query("category_id"); v != "" {
+		if id, err := uuid.Parse(v); err == nil {
+			categoryID = &id
+		}
+	}
+
+	var minPrice, maxPrice *float64
+	if v := c.Query("min_price"); v != "" {
+		if f, err := strconv.ParseFloat(v, 64); err == nil && f >= 0 {
+			minPrice = &f
+		}
+	}
+	if v := c.Query("max_price"); v != "" {
+		if f, err := strconv.ParseFloat(v, 64); err == nil && f >= 0 {
+			maxPrice = &f
+		}
+	}
+
+	var status *string
+	if v := c.Query("status"); v != "" {
+		status = &v
+	}
+	var isFeatured, isPublished *bool
+	if v := c.Query("is_featured"); v != "" {
+		b := v == "true" || v == "1"
+		isFeatured = &b
+	}
+	if v := c.Query("is_published"); v != "" {
+		b := v == "true" || v == "1"
+		isPublished = &b
+	}
+
+	params := service.ListProductsParams{
+		Page:        page,
+		Limit:       limit,
+		Search:      search,
+		VendorID:    vendorID,
+		CategoryID:  categoryID,
+		MinPrice:    minPrice,
+		MaxPrice:    maxPrice,
+		Status:      status,
+		IsFeatured:  isFeatured,
+		IsPublished: isPublished,
+		Sort:        sort,
+		Order:       order,
+	}
+
+	products, pagination, err := h.svc.List(c.Request.Context(), params)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	if products == nil {
+		products = []*dto.ProductListResponse{}
+	}
+	SuccessResponse(c, http.StatusOK, "Products retrieved successfully", gin.H{
+		"products":   products,
+		"pagination": pagination,
+	})
 }
 
 func (h *ProductHandler) Create(c *gin.Context) {
