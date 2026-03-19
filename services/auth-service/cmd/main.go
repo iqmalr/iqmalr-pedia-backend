@@ -56,11 +56,11 @@ func main() {
 	}
 
 	ctx := context.Background()
-	pool, err := database.Connect(ctx, cfg.Database)
+	db, err := database.Connect(ctx, cfg.Database)
 	if err != nil {
 		log.Fatalf("database: %v", err)
 	}
-	defer pool.Close()
+	defer func() { _ = database.Close(db) }()
 
 	accessExp, err := jwt.ParseExpiry(cfg.JWT.AccessExpiry)
 	if err != nil {
@@ -72,9 +72,9 @@ func main() {
 	}
 	jwtMgr := jwt.NewManager(cfg.JWT.AccessSecret, cfg.JWT.RefreshSecret, accessExp, refreshExp)
 
-	userRepo := repository.NewUserRepository(pool.Pool)
-	refreshRepo := repository.NewRefreshTokenRepository(pool.Pool)
-	evRepo := repository.NewEmailVerificationRepository(pool.Pool)
+	userRepo := repository.NewUserRepository(db)
+	refreshRepo := repository.NewRefreshTokenRepository(db)
+	evRepo := repository.NewEmailVerificationRepository(db)
 	authSvc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
 	authHandler := handler.NewAuthHandler(authSvc, cfg)
 

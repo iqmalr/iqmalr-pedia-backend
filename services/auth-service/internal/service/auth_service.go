@@ -12,7 +12,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/randtoken"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/tokenhash"
-	"github.com/jackc/pgx/v5"
+	"gorm.io/gorm"
 )
 
 const emailVerificationExpiry = 24 * time.Hour
@@ -423,5 +423,5 @@ func strPtr(s string) *string {
 }
 
 func isNotFound(err error) bool {
-	return err != nil && errors.Is(err, pgx.ErrNoRows)
+	return err != nil && errors.Is(err, gorm.ErrRecordNotFound)
 }
