@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/domain"
@@ -160,6 +161,16 @@ func (r *ProductRepository) Update(ctx context.Context, p *domain.Product) error
 
 func (r *ProductRepository) SoftDelete(ctx context.Context, id uuid.UUID) error {
 	_, err := r.pool.Exec(ctx, `UPDATE products SET deleted_at = NOW(), updated_at = NOW() WHERE id = $1 AND deleted_at IS NULL`, id)
+	return err
+}
+
+func (r *ProductRepository) UpdateStatus(ctx context.Context, id uuid.UUID, status string) error {
+	_, err := r.pool.Exec(ctx, `UPDATE products SET status = $1, updated_at = NOW() WHERE id = $2 AND deleted_at IS NULL`, status, id)
+	return err
+}
+
+func (r *ProductRepository) SetPublishedAt(ctx context.Context, id uuid.UUID, publishedAt *time.Time) error {
+	_, err := r.pool.Exec(ctx, `UPDATE products SET published_at = $1, updated_at = NOW() WHERE id = $2 AND deleted_at IS NULL`, publishedAt, id)
 	return err
 }
 
@@ -333,4 +344,104 @@ func orderDirProduct(o string) string {
 		return "ASC"
 	}
 	return "DESC"
+}
+
+func (r *ProductRepository) ListImagesByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductImage, error) {
+	query := `SELECT id, product_id, variant_id, image_url, thumbnail_url, alt_text, position, is_primary, created_at, updated_at
+		FROM product_images WHERE product_id = $1 AND deleted_at IS NULL ORDER BY position ASC, created_at ASC`
+	rows, err := r.pool.Query(ctx, query, productID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var list []*domain.ProductImage
+	for rows.Next() {
+		var img domain.ProductImage
+		err := rows.Scan(&img.ID, &img.ProductID, &img.VariantID, &img.ImageURL, &img.ThumbnailURL, &img.AltText, &img.Position, &img.IsPrimary, &img.CreatedAt, &img.UpdatedAt)
+		if err != nil {
+			return nil, err
+		}
+		list = append(list, &img)
+	}
+	return list, rows.Err()
+}
+
+func (r *ProductRepository) GetPrimaryImageByProductID(ctx context.Context, productID uuid.UUID) (*domain.ProductImage, error) {
+	query := `SELECT id, product_id, variant_id, image_url, thumbnail_url, alt_text, position, is_primary, created_at, updated_at
+		FROM product_images WHERE product_id = $1 AND is_primary = TRUE AND deleted_at IS NULL LIMIT 1`
+	var img domain.ProductImage
+	err := r.pool.QueryRow(ctx, query, productID).Scan(&img.ID, &img.ProductID, &img.VariantID, &img.ImageURL, &img.ThumbnailURL, &img.AltText, &img.Position, &img.IsPrimary, &img.CreatedAt, &img.UpdatedAt)
+	if err != nil {
+		if err == pgx.ErrNoRows {
+			return nil, nil
+		}
+		return nil, err
+	}
+	return &img, nil
+}
+
+func (r *ProductRepository) ListVariantsByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductVariant, error) {
+	query := `SELECT id, product_id, vendor_id, sku, name, options, price, price_adjustment, stock_quantity, stock_status, image_url, is_active, is_default, created_at, updated_at
+		FROM product_variants WHERE product_id = $1 AND deleted_at IS NULL ORDER BY is_default DESC, created_at ASC`
+	rows, err := r.pool.Query(ctx, query, productID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var list []*domain.ProductVariant
+	for rows.Next() {
+		var v domain.ProductVariant
+		err := rows.Scan(&v.ID, &v.ProductID, &v.VendorID, &v.SKU, &v.Name, &v.Options, &v.Price, &v.PriceAdjustment, &v.StockQuantity, &v.StockStatus, &v.ImageURL, &v.IsActive, &v.IsDefault, &v.CreatedAt, &v.UpdatedAt)
+		if err != nil {
+			return nil, err
+		}
+		list = append(list, &v)
+	}
+	return list, rows.Err()
+}
+
+func (r *ProductRepository) ListAttributesByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductAttribute, error) {
+	query := `SELECT id, product_id, attribute_key, attribute_value, display_name, sort_order, created_at, updated_at
+		FROM product_attributes WHERE product_id = $1 ORDER BY sort_order, attribute_key`
+	rows, err := r.pool.Query(ctx, query, productID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var list []*domain.ProductAttribute
+	for rows.Next() {
+		var a domain.ProductAttribute
+		err := rows.Scan(&a.ID, &a.ProductID, &a.AttributeKey, &a.AttributeValue, &a.DisplayName, &a.SortOrder, &a.CreatedAt, &a.UpdatedAt)
+		if err != nil {
+			return nil, err
+		}
+		list = append(list, &a)
+	}
+	return list, rows.Err()
+}
+
+// AttributeRow for bulk replace attributes
+type AttributeRow struct {
+	ProductID      uuid.UUID
+	AttributeKey   string
+	AttributeValue string
+	DisplayName    string
+}
+
+func (r *ProductRepository) ReplaceAttributesByProductID(ctx context.Context, productID uuid.UUID, attrs []AttributeRow) error {
+	if _, err := r.pool.Exec(ctx, `DELETE FROM product_attributes WHERE product_id = $1`, productID); err != nil {
+		return err
+	}
+	if len(attrs) == 0 {
+		return nil
+	}
+	for i, a := range attrs {
+		_, err := r.pool.Exec(ctx, `INSERT INTO product_attributes (id, product_id, attribute_key, attribute_value, display_name, sort_order, created_at, updated_at)
+			VALUES (uuid_generate_v4(), $1, $2, $3, $4, $5, NOW(), NOW())`,
+			productID, a.AttributeKey, a.AttributeValue, a.DisplayName, i)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
