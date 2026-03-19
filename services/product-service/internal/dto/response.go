@@ -45,6 +45,56 @@ type CategorySummary struct {
 	Path *string `json:"path,omitempty"`
 }
 
+// VendorSummary for product list/detail (name, slug, rating from vendor service when integrated)
+type VendorSummary struct {
+	ID       string  `json:"id"`
+	Name     string  `json:"name,omitempty"`
+	Slug     string  `json:"slug,omitempty"`
+	RatingAvg float64 `json:"rating_avg,omitempty"`
+}
+
+// PrimaryImageSummary for product list
+type PrimaryImageSummary struct {
+	ID        string  `json:"id,omitempty"`
+	URL       string  `json:"url,omitempty"`
+	Thumbnail string  `json:"thumbnail,omitempty"`
+	AltText   string  `json:"alt_text,omitempty"`
+}
+
+// ProductListResponse for GET /products
+type ProductListResponse struct {
+	ID                 string              `json:"id"`
+	VendorID           string              `json:"vendor_id"`
+	Vendor             *VendorSummary      `json:"vendor,omitempty"`
+	Name               string              `json:"name"`
+	Slug               string              `json:"slug"`
+	SKU                *string             `json:"sku,omitempty"`
+	ShortDescription   *string             `json:"short_description,omitempty"`
+	Price              float64             `json:"price"`
+	ComparePrice       *float64            `json:"compare_price,omitempty"`
+	DiscountPercentage int                 `json:"discount_percentage,omitempty"`
+	Stock              int                 `json:"stock"`
+	StockStatus        string              `json:"stock_status"`
+	Status             string              `json:"status"`
+	IsPublished        bool                `json:"is_published"`
+	IsFeatured         bool                `json:"is_featured"`
+	RatingAvg          float64             `json:"rating_avg"`
+	ReviewCount        int                 `json:"review_count"`
+	SoldCount          int                 `json:"sold_count"`
+	PrimaryImage       *PrimaryImageSummary `json:"primary_image,omitempty"`
+	Categories         []CategorySummary   `json:"categories,omitempty"`
+	CreatedAt          time.Time           `json:"created_at"`
+}
+
+// Pagination for list responses
+type Pagination struct {
+	Total       int64   `json:"total"`
+	Page        int     `json:"page"`
+	Limit       int     `json:"limit"`
+	TotalPages  int     `json:"total_pages"`
+	NextCursor  *string  `json:"next_cursor,omitempty"`
+}
+
 type ProductDetailResponse struct {
 	ID                 string            `json:"id"`
 	VendorID           string            `json:"vendor_id"`

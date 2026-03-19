@@ -1,0 +1,16 @@
+# iqmalr-pedia Context Rules
+
+1. READING STRATEGY (MANDATORY):
+   - NEVER read an entire folder or all files at once.
+   - If asked to implement a feature, ALWAYS follow this order:
+     a. First read the documentation files in `iqmalr-pedia-docs/api-contracts` to understand the specification.
+     b. Read the database schema files in `iqmalr-pedia-docs/database-schema` if table references are needed.
+     c. Only after that, read the relevant source code files inside the `services` folder.
+
+2. PROJECT STRUCTURE:
+   - Documentation: `iqmalr-pedia-docs/`
+   - Microservices Source Code: `services/`
+
+3. TOKEN OPTIMIZATION:
+   - If only modifying service logic, read only `service.go` and `repository.go`. Do not read migration or config files unless necessary.
+   - Use the documentation as the source of truth for DTO and Response data structures.
