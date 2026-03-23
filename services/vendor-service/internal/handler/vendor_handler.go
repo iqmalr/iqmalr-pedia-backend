@@ -9,6 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/jwt"
 )
@@ -40,6 +41,25 @@ func (h *VendorHandler) optionalViewerID(c *gin.Context) uuid.UUID {
 		return uuid.Nil
 	}
 	return id
+}
+
+func (h *VendorHandler) bearerClaims(c *gin.Context) (*jwt.AccessClaims, bool) {
+	auth := c.GetHeader("Authorization")
+	if auth == "" {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Authentication required")
+		return nil, false
+	}
+	parts := strings.SplitN(auth, " ", 2)
+	if len(parts) != 2 || parts[0] != "Bearer" {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid authorization header")
+		return nil, false
+	}
+	claims, err := jwt.ValidateAccessToken(parts[1], h.jwtSecret)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "TOKEN_EXPIRED", "Invalid or expired token")
+		return nil, false
+	}
+	return claims, true
 }
 
 func (h *VendorHandler) requireVendor(c *gin.Context) (uuid.UUID, bool) {
@@ -149,4 +169,91 @@ func (h *VendorHandler) CreateVendor(c *gin.Context) {
 		return
 	}
 	SuccessResponse(c, http.StatusCreated, "Vendor store created successfully. Awaiting approval.", data)
+}
+
+func (h *VendorHandler) PostLogo(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	userID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	fh, err := c.FormFile("file")
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "file field is required")
+		return
+	}
+	f, err := fh.Open()
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Cannot read uploaded file")
+		return
+	}
+	defer func() { _ = f.Close() }()
+
+	url, err := h.svc.UploadLogo(c.Request.Context(), vendorID, userID, f)
+	if err != nil {
+		h.mapUploadError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Logo uploaded successfully", dto.VendorLogoUploadData{LogoURL: url})
+}
+
+func (h *VendorHandler) PostBanner(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	userID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	fh, err := c.FormFile("file")
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "file field is required")
+		return
+	}
+	f, err := fh.Open()
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Cannot read uploaded file")
+		return
+	}
+	defer func() { _ = f.Close() }()
+
+	url, err := h.svc.UploadBanner(c.Request.Context(), vendorID, userID, f)
+	if err != nil {
+		h.mapUploadError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Banner uploaded successfully", dto.VendorBannerUploadData{BannerURL: url})
+}
+
+func (h *VendorHandler) mapUploadError(c *gin.Context, err error) {
+	switch {
+	case errors.Is(err, service.ErrNotFound):
+		ErrorResponse(c, http.StatusNotFound, "VENDOR_NOT_FOUND", "Vendor not found")
+	case errors.Is(err, service.ErrForbiddenUpload):
+		ErrorResponse(c, http.StatusForbidden, "NOT_VENDOR_OWNER", "Not the vendor owner or admin")
+	case errors.Is(err, media.ErrInvalidImageType):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid image type (allowed: jpg, png, webp)")
+	case errors.Is(err, media.ErrFileTooLarge):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "File exceeds maximum allowed size")
+	case errors.Is(err, service.ErrMediaNotConfigured):
+		ErrorResponse(c, http.StatusServiceUnavailable, "SERVICE_UNAVAILABLE", "Media upload is not configured")
+	default:
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+	}
 }

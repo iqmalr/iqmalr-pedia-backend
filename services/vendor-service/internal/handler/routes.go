@@ -6,9 +6,13 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RegisterRoutes(r *gin.Engine, vh *VendorHandler) {
+func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
+
+	if uploadsDir != "" {
+		r.Static("/uploads", uploadsDir)
+	}
 
 	if vh == nil {
 		return
@@ -19,6 +23,8 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler) {
 		v1.GET("", vh.ListVendors)
 		v1.POST("", vh.CreateVendor)
 		v1.GET("/slug/:slug", vh.GetVendorBySlug)
+		v1.POST("/:id/logo", vh.PostLogo)
+		v1.POST("/:id/banner", vh.PostBanner)
 		v1.GET("/:id", vh.GetVendorByID)
 	}
 }

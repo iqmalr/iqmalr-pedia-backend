@@ -78,3 +78,11 @@ type CreateVendorData struct {
 	Status    string    `json:"status"`
 	CreatedAt time.Time `json:"created_at"`
 }
+
+type VendorLogoUploadData struct {
+	LogoURL string `json:"logo_url"`
+}
+
+type VendorBannerUploadData struct {
+	BannerURL string `json:"banner_url"`
+}

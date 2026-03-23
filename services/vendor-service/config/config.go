@@ -10,9 +10,32 @@ import (
 )
 
 type Config struct {
-	Server   ServerConfig
-	Database DatabaseConfig
-	JWT      JWTConfig
+	Server     ServerConfig
+	Database   DatabaseConfig
+	JWT        JWTConfig
+	Cloudinary CloudinaryConfig
+	Storage    StorageConfig
+}
+
+type CloudinaryConfig struct {
+	URL       string
+	CloudName string
+	APIKey    string
+	APISecret string
+}
+
+func (c CloudinaryConfig) Enabled() bool {
+	if strings.TrimSpace(c.URL) != "" {
+		return true
+	}
+	return strings.TrimSpace(c.CloudName) != "" &&
+		strings.TrimSpace(c.APIKey) != "" &&
+		strings.TrimSpace(c.APISecret) != ""
+}
+
+type StorageConfig struct {
+	Root          string
+	PublicBaseURL string
 }
 
 type JWTConfig struct {
@@ -74,6 +97,16 @@ func Load() (*Config, error) {
 		},
 		JWT: JWTConfig{
 			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
+		},
+		Cloudinary: CloudinaryConfig{
+			URL:       getEnv("CLOUDINARY_URL", ""),
+			CloudName: getEnv("CLOUDINARY_CLOUD_NAME", ""),
+			APIKey:    getEnv("CLOUDINARY_API_KEY", ""),
+			APISecret: getEnv("CLOUDINARY_API_SECRET", ""),
+		},
+		Storage: StorageConfig{
+			Root:          getEnv("STORAGE_ROOT", "./storage"),
+			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8084/uploads"), "/"),
 		},
 	}
 	return cfg, nil

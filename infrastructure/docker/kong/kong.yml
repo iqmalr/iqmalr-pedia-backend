@@ -36,6 +36,10 @@ services:
         paths:
           - /api/v1/vendors
         strip_path: false
+      - name: vendor-uploads-route
+        paths:
+          - /uploads
+        strip_path: false
 
   # Product service: products + categories (default port 8085 per API contract; set SERVER_PORT=8085)
   - name: product-service

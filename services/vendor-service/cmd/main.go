@@ -6,12 +6,15 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/config"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/service"
@@ -40,13 +43,43 @@ func main() {
 	}
 	defer func() { _ = database.Close(db) }()
 
+	var cld *media.Cloudinary
+	if cfg.Cloudinary.Enabled() {
+		var err error
+		if strings.TrimSpace(cfg.Cloudinary.URL) != "" {
+			cld, err = media.NewCloudinaryFromURL(cfg.Cloudinary.URL)
+		} else {
+			cld, err = media.NewCloudinaryFromKeys(cfg.Cloudinary.CloudName, cfg.Cloudinary.APIKey, cfg.Cloudinary.APISecret)
+		}
+		if err != nil {
+			log.Fatalf("cloudinary: %v", err)
+		}
+		log.Println("vendor media: Cloudinary enabled")
+	}
+
+	var storageRoot string
+	if cld == nil {
+		storageRoot = cfg.Storage.Root
+		if !filepath.IsAbs(storageRoot) {
+			wd, err := os.Getwd()
+			if err != nil {
+				log.Fatalf("getwd: %v", err)
+			}
+			storageRoot = filepath.Clean(filepath.Join(wd, storageRoot))
+		}
+		if err := os.MkdirAll(storageRoot, 0755); err != nil {
+			log.Fatalf("storage dir: %v", err)
+		}
+		log.Println("vendor media: local storage at", storageRoot)
+	}
+
 	vendorRepo := repository.NewVendorRepository(db)
-	vendorSvc := service.NewVendorService(vendorRepo)
+	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
 	vh := handler.NewVendorHandler(vendorSvc, cfg.JWT.AccessSecret)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, vh)
+	handler.RegisterRoutes(router, vh, storageRoot)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

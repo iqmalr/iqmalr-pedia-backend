@@ -98,3 +98,39 @@ func (r *VendorRepository) List(ctx context.Context, f ListFilters) ([]domain.Ve
 	}
 	return rows, total, nil
 }
+
+func (r *VendorRepository) FindActiveMembership(ctx context.Context, vendorID, userID uuid.UUID) (*domain.VendorUser, error) {
+	var u domain.VendorUser
+	err := r.db.WithContext(ctx).
+		Where("vendor_id = ? AND user_id = ? AND is_active = ?", vendorID, userID, true).
+		First(&u).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	return &u, nil
+}
+
+func (r *VendorRepository) UpdateLogoURL(ctx context.Context, vendorID uuid.UUID, url string) error {
+	res := r.db.WithContext(ctx).Model(&domain.VendorStore{}).Where("id = ?", vendorID).Update("logo_url", url)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+func (r *VendorRepository) UpdateBannerURL(ctx context.Context, vendorID uuid.UUID, url string) error {
+	res := r.db.WithContext(ctx).Model(&domain.VendorStore{}).Where("id = ?", vendorID).Update("banner_url", url)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}

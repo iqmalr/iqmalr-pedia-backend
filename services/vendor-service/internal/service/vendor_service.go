@@ -4,28 +4,42 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
+	"os"
 	"regexp"
 	"strings"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
+	"github.com/jackc/pgx/v5/pgconn"
+	"gorm.io/gorm"
 )
 
 var (
-	ErrNotFound      = errors.New("vendor not found")
-	ErrAlreadyVendor = errors.New("user already has a store")
-	ErrSlugTaken     = errors.New("store slug already taken")
+	ErrNotFound           = errors.New("vendor not found")
+	ErrAlreadyVendor      = errors.New("user already has a store")
+	ErrSlugTaken          = errors.New("store slug already taken")
+	ErrForbiddenUpload    = errors.New("not authorized to upload media for this vendor")
+	ErrMediaNotConfigured = errors.New("media upload not configured (set CLOUDINARY_URL or local STORAGE_ROOT)")
 )
 
 type VendorService struct {
-	repo *repository.VendorRepository
+	repo         *repository.VendorRepository
+	cloudinary   *media.Cloudinary
+	storageRoot  string
+	mediaBaseURL string
 }
 
-func NewVendorService(repo *repository.VendorRepository) *VendorService {
-	return &VendorService{repo: repo}
+func NewVendorService(repo *repository.VendorRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string) *VendorService {
+	return &VendorService{
+		repo:         repo,
+		cloudinary:   cld,
+		storageRoot:  storageRoot,
+		mediaBaseURL: strings.TrimRight(mediaBaseURL, "/"),
+	}
 }
 
 var nonSlugChars = regexp.MustCompile(`[^a-z0-9]+`)
@@ -85,24 +99,24 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 	}
 
 	store := &domain.VendorStore{
-		ID:            id,
-		OwnerID:       ownerID,
-		Name:          req.Name,
-		Slug:          slug,
-		Description:   req.Description,
-		ContactEmail:  req.ContactEmail,
-		ContactPhone:  req.ContactPhone,
-		BusinessType:  businessType,
-		TaxID:         req.TaxID,
-		Status:        "pending",
-		AddressLine1:  req.AddressLine1,
-		AddressLine2:  req.AddressLine2,
-		City:          req.City,
-		State:         req.State,
-		PostalCode:    req.PostalCode,
-		Country:       country,
-		Website:       req.Website,
-		Instagram:     req.Instagram,
+		ID:           id,
+		OwnerID:      ownerID,
+		Name:         req.Name,
+		Slug:         slug,
+		Description:  req.Description,
+		ContactEmail: req.ContactEmail,
+		ContactPhone: req.ContactPhone,
+		BusinessType: businessType,
+		TaxID:        req.TaxID,
+		Status:       "pending",
+		AddressLine1: req.AddressLine1,
+		AddressLine2: req.AddressLine2,
+		City:         req.City,
+		State:        req.State,
+		PostalCode:   req.PostalCode,
+		Country:      country,
+		Website:      req.Website,
+		Instagram:    req.Instagram,
 	}
 
 	if err := s.repo.Create(ctx, store); err != nil {
@@ -243,19 +257,107 @@ func mapVendorCreateErr(err error) error {
 	return err
 }
 
+func (s *VendorService) authorizeMediaUpload(ctx context.Context, vendorID, userID uuid.UUID) error {
+	store, err := s.repo.GetByID(ctx, vendorID)
+	if err != nil {
+		return err
+	}
+	if store == nil {
+		return ErrNotFound
+	}
+	if store.OwnerID == userID {
+		return nil
+	}
+	m, err := s.repo.FindActiveMembership(ctx, vendorID, userID)
+	if err != nil {
+		return err
+	}
+	if m == nil {
+		return ErrForbiddenUpload
+	}
+	if m.Role == "owner" || m.Role == "admin" {
+		return nil
+	}
+	return ErrForbiddenUpload
+}
+
+func (s *VendorService) UploadLogo(ctx context.Context, vendorID, userID uuid.UUID, r io.Reader) (string, error) {
+	if err := s.authorizeMediaUpload(ctx, vendorID, userID); err != nil {
+		return "", err
+	}
+	data, ext, err := media.ReadLimitedImage(r, media.MaxLogoBytes)
+	if err != nil {
+		return "", err
+	}
+	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, media.VendorLogoPublicID(vendorID), "logo")
+	if err != nil {
+		return "", err
+	}
+	if err := s.repo.UpdateLogoURL(ctx, vendorID, url); err != nil {
+		if fullPath != "" {
+			_ = os.Remove(fullPath)
+		}
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return "", ErrNotFound
+		}
+		return "", err
+	}
+	return url, nil
+}
+
+func (s *VendorService) UploadBanner(ctx context.Context, vendorID, userID uuid.UUID, r io.Reader) (string, error) {
+	if err := s.authorizeMediaUpload(ctx, vendorID, userID); err != nil {
+		return "", err
+	}
+	data, ext, err := media.ReadLimitedImage(r, media.MaxBannerBytes)
+	if err != nil {
+		return "", err
+	}
+	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, media.VendorBannerPublicID(vendorID), "banner")
+	if err != nil {
+		return "", err
+	}
+	if err := s.repo.UpdateBannerURL(ctx, vendorID, url); err != nil {
+		if fullPath != "" {
+			_ = os.Remove(fullPath)
+		}
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return "", ErrNotFound
+		}
+		return "", err
+	}
+	return url, nil
+}
+
+func (s *VendorService) persistVendorImage(ctx context.Context, vendorID uuid.UUID, data []byte, ext, publicID, localBaseName string) (url string, localFullPath string, err error) {
+	if s.cloudinary != nil {
+		u, err := s.cloudinary.UploadImage(ctx, publicID, data)
+		return u, "", err
+	}
+	if s.storageRoot == "" {
+		return "", "", ErrMediaNotConfigured
+	}
+	filename := localBaseName + ext
+	rel, fullPath, err := media.SaveVendorFile(s.storageRoot, vendorID, filename, data)
+	if err != nil {
+		return "", "", err
+	}
+	return media.PublicURL(s.mediaBaseURL, rel), fullPath, nil
+}
+
 func mapVendorDetail(v *domain.VendorStore) *dto.VendorDetail {
 	return &dto.VendorDetail{
-		ID:            v.ID,
-		OwnerID:       v.OwnerID,
-		Name:          v.Name,
-		Slug:          v.Slug,
-		Description:   v.Description,
-		LogoURL:       v.LogoURL,
-		BannerURL:     v.BannerURL,
-		ContactEmail:  v.ContactEmail,
-		ContactPhone:  v.ContactPhone,
-		BusinessType:  v.BusinessType,
-		Status:        v.Status,
+		ID:           v.ID,
+		OwnerID:      v.OwnerID,
+		Name:         v.Name,
+		Slug:         v.Slug,
+		Description:  v.Description,
+		LogoURL:      v.LogoURL,
+		BannerURL:    v.BannerURL,
+		ContactEmail: v.ContactEmail,
+		ContactPhone: v.ContactPhone,
+		BusinessType: v.BusinessType,
+		Status:       v.Status,
 		Address: dto.VendorAddress{
 			AddressLine1: v.AddressLine1,
 			AddressLine2: v.AddressLine2,
