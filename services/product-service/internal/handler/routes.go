@@ -25,9 +25,13 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler) {
 		products := api.Group("/products")
 		{
 			products.GET("", ph.List)
+			products.GET("/vendor/:vendorId", ph.ListByVendor)
 			products.POST("", ph.Create)
 			products.GET("/slug/:slug", ph.GetBySlug)
 			products.GET("/:id", ph.GetByID)
+			products.PUT("/:id/status", ph.UpdateStatus)
+			products.PUT("/:id/publish", ph.Publish)
+			products.PUT("/:id/unpublish", ph.Unpublish)
 			products.PUT("/:id", ph.Update)
 			products.DELETE("/:id", ph.Delete)
 		}
