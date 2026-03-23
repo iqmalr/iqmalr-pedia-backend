@@ -19,6 +19,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/database"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/email"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/migrate"
 )
 
@@ -75,7 +76,20 @@ func main() {
 
 	vendorRepo := repository.NewVendorRepository(db)
 	teamRepo := repository.NewTeamRepository(db)
-	notifier := service.MockNotificationService{}
+
+	var notifier service.NotificationService
+	if cfg.SMTP.Enabled() {
+		smtpClient := email.NewSmtpClient(cfg.SMTP)
+		notifier = &email.InvitationNotifier{
+			Client:     smtpClient,
+			AppBaseURL: cfg.App.PublicURL,
+		}
+		log.Println("notifications: SMTP (Mailtrap) enabled")
+	} else {
+		notifier = service.MockNotificationService{}
+		log.Println("notifications: SMTP_USER/SMTP_PASS not set, using mock (console log)")
+	}
+
 	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier)
 	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
 	vh := handler.NewVendorHandler(vendorSvc, teamSvc, cfg.JWT.AccessSecret)

@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"log"
 	"strings"
 	"time"
 
@@ -206,7 +207,7 @@ func (s *TeamService) InviteMember(ctx context.Context, vendorID, actorID uuid.U
 		return nil, err
 	}
 	if err := s.notify.SendInvitationEmail(email, store.Name, token); err != nil {
-		return nil, err
+		log.Printf("team invitation: email send failed (invitation saved): %v", err)
 	}
 	return &dto.InviteCreatedData{
 		ID:        inv.ID,

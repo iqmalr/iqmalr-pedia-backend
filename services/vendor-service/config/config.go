@@ -15,6 +15,24 @@ type Config struct {
 	JWT        JWTConfig
 	Cloudinary CloudinaryConfig
 	Storage    StorageConfig
+	SMTP       SMTPConfig
+	App        AppConfig
+}
+
+type SMTPConfig struct {
+	Host     string
+	Port     int
+	User     string
+	Password string
+	From     string
+}
+
+func (c SMTPConfig) Enabled() bool {
+	return strings.TrimSpace(c.User) != "" && strings.TrimSpace(c.Password) != ""
+}
+
+type AppConfig struct {
+	PublicURL string
 }
 
 type CloudinaryConfig struct {
@@ -107,6 +125,16 @@ func Load() (*Config, error) {
 		Storage: StorageConfig{
 			Root:          getEnv("STORAGE_ROOT", "./storage"),
 			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8084/uploads"), "/"),
+		},
+		SMTP: SMTPConfig{
+			Host:     getEnv("SMTP_HOST", "sandbox.smtp.mailtrap.io"),
+			Port:     getEnvInt("SMTP_PORT", 2525),
+			User:     getEnv("SMTP_USER", ""),
+			Password: getEnv("SMTP_PASS", ""),
+			From:     getEnv("SMTP_FROM", "no-reply@iqmalrpedia.com"),
+		},
+		App: AppConfig{
+			PublicURL: strings.TrimRight(getEnv("APP_URL", "http://localhost:3000"), "/"),
 		},
 	}
 	return cfg, nil
