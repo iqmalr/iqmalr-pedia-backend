@@ -296,7 +296,7 @@ CREATE INDEX idx_vendor_settings_vendor_id ON vendor_settings(vendor_id);
 
 ### 4. vendor_bank_accounts
 
-Bank accounts untuk withdrawal.
+Rekening payout vendor. **Nomor rekening lengkap tidak disimpan**; yang disimpan adalah token dari payment / payout gateway (`payout_account_token`) plus metadata tampilan dan `last_4_digits` untuk UI.
 
 ```sql
 CREATE TABLE vendor_bank_accounts (
@@ -306,11 +306,14 @@ CREATE TABLE vendor_bank_accounts (
     -- Foreign Key (no constraint)
     vendor_id UUID NOT NULL,
     
-    -- Bank Info
+    -- Bank Info (display)
     bank_name VARCHAR(100) NOT NULL,       -- BCA, Mandiri, BNI, etc.
     bank_code VARCHAR(10),                 -- Bank code (014, 008, etc.)
-    account_number VARCHAR(50) NOT NULL,
-    account_holder VARCHAR(255) NOT NULL,  -- Name on account
+    account_holder_name VARCHAR(255) NOT NULL,
+    
+    -- Gateway reference (bukan nomor rekening penuh)
+    payout_account_token VARCHAR(512) NOT NULL,
+    last_4_digits VARCHAR(4) NOT NULL,     -- Untuk masked display (**** 1234)
     
     -- Status
     is_primary BOOLEAN NOT NULL DEFAULT FALSE,
@@ -325,18 +328,20 @@ CREATE TABLE vendor_bank_accounts (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     deleted_at TIMESTAMPTZ,
     
-    -- Constraints
-    CONSTRAINT chk_vendor_bank_accounts_account_number CHECK (account_number ~ '^[0-9]{5,20}$')
+    CONSTRAINT chk_vendor_bank_accounts_last_4 CHECK (last_4_digits ~ '^[0-9]{4}$')
 );
 
 -- Comments
-COMMENT ON TABLE vendor_bank_accounts IS 'Vendor bank accounts untuk withdrawal';
+COMMENT ON TABLE vendor_bank_accounts IS 'Vendor payout accounts; sensitive bank data held at payment gateway';
+COMMENT ON COLUMN vendor_bank_accounts.payout_account_token IS 'Opaque token from payout provider (Stripe/Xendit/etc.); never store full account number here';
+COMMENT ON COLUMN vendor_bank_accounts.last_4_digits IS 'Last 4 digits for UI masking only';
 COMMENT ON COLUMN vendor_bank_accounts.is_primary IS 'Primary bank account for withdrawals';
 COMMENT ON COLUMN vendor_bank_accounts.is_verified IS 'Whether account ownership is verified';
 
 -- Indexes
 CREATE INDEX idx_vendor_bank_accounts_vendor_id ON vendor_bank_accounts(vendor_id) WHERE deleted_at IS NULL;
 CREATE INDEX idx_vendor_bank_accounts_is_primary ON vendor_bank_accounts(vendor_id, is_primary) WHERE deleted_at IS NULL AND is_primary = TRUE;
+CREATE UNIQUE INDEX uq_vendor_bank_accounts_vendor_token ON vendor_bank_accounts (vendor_id, payout_account_token) WHERE deleted_at IS NULL;
 ```
 
 ### 5. vendor_invitations
@@ -674,14 +679,18 @@ VALUES (
     NOW()
 );
 
--- Insert bank account
-INSERT INTO vendor_bank_accounts (vendor_id, bank_name, bank_code, account_number, account_holder, is_primary, is_verified)
+-- Insert bank account (token contoh—nilai asli dari gateway)
+INSERT INTO vendor_bank_accounts (
+    vendor_id, bank_name, bank_code, account_holder_name,
+    payout_account_token, last_4_digits, is_primary, is_verified
+)
 VALUES (
     'vendor-uuid',
     'Bank Central Asia',
     '014',
-    '1234567890',
     'PT Toko Elektronik Jaya',
+    'ba_1ExampleGatewayToken',
+    '7890',
     TRUE,
     TRUE
 );
@@ -689,8 +698,8 @@ VALUES (
 
 ---
 
-**Document Version:** 1.0.0
-**Last Updated:** 2025-01-18
+**Document Version:** 1.1.0
+**Last Updated:** 2025-03-23
 **Related Documents:** 
 - [01-database-schema-overview.md](./01-database-schema-overview.md)
 - [02-auth-database.md](./02-auth-database.md)
