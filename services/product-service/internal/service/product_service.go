@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/domain"
@@ -100,27 +102,39 @@ func (s *ProductService) List(ctx context.Context, params ListProductsParams) ([
 
 func (s *ProductService) productToListResponse(ctx context.Context, p *domain.Product) *dto.ProductListResponse {
 	resp := &dto.ProductListResponse{
-		ID:           p.ID.String(),
-		VendorID:     p.VendorID.String(),
-		Name:         p.Name,
-		Slug:         p.Slug,
-		SKU:          p.SKU,
+		ID:              p.ID.String(),
+		VendorID:        p.VendorID.String(),
+		Name:            p.Name,
+		Slug:            p.Slug,
+		SKU:             p.SKU,
 		ShortDescription: p.ShortDesc,
-		Price:        p.Price,
-		ComparePrice: p.ComparePrice,
-		Stock:        p.StockQuantity,
-		StockStatus:  p.StockStatus,
-		Status:       p.Status,
-		IsPublished:  p.PublishedAt != nil,
-		IsFeatured:  p.IsFeatured,
-		RatingAvg:    p.RatingAvg,
-		ReviewCount:  p.TotalReviews,
-		SoldCount:    p.TotalSold,
-		CreatedAt:    p.CreatedAt,
+		Price:           p.Price,
+		ComparePrice:    p.ComparePrice,
+		Stock:           p.StockQuantity,
+		StockStatus:     p.StockStatus,
+		Status:          p.Status,
+		IsPublished:    p.PublishedAt != nil,
+		IsFeatured:     p.IsFeatured,
+		RatingAvg:       p.RatingAvg,
+		ReviewCount:     p.TotalReviews,
+		SoldCount:       p.TotalSold,
+		CreatedAt:       p.CreatedAt,
 	}
 	resp.Vendor = &dto.VendorSummary{ID: p.VendorID.String()}
 	if p.ComparePrice != nil && *p.ComparePrice > p.Price && *p.ComparePrice > 0 {
 		resp.DiscountPercentage = int((1 - p.Price/(*p.ComparePrice)) * 100)
+	}
+	if img, err := s.repo.GetPrimaryImageByProductID(ctx, p.ID); err == nil && img != nil {
+		thumb := ""
+		if img.ThumbnailURL != nil {
+			thumb = *img.ThumbnailURL
+		}
+		resp.PrimaryImage = &dto.PrimaryImageSummary{
+			ID:        img.ID.String(),
+			URL:       img.ImageURL,
+			Thumbnail: thumb,
+			AltText:   ptrToString(img.AltText),
+		}
 	}
 	if p.CategoryID != nil {
 		cat, err := s.categoryRepo.GetByID(ctx, *p.CategoryID)
@@ -193,6 +207,8 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 		tagsJSON, _ = json.Marshal(req.Tags)
 	}
 
+	dimensionsJSON := buildDimensionsJSON(req.Length, req.Width, req.Height, req.DimensionUnit)
+
 	p := &domain.Product{
 		ID:                uuid.Must(uuid.NewV7()),
 		CategoryID:        categoryID,
@@ -213,6 +229,7 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 		AllowBackorder:    false,
 		Weight:            req.Weight,
 		WeightUnit:        weightUnit,
+		Dimensions:        dimensionsJSON,
 		Status:            status,
 		IsFeatured:        req.IsFeatured != nil && *req.IsFeatured,
 		IsDigital:         false,
@@ -224,6 +241,10 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 	}
 	if err := s.repo.Create(ctx, p); err != nil {
 		return nil, err
+	}
+	if len(req.Attributes) > 0 {
+		attrRows := attributeInputsToRows(p.ID, req.Attributes)
+		_ = s.repo.ReplaceAttributesByProductID(ctx, p.ID, attrRows)
 	}
 	return p, nil
 }
@@ -345,6 +366,13 @@ func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.Updat
 		tagsJSON, _ := json.Marshal(req.Tags)
 		p.Tags = tagsJSON
 	}
+	if req.Length != nil || req.Width != nil || req.Height != nil {
+		p.Dimensions = buildDimensionsJSON(req.Length, req.Width, req.Height, req.DimensionUnit)
+	}
+	if req.Attributes != nil {
+		attrRows := attributeInputsToRows(p.ID, req.Attributes)
+		_ = s.repo.ReplaceAttributesByProductID(ctx, p.ID, attrRows)
+	}
 	if err := s.repo.Update(ctx, p); err != nil {
 		return nil, err
 	}
@@ -363,10 +391,57 @@ func (s *ProductService) Delete(ctx context.Context, id uuid.UUID) error {
 	return s.repo.SoftDelete(ctx, id)
 }
 
+var validProductStatuses = map[string]bool{
+	"draft": true, "pending_review": true, "active": true,
+	"inactive": true, "archived": true, "discontinued": true,
+}
+
+func (s *ProductService) UpdateStatus(ctx context.Context, id uuid.UUID, status string) error {
+	if !validProductStatuses[status] {
+		return fmt.Errorf("invalid status: %s", status)
+	}
+	_, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return ErrProductNotFound
+		}
+		return err
+	}
+	return s.repo.UpdateStatus(ctx, id, status)
+}
+
+func (s *ProductService) Publish(ctx context.Context, id uuid.UUID) (*domain.Product, error) {
+	p, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, ErrProductNotFound
+		}
+		return nil, err
+	}
+	now := time.Now().UTC()
+	if err := s.repo.SetPublishedAt(ctx, id, &now); err != nil {
+		return nil, err
+	}
+	p.PublishedAt = &now
+	return p, nil
+}
+
+func (s *ProductService) Unpublish(ctx context.Context, id uuid.UUID) error {
+	_, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return ErrProductNotFound
+		}
+		return err
+	}
+	return s.repo.SetPublishedAt(ctx, id, nil)
+}
+
 func (s *ProductService) productToDetailResponse(ctx context.Context, p *domain.Product) (*dto.ProductDetailResponse, error) {
 	resp := &dto.ProductDetailResponse{
 		ID:                p.ID.String(),
 		VendorID:          p.VendorID.String(),
+		Vendor:            &dto.VendorSummary{ID: p.VendorID.String()},
 		Name:              p.Name,
 		Slug:              p.Slug,
 		SKU:               p.SKU,
@@ -400,6 +475,24 @@ func (s *ProductService) productToDetailResponse(ctx context.Context, p *domain.
 	if len(p.Tags) > 0 {
 		_ = json.Unmarshal(p.Tags, &resp.Tags)
 	}
+	if len(p.Dimensions) > 0 {
+		var dim struct {
+			Length float64 `json:"length"`
+			Width  float64 `json:"width"`
+			Height float64 `json:"height"`
+			Unit   string  `json:"unit"`
+		}
+		if _ = json.Unmarshal(p.Dimensions, &dim); dim.Length > 0 || dim.Width > 0 || dim.Height > 0 {
+			resp.Length = &dim.Length
+			resp.Width = &dim.Width
+			resp.Height = &dim.Height
+			if dim.Unit != "" {
+				resp.DimensionUnit = dim.Unit
+			} else {
+				resp.DimensionUnit = "cm"
+			}
+		}
+	}
 	if p.CategoryID != nil {
 		cat, err := s.categoryRepo.GetByID(ctx, *p.CategoryID)
 		if err == nil && cat != nil {
@@ -411,5 +504,112 @@ func (s *ProductService) productToDetailResponse(ctx context.Context, p *domain.
 			}}
 		}
 	}
+	// Optional: images, variants, attributes (require migrations 000004-000006)
+	if imgs, err := s.repo.ListImagesByProductID(ctx, p.ID); err == nil && len(imgs) > 0 {
+		resp.Images = make([]dto.ProductImageDetail, 0, len(imgs))
+		for _, img := range imgs {
+			thumb, medium := "", ""
+			if img.ThumbnailURL != nil {
+				thumb = *img.ThumbnailURL
+			}
+			resp.Images = append(resp.Images, dto.ProductImageDetail{
+				ID:        img.ID.String(),
+				URL:       img.ImageURL,
+				Thumbnail: thumb,
+				Medium:    medium,
+				AltText:   ptrToString(img.AltText),
+				SortOrder: img.Position,
+				IsPrimary: img.IsPrimary,
+			})
+		}
+	}
+	if variants, err := s.repo.ListVariantsByProductID(ctx, p.ID); err == nil && len(variants) > 0 {
+		resp.Variants = make([]dto.ProductVariantDetail, 0, len(variants))
+		for _, v := range variants {
+			price := p.Price
+			if v.Price != nil {
+				price = *v.Price
+			} else {
+				price += v.PriceAdjustment
+			}
+			opts := make(map[string]string)
+			if len(v.Options) > 0 {
+				_ = json.Unmarshal(v.Options, &opts)
+			}
+			imgURL := ""
+			if v.ImageURL != nil {
+				imgURL = *v.ImageURL
+			}
+			resp.Variants = append(resp.Variants, dto.ProductVariantDetail{
+				ID:          v.ID.String(),
+				Name:        v.Name,
+				SKU:         v.SKU,
+				Price:       price,
+				Stock:       v.StockQuantity,
+				IsAvailable: v.StockStatus == "in_stock" || v.StockQuantity > 0,
+				Options:     opts,
+				ImageURL:    imgURL,
+			})
+		}
+	}
+	if attrs, err := s.repo.ListAttributesByProductID(ctx, p.ID); err == nil && len(attrs) > 0 {
+		resp.Attributes = make([]dto.AttributeItem, 0, len(attrs))
+		for _, a := range attrs {
+			key := a.AttributeKey
+			if a.DisplayName != nil && *a.DisplayName != "" {
+				key = *a.DisplayName
+			}
+			resp.Attributes = append(resp.Attributes, dto.AttributeItem{Key: key, Value: a.AttributeValue})
+		}
+	}
 	return resp, nil
+}
+
+func ptrToString(s *string) string {
+	if s == nil {
+		return ""
+	}
+	return *s
+}
+
+func buildDimensionsJSON(length, width, height *float64, unit *string) []byte {
+	if length == nil && width == nil && height == nil {
+		return nil
+	}
+	l, w, h := 0.0, 0.0, 0.0
+	if length != nil {
+		l = *length
+	}
+	if width != nil {
+		w = *width
+	}
+	if height != nil {
+		h = *height
+	}
+	u := "cm"
+	if unit != nil && *unit != "" {
+		u = *unit
+	}
+	b, _ := json.Marshal(map[string]interface{}{"length": l, "width": w, "height": h, "unit": u})
+	return b
+}
+
+func attributeInputsToRows(productID uuid.UUID, attrs []dto.AttributeInput) []repository.AttributeRow {
+	rows := make([]repository.AttributeRow, 0, len(attrs))
+	for _, a := range attrs {
+		if strings.TrimSpace(a.Key) == "" {
+			continue
+		}
+		keySlug := strings.ReplaceAll(slug.From(a.Key), "-", "_")
+		if keySlug == "" {
+			keySlug = "attr"
+		}
+		rows = append(rows, repository.AttributeRow{
+			ProductID:      productID,
+			AttributeKey:   keySlug,
+			AttributeValue: a.Value,
+			DisplayName:    strings.TrimSpace(a.Key),
+		})
+	}
+	return rows
 }

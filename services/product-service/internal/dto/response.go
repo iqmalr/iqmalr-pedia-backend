@@ -95,36 +95,73 @@ type Pagination struct {
 	NextCursor  *string  `json:"next_cursor,omitempty"`
 }
 
+// ProductImageDetail for product detail gallery
+type ProductImageDetail struct {
+	ID        string `json:"id"`
+	URL       string `json:"url"`
+	Thumbnail string `json:"thumbnail,omitempty"`
+	Medium    string `json:"medium,omitempty"`
+	AltText   string `json:"alt_text,omitempty"`
+	SortOrder int    `json:"sort_order"`
+	IsPrimary bool   `json:"is_primary"`
+}
+
+// ProductVariantDetail for product detail variants
+type ProductVariantDetail struct {
+	ID          string            `json:"id"`
+	Name        string            `json:"name"`
+	SKU         *string           `json:"sku,omitempty"`
+	Price       float64           `json:"price"`
+	Stock       int               `json:"stock"`
+	IsAvailable bool              `json:"is_available"`
+	Options     map[string]string `json:"options,omitempty"`
+	ImageURL    string            `json:"image_url,omitempty"`
+}
+
+// AttributeItem for product specs
+type AttributeItem struct {
+	Key   string `json:"key"`
+	Value string `json:"value"`
+}
+
 type ProductDetailResponse struct {
-	ID                 string            `json:"id"`
-	VendorID           string            `json:"vendor_id"`
-	Name               string            `json:"name"`
-	Slug               string            `json:"slug"`
-	SKU                *string           `json:"sku,omitempty"`
-	Description        *string           `json:"description,omitempty"`
-	ShortDescription   *string           `json:"short_description,omitempty"`
-	Price              float64           `json:"price"`
-	ComparePrice       *float64          `json:"compare_price,omitempty"`
-	DiscountPercentage int               `json:"discount_percentage,omitempty"`
-	CostPrice          *float64          `json:"cost_per_item,omitempty"`
-	Stock              int               `json:"stock"`
-	StockStatus        string            `json:"stock_status"`
-	LowStockThreshold  int               `json:"low_stock_threshold,omitempty"`
-	TrackInventory     bool              `json:"track_inventory"`
-	AllowBackorder     bool              `json:"allow_backorder"`
-	Weight             *float64          `json:"weight,omitempty"`
-	WeightUnit         string            `json:"weight_unit,omitempty"`
-	Status             string            `json:"status"`
-	IsFeatured         bool              `json:"is_featured"`
-	PublishedAt        *time.Time        `json:"published_at,omitempty"`
-	MetaTitle          *string           `json:"meta_title,omitempty"`
-	MetaDescription    *string           `json:"meta_description,omitempty"`
-	Tags               []string          `json:"tags,omitempty"`
-	RatingAvg          float64           `json:"rating_avg"`
-	ReviewCount        int               `json:"review_count"`
-	ViewCount          int               `json:"view_count"`
-	SoldCount          int               `json:"sold_count"`
-	Categories         []CategorySummary `json:"categories,omitempty"`
-	CreatedAt          time.Time         `json:"created_at"`
-	UpdatedAt          time.Time         `json:"updated_at"`
+	ID                 string                  `json:"id"`
+	VendorID           string                  `json:"vendor_id"`
+	Vendor             *VendorSummary          `json:"vendor,omitempty"`
+	Name               string                  `json:"name"`
+	Slug               string                  `json:"slug"`
+	SKU                *string                 `json:"sku,omitempty"`
+	Description        *string                 `json:"description,omitempty"`
+	ShortDescription   *string                 `json:"short_description,omitempty"`
+	Price              float64                 `json:"price"`
+	ComparePrice       *float64                `json:"compare_price,omitempty"`
+	DiscountPercentage int                     `json:"discount_percentage,omitempty"`
+	CostPrice          *float64                `json:"cost_per_item,omitempty"`
+	Stock              int                     `json:"stock"`
+	StockStatus        string                  `json:"stock_status"`
+	LowStockThreshold  int                     `json:"low_stock_threshold,omitempty"`
+	TrackInventory     bool                    `json:"track_inventory"`
+	AllowBackorder     bool                    `json:"allow_backorder"`
+	Weight             *float64                `json:"weight,omitempty"`
+	WeightUnit         string                  `json:"weight_unit,omitempty"`
+	Length             *float64                `json:"length,omitempty"`
+	Width              *float64                `json:"width,omitempty"`
+	Height             *float64                `json:"height,omitempty"`
+	DimensionUnit      string                  `json:"dimension_unit,omitempty"`
+	Status             string                  `json:"status"`
+	IsFeatured         bool                    `json:"is_featured"`
+	PublishedAt        *time.Time               `json:"published_at,omitempty"`
+	MetaTitle          *string                 `json:"meta_title,omitempty"`
+	MetaDescription    *string                 `json:"meta_description,omitempty"`
+	Tags               []string                `json:"tags,omitempty"`
+	RatingAvg          float64                 `json:"rating_avg"`
+	ReviewCount        int                     `json:"review_count"`
+	ViewCount          int                     `json:"view_count"`
+	SoldCount          int                     `json:"sold_count"`
+	Categories         []CategorySummary       `json:"categories,omitempty"`
+	Images             []ProductImageDetail    `json:"images,omitempty"`
+	Variants           []ProductVariantDetail  `json:"variants,omitempty"`
+	Attributes         []AttributeItem         `json:"attributes,omitempty"`
+	CreatedAt          time.Time               `json:"created_at"`
+	UpdatedAt          time.Time               `json:"updated_at"`
 }
