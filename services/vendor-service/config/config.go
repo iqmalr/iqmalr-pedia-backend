@@ -17,6 +17,16 @@ type Config struct {
 	Storage    StorageConfig
 	SMTP       SMTPConfig
 	App        AppConfig
+	Stripe     StripeConfig
+}
+
+// StripeConfig: secret key used to validate bank tokens (tok_*) and external accounts (ba_*) server-side.
+type StripeConfig struct {
+	SecretKey string
+}
+
+func (c StripeConfig) Enabled() bool {
+	return strings.TrimSpace(c.SecretKey) != ""
 }
 
 type SMTPConfig struct {
@@ -135,6 +145,9 @@ func Load() (*Config, error) {
 		},
 		App: AppConfig{
 			PublicURL: strings.TrimRight(getEnv("APP_URL", "http://localhost:3000"), "/"),
+		},
+		Stripe: StripeConfig{
+			SecretKey: getEnv("STRIPE_SECRET_KEY", ""),
 		},
 	}
 	return cfg, nil

@@ -12,9 +12,11 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	stripe "github.com/stripe/stripe-go/v81"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/config"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/service"
@@ -76,6 +78,19 @@ func main() {
 
 	vendorRepo := repository.NewVendorRepository(db)
 	teamRepo := repository.NewTeamRepository(db)
+	bankRepo := repository.NewBankRepository(db)
+	settingsRepo := repository.NewSettingsRepository(db)
+
+	var payoutSvc payout.PayoutService = payout.NewNoopService()
+	if cfg.Stripe.Enabled() {
+		stripe.Key = cfg.Stripe.SecretKey
+		payoutSvc = payout.NewStripeService()
+		log.Println("payout: Stripe token validation enabled (STRIPE_SECRET_KEY set)")
+	} else {
+		log.Println("payout: STRIPE_SECRET_KEY not set; bank token validation uses noop (development only)")
+	}
+
+	supportSvc := service.NewVendorSupportService(vendorRepo, bankRepo, settingsRepo, payoutSvc)
 
 	var notifier service.NotificationService
 	if cfg.SMTP.Enabled() {
@@ -92,7 +107,7 @@ func main() {
 
 	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier)
 	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
-	vh := handler.NewVendorHandler(vendorSvc, teamSvc, cfg.JWT.AccessSecret)
+	vh := handler.NewVendorHandler(vendorSvc, teamSvc, supportSvc, cfg.JWT.AccessSecret)
 
 	router := gin.New()
 	router.Use(gin.Recovery())

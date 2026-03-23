@@ -107,8 +107,9 @@ CREATE TABLE vendor_bank_accounts (
     vendor_id UUID NOT NULL,
     bank_name VARCHAR(100) NOT NULL,
     bank_code VARCHAR(10),
-    account_number VARCHAR(50) NOT NULL,
-    account_holder VARCHAR(255) NOT NULL,
+    account_holder_name VARCHAR(255) NOT NULL,
+    payout_account_token VARCHAR(512) NOT NULL,
+    last_4_digits VARCHAR(4) NOT NULL,
     is_primary BOOLEAN NOT NULL DEFAULT FALSE,
     is_verified BOOLEAN NOT NULL DEFAULT FALSE,
     verified_at TIMESTAMPTZ,
@@ -116,11 +117,12 @@ CREATE TABLE vendor_bank_accounts (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     deleted_at TIMESTAMPTZ,
-    CONSTRAINT chk_vendor_bank_accounts_account_number CHECK (account_number ~ '^[0-9]{5,20}$')
+    CONSTRAINT chk_vendor_bank_accounts_last_4 CHECK (last_4_digits ~ '^[0-9]{4}$')
 );
 
 CREATE INDEX idx_vendor_bank_accounts_vendor_id ON vendor_bank_accounts(vendor_id) WHERE deleted_at IS NULL;
 CREATE INDEX idx_vendor_bank_accounts_is_primary ON vendor_bank_accounts(vendor_id, is_primary) WHERE deleted_at IS NULL AND is_primary = TRUE;
+CREATE UNIQUE INDEX uq_vendor_bank_accounts_vendor_token ON vendor_bank_accounts (vendor_id, payout_account_token) WHERE deleted_at IS NULL;
 
 CREATE TABLE vendor_invitations (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),

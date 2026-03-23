@@ -10,18 +10,21 @@ import (
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/service"
+	stripe "github.com/stripe/stripe-go/v81"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/jwt"
 )
 
 type VendorHandler struct {
-	svc       *service.VendorService
-	teamSvc   *service.TeamService
-	jwtSecret []byte
+	svc        *service.VendorService
+	teamSvc    *service.TeamService
+	supportSvc *service.VendorSupportService
+	jwtSecret  []byte
 }
 
-func NewVendorHandler(svc *service.VendorService, teamSvc *service.TeamService, jwtSecret string) *VendorHandler {
-	return &VendorHandler{svc: svc, teamSvc: teamSvc, jwtSecret: []byte(jwtSecret)}
+func NewVendorHandler(svc *service.VendorService, teamSvc *service.TeamService, supportSvc *service.VendorSupportService, jwtSecret string) *VendorHandler {
+	return &VendorHandler{svc: svc, teamSvc: teamSvc, supportSvc: supportSvc, jwtSecret: []byte(jwtSecret)}
 }
 
 func (h *VendorHandler) optionalViewerID(c *gin.Context) uuid.UUID {
@@ -417,6 +420,250 @@ func (h *VendorHandler) mapTeamError(c *gin.Context, err error) {
 	case errors.Is(err, service.ErrMissingEmailClaim):
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Access token must include email to accept invitation")
 	default:
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+	}
+}
+
+func (h *VendorHandler) GetBankAccounts(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	data, err := h.supportSvc.ListBankAccounts(c.Request.Context(), vendorID, actorID)
+	if err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Bank accounts retrieved successfully", data)
+}
+
+func (h *VendorHandler) PostBankAccount(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	var req dto.CreateBankAccountRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	data, err := h.supportSvc.AddBankAccount(c.Request.Context(), vendorID, actorID, &req)
+	if err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusCreated, "Bank account added successfully", data)
+}
+
+func (h *VendorHandler) PutBankAccount(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	accountID, err := uuid.Parse(c.Param("accountId"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid account ID")
+		return
+	}
+	var req dto.UpdateBankAccountRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	if err := h.supportSvc.UpdateBankAccount(c.Request.Context(), vendorID, actorID, accountID, &req); err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Bank account updated successfully", nil)
+}
+
+func (h *VendorHandler) DeleteBankAccount(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	accountID, err := uuid.Parse(c.Param("accountId"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid account ID")
+		return
+	}
+	if err := h.supportSvc.DeleteBankAccount(c.Request.Context(), vendorID, actorID, accountID); err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Bank account deleted successfully", nil)
+}
+
+func (h *VendorHandler) PutBankAccountPrimary(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	accountID, err := uuid.Parse(c.Param("accountId"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid account ID")
+		return
+	}
+	if err := h.supportSvc.SetPrimaryBankAccount(c.Request.Context(), vendorID, actorID, accountID); err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Primary bank account updated successfully", nil)
+}
+
+func (h *VendorHandler) GetVendorSettings(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	data, err := h.supportSvc.ListSettings(c.Request.Context(), vendorID, actorID)
+	if err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Settings retrieved successfully", data)
+}
+
+func (h *VendorHandler) PutVendorSetting(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	key := strings.TrimSpace(c.Param("key"))
+	var req dto.UpdateVendorSettingRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	data, err := h.supportSvc.UpdateSetting(c.Request.Context(), vendorID, actorID, key, &req)
+	if err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Setting updated successfully", data)
+}
+
+func (h *VendorHandler) GetVendorDashboard(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	start := c.Query("start_date")
+	end := c.Query("end_date")
+	data, err := h.supportSvc.GetDashboard(c.Request.Context(), vendorID, actorID, start, end)
+	if err != nil {
+		h.mapSupportError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Dashboard stats retrieved successfully", data)
+}
+
+func (h *VendorHandler) mapSupportError(c *gin.Context, err error) {
+	switch {
+	case errors.Is(err, service.ErrNotFound):
+		ErrorResponse(c, http.StatusNotFound, "VENDOR_NOT_FOUND", "Vendor not found")
+	case errors.Is(err, service.ErrForbiddenTeam), errors.Is(err, service.ErrForbiddenTeamAdmin):
+		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", err.Error())
+	case errors.Is(err, service.ErrBankAccountNotFound):
+		ErrorResponse(c, http.StatusNotFound, "BANK_ACCOUNT_NOT_FOUND", "Bank account not found")
+	case errors.Is(err, service.ErrInvalidSettingKey):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid setting key")
+	case errors.Is(err, service.ErrValidationPayoutToken), errors.Is(err, service.ErrValidationLast4Digits), errors.Is(err, service.ErrValidationSettingValue):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+	case errors.Is(err, payout.ErrConnectedAccountRequired), errors.Is(err, payout.ErrUnsupportedStripeToken),
+		errors.Is(err, payout.ErrStripeTokenNotBankAccount), errors.Is(err, payout.ErrStripeLast4Mismatch),
+		errors.Is(err, payout.ErrStripeInvalidToken):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+	case errors.Is(err, service.ErrDuplicatePayoutToken):
+		ErrorResponse(c, http.StatusConflict, "DUPLICATE_PAYOUT_TOKEN", err.Error())
+	case errors.Is(err, service.ErrDashboardDateRange):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+	default:
+		var stripeErr *stripe.Error
+		if errors.As(err, &stripeErr) {
+			ErrorResponse(c, http.StatusBadGateway, "STRIPE_ERROR", "Validasi token gagal pada payment provider")
+			return
+		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
 	}
 }

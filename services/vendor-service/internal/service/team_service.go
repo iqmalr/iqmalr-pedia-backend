@@ -48,56 +48,6 @@ func NewTeamService(vendorRepo *repository.VendorRepository, teamRepo *repositor
 	return &TeamService{vendorRepo: vendorRepo, teamRepo: teamRepo, notify: notify}
 }
 
-func (s *TeamService) ensureVendorExists(ctx context.Context, vendorID uuid.UUID) (*domain.VendorStore, error) {
-	v, err := s.vendorRepo.GetByID(ctx, vendorID)
-	if err != nil {
-		return nil, err
-	}
-	if v == nil {
-		return nil, ErrNotFound
-	}
-	return v, nil
-}
-
-func (s *TeamService) ensureTeamMember(ctx context.Context, vendorID, actorID uuid.UUID) error {
-	store, err := s.ensureVendorExists(ctx, vendorID)
-	if err != nil {
-		return err
-	}
-	if store.OwnerID == actorID {
-		return nil
-	}
-	m, err := s.vendorRepo.FindActiveMembership(ctx, vendorID, actorID)
-	if err != nil {
-		return err
-	}
-	if m != nil {
-		return nil
-	}
-	return ErrForbiddenTeam
-}
-
-func (s *TeamService) ensureTeamAdmin(ctx context.Context, vendorID, actorID uuid.UUID) error {
-	store, err := s.ensureVendorExists(ctx, vendorID)
-	if err != nil {
-		return err
-	}
-	if store.OwnerID == actorID {
-		return nil
-	}
-	m, err := s.vendorRepo.FindActiveMembership(ctx, vendorID, actorID)
-	if err != nil {
-		return err
-	}
-	if m == nil {
-		return ErrForbiddenTeamAdmin
-	}
-	if m.Role == "owner" || m.Role == "admin" {
-		return nil
-	}
-	return ErrForbiddenTeamAdmin
-}
-
 func bytesToPermissionsMap(b []byte) map[string]interface{} {
 	if len(b) == 0 {
 		return map[string]interface{}{}
@@ -129,7 +79,7 @@ func randomInvitationToken() (string, error) {
 }
 
 func (s *TeamService) ListMembers(ctx context.Context, vendorID, actorID uuid.UUID) (*dto.ListTeamMembersData, error) {
-	if err := s.ensureTeamMember(ctx, vendorID, actorID); err != nil {
+	if err := EnsureTeamMember(ctx, s.vendorRepo, vendorID, actorID); err != nil {
 		return nil, err
 	}
 	rows, err := s.teamRepo.ListMembersByVendor(ctx, vendorID)
@@ -155,7 +105,7 @@ func (s *TeamService) ListMembers(ctx context.Context, vendorID, actorID uuid.UU
 }
 
 func (s *TeamService) InviteMember(ctx context.Context, vendorID, actorID uuid.UUID, req *dto.InviteTeamMemberRequest) (*dto.InviteCreatedData, error) {
-	if err := s.ensureTeamAdmin(ctx, vendorID, actorID); err != nil {
+	if err := EnsureTeamAdmin(ctx, s.vendorRepo, vendorID, actorID); err != nil {
 		return nil, err
 	}
 	role := strings.TrimSpace(req.Role)
@@ -170,7 +120,7 @@ func (s *TeamService) InviteMember(ctx context.Context, vendorID, actorID uuid.U
 	if err != nil {
 		return nil, err
 	}
-	store, err := s.ensureVendorExists(ctx, vendorID)
+	store, err := EnsureVendorExists(ctx, s.vendorRepo, vendorID)
 	if err != nil {
 		return nil, err
 	}
@@ -255,7 +205,7 @@ func (s *TeamService) AcceptInvitation(ctx context.Context, token string, claims
 		return nil, ErrInvitationAlreadyHandled
 	}
 
-	store, err := s.ensureVendorExists(ctx, inv.VendorID)
+	store, err := EnsureVendorExists(ctx, s.vendorRepo, inv.VendorID)
 	if err != nil {
 		return nil, err
 	}
@@ -303,7 +253,7 @@ func (s *TeamService) AcceptInvitation(ctx context.Context, token string, claims
 }
 
 func (s *TeamService) UpdateMember(ctx context.Context, vendorID, actorID, targetUserID uuid.UUID, req *dto.UpdateTeamMemberRequest) (*dto.UpdateTeamMemberData, error) {
-	if err := s.ensureTeamAdmin(ctx, vendorID, actorID); err != nil {
+	if err := EnsureTeamAdmin(ctx, s.vendorRepo, vendorID, actorID); err != nil {
 		return nil, err
 	}
 	target, err := s.teamRepo.GetMember(ctx, vendorID, targetUserID)
@@ -346,7 +296,7 @@ func (s *TeamService) UpdateMember(ctx context.Context, vendorID, actorID, targe
 }
 
 func (s *TeamService) RemoveMember(ctx context.Context, vendorID, actorID, targetUserID uuid.UUID) error {
-	if err := s.ensureTeamAdmin(ctx, vendorID, actorID); err != nil {
+	if err := EnsureTeamAdmin(ctx, s.vendorRepo, vendorID, actorID); err != nil {
 		return err
 	}
 	target, err := s.teamRepo.GetMember(ctx, vendorID, targetUserID)
