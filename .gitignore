@@ -1,88 +1,70 @@
-##############
-#  Original  #
-##############
+############
+# Go Build #
+############
 
-# directory structure
-bin/*
-pkg/*
-!.gitkeep
-
-# goop - go package manager
-.vendor
-
-
-
-#############################
-#  $ gibo Go JetBrains OSX  #
-#############################
-
-### https://raw.github.com/github/gitignore/5a339cce0d8ccac36e71b077ef39a55c682d6d91/Go.gitignore
-
-# Compiled Object files, Static and Dynamic libs (Shared Objects)
-*.o
-*.a
-*.so
-
-# Folders
-_obj
-_test
-
-# Architecture specific extensions/prefixes
-*.[568vq]
-[568vq].out
-
-*.cgo1.go
-*.cgo2.c
-_cgo_defun.c
-_cgo_gotypes.go
-_cgo_export.*
-
-_testmain.go
-
+# Binaries
+bin/
+build/
+dist/
 *.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries
 *.test
+
+# Coverage & profiling
+*.out
 *.prof
+coverage.out
 
+############
+# Go Cache #
+############
 
-### https://raw.github.com/github/gitignore/5a339cce0d8ccac36e71b077ef39a55c682d6d91/Global/JetBrains.gitignore
+# Go build cache
+*.coverprofile
 
-# Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm
+############
+# Dependency (optional)
+############
 
-/*.iml
+# Uncomment if using vendor
+# vendor/
 
-## Directory-based project format:
-.idea/
+############
+# Env files
+############
 
-## File-based project format:
-*.ipr
-*.iws
-
-## Plugin-specific files:
-
-# IntelliJ
-out/
-
-
-### https://raw.github.com/github/gitignore/5a339cce0d8ccac36e71b077ef39a55c682d6d91/Global/OSX.gitignore
-
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# Icon must end with two \r
-Icon
-
-# Thumbnails
-._*
-
-# Files that might appear on external disk
-.Spotlight-V100
-.Trashes
-
-# Directories potentially created on remote AFP share
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
 .env
+.env.local
+.env.*.local
+
+############
+# Logs
+############
+
+*.log
+
+############
+# IDE
+############
+
+# JetBrains
+.idea/
+*.iml
+
+# VSCode
+.vscode/
+
+############
+# OS
+############
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db

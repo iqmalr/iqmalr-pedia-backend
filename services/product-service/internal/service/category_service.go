@@ -10,7 +10,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/slug"
-	"github.com/jackc/pgx/v5"
+	"gorm.io/gorm"
 )
 
 var (
@@ -84,7 +84,7 @@ func (s *CategoryService) buildTree(ctx context.Context, c *domain.Category, act
 func (s *CategoryService) GetByID(ctx context.Context, id uuid.UUID) (*dto.CategoryDetailResponse, error) {
 	c, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrCategoryNotFound
 		}
 		return nil, err
@@ -106,7 +106,7 @@ func (s *CategoryService) GetByID(ctx context.Context, id uuid.UUID) (*dto.Categ
 func (s *CategoryService) GetBySlug(ctx context.Context, slugStr string) (*dto.CategoryDetailResponse, error) {
 	c, err := s.repo.GetBySlug(ctx, slugStr)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrCategoryNotFound
 		}
 		return nil, err
@@ -194,7 +194,7 @@ func (s *CategoryService) Create(ctx context.Context, req dto.CreateCategoryRequ
 func (s *CategoryService) Update(ctx context.Context, id uuid.UUID, req dto.UpdateCategoryRequest) (*domain.Category, error) {
 	c, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrCategoryNotFound
 		}
 		return nil, err
@@ -229,7 +229,7 @@ func (s *CategoryService) Update(ctx context.Context, id uuid.UUID, req dto.Upda
 func (s *CategoryService) Delete(ctx context.Context, id uuid.UUID) error {
 	_, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrCategoryNotFound
 		}
 		return err

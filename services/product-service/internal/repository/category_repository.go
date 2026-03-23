@@ -2,45 +2,27 @@ package repository
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/domain"
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
+	"gorm.io/gorm"
 )
 
 type CategoryRepository struct {
-	pool *pgxpool.Pool
+	db *gorm.DB
 }
 
-func NewCategoryRepository(pool *pgxpool.Pool) *CategoryRepository {
-	return &CategoryRepository{pool: pool}
+func NewCategoryRepository(db *gorm.DB) *CategoryRepository {
+	return &CategoryRepository{db: db}
 }
 
 func (r *CategoryRepository) Create(ctx context.Context, c *domain.Category) error {
-	query := `
-		INSERT INTO categories (id, parent_id, name, slug, description, icon_url, image_url, level, path, position, is_active, is_featured, meta_title, meta_description, total_products, total_children, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 0, 0, NOW(), NOW())
-	`
-	_, err := r.pool.Exec(ctx, query,
-		c.ID, c.ParentID, c.Name, c.Slug, c.Description, c.IconURL, c.ImageURL,
-		c.Level, c.Path, c.Position, c.IsActive, c.IsFeatured, c.MetaTitle, c.MetaDescription,
-	)
-	return err
+	return r.db.WithContext(ctx).Create(c).Error
 }
 
 func (r *CategoryRepository) GetByID(ctx context.Context, id uuid.UUID) (*domain.Category, error) {
-	query := `
-		SELECT id, parent_id, name, slug, description, icon_url, image_url, level, path, position, is_active, is_featured, meta_title, meta_description, total_products, total_children, metadata, created_at, updated_at
-		FROM categories WHERE id = $1 AND deleted_at IS NULL
-	`
 	var c domain.Category
-	err := r.pool.QueryRow(ctx, query, id).Scan(
-		&c.ID, &c.ParentID, &c.Name, &c.Slug, &c.Description, &c.IconURL, &c.ImageURL,
-		&c.Level, &c.Path, &c.Position, &c.IsActive, &c.IsFeatured, &c.MetaTitle, &c.MetaDescription,
-		&c.TotalProducts, &c.TotalChildren, &c.Metadata, &c.CreatedAt, &c.UpdatedAt,
-	)
+	err := r.db.WithContext(ctx).Where("id = ?", id).First(&c).Error
 	if err != nil {
 		return nil, err
 	}
@@ -48,16 +30,8 @@ func (r *CategoryRepository) GetByID(ctx context.Context, id uuid.UUID) (*domain
 }
 
 func (r *CategoryRepository) GetBySlug(ctx context.Context, slug string) (*domain.Category, error) {
-	query := `
-		SELECT id, parent_id, name, slug, description, icon_url, image_url, level, path, position, is_active, is_featured, meta_title, meta_description, total_products, total_children, metadata, created_at, updated_at
-		FROM categories WHERE slug = $1 AND deleted_at IS NULL
-	`
 	var c domain.Category
-	err := r.pool.QueryRow(ctx, query, slug).Scan(
-		&c.ID, &c.ParentID, &c.Name, &c.Slug, &c.Description, &c.IconURL, &c.ImageURL,
-		&c.Level, &c.Path, &c.Position, &c.IsActive, &c.IsFeatured, &c.MetaTitle, &c.MetaDescription,
-		&c.TotalProducts, &c.TotalChildren, &c.Metadata, &c.CreatedAt, &c.UpdatedAt,
-	)
+	err := r.db.WithContext(ctx).Where("slug = ?", slug).First(&c).Error
 	if err != nil {
 		return nil, err
 	}
@@ -69,31 +43,21 @@ type ListCategoriesFilter struct {
 	Level    *int
 	IsActive *bool
 	Sort     string
-	Order   string
+	Order    string
 }
 
 func (r *CategoryRepository) List(ctx context.Context, f ListCategoriesFilter) ([]*domain.Category, error) {
-	query := `
-		SELECT id, parent_id, name, slug, description, icon_url, image_url, level, path, position, is_active, is_featured, meta_title, meta_description, total_products, total_children, metadata, created_at, updated_at
-		FROM categories WHERE deleted_at IS NULL
-	`
-	args := []interface{}{}
-	n := 1
+	q := r.db.WithContext(ctx).Model(&domain.Category{})
 	if f.ParentID != nil {
-		query += fmt.Sprintf(` AND (parent_id IS NOT DISTINCT FROM $%d)`, n)
-		args = append(args, f.ParentID)
-		n++
+		q = q.Where("parent_id IS NOT DISTINCT FROM ?", f.ParentID)
 	}
 	if f.Level != nil {
-		query += fmt.Sprintf(` AND level = $%d`, n)
-		args = append(args, *f.Level)
-		n++
+		q = q.Where("level = ?", *f.Level)
 	}
 	if f.IsActive != nil {
-		query += fmt.Sprintf(` AND is_active = $%d`, n)
-		args = append(args, *f.IsActive)
-		n++
+		q = q.Where("is_active = ?", *f.IsActive)
 	}
+
 	orderBy := "position ASC, name ASC"
 	if f.Sort != "" {
 		switch f.Sort {
@@ -103,26 +67,85 @@ func (r *CategoryRepository) List(ctx context.Context, f ListCategoriesFilter) (
 			orderBy = "position " + orderDir(f.Order)
 		}
 	}
-	query += ` ORDER BY ` + orderBy
-	rows, err := r.pool.Query(ctx, query, args...)
-	if err != nil {
+	q = q.Order(orderBy)
+
+	var list []*domain.Category
+	if err := q.Find(&list).Error; err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	var list []*domain.Category
-	for rows.Next() {
-		var c domain.Category
-		err := rows.Scan(
-			&c.ID, &c.ParentID, &c.Name, &c.Slug, &c.Description, &c.IconURL, &c.ImageURL,
-			&c.Level, &c.Path, &c.Position, &c.IsActive, &c.IsFeatured, &c.MetaTitle, &c.MetaDescription,
-			&c.TotalProducts, &c.TotalChildren, &c.Metadata, &c.CreatedAt, &c.UpdatedAt,
-		)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &c)
+	return list, nil
+}
+
+func (r *CategoryRepository) ListRoots(ctx context.Context, activeOnly bool) ([]*domain.Category, error) {
+	q := r.db.WithContext(ctx).Model(&domain.Category{}).Where("parent_id IS NULL")
+	if activeOnly {
+		q = q.Where("is_active = ?", true)
 	}
-	return list, rows.Err()
+	q = q.Order("position ASC, name ASC")
+
+	var list []*domain.Category
+	if err := q.Find(&list).Error; err != nil {
+		return nil, err
+	}
+	return list, nil
+}
+
+func (r *CategoryRepository) ListChildren(ctx context.Context, parentID uuid.UUID, activeOnly bool) ([]*domain.Category, error) {
+	q := r.db.WithContext(ctx).Model(&domain.Category{}).Where("parent_id = ?", parentID)
+	if activeOnly {
+		q = q.Where("is_active = ?", true)
+	}
+	q = q.Order("position ASC, name ASC")
+
+	var list []*domain.Category
+	if err := q.Find(&list).Error; err != nil {
+		return nil, err
+	}
+	return list, nil
+}
+
+func (r *CategoryRepository) Update(ctx context.Context, c *domain.Category) error {
+	res := r.db.WithContext(ctx).Model(&domain.Category{}).Where("id = ?", c.ID).Updates(map[string]interface{}{
+		"name":             c.Name,
+		"description":      c.Description,
+		"icon_url":         c.IconURL,
+		"image_url":        c.ImageURL,
+		"position":         c.Position,
+		"is_active":        c.IsActive,
+		"is_featured":      c.IsFeatured,
+		"meta_title":       c.MetaTitle,
+		"meta_description": c.MetaDescription,
+	})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+func (r *CategoryRepository) SoftDelete(ctx context.Context, id uuid.UUID) error {
+	res := r.db.WithContext(ctx).Where("id = ?", id).Delete(&domain.Category{})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+func (r *CategoryRepository) ExistsSlug(ctx context.Context, slug string, excludeID *uuid.UUID) (bool, error) {
+	q := r.db.WithContext(ctx).Model(&domain.Category{}).Where("slug = ?", slug)
+	if excludeID != nil {
+		q = q.Where("id != ?", *excludeID)
+	}
+	var count int64
+	if err := q.Limit(1).Count(&count).Error; err != nil {
+		return false, err
+	}
+	return count > 0, nil
 }
 
 func orderDir(o string) string {
@@ -130,101 +153,4 @@ func orderDir(o string) string {
 		return "DESC"
 	}
 	return "ASC"
-}
-
-// ListRoots returns top-level categories (parent_id IS NULL) for building tree.
-func (r *CategoryRepository) ListRoots(ctx context.Context, activeOnly bool) ([]*domain.Category, error) {
-	query := `
-		SELECT id, parent_id, name, slug, description, icon_url, image_url, level, path, position, is_active, is_featured, meta_title, meta_description, total_products, total_children, metadata, created_at, updated_at
-		FROM categories WHERE parent_id IS NULL AND deleted_at IS NULL
-	`
-	if activeOnly {
-		query += ` AND is_active = TRUE`
-	}
-	query += ` ORDER BY position ASC, name ASC`
-	rows, err := r.pool.Query(ctx, query)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var list []*domain.Category
-	for rows.Next() {
-		var c domain.Category
-		err := rows.Scan(
-			&c.ID, &c.ParentID, &c.Name, &c.Slug, &c.Description, &c.IconURL, &c.ImageURL,
-			&c.Level, &c.Path, &c.Position, &c.IsActive, &c.IsFeatured, &c.MetaTitle, &c.MetaDescription,
-			&c.TotalProducts, &c.TotalChildren, &c.Metadata, &c.CreatedAt, &c.UpdatedAt,
-		)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &c)
-	}
-	return list, rows.Err()
-}
-
-func (r *CategoryRepository) ListChildren(ctx context.Context, parentID uuid.UUID, activeOnly bool) ([]*domain.Category, error) {
-	query := `
-		SELECT id, parent_id, name, slug, description, icon_url, image_url, level, path, position, is_active, is_featured, meta_title, meta_description, total_products, total_children, metadata, created_at, updated_at
-		FROM categories WHERE parent_id = $1 AND deleted_at IS NULL
-	`
-	args := []interface{}{parentID}
-	if activeOnly {
-		query += ` AND is_active = TRUE`
-	}
-	query += ` ORDER BY position ASC, name ASC`
-	rows, err := r.pool.Query(ctx, query, args...)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var list []*domain.Category
-	for rows.Next() {
-		var c domain.Category
-		err := rows.Scan(
-			&c.ID, &c.ParentID, &c.Name, &c.Slug, &c.Description, &c.IconURL, &c.ImageURL,
-			&c.Level, &c.Path, &c.Position, &c.IsActive, &c.IsFeatured, &c.MetaTitle, &c.MetaDescription,
-			&c.TotalProducts, &c.TotalChildren, &c.Metadata, &c.CreatedAt, &c.UpdatedAt,
-		)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &c)
-	}
-	return list, rows.Err()
-}
-
-func (r *CategoryRepository) Update(ctx context.Context, c *domain.Category) error {
-	query := `
-		UPDATE categories SET name = $1, description = $2, icon_url = $3, image_url = $4, position = $5, is_active = $6, is_featured = $7, meta_title = $8, meta_description = $9, updated_at = NOW()
-		WHERE id = $10 AND deleted_at IS NULL
-	`
-	_, err := r.pool.Exec(ctx, query,
-		c.Name, c.Description, c.IconURL, c.ImageURL, c.Position, c.IsActive, c.IsFeatured, c.MetaTitle, c.MetaDescription, c.ID,
-	)
-	return err
-}
-
-func (r *CategoryRepository) SoftDelete(ctx context.Context, id uuid.UUID) error {
-	_, err := r.pool.Exec(ctx, `UPDATE categories SET deleted_at = NOW(), updated_at = NOW() WHERE id = $1`, id)
-	return err
-}
-
-func (r *CategoryRepository) ExistsSlug(ctx context.Context, slug string, excludeID *uuid.UUID) (bool, error) {
-	query := `SELECT 1 FROM categories WHERE slug = $1 AND deleted_at IS NULL`
-	args := []interface{}{slug}
-	if excludeID != nil {
-		query += ` AND id != $2`
-		args = append(args, *excludeID)
-	}
-	query += ` LIMIT 1`
-	var one int
-	err := r.pool.QueryRow(ctx, query, args...).Scan(&one)
-	if err == pgx.ErrNoRows {
-		return false, nil
-	}
-	if err != nil {
-		return false, err
-	}
-	return true, nil
 }
