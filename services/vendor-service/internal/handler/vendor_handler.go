@@ -16,11 +16,12 @@ import (
 
 type VendorHandler struct {
 	svc       *service.VendorService
+	teamSvc   *service.TeamService
 	jwtSecret []byte
 }
 
-func NewVendorHandler(svc *service.VendorService, jwtSecret string) *VendorHandler {
-	return &VendorHandler{svc: svc, jwtSecret: []byte(jwtSecret)}
+func NewVendorHandler(svc *service.VendorService, teamSvc *service.TeamService, jwtSecret string) *VendorHandler {
+	return &VendorHandler{svc: svc, teamSvc: teamSvc, jwtSecret: []byte(jwtSecret)}
 }
 
 func (h *VendorHandler) optionalViewerID(c *gin.Context) uuid.UUID {
@@ -253,6 +254,168 @@ func (h *VendorHandler) mapUploadError(c *gin.Context, err error) {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "File exceeds maximum allowed size")
 	case errors.Is(err, service.ErrMediaNotConfigured):
 		ErrorResponse(c, http.StatusServiceUnavailable, "SERVICE_UNAVAILABLE", "Media upload is not configured")
+	default:
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+	}
+}
+
+func (h *VendorHandler) GetTeamMembers(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	data, err := h.teamSvc.ListMembers(c.Request.Context(), vendorID, actorID)
+	if err != nil {
+		h.mapTeamError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Team members retrieved successfully", data)
+}
+
+func (h *VendorHandler) PostTeamInvitation(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	var req dto.InviteTeamMemberRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	data, err := h.teamSvc.InviteMember(c.Request.Context(), vendorID, actorID, &req)
+	if err != nil {
+		h.mapTeamError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusCreated, "Invitation sent successfully", data)
+}
+
+// PostAcceptInvitation requires a Bearer JWT: the `sub` must be the user accepting the invitation, and the `email` claim must match the invitation.
+func (h *VendorHandler) PostAcceptInvitation(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	userID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	token := strings.TrimSpace(c.Param("token"))
+	data, err := h.teamSvc.AcceptInvitation(c.Request.Context(), token, claims.Email, userID)
+	if err != nil {
+		h.mapTeamError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Invitation accepted successfully", data)
+}
+
+func (h *VendorHandler) PutTeamMember(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	targetUserID, err := uuid.Parse(c.Param("userId"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid user ID")
+		return
+	}
+	var req dto.UpdateTeamMemberRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	data, err := h.teamSvc.UpdateMember(c.Request.Context(), vendorID, actorID, targetUserID, &req)
+	if err != nil {
+		h.mapTeamError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Team member updated successfully", data)
+}
+
+func (h *VendorHandler) DeleteTeamMember(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	targetUserID, err := uuid.Parse(c.Param("userId"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid user ID")
+		return
+	}
+	if err := h.teamSvc.RemoveMember(c.Request.Context(), vendorID, actorID, targetUserID); err != nil {
+		h.mapTeamError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Team member removed successfully", nil)
+}
+
+func (h *VendorHandler) mapTeamError(c *gin.Context, err error) {
+	switch {
+	case errors.Is(err, service.ErrNotFound):
+		ErrorResponse(c, http.StatusNotFound, "VENDOR_NOT_FOUND", "Vendor not found")
+	case errors.Is(err, service.ErrForbiddenTeam), errors.Is(err, service.ErrForbiddenTeamAdmin):
+		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", err.Error())
+	case errors.Is(err, service.ErrInvitationExpired):
+		ErrorResponse(c, http.StatusBadRequest, "INVITATION_EXPIRED", "Invitation has expired")
+	case errors.Is(err, service.ErrInvitationAlreadyHandled):
+		ErrorResponse(c, http.StatusBadRequest, "INVITATION_ALREADY_ACCEPTED", "Invitation already accepted or invalid")
+	case errors.Is(err, service.ErrInvitationNotFound):
+		ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "Invitation not found")
+	case errors.Is(err, service.ErrTeamMemberNotFound):
+		ErrorResponse(c, http.StatusNotFound, "TEAM_MEMBER_NOT_FOUND", "Team member not found")
+	case errors.Is(err, service.ErrCannotRemoveOwner), errors.Is(err, service.ErrCannotDemoteOwner):
+		ErrorResponse(c, http.StatusBadRequest, "CANNOT_REMOVE_OWNER", err.Error())
+	case errors.Is(err, service.ErrCannotAssignOwner):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+	case errors.Is(err, service.ErrDuplicateInvitation):
+		ErrorResponse(c, http.StatusConflict, "DUPLICATE_INVITATION", "Pending invitation already exists for this email")
+	case errors.Is(err, service.ErrInvalidInviteRole):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Cannot invite with owner role")
+	case errors.Is(err, service.ErrEmailMismatch):
+		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", "Email does not match invitation")
+	case errors.Is(err, service.ErrMissingEmailClaim):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Access token must include email to accept invitation")
 	default:
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
 	}

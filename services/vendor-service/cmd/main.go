@@ -74,8 +74,11 @@ func main() {
 	}
 
 	vendorRepo := repository.NewVendorRepository(db)
+	teamRepo := repository.NewTeamRepository(db)
+	notifier := service.MockNotificationService{}
+	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier)
 	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
-	vh := handler.NewVendorHandler(vendorSvc, cfg.JWT.AccessSecret)
+	vh := handler.NewVendorHandler(vendorSvc, teamSvc, cfg.JWT.AccessSecret)
 
 	router := gin.New()
 	router.Use(gin.Recovery())

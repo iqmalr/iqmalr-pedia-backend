@@ -18,6 +18,11 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 		return
 	}
 
+	api := r.Group("/api/v1")
+	{
+		api.POST("/invitations/:token/accept", vh.PostAcceptInvitation)
+	}
+
 	v1 := r.Group("/api/v1/vendors")
 	{
 		v1.GET("", vh.ListVendors)
@@ -25,6 +30,10 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 		v1.GET("/slug/:slug", vh.GetVendorBySlug)
 		v1.POST("/:id/logo", vh.PostLogo)
 		v1.POST("/:id/banner", vh.PostBanner)
+		v1.GET("/:id/users", vh.GetTeamMembers)
+		v1.POST("/:id/invitations", vh.PostTeamInvitation)
+		v1.PUT("/:id/users/:userId", vh.PutTeamMember)
+		v1.DELETE("/:id/users/:userId", vh.DeleteTeamMember)
 		v1.GET("/:id", vh.GetVendorByID)
 	}
 }
