@@ -14,6 +14,7 @@ import (
 	"github.com/gin-gonic/gin"
 	stripe "github.com/stripe/stripe-go/v81"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/config"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
@@ -105,7 +106,10 @@ func main() {
 		log.Println("notifications: SMTP_USER/SMTP_PASS not set, using mock (console log)")
 	}
 
-	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier)
+	userClient := client.NewUserClient(cfg.UserSvc.BaseURL, cfg.UserSvc.InternalSecret, cfg.UserSvc.Timeout)
+	log.Printf("user-service client: base URL %s (timeout %v)", cfg.UserSvc.BaseURL, cfg.UserSvc.Timeout)
+
+	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier, userClient)
 	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
 	vh := handler.NewVendorHandler(vendorSvc, teamSvc, supportSvc, cfg.JWT.AccessSecret)
 

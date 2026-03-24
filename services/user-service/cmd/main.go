@@ -68,7 +68,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, uh)
+	handler.RegisterRoutes(router, uh, cfg.Internal.ServiceSecret)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

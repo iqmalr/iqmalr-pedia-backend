@@ -34,6 +34,18 @@ func (s *UserService) GetByID(ctx context.Context, id uuid.UUID) (*domain.Profil
 	return p, nil
 }
 
+// GetByEmail returns a profile by email for internal service calls (requires email on profile row).
+func (s *UserService) GetByEmail(ctx context.Context, email string) (*domain.Profile, error) {
+	p, err := s.repo.GetByEmailLower(ctx, email)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
+	return p, nil
+}
+
 func (s *UserService) GetMe(ctx context.Context, userID uuid.UUID) (*domain.Profile, error) {
 	p, err := s.GetByID(ctx, userID)
 	if err == nil {

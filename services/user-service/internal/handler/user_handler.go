@@ -3,6 +3,7 @@ package handler
 import (
 	"errors"
 	"net/http"
+	"net/url"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -20,6 +21,40 @@ type UserHandler struct {
 
 func NewUserHandler(svc *service.UserService, jwtSecret string) *UserHandler {
 	return &UserHandler{svc: svc, jwtSecret: []byte(jwtSecret)}
+}
+
+// InternalGetUserByEmail godoc
+// Internal lookup by email for vendor-service (no JWT; optional X-Internal-Secret).
+// @Router /internal/users/email/{email} [get]
+func (h *UserHandler) InternalGetUserByEmail(c *gin.Context) {
+	raw := c.Param("email")
+	email, err := url.PathUnescape(raw)
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid email parameter")
+		return
+	}
+	email = strings.TrimSpace(strings.ToLower(email))
+	if email == "" {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Email is required")
+		return
+	}
+	p, err := h.svc.GetByEmail(c.Request.Context(), email)
+	if err != nil {
+		if errors.Is(err, service.ErrNotFound) {
+			ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "User not registered")
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	em := ""
+	if p.Email != nil {
+		em = strings.TrimSpace(*p.Email)
+	}
+	SuccessResponse(c, http.StatusOK, "User found", gin.H{
+		"id":    p.ID,
+		"email": em,
+	})
 }
 
 func (h *UserHandler) userIDFromBearer(c *gin.Context) (uuid.UUID, bool) {

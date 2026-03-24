@@ -419,6 +419,10 @@ func (h *VendorHandler) mapTeamError(c *gin.Context, err error) {
 		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", "Email does not match invitation")
 	case errors.Is(err, service.ErrMissingEmailClaim):
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Access token must include email to accept invitation")
+	case errors.Is(err, service.ErrInviteeNotRegistered):
+		ErrorResponse(c, http.StatusBadRequest, "INVITEE_NOT_REGISTERED", "User must be registered before receiving a team invitation")
+	case errors.Is(err, service.ErrUserServiceUnavailable):
+		ErrorResponse(c, http.StatusServiceUnavailable, "USER_SERVICE_UNAVAILABLE", "User directory is temporarily unavailable; try again later")
 	default:
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
 	}
