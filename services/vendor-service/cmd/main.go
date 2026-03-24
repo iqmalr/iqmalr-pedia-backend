@@ -1,3 +1,22 @@
+// @title           Vendor Service API
+// @version         1.0
+// @description     Layanan toko vendor, tim, rekening payout (token), pengaturan, dan dashboard untuk iqmalr-pedia.
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name   iqmalr
+// @contact.url    https://github.com/iqmalr
+
+// @license.name  MIT
+// @license.url   https://opensource.org/licenses/MIT
+
+// @host      localhost:8084
+// @BasePath  /api/v1
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Masukkan access token: Bearer {token}
+
 package main
 
 import (
@@ -14,6 +33,7 @@ import (
 	"github.com/gin-gonic/gin"
 	stripe "github.com/stripe/stripe-go/v81"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/config"
+	_ "github.com/iqmalr/iqmalr-pedia/vendor-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"

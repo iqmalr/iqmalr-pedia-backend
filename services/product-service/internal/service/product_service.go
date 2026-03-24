@@ -402,7 +402,7 @@ func (s *ProductService) UpdateStatus(ctx context.Context, id uuid.UUID, status 
 	}
 	_, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrProductNotFound
 		}
 		return err
@@ -413,7 +413,7 @@ func (s *ProductService) UpdateStatus(ctx context.Context, id uuid.UUID, status 
 func (s *ProductService) Publish(ctx context.Context, id uuid.UUID) (*domain.Product, error) {
 	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrProductNotFound
 		}
 		return nil, err
@@ -429,7 +429,7 @@ func (s *ProductService) Publish(ctx context.Context, id uuid.UUID) (*domain.Pro
 func (s *ProductService) Unpublish(ctx context.Context, id uuid.UUID) error {
 	_, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrProductNotFound
 		}
 		return err

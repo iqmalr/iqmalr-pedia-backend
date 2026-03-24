@@ -4,11 +4,15 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
+	swaggerfiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
 
 	if uploadsDir != "" {
 		r.Static("/uploads", uploadsDir)
@@ -46,10 +50,24 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 	}
 }
 
+// healthCheck godoc
+// @Summary      Health check
+// @Description  Memeriksa apakah service berjalan
+// @Tags         System
+// @Produce      json
+// @Success      200  {object}  dto.HealthResponse
+// @Router       /health [get]
 func healthCheck(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"status": "ok"})
+	c.JSON(http.StatusOK, dto.HealthResponse{Status: "ok"})
 }
 
+// readyCheck godoc
+// @Summary      Readiness check
+// @Description  Memeriksa apakah service siap menerima traffic
+// @Tags         System
+// @Produce      json
+// @Success      200  {object}  dto.HealthResponse
+// @Router       /ready [get]
 func readyCheck(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"status": "ready"})
+	c.JSON(http.StatusOK, dto.HealthResponse{Status: "ready"})
 }
