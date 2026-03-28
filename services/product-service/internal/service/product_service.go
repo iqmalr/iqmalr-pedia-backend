@@ -5,12 +5,15 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"os"
 	"strings"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/slug"
 	"gorm.io/gorm"
@@ -19,15 +22,28 @@ import (
 var (
 	ErrProductNotFound   = errors.New("product not found")
 	ErrProductSlugExists = errors.New("product slug already exists for this vendor")
+	ErrVariantNotFound   = errors.New("variant not found")
+	ErrImageNotFound     = errors.New("image not found")
+	ErrVariantSKUExists   = errors.New("variant sku already exists for this vendor")
+	ErrMediaNotConfigured = errors.New("media upload is not configured")
 )
 
 type ProductService struct {
 	repo         *repository.ProductRepository
 	categoryRepo *repository.CategoryRepository
+	cloudinary   *media.Cloudinary
+	storageRoot  string
+	mediaBaseURL string
 }
 
-func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository) *ProductService {
-	return &ProductService{repo: repo, categoryRepo: categoryRepo}
+func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string) *ProductService {
+	return &ProductService{
+		repo:         repo,
+		categoryRepo: categoryRepo,
+		cloudinary:   cld,
+		storageRoot:  storageRoot,
+		mediaBaseURL: mediaBaseURL,
+	}
 }
 
 // ListProductsParams for GET /products query
@@ -612,4 +628,371 @@ func attributeInputsToRows(productID uuid.UUID, attrs []dto.AttributeInput) []re
 		})
 	}
 	return rows
+}
+
+func (s *ProductService) requireProduct(ctx context.Context, id uuid.UUID) (*domain.Product, error) {
+	p, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrProductNotFound
+		}
+		return nil, err
+	}
+	return p, nil
+}
+
+func variantStockStatus(qty int) string {
+	if qty <= 0 {
+		return "out_of_stock"
+	}
+	return "in_stock"
+}
+
+func normalizeSKU(s *string) *string {
+	if s == nil {
+		return nil
+	}
+	t := strings.TrimSpace(*s)
+	if t == "" {
+		return nil
+	}
+	return &t
+}
+
+func (s *ProductService) variantToItem(v *domain.ProductVariant, basePrice float64) dto.ProductVariantItem {
+	opts := map[string]string{}
+	if len(v.Options) > 0 {
+		_ = json.Unmarshal(v.Options, &opts)
+	}
+	effective := basePrice
+	if v.Price != nil {
+		effective = *v.Price
+	} else {
+		effective = basePrice + v.PriceAdjustment
+	}
+	img := ""
+	if v.ImageURL != nil {
+		img = *v.ImageURL
+	}
+	avail := v.IsActive && (v.StockStatus == "in_stock" || v.StockQuantity > 0)
+	return dto.ProductVariantItem{
+		ID:              v.ID.String(),
+		ProductID:       v.ProductID.String(),
+		Name:            v.Name,
+		SKU:             v.SKU,
+		Price:           effective,
+		PriceAdjustment: v.PriceAdjustment,
+		Stock:           v.StockQuantity,
+		IsAvailable:     avail,
+		Options:         opts,
+		ImageURL:        img,
+		CreatedAt:       v.CreatedAt,
+	}
+}
+
+func (s *ProductService) imageToItem(img *domain.ProductImage) dto.ProductImageItem {
+	thumb := ""
+	if img.ThumbnailURL != nil {
+		thumb = *img.ThumbnailURL
+	}
+	return dto.ProductImageItem{
+		ID:        img.ID.String(),
+		URL:       img.ImageURL,
+		Thumbnail: thumb,
+		Medium:    "",
+		AltText:   ptrToString(img.AltText),
+		SortOrder: img.Position,
+		IsPrimary: img.IsPrimary,
+	}
+}
+
+func (s *ProductService) imageToUploaded(img *domain.ProductImage) dto.ProductImageUploadedData {
+	thumb := ""
+	if img.ThumbnailURL != nil {
+		thumb = *img.ThumbnailURL
+	}
+	return dto.ProductImageUploadedData{
+		ID:        img.ID.String(),
+		URL:       img.ImageURL,
+		Thumbnail: thumb,
+		Medium:    "",
+		AltText:   ptrToString(img.AltText),
+		IsPrimary: img.IsPrimary,
+	}
+}
+
+// ListVariants GET /products/:id/variants
+func (s *ProductService) ListVariants(ctx context.Context, productID uuid.UUID) ([]dto.ProductVariantItem, error) {
+	p, err := s.requireProduct(ctx, productID)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := s.repo.ListVariantsByProductID(ctx, productID)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]dto.ProductVariantItem, 0, len(rows))
+	for _, v := range rows {
+		out = append(out, s.variantToItem(v, p.Price))
+	}
+	return out, nil
+}
+
+// CreateVariant POST /products/:id/variants
+func (s *ProductService) CreateVariant(ctx context.Context, productID uuid.UUID, req dto.CreateVariantRequest) (*dto.ProductVariantItem, error) {
+	p, err := s.requireProduct(ctx, productID)
+	if err != nil {
+		return nil, err
+	}
+	skuPtr := normalizeSKU(req.SKU)
+	if skuPtr != nil {
+		exists, err := s.repo.VariantSKUExists(ctx, p.VendorID, *skuPtr, nil)
+		if err != nil {
+			return nil, err
+		}
+		if exists {
+			return nil, ErrVariantSKUExists
+		}
+	}
+	optsJSON := []byte("{}")
+	if len(req.Options) > 0 {
+		optsJSON, _ = json.Marshal(req.Options)
+	}
+	id, err := uuid.NewV7()
+	if err != nil {
+		return nil, err
+	}
+	v := &domain.ProductVariant{
+		ID:              id,
+		ProductID:       productID,
+		VendorID:        p.VendorID,
+		SKU:             skuPtr,
+		Name:            req.Name,
+		Options:         optsJSON,
+		Price:           req.Price,
+		PriceAdjustment: 0,
+		StockQuantity:   req.Stock,
+		StockStatus:     variantStockStatus(req.Stock),
+		ImageURL:        req.ImageURL,
+		IsActive:        true,
+		IsDefault:       false,
+	}
+	if err := s.repo.CreateVariant(ctx, v); err != nil {
+		return nil, err
+	}
+	item := s.variantToItem(v, p.Price)
+	return &item, nil
+}
+
+// UpdateVariant PUT /products/:id/variants/:variantId
+func (s *ProductService) UpdateVariant(ctx context.Context, productID, variantID uuid.UUID, req dto.UpdateVariantRequest) (*dto.ProductVariantItem, error) {
+	p, err := s.requireProduct(ctx, productID)
+	if err != nil {
+		return nil, err
+	}
+	v, err := s.repo.GetVariantByIDForProduct(ctx, productID, variantID)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrVariantNotFound
+		}
+		return nil, err
+	}
+	if req.Name != nil && strings.TrimSpace(*req.Name) != "" {
+		v.Name = strings.TrimSpace(*req.Name)
+	}
+	if req.SKU != nil {
+		skuPtr := normalizeSKU(req.SKU)
+		if skuPtr != nil {
+			exists, err := s.repo.VariantSKUExists(ctx, p.VendorID, *skuPtr, &variantID)
+			if err != nil {
+				return nil, err
+			}
+			if exists {
+				return nil, ErrVariantSKUExists
+			}
+		}
+		v.SKU = skuPtr
+	}
+	if req.Price != nil {
+		v.Price = req.Price
+	}
+	if req.PriceAdjustment != nil {
+		v.PriceAdjustment = *req.PriceAdjustment
+	}
+	if req.Stock != nil && *req.Stock >= 0 {
+		v.StockQuantity = *req.Stock
+		v.StockStatus = variantStockStatus(*req.Stock)
+	}
+	if req.Options != nil {
+		optsJSON, _ := json.Marshal(req.Options)
+		v.Options = optsJSON
+	}
+	if req.ImageURL != nil {
+		v.ImageURL = req.ImageURL
+	}
+	if req.IsActive != nil {
+		v.IsActive = *req.IsActive
+	}
+	if err := s.repo.SaveVariant(ctx, v); err != nil {
+		return nil, err
+	}
+	item := s.variantToItem(v, p.Price)
+	return &item, nil
+}
+
+// DeleteVariant DELETE /products/:id/variants/:variantId
+func (s *ProductService) DeleteVariant(ctx context.Context, productID, variantID uuid.UUID) error {
+	if _, err := s.requireProduct(ctx, productID); err != nil {
+		return err
+	}
+	if err := s.repo.SoftDeleteVariant(ctx, productID, variantID); err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return ErrVariantNotFound
+		}
+		return err
+	}
+	return nil
+}
+
+// ListImages GET /products/:id/images
+func (s *ProductService) ListImages(ctx context.Context, productID uuid.UUID) ([]dto.ProductImageItem, error) {
+	if _, err := s.requireProduct(ctx, productID); err != nil {
+		return nil, err
+	}
+	rows, err := s.repo.ListImagesByProductID(ctx, productID)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]dto.ProductImageItem, 0, len(rows))
+	for _, img := range rows {
+		out = append(out, s.imageToItem(img))
+	}
+	return out, nil
+}
+
+func (s *ProductService) persistProductImage(ctx context.Context, productID, imageID uuid.UUID, data []byte, ext string) (url string, localFullPath string, err error) {
+	if s.cloudinary != nil {
+		u, err := s.cloudinary.UploadImage(ctx, media.ProductImagePublicID(productID, imageID), data)
+		return u, "", err
+	}
+	if s.storageRoot == "" {
+		return "", "", ErrMediaNotConfigured
+	}
+	filename := imageID.String() + ext
+	rel, fullPath, err := media.SaveProductFile(s.storageRoot, productID, filename, data)
+	if err != nil {
+		return "", "", err
+	}
+	return media.PublicURL(s.mediaBaseURL, rel), fullPath, nil
+}
+
+// UploadProductImage POST /products/:id/images (multipart body read by service)
+func (s *ProductService) UploadProductImage(ctx context.Context, productID uuid.UUID, src io.Reader, altText *string, sortOrder *int, isPrimary bool) (*dto.ProductImageUploadedData, error) {
+	if _, err := s.requireProduct(ctx, productID); err != nil {
+		return nil, err
+	}
+	imgID, err := uuid.NewV7()
+	if err != nil {
+		return nil, err
+	}
+	data, ext, err := media.ReadLimitedImage(src, media.MaxProductImageBytes)
+	if err != nil {
+		return nil, err
+	}
+	publicURL, fullPath, err := s.persistProductImage(ctx, productID, imgID, data, ext)
+	if err != nil {
+		return nil, err
+	}
+	pos, err := s.repo.NextImagePosition(ctx, productID)
+	if err != nil {
+		if fullPath != "" {
+			_ = os.Remove(fullPath)
+		}
+		return nil, err
+	}
+	if sortOrder != nil && *sortOrder >= 0 {
+		pos = *sortOrder
+	}
+	var alt *string
+	if altText != nil {
+		t := strings.TrimSpace(*altText)
+		if len(t) > 255 {
+			t = t[:255]
+		}
+		alt = &t
+	}
+	thumb := publicURL
+	img := &domain.ProductImage{
+		ID:           imgID,
+		ProductID:    productID,
+		VariantID:    nil,
+		ImageURL:     publicURL,
+		ThumbnailURL: &thumb,
+		AltText:      alt,
+		Position:     pos,
+		IsPrimary:    isPrimary,
+	}
+	if err := s.repo.CreateProductImage(ctx, img); err != nil {
+		if fullPath != "" {
+			_ = os.Remove(fullPath)
+		}
+		return nil, err
+	}
+	out := s.imageToUploaded(img)
+	return &out, nil
+}
+
+// UpdateProductImage PUT /products/:id/images/:imageId
+func (s *ProductService) UpdateProductImage(ctx context.Context, productID, imageID uuid.UUID, req dto.UpdateProductImageRequest) (*dto.ProductImageItem, error) {
+	if _, err := s.requireProduct(ctx, productID); err != nil {
+		return nil, err
+	}
+	if _, err := s.repo.GetImageByIDForProduct(ctx, productID, imageID); err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrImageNotFound
+		}
+		return nil, err
+	}
+	if err := s.repo.PatchProductImage(ctx, productID, imageID, req.AltText, req.SortOrder, req.IsPrimary); err != nil {
+		return nil, err
+	}
+	img, err := s.repo.GetImageByIDForProduct(ctx, productID, imageID)
+	if err != nil {
+		return nil, err
+	}
+	item := s.imageToItem(img)
+	return &item, nil
+}
+
+// DeleteProductImage DELETE /products/:id/images/:imageId
+func (s *ProductService) DeleteProductImage(ctx context.Context, productID, imageID uuid.UUID) error {
+	if _, err := s.requireProduct(ctx, productID); err != nil {
+		return err
+	}
+	if err := s.repo.SoftDeleteProductImage(ctx, productID, imageID); err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return ErrImageNotFound
+		}
+		return err
+	}
+	return nil
+}
+
+// SetPrimaryProductImage PUT /products/:id/images/:imageId/primary
+func (s *ProductService) SetPrimaryProductImage(ctx context.Context, productID, imageID uuid.UUID) (*dto.ProductImageItem, error) {
+	if _, err := s.requireProduct(ctx, productID); err != nil {
+		return nil, err
+	}
+	if err := s.repo.SetPrimaryProductImage(ctx, productID, imageID); err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrImageNotFound
+		}
+		return nil, err
+	}
+	img, err := s.repo.GetImageByIDForProduct(ctx, productID, imageID)
+	if err != nil {
+		return nil, err
+	}
+	item := s.imageToItem(img)
+	return &item, nil
 }

@@ -316,3 +316,150 @@ func (r *ProductRepository) ReplaceAttributesByProductID(ctx context.Context, pr
 		return nil
 	})
 }
+
+// --- Product variants ---
+
+func (r *ProductRepository) VariantSKUExists(ctx context.Context, vendorID uuid.UUID, sku string, excludeID *uuid.UUID) (bool, error) {
+	sku = strings.TrimSpace(sku)
+	if sku == "" {
+		return false, nil
+	}
+	q := r.db.WithContext(ctx).Model(&domain.ProductVariant{}).
+		Where("vendor_id = ? AND sku = ? AND deleted_at IS NULL", vendorID, sku)
+	if excludeID != nil {
+		q = q.Where("id != ?", *excludeID)
+	}
+	var n int64
+	if err := q.Count(&n).Error; err != nil {
+		return false, err
+	}
+	return n > 0, nil
+}
+
+func (r *ProductRepository) CreateVariant(ctx context.Context, v *domain.ProductVariant) error {
+	return r.db.WithContext(ctx).Create(v).Error
+}
+
+func (r *ProductRepository) GetVariantByIDForProduct(ctx context.Context, productID, variantID uuid.UUID) (*domain.ProductVariant, error) {
+	var v domain.ProductVariant
+	err := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ? AND deleted_at IS NULL", variantID, productID).
+		First(&v).Error
+	if err != nil {
+		return nil, err
+	}
+	return &v, nil
+}
+
+func (r *ProductRepository) SaveVariant(ctx context.Context, v *domain.ProductVariant) error {
+	return r.db.WithContext(ctx).Save(v).Error
+}
+
+func (r *ProductRepository) SoftDeleteVariant(ctx context.Context, productID, variantID uuid.UUID) error {
+	res := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ?", variantID, productID).
+		Delete(&domain.ProductVariant{})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+// --- Product images ---
+
+func (r *ProductRepository) NextImagePosition(ctx context.Context, productID uuid.UUID) (int, error) {
+	var m int
+	err := r.db.WithContext(ctx).Raw(
+		`SELECT COALESCE(MAX(position), -1) FROM product_images WHERE product_id = ? AND deleted_at IS NULL`,
+		productID,
+	).Scan(&m).Error
+	if err != nil {
+		return 0, err
+	}
+	return m + 1, nil
+}
+
+func (r *ProductRepository) CreateProductImage(ctx context.Context, img *domain.ProductImage) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if img.IsPrimary {
+			if err := tx.Model(&domain.ProductImage{}).
+				Where("product_id = ? AND deleted_at IS NULL", img.ProductID).
+				Update("is_primary", false).Error; err != nil {
+				return err
+			}
+		}
+		return tx.Create(img).Error
+	})
+}
+
+func (r *ProductRepository) GetImageByIDForProduct(ctx context.Context, productID, imageID uuid.UUID) (*domain.ProductImage, error) {
+	var img domain.ProductImage
+	err := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ? AND deleted_at IS NULL", imageID, productID).
+		First(&img).Error
+	if err != nil {
+		return nil, err
+	}
+	return &img, nil
+}
+
+func (r *ProductRepository) PatchProductImage(ctx context.Context, productID, imageID uuid.UUID, alt *string, pos *int, primary *bool) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var img domain.ProductImage
+		if err := tx.Where("id = ? AND product_id = ? AND deleted_at IS NULL", imageID, productID).First(&img).Error; err != nil {
+			return err
+		}
+		if primary != nil && *primary {
+			if err := tx.Model(&domain.ProductImage{}).
+				Where("product_id = ? AND deleted_at IS NULL", productID).
+				Update("is_primary", false).Error; err != nil {
+				return err
+			}
+		}
+		up := map[string]interface{}{}
+		if alt != nil {
+			up["alt_text"] = *alt
+		}
+		if pos != nil {
+			up["position"] = *pos
+		}
+		if primary != nil {
+			up["is_primary"] = *primary
+		}
+		if len(up) == 0 {
+			return nil
+		}
+		return tx.Model(&domain.ProductImage{}).Where("id = ?", imageID).Updates(up).Error
+	})
+}
+
+func (r *ProductRepository) SetPrimaryProductImage(ctx context.Context, productID, imageID uuid.UUID) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var img domain.ProductImage
+		if err := tx.Where("id = ? AND product_id = ? AND deleted_at IS NULL", imageID, productID).First(&img).Error; err != nil {
+			return err
+		}
+		if err := tx.Model(&domain.ProductImage{}).
+			Where("product_id = ? AND deleted_at IS NULL", productID).
+			Update("is_primary", false).Error; err != nil {
+			return err
+		}
+		return tx.Model(&domain.ProductImage{}).Where("id = ?", imageID).Update("is_primary", true).Error
+	})
+}
+
+func (r *ProductRepository) SoftDeleteProductImage(ctx context.Context, productID, imageID uuid.UUID) error {
+	res := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ?", imageID, productID).
+		Delete(&domain.ProductImage{})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
