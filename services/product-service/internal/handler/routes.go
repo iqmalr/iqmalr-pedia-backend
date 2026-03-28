@@ -6,9 +6,13 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler) {
+func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
+
+	if uploadsDir != "" {
+		r.Static("/uploads", uploadsDir)
+	}
 
 	api := r.Group("/api/v1")
 	{
@@ -28,6 +32,15 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler) {
 			products.GET("/vendor/:vendorId", ph.ListByVendor)
 			products.POST("", ph.Create)
 			products.GET("/slug/:slug", ph.GetBySlug)
+			products.GET("/:id/variants", ph.ListVariants)
+			products.POST("/:id/variants", ph.CreateVariant)
+			products.PUT("/:id/variants/:variantId", ph.UpdateVariant)
+			products.DELETE("/:id/variants/:variantId", ph.DeleteVariant)
+			products.GET("/:id/images", ph.ListImages)
+			products.POST("/:id/images", ph.UploadImage)
+			products.PUT("/:id/images/:imageId/primary", ph.SetPrimaryImage)
+			products.PUT("/:id/images/:imageId", ph.UpdateImage)
+			products.DELETE("/:id/images/:imageId", ph.DeleteImage)
 			products.GET("/:id", ph.GetByID)
 			products.PUT("/:id/status", ph.UpdateStatus)
 			products.PUT("/:id/publish", ph.Publish)

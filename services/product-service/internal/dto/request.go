@@ -82,3 +82,32 @@ type UpdateProductRequest struct {
 	Tags              []string          `json:"tags"`
 	Attributes        []AttributeInput  `json:"attributes"`
 }
+
+// CreateVariantRequest for POST /products/:id/variants
+type CreateVariantRequest struct {
+	Name     string            `json:"name" binding:"required,min=1,max=255"`
+	SKU      *string           `json:"sku"`
+	Price    *float64          `json:"price"`
+	Stock    int               `json:"stock" binding:"min=0"`
+	Options  map[string]string `json:"options"`
+	ImageURL *string           `json:"image_url"`
+}
+
+// UpdateVariantRequest for PUT /products/:id/variants/:variantId (partial)
+type UpdateVariantRequest struct {
+	Name            *string           `json:"name"`
+	SKU             *string           `json:"sku"`
+	Price           *float64          `json:"price"`
+	PriceAdjustment *float64          `json:"price_adjustment"`
+	Stock           *int              `json:"stock"`
+	Options         map[string]string `json:"options"`
+	ImageURL        *string           `json:"image_url"`
+	IsActive        *bool             `json:"is_active"`
+}
+
+// UpdateProductImageRequest for PUT /products/:id/images/:imageId
+type UpdateProductImageRequest struct {
+	AltText   *string `json:"alt_text"`
+	SortOrder *int    `json:"sort_order"`
+	IsPrimary *bool   `json:"is_primary"`
+}

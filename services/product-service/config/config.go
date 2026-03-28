@@ -10,8 +10,32 @@ import (
 )
 
 type Config struct {
-	Server   ServerConfig
-	Database DatabaseConfig
+	Server     ServerConfig
+	Database   DatabaseConfig
+	Cloudinary CloudinaryConfig
+	Storage    StorageConfig
+}
+
+type CloudinaryConfig struct {
+	URL       string
+	CloudName string
+	APIKey    string
+	APISecret string
+}
+
+func (c CloudinaryConfig) Enabled() bool {
+	if strings.TrimSpace(c.URL) != "" {
+		return true
+	}
+	return strings.TrimSpace(c.CloudName) != "" &&
+		strings.TrimSpace(c.APIKey) != "" &&
+		strings.TrimSpace(c.APISecret) != ""
+}
+
+// StorageConfig: local files when Cloudinary is off (same env pattern as vendor-service).
+type StorageConfig struct {
+	Root          string
+	PublicBaseURL string
 }
 
 type ServerConfig struct {
@@ -63,6 +87,16 @@ func Load() (*Config, error) {
 			Password: getEnv("DB_PASSWORD", ""),
 			DBName:   getEnv("DB_NAME", "product_db"),
 			SSLMode:  getEnv("DB_SSLMODE", "disable"),
+		},
+		Cloudinary: CloudinaryConfig{
+			URL:       getEnv("CLOUDINARY_URL", ""),
+			CloudName: getEnv("CLOUDINARY_CLOUD_NAME", ""),
+			APIKey:    getEnv("CLOUDINARY_API_KEY", ""),
+			APISecret: getEnv("CLOUDINARY_API_SECRET", ""),
+		},
+		Storage: StorageConfig{
+			Root:          getEnv("STORAGE_ROOT", "./storage"),
+			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8085/uploads"), "/"),
 		},
 	}
 	return cfg, nil
