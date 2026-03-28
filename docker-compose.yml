@@ -1,10 +1,30 @@
-# IqmalrPedia - API Gateway (Kong) + optional services
-# Run on host: auth (8081), user (8082), product-service (8085). Then: docker compose up -d
-# Single entry: http://localhost:8000/api/v1/auth, /api/v1/users, /api/v1/products, /api/v1/categories
-# Swagger UI: http://localhost:8080
-# Kong Swagger: http://localhost:8000/swagger/auth, /swagger/users
+# IqmalrPedia — Kong + Postgres + vendor-service (+ Swagger UI)
+# Auth / user / product tetap bisa jalan di host (8081, 8082, 8085); vendor & DB di container.
+# Akses gateway: http://localhost:8000/api/v1/vendors  (JWT Bearer, iss=iqmalr-access)
+#
+# Jalankan: docker compose up -d --build
+# Pastikan user-service di host (8082) jika memakai undangan tim + INTERNAL_SERVICE_SECRET sama.
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: iqmalr
+      POSTGRES_DB: vendor_db
+    volumes:
+      - vendor_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vendor_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    # Tidak mem-publish 5432 ke host agar tidak bentrok dengan Postgres lokal
+    expose:
+      - "5432"
+    networks:
+      - iqmalr
+
   kong:
     image: kong:3.4
     environment:
@@ -26,25 +46,68 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - iqmalr
 
-  # Opsi A: Swagger UI standalone — tampilkan docs auth & user dalam satu UI
-  # Akses: http://localhost:8080
-  # Gunakan dropdown di kanan atas untuk beralih antar service
+  vendor-service:
+    build:
+      context: ./services/vendor-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8084"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: vendor_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      USER_SERVICE_URL: http://host.docker.internal:8082
+      USER_SERVICE_TIMEOUT_SECONDS: "5"
+      INTERNAL_SERVICE_SECRET: dev-internal-secret
+      MEDIA_PUBLIC_BASE_URL: http://localhost:8000/uploads
+      APP_URL: http://localhost:3000
+      SMTP_HOST: sandbox.smtp.mailtrap.io
+      SMTP_PORT: "2525"
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      SMTP_FROM: no-reply@iqmalrpedia.com
+      STRIPE_SECRET_KEY: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kong:
+        condition: service_healthy
+    expose:
+      - "8084"
+    networks:
+      - iqmalr
+
   swagger-ui:
     image: swaggerapi/swagger-ui
     ports:
       - "8080:8080"
     environment:
-      # Daftar spec yang tersedia di dropdown Swagger UI
       URLS: >-
         [
           {"url": "http://localhost:8000/swagger/auth/doc.json", "name": "Auth Service"},
           {"url": "http://localhost:8000/swagger/users/doc.json", "name": "User Service"}
         ]
       URLS_PRIMARY_NAME: "Auth Service"
-      # Aktifkan fitur "Try it out" dan tampilkan request duration
       TRY_IT_OUT_ENABLED: "true"
       DISPLAY_REQUEST_DURATION: "true"
     depends_on:
       kong:
         condition: service_healthy
+    networks:
+      - iqmalr
+
+networks:
+  iqmalr:
+    driver: bridge
+
+volumes:
+  vendor_pgdata:

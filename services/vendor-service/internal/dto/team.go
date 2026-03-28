@@ -10,12 +10,12 @@ import (
 type InviteTeamMemberRequest struct {
 	Email       string          `json:"email" binding:"required,email"`
 	Role        string          `json:"role" binding:"omitempty,oneof=staff admin"`
-	Permissions json.RawMessage `json:"permissions"`
+	Permissions json.RawMessage `json:"permissions" swaggertype:"object"`
 }
 
 type UpdateTeamMemberRequest struct {
 	Role        string          `json:"role" binding:"required,oneof=owner admin staff"`
-	Permissions json.RawMessage `json:"permissions"`
+	Permissions json.RawMessage `json:"permissions" swaggertype:"object"`
 	IsActive    *bool           `json:"is_active" binding:"required"`
 }
 
@@ -42,12 +42,13 @@ type ListTeamMembersData struct {
 }
 
 type InviteCreatedData struct {
-	ID        uuid.UUID `json:"id"`
-	Email     string    `json:"email"`
-	Role      string    `json:"role"`
-	Status    string    `json:"status"`
-	ExpiresAt time.Time `json:"expires_at"`
-	CreatedAt time.Time `json:"created_at"`
+	ID            uuid.UUID `json:"id"`
+	Email         string    `json:"email"`
+	InviteeUserID uuid.UUID `json:"invitee_user_id"`
+	Role          string    `json:"role"`
+	Status        string    `json:"status"`
+	ExpiresAt     time.Time `json:"expires_at"`
+	CreatedAt     time.Time `json:"created_at"`
 }
 
 type AcceptInvitationData struct {

@@ -1,8 +1,17 @@
 # Kong declarative config (db-less)
 # Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/vendors -> vendor-service (8084), /api/v1/products -> product-service, /api/v1/categories -> product-service
+# Vendor API + invitations: JWT plugin (iss=iqmalr-access, HS256 secret must match auth JWT_ACCESS_SECRET).
+# When vendor-service runs in Docker Compose, upstream is http://vendor-service:8084 (same Docker network as Kong).
 # Run product-service on host (e.g. port 8085). Swagger UI: /swagger/auth/*, /swagger/users/*
 # Docs portal: http://localhost:8000/docs
 _format_version: "3.0"
+
+consumers:
+  - username: iqmalr-jwt
+    jwt_secrets:
+      - key: iqmalr-access
+        algorithm: HS256
+        secret: change-me-access-secret-min-32-chars
 
 services:
   - name: auth-service
@@ -30,13 +39,22 @@ services:
         strip_path: false
 
   - name: vendor-service
-    url: http://host.docker.internal:8084
+    url: http://vendor-service:8084
     routes:
-      - name: vendor-route
+      - name: vendor-api-route
         paths:
           - /api/v1/vendors
           - /api/v1/invitations
         strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              key_claim_name: iss
+              claims_to_verify:
+                - exp
+              secret_is_base64: false
+              header_names:
+                - authorization
       - name: vendor-uploads-route
         paths:
           - /uploads

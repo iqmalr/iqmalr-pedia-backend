@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"time"
 
@@ -95,13 +96,31 @@ func (r *ProductRepository) SoftDelete(ctx context.Context, id uuid.UUID) error 
 }
 
 func (r *ProductRepository) UpdateStatus(ctx context.Context, id uuid.UUID, status string) error {
-	_, err := r.pool.Exec(ctx, `UPDATE products SET status = $1, updated_at = NOW() WHERE id = $2 AND deleted_at IS NULL`, status, id)
-	return err
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).Where("id = ? AND deleted_at IS NULL", id).Updates(map[string]interface{}{
+		"status":     status,
+		"updated_at": time.Now().UTC(),
+	})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
 }
 
 func (r *ProductRepository) SetPublishedAt(ctx context.Context, id uuid.UUID, publishedAt *time.Time) error {
-	_, err := r.pool.Exec(ctx, `UPDATE products SET published_at = $1, updated_at = NOW() WHERE id = $2 AND deleted_at IS NULL`, publishedAt, id)
-	return err
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).Where("id = ? AND deleted_at IS NULL", id).Updates(map[string]interface{}{
+		"published_at": publishedAt,
+		"updated_at":   time.Now().UTC(),
+	})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
 }
 
 func (r *ProductRepository) CountByCategoryID(ctx context.Context, categoryID uuid.UUID) (int, error) {
@@ -220,32 +239,22 @@ func orderDirProduct(o string) string {
 }
 
 func (r *ProductRepository) ListImagesByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductImage, error) {
-	query := `SELECT id, product_id, variant_id, image_url, thumbnail_url, alt_text, position, is_primary, created_at, updated_at
-		FROM product_images WHERE product_id = $1 AND deleted_at IS NULL ORDER BY position ASC, created_at ASC`
-	rows, err := r.pool.Query(ctx, query, productID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
 	var list []*domain.ProductImage
-	for rows.Next() {
-		var img domain.ProductImage
-		err := rows.Scan(&img.ID, &img.ProductID, &img.VariantID, &img.ImageURL, &img.ThumbnailURL, &img.AltText, &img.Position, &img.IsPrimary, &img.CreatedAt, &img.UpdatedAt)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &img)
-	}
-	return list, rows.Err()
+	err := r.db.WithContext(ctx).
+		Where("product_id = ? AND deleted_at IS NULL", productID).
+		Order("position ASC, created_at ASC").
+		Find(&list).Error
+	return list, err
 }
 
 func (r *ProductRepository) GetPrimaryImageByProductID(ctx context.Context, productID uuid.UUID) (*domain.ProductImage, error) {
-	query := `SELECT id, product_id, variant_id, image_url, thumbnail_url, alt_text, position, is_primary, created_at, updated_at
-		FROM product_images WHERE product_id = $1 AND is_primary = TRUE AND deleted_at IS NULL LIMIT 1`
 	var img domain.ProductImage
-	err := r.pool.QueryRow(ctx, query, productID).Scan(&img.ID, &img.ProductID, &img.VariantID, &img.ImageURL, &img.ThumbnailURL, &img.AltText, &img.Position, &img.IsPrimary, &img.CreatedAt, &img.UpdatedAt)
+	err := r.db.WithContext(ctx).
+		Where("product_id = ? AND is_primary = ? AND deleted_at IS NULL", productID, true).
+		Order("position ASC, created_at ASC").
+		First(&img).Error
 	if err != nil {
-		if err == pgx.ErrNoRows {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, nil
 		}
 		return nil, err
@@ -254,43 +263,21 @@ func (r *ProductRepository) GetPrimaryImageByProductID(ctx context.Context, prod
 }
 
 func (r *ProductRepository) ListVariantsByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductVariant, error) {
-	query := `SELECT id, product_id, vendor_id, sku, name, options, price, price_adjustment, stock_quantity, stock_status, image_url, is_active, is_default, created_at, updated_at
-		FROM product_variants WHERE product_id = $1 AND deleted_at IS NULL ORDER BY is_default DESC, created_at ASC`
-	rows, err := r.pool.Query(ctx, query, productID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
 	var list []*domain.ProductVariant
-	for rows.Next() {
-		var v domain.ProductVariant
-		err := rows.Scan(&v.ID, &v.ProductID, &v.VendorID, &v.SKU, &v.Name, &v.Options, &v.Price, &v.PriceAdjustment, &v.StockQuantity, &v.StockStatus, &v.ImageURL, &v.IsActive, &v.IsDefault, &v.CreatedAt, &v.UpdatedAt)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &v)
-	}
-	return list, rows.Err()
+	err := r.db.WithContext(ctx).
+		Where("product_id = ? AND deleted_at IS NULL", productID).
+		Order("is_default DESC, created_at ASC").
+		Find(&list).Error
+	return list, err
 }
 
 func (r *ProductRepository) ListAttributesByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductAttribute, error) {
-	query := `SELECT id, product_id, attribute_key, attribute_value, display_name, sort_order, created_at, updated_at
-		FROM product_attributes WHERE product_id = $1 ORDER BY sort_order, attribute_key`
-	rows, err := r.pool.Query(ctx, query, productID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
 	var list []*domain.ProductAttribute
-	for rows.Next() {
-		var a domain.ProductAttribute
-		err := rows.Scan(&a.ID, &a.ProductID, &a.AttributeKey, &a.AttributeValue, &a.DisplayName, &a.SortOrder, &a.CreatedAt, &a.UpdatedAt)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &a)
-	}
-	return list, rows.Err()
+	err := r.db.WithContext(ctx).
+		Where("product_id = ?", productID).
+		Order("sort_order ASC, attribute_key ASC").
+		Find(&list).Error
+	return list, err
 }
 
 // AttributeRow for bulk replace attributes
@@ -302,19 +289,30 @@ type AttributeRow struct {
 }
 
 func (r *ProductRepository) ReplaceAttributesByProductID(ctx context.Context, productID uuid.UUID, attrs []AttributeRow) error {
-	if _, err := r.pool.Exec(ctx, `DELETE FROM product_attributes WHERE product_id = $1`, productID); err != nil {
-		return err
-	}
-	if len(attrs) == 0 {
-		return nil
-	}
-	for i, a := range attrs {
-		_, err := r.pool.Exec(ctx, `INSERT INTO product_attributes (id, product_id, attribute_key, attribute_value, display_name, sort_order, created_at, updated_at)
-			VALUES (uuid_generate_v4(), $1, $2, $3, $4, $5, NOW(), NOW())`,
-			productID, a.AttributeKey, a.AttributeValue, a.DisplayName, i)
-		if err != nil {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Where("product_id = ?", productID).Delete(&domain.ProductAttribute{}).Error; err != nil {
 			return err
 		}
-	}
-	return nil
+		now := time.Now().UTC()
+		for i, a := range attrs {
+			var disp *string
+			if s := strings.TrimSpace(a.DisplayName); s != "" {
+				disp = &s
+			}
+			row := domain.ProductAttribute{
+				ID:             uuid.New(),
+				ProductID:      productID,
+				AttributeKey:   a.AttributeKey,
+				AttributeValue: a.AttributeValue,
+				DisplayName:    disp,
+				SortOrder:      i,
+				CreatedAt:      now,
+				UpdatedAt:      now,
+			}
+			if err := tx.Create(&row).Error; err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }

@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/spf13/viper"
 )
@@ -18,6 +19,14 @@ type Config struct {
 	SMTP       SMTPConfig
 	App        AppConfig
 	Stripe     StripeConfig
+	UserSvc    UserServiceConfig
+}
+
+// UserServiceConfig: HTTP integration for internal lookups (team invitations).
+type UserServiceConfig struct {
+	BaseURL        string
+	Timeout        time.Duration
+	InternalSecret string // X-Internal-Secret; must match user-service INTERNAL_SERVICE_SECRET when set
 }
 
 // StripeConfig: secret key used to validate bank tokens (tok_*) and external accounts (ba_*) server-side.
@@ -149,8 +158,21 @@ func Load() (*Config, error) {
 		Stripe: StripeConfig{
 			SecretKey: getEnv("STRIPE_SECRET_KEY", ""),
 		},
+		UserSvc: UserServiceConfig{
+			BaseURL:        strings.TrimRight(getEnv("USER_SERVICE_URL", "http://localhost:8082"), "/"),
+			Timeout:        userServiceTimeout(),
+			InternalSecret: getEnv("INTERNAL_SERVICE_SECRET", ""),
+		},
 	}
 	return cfg, nil
+}
+
+func userServiceTimeout() time.Duration {
+	sec := getEnvInt("USER_SERVICE_TIMEOUT_SECONDS", 5)
+	if sec < 1 {
+		sec = 5
+	}
+	return time.Duration(sec) * time.Second
 }
 
 func getEnv(key, fallback string) string {

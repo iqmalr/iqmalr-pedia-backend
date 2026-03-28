@@ -1,3 +1,22 @@
+// @title           Vendor Service API
+// @version         1.0
+// @description     Layanan toko vendor, tim, rekening payout (token), pengaturan, dan dashboard untuk iqmalr-pedia.
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name   iqmalr
+// @contact.url    https://github.com/iqmalr
+
+// @license.name  MIT
+// @license.url   https://opensource.org/licenses/MIT
+
+// @host      localhost:8084
+// @BasePath  /api/v1
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Masukkan access token: Bearer {token}
+
 package main
 
 import (
@@ -14,6 +33,8 @@ import (
 	"github.com/gin-gonic/gin"
 	stripe "github.com/stripe/stripe-go/v81"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/config"
+	_ "github.com/iqmalr/iqmalr-pedia/vendor-service/docs"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
@@ -105,7 +126,10 @@ func main() {
 		log.Println("notifications: SMTP_USER/SMTP_PASS not set, using mock (console log)")
 	}
 
-	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier)
+	userClient := client.NewUserClient(cfg.UserSvc.BaseURL, cfg.UserSvc.InternalSecret, cfg.UserSvc.Timeout)
+	log.Printf("user-service client: base URL %s (timeout %v)", cfg.UserSvc.BaseURL, cfg.UserSvc.Timeout)
+
+	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier, userClient)
 	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
 	vh := handler.NewVendorHandler(vendorSvc, teamSvc, supportSvc, cfg.JWT.AccessSecret)
 

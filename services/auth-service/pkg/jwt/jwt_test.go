@@ -70,6 +70,7 @@ func TestManager_ValidateAccessToken_RoundTrip(t *testing.T) {
 
 	claims, err := m.ValidateAccessToken(token)
 	require.NoError(t, err)
+	assert.Equal(t, "iqmalr-access", claims.Issuer)
 	assert.Equal(t, userID.String(), claims.Subject)
 	assert.Equal(t, email, claims.Email)
 	assert.Equal(t, role, claims.Role)

@@ -6,11 +6,13 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"strings"
 	"time"
 
 	"github.com/google/uuid"
+	userclient "github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
@@ -31,6 +33,8 @@ var (
 	ErrInvalidInviteRole        = errors.New("cannot invite with owner role")
 	ErrEmailMismatch            = errors.New("authenticated email does not match invitation")
 	ErrMissingEmailClaim        = errors.New("token has no email claim")
+	ErrInviteeNotRegistered     = errors.New("user is not registered; invitee must have an account")
+	ErrUserServiceUnavailable   = errors.New("user directory is temporarily unavailable")
 )
 
 const defaultInvitationTTL = 7 * 24 * time.Hour
@@ -39,13 +43,14 @@ type TeamService struct {
 	vendorRepo *repository.VendorRepository
 	teamRepo   *repository.TeamRepository
 	notify     NotificationService
+	users      *userclient.UserClient
 }
 
-func NewTeamService(vendorRepo *repository.VendorRepository, teamRepo *repository.TeamRepository, notify NotificationService) *TeamService {
+func NewTeamService(vendorRepo *repository.VendorRepository, teamRepo *repository.TeamRepository, notify NotificationService, users *userclient.UserClient) *TeamService {
 	if notify == nil {
 		notify = MockNotificationService{}
 	}
-	return &TeamService{vendorRepo: vendorRepo, teamRepo: teamRepo, notify: notify}
+	return &TeamService{vendorRepo: vendorRepo, teamRepo: teamRepo, notify: notify, users: users}
 }
 
 func bytesToPermissionsMap(b []byte) map[string]interface{} {
@@ -131,6 +136,16 @@ func (s *TeamService) InviteMember(ctx context.Context, vendorID, actorID uuid.U
 	if dup != nil {
 		return nil, ErrDuplicateInvitation
 	}
+	if s.users == nil {
+		return nil, ErrUserServiceUnavailable
+	}
+	u, err := s.users.GetUserByEmail(ctx, email)
+	if err != nil {
+		if errors.Is(err, userclient.ErrUserNotFound) {
+			return nil, ErrInviteeNotRegistered
+		}
+		return nil, fmt.Errorf("%w: %v", ErrUserServiceUnavailable, err)
+	}
 	token, err := randomInvitationToken()
 	if err != nil {
 		return nil, err
@@ -140,11 +155,13 @@ func (s *TeamService) InviteMember(ctx context.Context, vendorID, actorID uuid.U
 		return nil, err
 	}
 	now := time.Now().UTC()
+	uid := u.ID
 	inv := &domain.VendorInvitation{
 		ID:          id,
 		VendorID:    vendorID,
 		InvitedBy:   actorID,
 		Email:       email,
+		UserID:      &uid,
 		Role:        role,
 		Token:       token,
 		Status:      "pending",
@@ -160,12 +177,13 @@ func (s *TeamService) InviteMember(ctx context.Context, vendorID, actorID uuid.U
 		log.Printf("team invitation: email send failed (invitation saved): %v", err)
 	}
 	return &dto.InviteCreatedData{
-		ID:        inv.ID,
-		Email:     email,
-		Role:      role,
-		Status:    inv.Status,
-		ExpiresAt: inv.ExpiresAt,
-		CreatedAt: inv.CreatedAt,
+		ID:             inv.ID,
+		Email:          email,
+		InviteeUserID:  u.ID,
+		Role:           role,
+		Status:         inv.Status,
+		ExpiresAt:      inv.ExpiresAt,
+		CreatedAt:      inv.CreatedAt,
 	}, nil
 }
 

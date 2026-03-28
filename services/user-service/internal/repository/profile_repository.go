@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"strings"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/domain"
@@ -19,6 +20,22 @@ func NewProfileRepository(db *gorm.DB) *ProfileRepository {
 func (r *ProfileRepository) GetByID(ctx context.Context, id uuid.UUID) (*domain.Profile, error) {
 	var p domain.Profile
 	err := r.db.WithContext(ctx).Where("id = ?", id).First(&p).Error
+	if err != nil {
+		return nil, err
+	}
+	return &p, nil
+}
+
+// GetByEmailLower returns a profile where stored email matches case-insensitively (email must be non-null).
+func (r *ProfileRepository) GetByEmailLower(ctx context.Context, email string) (*domain.Profile, error) {
+	email = strings.ToLower(strings.TrimSpace(email))
+	if email == "" {
+		return nil, gorm.ErrRecordNotFound
+	}
+	var p domain.Profile
+	err := r.db.WithContext(ctx).
+		Where("email IS NOT NULL AND LOWER(TRIM(email)) = ?", email).
+		First(&p).Error
 	if err != nil {
 		return nil, err
 	}
