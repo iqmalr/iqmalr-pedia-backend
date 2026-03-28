@@ -66,6 +66,18 @@ func (h *VendorHandler) bearerClaims(c *gin.Context) (*jwt.AccessClaims, bool) {
 	return claims, true
 }
 
+func (h *VendorHandler) requirePlatformAdmin(c *gin.Context) (*jwt.AccessClaims, bool) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return nil, false
+	}
+	if claims.Role != "admin" {
+		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", "Admin role required")
+		return nil, false
+	}
+	return claims, true
+}
+
 func (h *VendorHandler) requireVendor(c *gin.Context) (uuid.UUID, bool) {
 	auth := c.GetHeader("Authorization")
 	if auth == "" {
@@ -223,6 +235,107 @@ func (h *VendorHandler) CreateVendor(c *gin.Context) {
 		return
 	}
 	SuccessResponse(c, http.StatusCreated, "Vendor store created successfully. Awaiting approval.", data)
+}
+
+// PutVendor godoc
+// @Summary      Update profil toko
+// @Description  Pemilik toko atau admin tim (owner/admin di vendor_users).
+// @Tags         Vendor
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id       path      string                 true  "Vendor UUID"
+// @Param        request  body      dto.UpdateVendorRequest  true  "Field opsional; hanya yang dikirim yang diubah"
+// @Success      200      {object}  dto.UpdateVendorSuccessResponse
+// @Failure      400      {object}  dto.SwaggerErrorResponse
+// @Failure      401      {object}  dto.SwaggerErrorResponse
+// @Failure      403      {object}  dto.SwaggerErrorResponse
+// @Failure      404      {object}  dto.SwaggerErrorResponse
+// @Failure      500      {object}  dto.SwaggerErrorResponse
+// @Router       /vendors/{id} [put]
+func (h *VendorHandler) PutVendor(c *gin.Context) {
+	claims, ok := h.bearerClaims(c)
+	if !ok {
+		return
+	}
+	actorID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	var req dto.UpdateVendorRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	data, err := h.svc.Update(c.Request.Context(), vendorID, actorID, &req)
+	if err != nil {
+		h.mapVendorMutationError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Vendor updated successfully", data)
+}
+
+// PutVendorStatus godoc
+// @Summary      Update status toko (admin platform)
+// @Description  Hanya JWT dengan role admin. Alur persetujuan pending → active/suspended.
+// @Tags         Vendor
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id       path      string                        true  "Vendor UUID"
+// @Param        request  body      dto.UpdateVendorStatusRequest  true  "status, reason opsional"
+// @Success      200      {object}  dto.UpdateVendorStatusSuccessResponse
+// @Failure      400      {object}  dto.SwaggerErrorResponse
+// @Failure      401      {object}  dto.SwaggerErrorResponse
+// @Failure      403      {object}  dto.SwaggerErrorResponse
+// @Failure      404      {object}  dto.SwaggerErrorResponse
+// @Failure      500      {object}  dto.SwaggerErrorResponse
+// @Router       /vendors/{id}/status [put]
+func (h *VendorHandler) PutVendorStatus(c *gin.Context) {
+	claims, ok := h.requirePlatformAdmin(c)
+	if !ok {
+		return
+	}
+	adminID, err := jwt.SubjectUUID(claims)
+	if err != nil {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
+		return
+	}
+	vendorID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
+		return
+	}
+	var req dto.UpdateVendorStatusRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	data, err := h.svc.UpdateStatus(c.Request.Context(), vendorID, adminID, &req)
+	if err != nil {
+		h.mapVendorMutationError(c, err)
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Vendor status updated successfully", data)
+}
+
+func (h *VendorHandler) mapVendorMutationError(c *gin.Context, err error) {
+	switch {
+	case errors.Is(err, service.ErrNotFound):
+		ErrorResponse(c, http.StatusNotFound, "VENDOR_NOT_FOUND", "Vendor not found")
+	case errors.Is(err, service.ErrForbiddenTeamAdmin):
+		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", err.Error())
+	case errors.Is(err, service.ErrNoUpdateFields):
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "At least one field must be provided")
+	default:
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+	}
 }
 
 // PostLogo godoc

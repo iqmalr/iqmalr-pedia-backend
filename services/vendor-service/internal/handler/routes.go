@@ -34,6 +34,8 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 		v1.GET("/slug/:slug", vh.GetVendorBySlug)
 		v1.POST("/:id/logo", vh.PostLogo)
 		v1.POST("/:id/banner", vh.PostBanner)
+		v1.PUT("/:id/status", vh.PutVendorStatus)
+		v1.PUT("/:id", vh.PutVendor)
 		v1.GET("/:id/dashboard", vh.GetVendorDashboard)
 		v1.GET("/:id/bank-accounts", vh.GetBankAccounts)
 		v1.POST("/:id/bank-accounts", vh.PostBankAccount)

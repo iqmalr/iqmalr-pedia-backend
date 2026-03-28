@@ -8,6 +8,7 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
@@ -24,6 +25,7 @@ var (
 	ErrSlugTaken          = errors.New("store slug already taken")
 	ErrForbiddenUpload    = errors.New("not authorized to upload media for this vendor")
 	ErrMediaNotConfigured = errors.New("media upload not configured (set CLOUDINARY_URL or local STORAGE_ROOT)")
+	ErrNoUpdateFields     = errors.New("no fields to update")
 )
 
 type VendorService struct {
@@ -227,6 +229,135 @@ func (s *VendorService) GetBySlug(ctx context.Context, slug string, viewerUserID
 		return nil, ErrNotFound
 	}
 	return mapVendorDetail(v), nil
+}
+
+func profileUpdateMap(req *dto.UpdateVendorRequest) map[string]interface{} {
+	m := make(map[string]interface{})
+	if req.Name != nil {
+		m["name"] = *req.Name
+	}
+	if req.Description != nil {
+		m["description"] = *req.Description
+	}
+	if req.ContactEmail != nil {
+		m["contact_email"] = *req.ContactEmail
+	}
+	if req.ContactPhone != nil {
+		m["contact_phone"] = *req.ContactPhone
+	}
+	if req.BusinessType != nil {
+		m["business_type"] = *req.BusinessType
+	}
+	if req.TaxID != nil {
+		m["tax_id"] = *req.TaxID
+	}
+	if req.AddressLine1 != nil {
+		m["address_line1"] = *req.AddressLine1
+	}
+	if req.AddressLine2 != nil {
+		m["address_line2"] = *req.AddressLine2
+	}
+	if req.City != nil {
+		m["city"] = *req.City
+	}
+	if req.State != nil {
+		m["state"] = *req.State
+	}
+	if req.PostalCode != nil {
+		m["postal_code"] = *req.PostalCode
+	}
+	if req.Country != nil {
+		c := strings.TrimSpace(*req.Country)
+		if c != "" {
+			m["country"] = c
+		}
+	}
+	if req.Website != nil {
+		m["website"] = *req.Website
+	}
+	if req.Instagram != nil {
+		m["instagram"] = *req.Instagram
+	}
+	if req.Facebook != nil {
+		m["facebook"] = *req.Facebook
+	}
+	if req.Twitter != nil {
+		m["twitter"] = *req.Twitter
+	}
+	if req.TikTok != nil {
+		m["tiktok"] = *req.TikTok
+	}
+	return m
+}
+
+// Update memperbarui profil toko; pemilik atau admin tim (sama seperti upload media).
+func (s *VendorService) Update(ctx context.Context, vendorID, actorID uuid.UUID, req *dto.UpdateVendorRequest) (*dto.UpdateVendorData, error) {
+	if err := EnsureTeamAdmin(ctx, s.repo, vendorID, actorID); err != nil {
+		return nil, err
+	}
+	fields := profileUpdateMap(req)
+	if len(fields) == 0 {
+		return nil, ErrNoUpdateFields
+	}
+	if err := s.repo.UpdateProfileFields(ctx, vendorID, fields); err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
+	v, err := s.repo.GetByID(ctx, vendorID)
+	if err != nil {
+		return nil, err
+	}
+	if v == nil {
+		return nil, ErrNotFound
+	}
+	return &dto.UpdateVendorData{
+		ID:        v.ID,
+		Name:      v.Name,
+		UpdatedAt: v.UpdatedAt,
+	}, nil
+}
+
+// UpdateStatus mengubah status toko; hanya untuk admin platform (JWT role admin).
+func (s *VendorService) UpdateStatus(ctx context.Context, vendorID, adminUserID uuid.UUID, req *dto.UpdateVendorStatusRequest) (*dto.UpdateVendorStatusData, error) {
+	v, err := s.repo.GetByID(ctx, vendorID)
+	if err != nil {
+		return nil, err
+	}
+	if v == nil {
+		return nil, ErrNotFound
+	}
+
+	v.Status = req.Status
+	reason := strings.TrimSpace(req.Reason)
+
+	switch req.Status {
+	case "active":
+		t := time.Now().UTC()
+		v.ApprovedAt = &t
+		v.ApprovedBy = &adminUserID
+		v.RejectionReason = ""
+	case "suspended", "rejected":
+		v.ApprovedAt = nil
+		v.ApprovedBy = nil
+		v.RejectionReason = reason
+	case "pending":
+		v.ApprovedAt = nil
+		v.ApprovedBy = nil
+		v.RejectionReason = reason
+	}
+
+	if err := s.repo.Save(ctx, v); err != nil {
+		return nil, err
+	}
+
+	return &dto.UpdateVendorStatusData{
+		ID:         v.ID,
+		Status:     v.Status,
+		ApprovedAt: v.ApprovedAt,
+		ApprovedBy: v.ApprovedBy,
+	}, nil
 }
 
 func (s *VendorService) canView(v *domain.VendorStore, viewer uuid.UUID) bool {

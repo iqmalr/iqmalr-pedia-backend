@@ -134,3 +134,22 @@ func (r *VendorRepository) UpdateBannerURL(ctx context.Context, vendorID uuid.UU
 	}
 	return nil
 }
+
+// UpdateProfileFields hanya mengubah kolom yang ada di fields (parsial).
+func (r *VendorRepository) UpdateProfileFields(ctx context.Context, id uuid.UUID, fields map[string]interface{}) error {
+	if len(fields) == 0 {
+		return nil
+	}
+	res := r.db.WithContext(ctx).Model(&domain.VendorStore{}).Where("id = ?", id).Updates(fields)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+func (r *VendorRepository) Save(ctx context.Context, v *domain.VendorStore) error {
+	return r.db.WithContext(ctx).Save(v).Error
+}

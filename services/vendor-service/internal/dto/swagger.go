@@ -58,6 +58,20 @@ type VendorBannerUploadSuccessResponse struct {
 	Meta    SwaggerMeta          `json:"meta"`
 }
 
+type UpdateVendorSuccessResponse struct {
+	Success bool             `json:"success" example:"true"`
+	Message string           `json:"message" example:"Vendor updated successfully"`
+	Data    UpdateVendorData `json:"data"`
+	Meta    SwaggerMeta      `json:"meta"`
+}
+
+type UpdateVendorStatusSuccessResponse struct {
+	Success bool                   `json:"success" example:"true"`
+	Message string                 `json:"message" example:"Vendor status updated successfully"`
+	Data    UpdateVendorStatusData `json:"data"`
+	Meta    SwaggerMeta            `json:"meta"`
+}
+
 type ListTeamMembersSuccessResponse struct {
 	Success bool               `json:"success" example:"true"`
 	Message string             `json:"message" example:"Team members retrieved successfully"`
