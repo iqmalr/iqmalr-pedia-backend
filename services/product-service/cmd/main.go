@@ -6,12 +6,15 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/product-service/config"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/handler"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/service"
@@ -43,13 +46,44 @@ func main() {
 	categoryRepo := repository.NewCategoryRepository(db)
 	productRepo := repository.NewProductRepository(db)
 	categorySvc := service.NewCategoryService(categoryRepo, productRepo)
-	productSvc := service.NewProductService(productRepo, categoryRepo)
+
+	var cld *media.Cloudinary
+	if cfg.Cloudinary.Enabled() {
+		var cldErr error
+		if strings.TrimSpace(cfg.Cloudinary.URL) != "" {
+			cld, cldErr = media.NewCloudinaryFromURL(cfg.Cloudinary.URL)
+		} else {
+			cld, cldErr = media.NewCloudinaryFromKeys(cfg.Cloudinary.CloudName, cfg.Cloudinary.APIKey, cfg.Cloudinary.APISecret)
+		}
+		if cldErr != nil {
+			log.Fatalf("cloudinary: %v", cldErr)
+		}
+		log.Println("product media: Cloudinary enabled")
+	}
+
+	var storageRoot string
+	if cld == nil {
+		storageRoot = cfg.Storage.Root
+		if !filepath.IsAbs(storageRoot) {
+			wd, err := os.Getwd()
+			if err != nil {
+				log.Fatalf("getwd: %v", err)
+			}
+			storageRoot = filepath.Clean(filepath.Join(wd, storageRoot))
+		}
+		if err := os.MkdirAll(storageRoot, 0755); err != nil {
+			log.Fatalf("storage dir: %v", err)
+		}
+		log.Println("product media: local storage at", storageRoot)
+	}
+
+	productSvc := service.NewProductService(productRepo, categoryRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, categoryHandler, productHandler)
+	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

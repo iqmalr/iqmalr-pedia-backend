@@ -118,6 +118,42 @@ type ProductVariantDetail struct {
 	ImageURL    string            `json:"image_url,omitempty"`
 }
 
+// ProductVariantItem for GET /products/:id/variants and variant mutations
+type ProductVariantItem struct {
+	ID              string            `json:"id"`
+	ProductID       string            `json:"product_id"`
+	Name            string            `json:"name"`
+	SKU             *string           `json:"sku,omitempty"`
+	Price           float64           `json:"price"`
+	PriceAdjustment float64           `json:"price_adjustment"`
+	Stock           int               `json:"stock"`
+	IsAvailable     bool              `json:"is_available"`
+	Options         map[string]string `json:"options,omitempty"`
+	ImageURL        string            `json:"image_url,omitempty"`
+	CreatedAt       time.Time         `json:"created_at"`
+}
+
+// ProductImageItem for GET /products/:id/images lists
+type ProductImageItem struct {
+	ID        string `json:"id"`
+	URL       string `json:"url"`
+	Thumbnail string `json:"thumbnail,omitempty"`
+	Medium    string `json:"medium,omitempty"`
+	AltText   string `json:"alt_text,omitempty"`
+	SortOrder int    `json:"sort_order"`
+	IsPrimary bool   `json:"is_primary"`
+}
+
+// ProductImageUploadedData for POST /products/:id/images (201)
+type ProductImageUploadedData struct {
+	ID        string `json:"id"`
+	URL       string `json:"url"`
+	Thumbnail string `json:"thumbnail,omitempty"`
+	Medium    string `json:"medium,omitempty"`
+	AltText   string `json:"alt_text,omitempty"`
+	IsPrimary bool   `json:"is_primary"`
+}
+
 // AttributeItem for product specs
 type AttributeItem struct {
 	Key   string `json:"key"`
