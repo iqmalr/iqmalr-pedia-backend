@@ -8,7 +8,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/repository"
-	"github.com/jackc/pgx/v5"
+	"gorm.io/gorm"
 )
 
 var ErrNotFound = errors.New("profile not found")
@@ -26,7 +26,19 @@ func NewUserService(repo *repository.ProfileRepository, addressRepo *repository.
 func (s *UserService) GetByID(ctx context.Context, id uuid.UUID) (*domain.Profile, error) {
 	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
+	return p, nil
+}
+
+// GetByEmail returns a profile by email for internal service calls (requires email on profile row).
+func (s *UserService) GetByEmail(ctx context.Context, email string) (*domain.Profile, error) {
+	p, err := s.repo.GetByEmailLower(ctx, email)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrNotFound
 		}
 		return nil, err
@@ -69,7 +81,7 @@ func (s *UserService) ListAddresses(ctx context.Context, userID uuid.UUID) ([]*d
 func (s *UserService) GetAddress(ctx context.Context, id, userID uuid.UUID) (*domain.Address, error) {
 	a, err := s.addressRepo.GetByIDAndUserID(ctx, id, userID)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrAddressNotFound
 		}
 		return nil, err
@@ -149,7 +161,7 @@ func (s *UserService) UpdateAddress(ctx context.Context, id, userID uuid.UUID, r
 
 func (s *UserService) DeleteAddress(ctx context.Context, id, userID uuid.UUID) error {
 	err := s.addressRepo.SoftDelete(ctx, id, userID)
-	if errors.Is(err, pgx.ErrNoRows) {
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return ErrAddressNotFound
 	}
 	return err

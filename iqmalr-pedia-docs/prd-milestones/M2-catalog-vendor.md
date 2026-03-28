@@ -511,14 +511,15 @@ CREATE TABLE vendor_addresses (
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Vendor bank accounts
+-- Vendor bank accounts (tokenized; nomor rekening penuh di payment gateway)
 CREATE TABLE vendor_bank_accounts (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     vendor_id UUID NOT NULL REFERENCES vendors(id) ON DELETE CASCADE,
     bank_name VARCHAR(100) NOT NULL,
     bank_code VARCHAR(10) NOT NULL,
-    account_number VARCHAR(50) NOT NULL,
-    account_holder VARCHAR(255) NOT NULL,
+    account_holder_name VARCHAR(255) NOT NULL,
+    payout_account_token VARCHAR(512) NOT NULL,
+    last_4_digits VARCHAR(4) NOT NULL,
     is_primary BOOLEAN DEFAULT false,
     created_at TIMESTAMP DEFAULT NOW()
 );

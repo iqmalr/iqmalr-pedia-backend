@@ -46,6 +46,7 @@ func (m *Manager) CreateAccessToken(userID uuid.UUID, email, role string) (strin
 	exp := time.Now().Add(m.accessExpiry)
 	claims := AccessClaims{
 		RegisteredClaims: jwt.RegisteredClaims{
+			Issuer:    "iqmalr-access",
 			Subject:   userID.String(),
 			ID:        uuid.Must(uuid.NewV7()).String(),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),

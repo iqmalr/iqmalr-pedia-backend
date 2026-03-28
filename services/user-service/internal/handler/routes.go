@@ -8,7 +8,7 @@ import (
 	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
-func RegisterRoutes(r *gin.Engine, uh *UserHandler) {
+func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string) {
 	r.GET("/swagger/users/*any", ginSwagger.WrapHandler(swaggerfiles.Handler,
 		ginSwagger.URL("/swagger/users/doc.json"),
 	))
@@ -16,6 +16,10 @@ func RegisterRoutes(r *gin.Engine, uh *UserHandler) {
 	r.GET("/ready", readyCheck)
 
 	if uh != nil {
+		internal := r.Group("/internal")
+		internal.Use(InternalServiceAuth(internalServiceSecret))
+		internal.GET("/users/email/:email", uh.InternalGetUserByEmail)
+
 		v1 := r.Group("/api/v1/users")
 		{
 			v1.GET("/me", uh.GetMe)

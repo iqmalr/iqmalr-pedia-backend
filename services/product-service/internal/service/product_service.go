@@ -13,7 +13,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/slug"
-	"github.com/jackc/pgx/v5"
+	"gorm.io/gorm"
 )
 
 var (
@@ -164,7 +164,7 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 		}
 		_, err = s.categoryRepo.GetByID(ctx, cid)
 		if err != nil {
-			if errors.Is(err, pgx.ErrNoRows) {
+			if errors.Is(err, gorm.ErrRecordNotFound) {
 				return nil, ErrCategoryNotFound
 			}
 			return nil, err
@@ -252,7 +252,7 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 func (s *ProductService) GetByID(ctx context.Context, id uuid.UUID) (*dto.ProductDetailResponse, error) {
 	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrProductNotFound
 		}
 		return nil, err
@@ -263,7 +263,7 @@ func (s *ProductService) GetByID(ctx context.Context, id uuid.UUID) (*dto.Produc
 func (s *ProductService) GetBySlug(ctx context.Context, slugStr string) (*dto.ProductDetailResponse, error) {
 	p, err := s.repo.GetBySlug(ctx, slugStr, nil)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrProductNotFound
 		}
 		return nil, err
@@ -274,7 +274,7 @@ func (s *ProductService) GetBySlug(ctx context.Context, slugStr string) (*dto.Pr
 func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.UpdateProductRequest) (*dto.ProductDetailResponse, error) {
 	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrProductNotFound
 		}
 		return nil, err
@@ -310,7 +310,7 @@ func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.Updat
 			}
 			_, err = s.categoryRepo.GetByID(ctx, cid)
 			if err != nil {
-				if errors.Is(err, pgx.ErrNoRows) {
+				if errors.Is(err, gorm.ErrRecordNotFound) {
 					return nil, ErrCategoryNotFound
 				}
 				return nil, err
@@ -383,7 +383,7 @@ func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.Updat
 func (s *ProductService) Delete(ctx context.Context, id uuid.UUID) error {
 	_, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrProductNotFound
 		}
 		return err
@@ -402,7 +402,7 @@ func (s *ProductService) UpdateStatus(ctx context.Context, id uuid.UUID, status 
 	}
 	_, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrProductNotFound
 		}
 		return err
@@ -413,7 +413,7 @@ func (s *ProductService) UpdateStatus(ctx context.Context, id uuid.UUID, status 
 func (s *ProductService) Publish(ctx context.Context, id uuid.UUID) (*domain.Product, error) {
 	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrProductNotFound
 		}
 		return nil, err
@@ -429,7 +429,7 @@ func (s *ProductService) Publish(ctx context.Context, id uuid.UUID) (*domain.Pro
 func (s *ProductService) Unpublish(ctx context.Context, id uuid.UUID) error {
 	_, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrProductNotFound
 		}
 		return err

@@ -17,7 +17,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
-	"github.com/jackc/pgx/v5"
+	"gorm.io/gorm"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -40,7 +40,7 @@ func setupRouterWithHandler(t *testing.T, authSvc *service.AuthService) *gin.Eng
 }
 
 func TestAuthHandler_Register_Success(t *testing.T) {
-	userRepo := &mockUserRepoForHandler{getByEmailErr: pgx.ErrNoRows}
+	userRepo := &mockUserRepoForHandler{getByEmailErr: gorm.ErrRecordNotFound}
 	refreshRepo := &mockRefreshRepoForHandler{}
 	jwtMgr := &mockJWTForHandler{}
 	evRepo := &mockEvRepoForHandler{}
@@ -147,7 +147,7 @@ func TestAuthHandler_Login_Success(t *testing.T) {
 }
 
 func TestAuthHandler_Login_InvalidCredentials(t *testing.T) {
-	userRepo := &mockUserRepoForHandler{getByEmailErr: pgx.ErrNoRows}
+	userRepo := &mockUserRepoForHandler{getByEmailErr: gorm.ErrRecordNotFound}
 	evRepo := &mockEvRepoForHandler{}
 	svc := service.NewAuthService(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
@@ -318,7 +318,7 @@ func TestAuthHandler_ResetPassword_NotImplemented(t *testing.T) {
 }
 
 func TestAuthHandler_VerifyEmail_InvalidToken(t *testing.T) {
-	evRepo := &mockEvRepoForHandler{getByHashErr: pgx.ErrNoRows}
+	evRepo := &mockEvRepoForHandler{getByHashErr: gorm.ErrRecordNotFound}
 	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
@@ -333,7 +333,7 @@ func TestAuthHandler_VerifyEmail_InvalidToken(t *testing.T) {
 
 func TestAuthHandler_ResendVerification(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
-	userRepo := &mockUserRepoForHandler{getByEmailErr: pgx.ErrNoRows}
+	userRepo := &mockUserRepoForHandler{getByEmailErr: gorm.ErrRecordNotFound}
 	svc := service.NewAuthService(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
@@ -374,7 +374,7 @@ func (m *mockUserRepoForHandler) UpdateLastLogin(ctx context.Context, id uuid.UU
 }
 
 func (m *mockUserRepoForHandler) GetByGoogleID(ctx context.Context, googleID string) (*domain.User, error) {
-	return nil, pgx.ErrNoRows
+	return nil, gorm.ErrRecordNotFound
 }
 
 func (m *mockUserRepoForHandler) UpdateVerified(ctx context.Context, id uuid.UUID, verified bool) error {

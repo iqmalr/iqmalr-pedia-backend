@@ -1,0 +1,1616 @@
+basePath: /api/v1
+definitions:
+  dto.AcceptInvitationData:
+    properties:
+      joined_at:
+        type: string
+      role:
+        type: string
+      vendor_id:
+        type: string
+      vendor_name:
+        type: string
+    type: object
+  dto.AcceptInvitationSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.AcceptInvitationData'
+      message:
+        example: Invitation accepted successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.BankAccountCreatedData:
+    properties:
+      bank_name:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_verified:
+        type: boolean
+      masked_account:
+        type: string
+    type: object
+  dto.BankAccountCreatedSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.BankAccountCreatedData'
+      message:
+        example: Bank account added successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.BankAccountListItem:
+    properties:
+      account_holder_name:
+        type: string
+      bank_code:
+        type: string
+      bank_name:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_primary:
+        type: boolean
+      is_verified:
+        type: boolean
+      masked_account:
+        type: string
+    type: object
+  dto.CreateBankAccountRequest:
+    properties:
+      account_holder_name:
+        maxLength: 255
+        type: string
+      bank_code:
+        maxLength: 10
+        type: string
+      bank_name:
+        maxLength: 100
+        type: string
+      is_primary:
+        type: boolean
+      last_4_digits:
+        type: string
+      payout_token:
+        maxLength: 512
+        type: string
+      stripe_connected_account_id:
+        maxLength: 255
+        type: string
+    required:
+    - account_holder_name
+    - bank_name
+    - last_4_digits
+    - payout_token
+    type: object
+  dto.CreateVendorData:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      owner_id:
+        type: string
+      slug:
+        type: string
+      status:
+        type: string
+    type: object
+  dto.CreateVendorRequest:
+    properties:
+      address_line1:
+        type: string
+      address_line2:
+        type: string
+      business_type:
+        enum:
+        - individual
+        - company
+        type: string
+      city:
+        type: string
+      contact_email:
+        type: string
+      contact_phone:
+        type: string
+      country:
+        type: string
+      description:
+        type: string
+      instagram:
+        type: string
+      name:
+        maxLength: 255
+        minLength: 3
+        type: string
+      postal_code:
+        type: string
+      state:
+        type: string
+      tax_id:
+        type: string
+      website:
+        type: string
+    required:
+    - contact_email
+    - name
+    type: object
+  dto.CreateVendorSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.CreateVendorData'
+      message:
+        example: Vendor store created successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.DashboardOrders:
+    properties:
+      cancelled:
+        type: integer
+      delivered:
+        type: integer
+      pending:
+        type: integer
+      processing:
+        type: integer
+      shipped:
+        type: integer
+      total:
+        type: integer
+      total_revenue:
+        type: number
+    type: object
+  dto.DashboardPeriod:
+    properties:
+      end_date:
+        type: string
+      start_date:
+        type: string
+    type: object
+  dto.DashboardProducts:
+    properties:
+      active:
+        type: integer
+      draft:
+        type: integer
+      out_of_stock:
+        type: integer
+      total:
+        type: integer
+    type: object
+  dto.DashboardReviews:
+    properties:
+      average_rating:
+        type: number
+      pending_response:
+        type: integer
+      rating_distribution:
+        additionalProperties:
+          type: integer
+        type: object
+      total:
+        type: integer
+    type: object
+  dto.DashboardTopProduct:
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      revenue:
+        type: number
+      sold_count:
+        type: integer
+    type: object
+  dto.DashboardTransactions:
+    properties:
+      available_balance:
+        type: number
+      net_earnings:
+        type: number
+      pending_withdrawal:
+        type: number
+      total_commissions:
+        type: number
+      total_sales:
+        type: number
+    type: object
+  dto.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  dto.InviteCreatedData:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: string
+      invitee_user_id:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+    type: object
+  dto.InviteCreatedSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.InviteCreatedData'
+      message:
+        example: Invitation sent successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.InviteTeamMemberRequest:
+    properties:
+      email:
+        type: string
+      permissions:
+        type: object
+      role:
+        enum:
+        - staff
+        - admin
+        type: string
+    required:
+    - email
+    type: object
+  dto.ListBankAccountsData:
+    properties:
+      accounts:
+        items:
+          $ref: '#/definitions/dto.BankAccountListItem'
+        type: array
+      total:
+        type: integer
+    type: object
+  dto.ListBankAccountsSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ListBankAccountsData'
+      message:
+        example: Bank accounts retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.ListTeamMembersData:
+    properties:
+      members:
+        items:
+          $ref: '#/definitions/dto.TeamMemberItem'
+        type: array
+      total:
+        type: integer
+    type: object
+  dto.ListTeamMembersSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ListTeamMembersData'
+      message:
+        example: Team members retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.ListVendorSettingsData:
+    properties:
+      settings:
+        items:
+          $ref: '#/definitions/dto.VendorSettingItem'
+        type: array
+    type: object
+  dto.ListVendorSettingsSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ListVendorSettingsData'
+      message:
+        example: Settings retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.ListVendorsData:
+    properties:
+      pagination:
+        $ref: '#/definitions/dto.Pagination'
+      vendors:
+        items:
+          $ref: '#/definitions/dto.VendorListItem'
+        type: array
+    type: object
+  dto.ListVendorsSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ListVendorsData'
+      message:
+        example: Vendors retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.OperationSuccessNilDataResponse:
+    properties:
+      data:
+        type: object
+      message:
+        example: OK
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.Pagination:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  dto.SwaggerError:
+    properties:
+      code:
+        example: VALIDATION_ERROR
+        type: string
+      message:
+        example: Validation failed
+        type: string
+    type: object
+  dto.SwaggerErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/dto.SwaggerError'
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: false
+        type: boolean
+    type: object
+  dto.SwaggerMeta:
+    properties:
+      request_id:
+        example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        type: string
+      timestamp:
+        type: string
+    type: object
+  dto.TeamMemberItem:
+    properties:
+      id:
+        type: string
+      is_active:
+        type: boolean
+      joined_at:
+        type: string
+      permissions:
+        additionalProperties: true
+        type: object
+      role:
+        type: string
+      user:
+        $ref: '#/definitions/dto.TeamUserStub'
+      user_id:
+        type: string
+    type: object
+  dto.TeamUserStub:
+    properties:
+      avatar_url:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  dto.UpdateBankAccountRequest:
+    properties:
+      account_holder_name:
+        maxLength: 255
+        type: string
+    required:
+    - account_holder_name
+    type: object
+  dto.UpdateTeamMemberData:
+    properties:
+      id:
+        type: string
+      role:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.UpdateTeamMemberRequest:
+    properties:
+      is_active:
+        type: boolean
+      permissions:
+        type: object
+      role:
+        enum:
+        - owner
+        - admin
+        - staff
+        type: string
+    required:
+    - is_active
+    - role
+    type: object
+  dto.UpdateTeamMemberSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.UpdateTeamMemberData'
+      message:
+        example: Team member updated successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.UpdateVendorSettingRequest:
+    properties:
+      setting_value:
+        type: object
+    type: object
+  dto.VendorAddress:
+    properties:
+      address_line1:
+        type: string
+      address_line2:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      postal_code:
+        type: string
+      state:
+        type: string
+    type: object
+  dto.VendorBannerUploadData:
+    properties:
+      banner_url:
+        type: string
+    type: object
+  dto.VendorBannerUploadSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.VendorBannerUploadData'
+      message:
+        example: Banner uploaded successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.VendorDashboardData:
+    properties:
+      orders:
+        $ref: '#/definitions/dto.DashboardOrders'
+      period:
+        $ref: '#/definitions/dto.DashboardPeriod'
+      products:
+        $ref: '#/definitions/dto.DashboardProducts'
+      reviews:
+        $ref: '#/definitions/dto.DashboardReviews'
+      top_products:
+        items:
+          $ref: '#/definitions/dto.DashboardTopProduct'
+        type: array
+      transactions:
+        $ref: '#/definitions/dto.DashboardTransactions'
+    type: object
+  dto.VendorDashboardSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.VendorDashboardData'
+      message:
+        example: Dashboard stats retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.VendorDetail:
+    properties:
+      address:
+        $ref: '#/definitions/dto.VendorAddress'
+      banner_url:
+        type: string
+      business_type:
+        type: string
+      contact_email:
+        type: string
+      contact_phone:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      is_verified:
+        type: boolean
+      joined_at:
+        type: string
+      logo_url:
+        type: string
+      name:
+        type: string
+      owner_id:
+        type: string
+      rating_avg:
+        type: number
+      slug:
+        type: string
+      social_media:
+        $ref: '#/definitions/dto.VendorSocial'
+      status:
+        type: string
+      total_products:
+        type: integer
+      total_reviews:
+        type: integer
+      total_sales:
+        type: number
+    type: object
+  dto.VendorDetailSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.VendorDetail'
+      message:
+        example: Vendor retrieved successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.VendorListItem:
+    properties:
+      city:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      is_verified:
+        type: boolean
+      logo_url:
+        type: string
+      name:
+        type: string
+      rating_avg:
+        type: number
+      slug:
+        type: string
+      total_products:
+        type: integer
+      total_reviews:
+        type: integer
+    type: object
+  dto.VendorLogoUploadData:
+    properties:
+      logo_url:
+        type: string
+    type: object
+  dto.VendorLogoUploadSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.VendorLogoUploadData'
+      message:
+        example: Logo uploaded successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.VendorSettingItem:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      setting_key:
+        type: string
+      setting_value:
+        type: object
+    type: object
+  dto.VendorSettingUpdatedData:
+    properties:
+      setting_key:
+        type: string
+      setting_value:
+        type: object
+      updated_at:
+        type: string
+    type: object
+  dto.VendorSettingUpdatedSuccessResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.VendorSettingUpdatedData'
+      message:
+        example: Setting updated successfully
+        type: string
+      meta:
+        $ref: '#/definitions/dto.SwaggerMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.VendorSocial:
+    properties:
+      facebook:
+        type: string
+      instagram:
+        type: string
+      tiktok:
+        type: string
+      twitter:
+        type: string
+      website:
+        type: string
+    type: object
+host: localhost:8084
+info:
+  contact:
+    name: iqmalr
+    url: https://github.com/iqmalr
+  description: Layanan toko vendor, tim, rekening payout (token), pengaturan, dan
+    dashboard untuk iqmalr-pedia.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Vendor Service API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Memeriksa apakah service berjalan
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.HealthResponse'
+      summary: Health check
+      tags:
+      - System
+  /invitations/{token}/accept:
+    post:
+      description: 'Bearer JWT: `sub` = user penerima, klaim `email` harus sama dengan
+        undangan.'
+      parameters:
+      - description: Token undangan
+        in: path
+        name: token
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AcceptInvitationSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Terima undangan tim
+      tags:
+      - Team
+  /ready:
+    get:
+      description: Memeriksa apakah service siap menerima traffic
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.HealthResponse'
+      summary: Readiness check
+      tags:
+      - System
+  /vendors:
+    get:
+      description: Pagination, filter status, pencarian nama/slug, sorting. Tanpa
+        Bearer tetap bisa akses.
+      parameters:
+      - default: 1
+        description: Halaman
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Ukuran halaman
+        in: query
+        name: limit
+        type: integer
+      - description: Cari nama/slug
+        in: query
+        name: search
+        type: string
+      - description: Filter status toko
+        in: query
+        name: status
+        type: string
+      - description: Kolom sort
+        in: query
+        name: sort
+        type: string
+      - default: desc
+        description: asc|desc
+        in: query
+        name: order
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ListVendorsSuccessResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      summary: Daftar toko vendor (publik)
+      tags:
+      - Vendor
+    post:
+      consumes:
+      - application/json
+      description: Membutuhkan JWT dengan role vendor. Satu user satu toko.
+      parameters:
+      - description: Data toko
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateVendorRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.CreateVendorSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Buat toko vendor
+      tags:
+      - Vendor
+  /vendors/{id}:
+    get:
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VendorDetailSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      summary: Detail vendor by ID (publik)
+      tags:
+      - Vendor
+  /vendors/{id}/bank-accounts:
+    get:
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ListBankAccountsSuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Daftar rekening payout (token)
+      tags:
+      - Bank
+    post:
+      consumes:
+      - application/json
+      description: Body berisi `payout_token` dari payment gateway, bukan nomor rekening
+        mentah.
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Token & metadata
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateBankAccountRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.BankAccountCreatedSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Tambah rekening payout
+      tags:
+      - Bank
+  /vendors/{id}/bank-accounts/{accountId}:
+    delete:
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Bank account UUID
+        in: path
+        name: accountId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.OperationSuccessNilDataResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Hapus rekening payout (soft delete)
+      tags:
+      - Bank
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Bank account UUID
+        in: path
+        name: accountId
+        required: true
+        type: string
+      - description: account_holder_name
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateBankAccountRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.OperationSuccessNilDataResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update nama pemilik rekening (metadata)
+      tags:
+      - Bank
+  /vendors/{id}/bank-accounts/{accountId}/primary:
+    put:
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Bank account UUID
+        in: path
+        name: accountId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.OperationSuccessNilDataResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Set rekening utama
+      tags:
+      - Bank
+  /vendors/{id}/banner:
+    post:
+      consumes:
+      - multipart/form-data
+      description: multipart/form-data, field `file`.
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Gambar banner
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VendorBannerUploadSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload banner vendor
+      tags:
+      - Vendor
+  /vendors/{id}/dashboard:
+    get:
+      description: Agregat placeholder + data toko; query opsional start_date & end_date
+        (YYYY-MM-DD).
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Mulai periode
+        in: query
+        name: start_date
+        type: string
+      - description: Akhir periode
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VendorDashboardSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Statistik dashboard vendor
+      tags:
+      - Dashboard
+  /vendors/{id}/invitations:
+    post:
+      consumes:
+      - application/json
+      description: Hanya owner/admin. Email harus sudah terdaftar di user-service.
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Email, role, permissions
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.InviteTeamMemberRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.InviteCreatedSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Undang anggota tim
+      tags:
+      - Team
+  /vendors/{id}/logo:
+    post:
+      consumes:
+      - multipart/form-data
+      description: multipart/form-data, field `file`. Pemilik atau admin tim.
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Gambar (jpg/png/webp)
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VendorLogoUploadSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload logo vendor
+      tags:
+      - Vendor
+  /vendors/{id}/settings:
+    get:
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ListVendorSettingsSuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Daftar pengaturan vendor (JSONB)
+      tags:
+      - Settings
+  /vendors/{id}/settings/{key}:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Setting key
+        in: path
+        name: key
+        required: true
+        type: string
+      - description: setting_value (JSON)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateVendorSettingRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VendorSettingUpdatedSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Upsert satu pengaturan by key
+      tags:
+      - Settings
+  /vendors/{id}/users:
+    get:
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ListTeamMembersSuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Daftar anggota tim
+      tags:
+      - Team
+  /vendors/{id}/users/{userId}:
+    delete:
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: User UUID anggota
+        in: path
+        name: userId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.OperationSuccessNilDataResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Hapus anggota tim
+      tags:
+      - Team
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Vendor UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: User UUID anggota
+        in: path
+        name: userId
+        required: true
+        type: string
+      - description: Role, permissions, is_active
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateTeamMemberRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UpdateTeamMemberSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update anggota tim
+      tags:
+      - Team
+  /vendors/slug/{slug}:
+    get:
+      description: Jika Bearer disertakan, field sensitif dapat ditampilkan untuk
+        pemilik/tim.
+      parameters:
+      - description: Slug toko
+        in: path
+        name: slug
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VendorDetailSuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.SwaggerErrorResponse'
+      summary: Detail vendor by slug (publik)
+      tags:
+      - Vendor
+securityDefinitions:
+  BearerAuth:
+    description: 'Masukkan access token: Bearer {token}'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

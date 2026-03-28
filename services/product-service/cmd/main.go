@@ -34,14 +34,14 @@ func main() {
 	}
 
 	ctx := context.Background()
-	pool, err := database.Connect(ctx, cfg.Database)
+	db, err := database.Connect(ctx, cfg.Database)
 	if err != nil {
 		log.Fatalf("database: %v", err)
 	}
-	defer pool.Close()
+	defer func() { _ = database.Close(db) }()
 
-	categoryRepo := repository.NewCategoryRepository(pool.Pool)
-	productRepo := repository.NewProductRepository(pool.Pool)
+	categoryRepo := repository.NewCategoryRepository(db)
+	productRepo := repository.NewProductRepository(db)
 	categorySvc := service.NewCategoryService(categoryRepo, productRepo)
 	productSvc := service.NewProductService(productRepo, categoryRepo)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)

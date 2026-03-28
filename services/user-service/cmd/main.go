@@ -55,20 +55,20 @@ func main() {
 	}
 
 	ctx := context.Background()
-	pool, err := database.Connect(ctx, cfg.Database)
+	db, err := database.Connect(ctx, cfg.Database)
 	if err != nil {
 		log.Fatalf("database: %v", err)
 	}
-	defer pool.Close()
+	defer func() { _ = database.Close(db) }()
 
-	profileRepo := repository.NewProfileRepository(pool.Pool)
-	addressRepo := repository.NewAddressRepository(pool.Pool)
+	profileRepo := repository.NewProfileRepository(db)
+	addressRepo := repository.NewAddressRepository(db)
 	svc := service.NewUserService(profileRepo, addressRepo)
 	uh := handler.NewUserHandler(svc, cfg.JWT.AccessSecret)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, uh)
+	handler.RegisterRoutes(router, uh, cfg.Internal.ServiceSecret)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

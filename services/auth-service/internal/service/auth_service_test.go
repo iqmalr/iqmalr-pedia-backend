@@ -10,7 +10,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
-	"github.com/jackc/pgx/v5"
+	"gorm.io/gorm"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -43,7 +43,7 @@ func (m *mockUserRepo) UpdateLastLogin(ctx context.Context, id uuid.UUID) error 
 }
 
 func (m *mockUserRepo) GetByGoogleID(ctx context.Context, googleID string) (*domain.User, error) {
-	return nil, pgx.ErrNoRows
+	return nil, gorm.ErrRecordNotFound
 }
 
 func (m *mockUserRepo) UpdateVerified(ctx context.Context, id uuid.UUID, verified bool) error {
@@ -158,7 +158,7 @@ func (m *mockJWT) AccessExpirySeconds() int64 {
 }
 
 func TestAuthService_Register_Success(t *testing.T) {
-	userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows}
+	userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound}
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{accessExp: time.Now().Add(time.Hour), refreshExp: time.Now().Add(24 * time.Hour)}
 	evRepo := &mockEvRepo{}
@@ -228,7 +228,7 @@ func TestAuthService_Register_InvalidEmail(t *testing.T) {
 func TestAuthService_Register_RoleVendorAndAdmin(t *testing.T) {
 	for _, role := range []string{"vendor", "admin"} {
 		t.Run(role, func(t *testing.T) {
-			userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows}
+			userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound}
 			refreshRepo := &mockRefreshRepo{}
 			jwtMgr := &mockJWT{}
 			evRepo := &mockEvRepo{}
@@ -252,7 +252,7 @@ func TestAuthService_Register_RoleVendorAndAdmin(t *testing.T) {
 }
 
 func TestAuthService_Register_CreateError(t *testing.T) {
-	userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows, createErr: errors.New("db error")}
+	userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound, createErr: errors.New("db error")}
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
@@ -303,7 +303,7 @@ func TestAuthService_Login_Success(t *testing.T) {
 }
 
 func TestAuthService_Login_UserNotFound(t *testing.T) {
-	userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows}
+	userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound}
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
@@ -471,7 +471,7 @@ func TestAuthService_Refresh_InvalidToken(t *testing.T) {
 func TestAuthService_Refresh_NotFoundInDB(t *testing.T) {
 	userID := uuid.Must(uuid.NewV7())
 	userRepo := &mockUserRepo{}
-	refreshRepo := &mockRefreshRepo{getByHashErr: pgx.ErrNoRows}
+	refreshRepo := &mockRefreshRepo{getByHashErr: gorm.ErrRecordNotFound}
 	refreshClaims := &jwt.RefreshClaims{}
 	refreshClaims.Subject = userID.String()
 	jwtMgr := &mockJWT{refreshClaims: refreshClaims}
@@ -527,7 +527,7 @@ func Test_strPtr(t *testing.T) {
 }
 
 func Test_isNotFound(t *testing.T) {
-	assert.True(t, isNotFound(pgx.ErrNoRows))
+	assert.True(t, isNotFound(gorm.ErrRecordNotFound))
 	assert.False(t, isNotFound(nil))
 	assert.False(t, isNotFound(errors.New("other")))
 }
