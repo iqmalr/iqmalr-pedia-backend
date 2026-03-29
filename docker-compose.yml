@@ -1,6 +1,7 @@
 # IqmalrPedia — Kong + Postgres + vendor-service (+ Swagger UI)
-# Auth / user / product tetap bisa jalan di host (8081, 8082, 8085); vendor & DB di container.
+# Auth / user di host (8081, 8082); product :8084, search :8085 (sesuai 00-architecture-overview.md); vendor & DB di container.
 # Akses gateway: http://localhost:8000/api/v1/vendors  (JWT Bearer, iss=iqmalr-access)
+# Search: http://localhost:8000/api/v1/search?q=...
 #
 # Jalankan: docker compose up -d --build
 # Pastikan user-service di host (8082) jika memakai undangan tim + INTERNAL_SERVICE_SECRET sama.
