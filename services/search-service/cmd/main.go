@@ -11,10 +11,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/search-service/config"
-	"github.com/iqmalr/iqmalr-pedia/search-service/internal/es"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/handler"
-	"github.com/iqmalr/iqmalr-pedia/search-service/internal/popular"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/elasticsearch"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/memory"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/database"
@@ -42,7 +42,7 @@ func main() {
 	}
 	defer pool.Close()
 
-	esClient, err := es.New(cfg.Elasticsearch.URLs, es.Indices{
+	esClient, err := elasticsearch.New(cfg.Elasticsearch.URLs, elasticsearch.Indices{
 		Products:   cfg.Search.Products,
 		Vendors:    cfg.Search.Vendors,
 		Categories: cfg.Search.Categories,
@@ -52,7 +52,7 @@ func main() {
 	}
 
 	recentRepo := repository.NewRecentSearchRepository(pool)
-	popTracker := popular.NewTracker()
+	popTracker := memory.NewPopularTracker()
 	searchSvc := service.NewSearchService(esClient, recentRepo, popTracker)
 	searchHandler := handler.NewSearchHandler(searchSvc)
 

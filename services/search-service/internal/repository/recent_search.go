@@ -2,17 +2,11 @@ package repository
 
 import (
 	"context"
-	"time"
 
 	"github.com/google/uuid"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/domain"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
-
-type RecentSearch struct {
-	ID         uuid.UUID `json:"id"`
-	Query      string    `json:"query"`
-	SearchedAt time.Time `json:"searched_at"`
-}
 
 type RecentSearchRepository struct {
 	pool *pgxpool.Pool
@@ -32,7 +26,7 @@ func (r *RecentSearchRepository) Add(ctx context.Context, userID uuid.UUID, quer
 	return err
 }
 
-func (r *RecentSearchRepository) List(ctx context.Context, userID uuid.UUID, limit int) ([]RecentSearch, error) {
+func (r *RecentSearchRepository) List(ctx context.Context, userID uuid.UUID, limit int) ([]domain.RecentSearch, error) {
 	if r.pool == nil {
 		return nil, nil
 	}
@@ -50,9 +44,9 @@ func (r *RecentSearchRepository) List(ctx context.Context, userID uuid.UUID, lim
 		return nil, err
 	}
 	defer rows.Close()
-	var out []RecentSearch
+	var out []domain.RecentSearch
 	for rows.Next() {
-		var s RecentSearch
+		var s domain.RecentSearch
 		if err := rows.Scan(&s.ID, &s.Query, &s.SearchedAt); err != nil {
 			return nil, err
 		}

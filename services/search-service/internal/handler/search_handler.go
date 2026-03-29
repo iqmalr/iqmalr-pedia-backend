@@ -9,7 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/dto"
-	"github.com/iqmalr/iqmalr-pedia/search-service/internal/es"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/elasticsearch"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/service"
 )
 
@@ -248,7 +248,7 @@ func (h *SearchHandler) Facets(c *gin.Context) {
 }
 
 func mapSearchError(c *gin.Context, err error) {
-	if errors.Is(err, es.ErrIndexUnavailable) {
+	if errors.Is(err, elasticsearch.ErrIndexUnavailable) {
 		ErrorResponse(c, http.StatusServiceUnavailable, "INDEX_UNAVAILABLE", "search index temporarily unavailable")
 		return
 	}
@@ -278,7 +278,7 @@ func paginationJSON(total int64, cursor string, hasMore bool, limit int) gin.H {
 	}
 }
 
-func productHitsJSON(hits []es.ProductHit) []gin.H {
+func productHitsJSON(hits []elasticsearch.ProductHit) []gin.H {
 	out := make([]gin.H, 0, len(hits))
 	for _, h := range hits {
 		out = append(out, productHitJSON(h))
@@ -286,7 +286,7 @@ func productHitsJSON(hits []es.ProductHit) []gin.H {
 	return out
 }
 
-func productHitJSON(h es.ProductHit) gin.H {
+func productHitJSON(h elasticsearch.ProductHit) gin.H {
 	img := gin.H{}
 	if h.PrimaryImage != nil {
 		if u, ok := h.PrimaryImage["url"].(string); ok {
@@ -362,7 +362,7 @@ func categoryJSON(m map[string]any) gin.H {
 	return out
 }
 
-func aggregationsJSON(a es.ProductAggregations) gin.H {
+func aggregationsJSON(a elasticsearch.ProductAggregations) gin.H {
 	cats := make([]gin.H, 0, len(a.Categories))
 	for _, x := range a.Categories {
 		cats = append(cats, gin.H{
@@ -420,7 +420,7 @@ func aggregationsJSON(a es.ProductAggregations) gin.H {
 	}
 }
 
-func suggestionsJSON(s []es.SuggestHit) []gin.H {
+func suggestionsJSON(s []elasticsearch.SuggestHit) []gin.H {
 	out := make([]gin.H, 0, len(s))
 	for _, x := range s {
 		out = append(out, gin.H{
@@ -430,7 +430,7 @@ func suggestionsJSON(s []es.SuggestHit) []gin.H {
 	return out
 }
 
-func suggestProductsJSON(s []es.ProductSuggestItem) []gin.H {
+func suggestProductsJSON(s []elasticsearch.ProductSuggestItem) []gin.H {
 	out := make([]gin.H, 0, len(s))
 	for _, x := range s {
 		out = append(out, gin.H{
@@ -441,7 +441,7 @@ func suggestProductsJSON(s []es.ProductSuggestItem) []gin.H {
 	return out
 }
 
-func suggestCategoriesJSON(s []es.CategorySuggestItem) []gin.H {
+func suggestCategoriesJSON(s []elasticsearch.CategorySuggestItem) []gin.H {
 	out := make([]gin.H, 0, len(s))
 	for _, x := range s {
 		out = append(out, gin.H{
@@ -451,7 +451,7 @@ func suggestCategoriesJSON(s []es.CategorySuggestItem) []gin.H {
 	return out
 }
 
-func vendorHitsJSON(hits []es.VendorHit) []gin.H {
+func vendorHitsJSON(hits []elasticsearch.VendorHit) []gin.H {
 	out := make([]gin.H, 0, len(hits))
 	for _, h := range hits {
 		out = append(out, gin.H{
@@ -474,7 +474,7 @@ func vendorHitsJSON(hits []es.VendorHit) []gin.H {
 	return out
 }
 
-func trendingProductsJSON(hits []es.ProductHit, period string) []gin.H {
+func trendingProductsJSON(hits []elasticsearch.ProductHit, period string) []gin.H {
 	_ = period
 	out := make([]gin.H, 0, len(hits))
 	for _, h := range hits {
@@ -515,7 +515,7 @@ func trendingProductsJSON(hits []es.ProductHit, period string) []gin.H {
 	return out
 }
 
-func attributeFacetsJSON(facets []es.AttributeFacetAgg) []gin.H {
+func attributeFacetsJSON(facets []elasticsearch.AttributeFacetAgg) []gin.H {
 	out := make([]gin.H, 0, len(facets))
 	for _, f := range facets {
 		vals := make([]gin.H, 0, len(f.Values))

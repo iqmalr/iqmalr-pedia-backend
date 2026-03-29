@@ -7,18 +7,19 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/dto"
-	"github.com/iqmalr/iqmalr-pedia/search-service/internal/es"
-	"github.com/iqmalr/iqmalr-pedia/search-service/internal/popular"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/elasticsearch"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/memory"
 )
 
 type SearchService struct {
-	es        *es.Client
+	es        *elasticsearch.Client
 	recent    *repository.RecentSearchRepository
-	popular   *popular.Tracker
+	popular   *memory.PopularTracker
 }
 
-func NewSearchService(client *es.Client, recent *repository.RecentSearchRepository, pop *popular.Tracker) *SearchService {
+func NewSearchService(client *elasticsearch.Client, recent *repository.RecentSearchRepository, pop *memory.PopularTracker) *SearchService {
 	return &SearchService{es: client, recent: recent, popular: pop}
 }
 
@@ -38,8 +39,8 @@ type ProductSearchParams struct {
 	Limit          int
 }
 
-func (s *SearchService) SearchProducts(ctx context.Context, p ProductSearchParams, userID *uuid.UUID) (*es.ProductSearchOutput, error) {
-	in := es.ProductSearchInput{
+func (s *SearchService) SearchProducts(ctx context.Context, p ProductSearchParams, userID *uuid.UUID) (*elasticsearch.ProductSearchOutput, error) {
+	in := elasticsearch.ProductSearchInput{
 		Query:          p.Query,
 		CategoryID:     p.CategoryID,
 		VendorID:       p.VendorID,
@@ -68,7 +69,7 @@ func (s *SearchService) SearchProducts(ctx context.Context, p ProductSearchParam
 	return out, nil
 }
 
-func (s *SearchService) Suggest(ctx context.Context, q string, limit int) (*es.SuggestOutput, error) {
+func (s *SearchService) Suggest(ctx context.Context, q string, limit int) (*elasticsearch.SuggestOutput, error) {
 	if len(strings.TrimSpace(q)) < 2 {
 		return nil, ErrQueryTooShort
 	}
@@ -88,19 +89,19 @@ type VendorSearchParams struct {
 	Limit      int
 }
 
-func (s *SearchService) SearchVendors(ctx context.Context, p VendorSearchParams) (*es.VendorSearchOutput, error) {
-	return s.es.SearchVendors(ctx, es.VendorSearchInput{
+func (s *SearchService) SearchVendors(ctx context.Context, p VendorSearchParams) (*elasticsearch.VendorSearchOutput, error) {
+	return s.es.SearchVendors(ctx, elasticsearch.VendorSearchInput{
 		Query: p.Query, Category: p.Category, Location: p.Location,
 		RatingMin: p.RatingMin, IsVerified: p.IsVerified,
 		Sort: p.Sort, Page: p.Page, Limit: p.Limit,
 	})
 }
 
-func (s *SearchService) SearchCategories(ctx context.Context, q string, limit int) ([]es.CategoryListHit, error) {
+func (s *SearchService) SearchCategories(ctx context.Context, q string, limit int) ([]elasticsearch.CategoryListHit, error) {
 	return s.es.SearchCategoriesList(ctx, q, limit)
 }
 
-func (s *SearchService) Popular(ctx context.Context, limit int, period string) ([]popular.KeywordCount, string) {
+func (s *SearchService) Popular(ctx context.Context, limit int, period string) ([]memory.KeywordCount, string) {
 	_ = ctx
 	if s.popular == nil {
 		return nil, period
@@ -111,7 +112,7 @@ func (s *SearchService) Popular(ctx context.Context, limit int, period string) (
 	return s.popular.Top(limit), period
 }
 
-func (s *SearchService) ListRecent(ctx context.Context, userID uuid.UUID, limit int) ([]repository.RecentSearch, error) {
+func (s *SearchService) ListRecent(ctx context.Context, userID uuid.UUID, limit int) ([]domain.RecentSearch, error) {
 	if s.recent == nil {
 		return nil, nil
 	}
@@ -125,12 +126,12 @@ func (s *SearchService) ClearRecent(ctx context.Context, userID uuid.UUID) error
 	return s.recent.Clear(ctx, userID)
 }
 
-func (s *SearchService) Trending(ctx context.Context, categoryID, period string, limit int) ([]es.ProductHit, error) {
+func (s *SearchService) Trending(ctx context.Context, categoryID, period string, limit int) ([]elasticsearch.ProductHit, error) {
 	return s.es.TrendingProducts(ctx, categoryID, period, limit)
 }
 
 // FacetedSearch runs product search with body filters and attribute facet aggregations.
-func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearchRequest) (*es.ProductSearchOutput, map[string]any, error) {
+func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearchRequest) (*elasticsearch.ProductSearchOutput, map[string]any, error) {
 	if req == nil {
 		req = &dto.FacetsSearchRequest{}
 	}
@@ -164,7 +165,7 @@ func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearch
 
 	extraFilters, extraMust := facetFiltersToES(req.Filters)
 
-	in := es.ProductSearchInput{
+	in := elasticsearch.ProductSearchInput{
 		Query:                  strings.TrimSpace(req.Query),
 		Sort:                   sort,
 		Cursor:                 cursor,
@@ -313,7 +314,7 @@ func facetFiltersToES(f dto.FacetsFilters) ([]any, []any) {
 	return filters, must
 }
 
-func MarkAppliedAttributeFacets(aggs *es.ProductAggregations, applied []dto.AttributeFilter) {
+func MarkAppliedAttributeFacets(aggs *elasticsearch.ProductAggregations, applied []dto.AttributeFilter) {
 	if aggs == nil {
 		return
 	}

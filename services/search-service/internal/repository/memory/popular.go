@@ -1,4 +1,4 @@
-package popular
+package memory
 
 import (
 	"sort"
@@ -6,16 +6,17 @@ import (
 	"sync"
 )
 
-type Tracker struct {
+// PopularTracker menyimpan hitungan keyword populer in-memory (target arsitektur: Redis).
+type PopularTracker struct {
 	mu sync.Mutex
 	m  map[string]int64
 }
 
-func NewTracker() *Tracker {
-	return &Tracker{m: make(map[string]int64)}
+func NewPopularTracker() *PopularTracker {
+	return &PopularTracker{m: make(map[string]int64)}
 }
 
-func (t *Tracker) Record(q string) {
+func (t *PopularTracker) Record(q string) {
 	q = strings.TrimSpace(strings.ToLower(q))
 	if len(q) < 2 {
 		return
@@ -25,7 +26,7 @@ func (t *Tracker) Record(q string) {
 	t.m[q]++
 }
 
-func (t *Tracker) Top(limit int) []KeywordCount {
+func (t *PopularTracker) Top(limit int) []KeywordCount {
 	if limit <= 0 {
 		limit = 10
 	}

@@ -77,7 +77,7 @@ func Load() (*Config, error) {
 
 	cfg := &Config{
 		Server: ServerConfig{
-			Port: getEnv("SERVER_PORT", "8085"),
+			Port: getEnv("SERVER_PORT", "8084"),
 			Env:  getEnv("SERVER_ENV", "development"),
 		},
 		Database: DatabaseConfig{
@@ -96,7 +96,7 @@ func Load() (*Config, error) {
 		},
 		Storage: StorageConfig{
 			Root:          getEnv("STORAGE_ROOT", "./storage"),
-			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8085/uploads"), "/"),
+			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8084/uploads"), "/"),
 		},
 	}
 	return cfg, nil

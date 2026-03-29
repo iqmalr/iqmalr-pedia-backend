@@ -1,4 +1,4 @@
-package es
+package elasticsearch
 
 import (
 	"bytes"
@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/elastic/go-elasticsearch/v8"
+	esapi "github.com/elastic/go-elasticsearch/v8"
 )
 
 type Client struct {
-	es      *elasticsearch.Client
+	es      *esapi.Client
 	indices Indices
 }
 
@@ -25,13 +25,13 @@ func New(addresses []string, indices Indices) (*Client, error) {
 	if len(addresses) == 0 {
 		addresses = []string{"http://localhost:9200"}
 	}
-	es, err := elasticsearch.NewClient(elasticsearch.Config{
+	cli, err := esapi.NewClient(esapi.Config{
 		Addresses: addresses,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("elasticsearch client: %w", err)
 	}
-	return &Client{es: es, indices: indices}, nil
+	return &Client{es: cli, indices: indices}, nil
 }
 
 func (c *Client) Ping(ctx context.Context) error {

@@ -4,10 +4,10 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/iqmalr/iqmalr-pedia/search-service/internal/es"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/elasticsearch"
 )
 
-func RegisterRoutes(r *gin.Engine, h *SearchHandler, jwtSecret []byte, esClient *es.Client, pgReady func() bool) {
+func RegisterRoutes(r *gin.Engine, h *SearchHandler, jwtSecret []byte, esClient *elasticsearch.Client, pgReady func() bool) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", func(c *gin.Context) {
 		if esClient != nil {
