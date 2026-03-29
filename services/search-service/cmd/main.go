@@ -52,9 +52,12 @@ func main() {
 	}
 
 	recentRepo := repository.NewRecentSearchRepository(pool)
+	analyticsRepo := repository.NewAnalyticsRepository(pool)
+	configRepo := repository.NewSearchConfigRepository(pool)
 	popTracker := memory.NewPopularTracker()
-	searchSvc := service.NewSearchService(esClient, recentRepo, popTracker)
+	searchSvc := service.NewSearchService(esClient, recentRepo, popTracker, analyticsRepo, configRepo)
 	searchHandler := handler.NewSearchHandler(searchSvc)
+	adminHandler := handler.NewAdminSearchHandler(searchSvc)
 
 	jwtSecret := []byte(cfg.JWT.AccessSecret)
 	pgReady := func() bool {
@@ -63,7 +66,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, searchHandler, jwtSecret, esClient, pgReady)
+	handler.RegisterRoutes(router, searchHandler, adminHandler, jwtSecret, esClient, pgReady)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

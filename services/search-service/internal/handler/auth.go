@@ -7,6 +7,7 @@ package handler
 
 import (
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
@@ -14,6 +15,41 @@ import (
 )
 
 const ctxUserID = "user_id"
+
+func requireAdminMiddleware(secret []byte) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		tok := appjwt.BearerToken(c.GetHeader("Authorization"))
+		if tok == "" {
+			ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "authentication required")
+			c.Abort()
+			return
+		}
+		claims, err := appjwt.ValidateAccessToken(tok, secret)
+		if err != nil {
+			ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "invalid token")
+			c.Abort()
+			return
+		}
+		if !isAdminRole(claims.Role) {
+			ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", "admin role required")
+			c.Abort()
+			return
+		}
+		if uid, err := appjwt.SubjectUUID(claims); err == nil {
+			c.Set(ctxUserID, uid)
+		}
+		c.Next()
+	}
+}
+
+func isAdminRole(role string) bool {
+	switch strings.ToLower(strings.TrimSpace(role)) {
+	case "admin", "super_admin", "superadmin":
+		return true
+	default:
+		return false
+	}
+}
 
 func optionalUserMiddleware(secret []byte) gin.HandlerFunc {
 	return func(c *gin.Context) {
