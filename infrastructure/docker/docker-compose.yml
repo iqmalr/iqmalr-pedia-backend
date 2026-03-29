@@ -1,14 +1,44 @@
-# Kong-only stack (auth/user/product/search di host via host.docker.internal; lihat kong/kong.yml).
+# Stack minimal: Kong + Postgres (transaction_db) + Redis + transaction-service (cart API).
+# Untuk vendor + DB vendor_db + init multi-DB, gunakan docker-compose.yml di root repository.
 #
-# PENTING: `kong/kong.yml` memetakan vendor-service ke http://vendor-service:8084.
-# Tanpa kontainer `vendor-service` di jaringan yang sama, route vendor gagal DNS.
-# Untuk stack lengkap (Postgres + vendor + Kong), jalankan dari root repo:
+# Jalankan dari folder ini:
 #   docker compose up -d --build
 #
-# File ini tetap berguna untuk hanya menjalankan gateway saat vendor di-host di :8084;
-# dalam kasus itu ubah sementara upstream vendor di kong.yml ke http://host.docker.internal:8084.
+# Gateway: http://localhost:8000/api/v1/cart  (Bearer JWT atau header X-Session-ID)
+# JWT di service harus sama dengan consumer Kong (lihat kong/kong.yml: change-me-access-secret-min-32-chars).
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: iqmalr
+      POSTGRES_DB: transaction_db
+    volumes:
+      - infra_transaction_pgdata:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d transaction_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    networks:
+      - iqmalr
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - iqmalr
+
   kong:
     image: kong:3.4
     environment:
@@ -30,3 +60,42 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    depends_on:
+      transaction-service:
+        condition: service_started
+    networks:
+      - iqmalr
+
+  transaction-service:
+    build:
+      context: ../../services/transaction-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8086"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: transaction_db
+      DB_SSLMODE: disable
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    expose:
+      - "8086"
+    networks:
+      - iqmalr
+
+networks:
+  iqmalr:
+    driver: bridge
+
+volumes:
+  infra_transaction_pgdata:

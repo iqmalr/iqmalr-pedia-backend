@@ -1,0 +1,105 @@
+package config
+
+import (
+	"fmt"
+	"path/filepath"
+	"runtime"
+	"strings"
+
+	"github.com/spf13/viper"
+)
+
+// Config holds application configuration loaded from environment and .env.
+type Config struct {
+	Server   ServerConfig
+	Database DatabaseConfig
+	Redis    RedisConfig
+	JWT      JWTConfig
+}
+
+// ServerConfig defines HTTP server settings.
+type ServerConfig struct {
+	Port string
+	Env  string
+}
+
+// DatabaseConfig defines PostgreSQL connection parameters.
+type DatabaseConfig struct {
+	Host     string
+	Port     int
+	User     string
+	Password string
+	DBName   string
+	SSLMode  string
+}
+
+// DSN returns a PostgreSQL connection URL for GORM.
+func (d DatabaseConfig) DSN() string {
+	return fmt.Sprintf(
+		"host=%s user=%s password=%s dbname=%s port=%d sslmode=%s",
+		d.Host, d.User, d.Password, d.DBName, d.Port, d.SSLMode,
+	)
+}
+
+// RedisConfig defines Redis connection parameters.
+type RedisConfig struct {
+	Addr     string
+	Password string
+	DB       int
+}
+
+// JWTConfig holds secrets for verifying Bearer tokens.
+type JWTConfig struct {
+	AccessSecret string
+}
+
+func serviceRoot() string {
+	_, filename, _, _ := runtime.Caller(0)
+	return filepath.Dir(filepath.Dir(filename))
+}
+
+// Load reads configuration from .env (via Viper) and environment variables.
+func Load() (*Config, error) {
+	viper.SetConfigName(".env")
+	viper.SetConfigType("env")
+	viper.AddConfigPath(serviceRoot())
+	viper.AutomaticEnv()
+	viper.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
+
+	// .env opsional; di container Docker konfigurasi lewat environment variables (AutomaticEnv).
+	_ = viper.ReadInConfig()
+
+	cfg := &Config{
+		Server: ServerConfig{
+			Port: getEnv("SERVER_PORT", "8086"),
+			Env:  getEnv("SERVER_ENV", "development"),
+		},
+		Database: DatabaseConfig{
+			Host:     getEnv("DB_HOST", "localhost"),
+			Port:     getEnvInt("DB_PORT", 5432),
+			User:     getEnv("DB_USER", "postgres"),
+			Password: getEnv("DB_PASSWORD", ""),
+			DBName:   getEnv("DB_NAME", "transaction_db"),
+			SSLMode:  getEnv("DB_SSLMODE", "disable"),
+		},
+		Redis: RedisConfig{
+			Addr:     getEnv("REDIS_ADDR", "localhost:6379"),
+			Password: getEnv("REDIS_PASSWORD", ""),
+			DB:       getEnvInt("REDIS_DB", 0),
+		},
+		JWT: JWTConfig{
+			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
+		},
+	}
+	return cfg, nil
+}
+
+func getEnv(key, fallback string) string {
+	viper.SetDefault(key, fallback)
+	return viper.GetString(key)
+}
+
+func getEnvInt(key string, fallback int) int {
+	viper.SetDefault(key, fallback)
+	return viper.GetInt(key)
+}

@@ -1,7 +1,8 @@
-# IqmalrPedia — Kong + Postgres + vendor-service (+ Swagger UI)
-# Auth / user di host (8081, 8082); product :8084, search :8085 (sesuai 00-architecture-overview.md); vendor & DB di container.
+# IqmalrPedia — Kong + Postgres + vendor-service + transaction-service (+ Redis) (+ Swagger UI)
+# Auth / user di host (8081, 8082); product :8084, search :8085 (sesuai 00-architecture-overview.md); vendor, transaction, DB, Redis di container.
 # Akses gateway: http://localhost:8000/api/v1/vendors  (JWT Bearer, iss=iqmalr-access)
 # Search: http://localhost:8000/api/v1/search?q=...
+# Cart: http://localhost:8000/api/v1/cart  (Bearer atau X-Session-ID; JWT secret sama dengan Kong consumer)
 #
 # Jalankan: docker compose up -d --build
 # Pastikan user-service di host (8082) jika memakai undangan tim + INTERNAL_SERVICE_SECRET sama.
@@ -15,6 +16,8 @@ services:
       POSTGRES_DB: vendor_db
     volumes:
       - vendor_pgdata:/var/lib/postgresql/data
+      # Menambahkan transaction_db hanya saat volume Postgres pertama kali diinisialisasi. Volume yang sudah ada: `CREATE DATABASE transaction_db;` manual.
+      - ./infrastructure/docker/postgres/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d vendor_db"]
       interval: 5s
@@ -23,6 +26,19 @@ services:
     # Tidak mem-publish 5432 ke host agar tidak bentrok dengan Postgres lokal
     expose:
       - "5432"
+    networks:
+      - iqmalr
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     networks:
       - iqmalr
 
@@ -84,6 +100,35 @@ services:
         condition: service_healthy
     expose:
       - "8084"
+    networks:
+      - iqmalr
+
+  transaction-service:
+    build:
+      context: ./services/transaction-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8086"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: transaction_db
+      DB_SSLMODE: disable
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kong:
+        condition: service_healthy
+    expose:
+      - "8086"
     networks:
       - iqmalr
 

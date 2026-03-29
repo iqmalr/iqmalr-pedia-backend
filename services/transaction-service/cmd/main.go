@@ -1,0 +1,103 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	"github.com/redis/go-redis/v9"
+	"go.uber.org/zap"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
+
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/config"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/domain"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/handler"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
+)
+
+func main() {
+	cfg, err := config.Load()
+	if err != nil {
+		log.Fatalf("config: %v", err)
+	}
+
+	var zl *zap.Logger
+	if cfg.Server.Env == "production" {
+		zl, err = zap.NewProduction()
+	} else {
+		zl, err = zap.NewDevelopment()
+	}
+	if err != nil {
+		log.Fatalf("zap: %v", err)
+	}
+	defer func() { _ = zl.Sync() }()
+
+	if cfg.Server.Env == "production" {
+		gin.SetMode(gin.ReleaseMode)
+	}
+
+	db, err := gorm.Open(postgres.Open(cfg.Database.DSN()), &gorm.Config{})
+	if err != nil {
+		zl.Fatal("gorm open", zap.Error(err))
+	}
+	if err := db.AutoMigrate(&domain.Coupon{}, &domain.Cart{}, &domain.CartItem{}); err != nil {
+		zl.Fatal("auto migrate", zap.Error(err))
+	}
+	sqlDB, err := db.DB()
+	if err != nil {
+		zl.Fatal("sql db", zap.Error(err))
+	}
+
+	rdb := redis.NewClient(&redis.Options{
+		Addr:     cfg.Redis.Addr,
+		Password: cfg.Redis.Password,
+		DB:       cfg.Redis.DB,
+	})
+	ctx := context.Background()
+	if err := rdb.Ping(ctx).Err(); err != nil {
+		zl.Fatal("redis ping", zap.Error(err))
+	}
+
+	cartRepo := repository.NewCartRepository(db)
+	couponRepo := repository.NewCouponRepository(db)
+	cartSvc := service.NewCartService(cartRepo, couponRepo, rdb, zl, nil)
+	cartHandler := handler.NewCartHandler(cartSvc)
+
+	router := gin.New()
+	router.Use(gin.Recovery())
+	handler.RegisterRoutes(router, cartHandler, []byte(cfg.JWT.AccessSecret), func() bool {
+		return sqlDB.Ping() == nil
+	})
+
+	srv := &http.Server{
+		Addr:    ":" + cfg.Server.Port,
+		Handler: router,
+	}
+
+	go func() {
+		zl.Info("transaction-service listening", zap.String("addr", srv.Addr))
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			zl.Fatal("listen", zap.Error(err))
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(shutdownCtx); err != nil {
+		zl.Warn("server shutdown", zap.Error(err))
+	}
+	_ = sqlDB.Close()
+	_ = rdb.Close()
+}

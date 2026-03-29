@@ -1,5 +1,5 @@
 # Kong declarative config (db-less)
-# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/vendors -> vendor-service (8084), /api/v1/products -> product-service, /api/v1/categories -> product-service, /api/v1/search -> search-service (8085 per architecture overview)
+# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/vendors -> vendor-service (8084), /api/v1/products -> product-service, /api/v1/categories -> product-service, /api/v1/search -> search-service (8085), /api/v1/cart -> transaction-service (8086)
 # Vendor API + invitations: JWT plugin (iss=iqmalr-access, HS256 secret must match auth JWT_ACCESS_SECRET).
 # When vendor-service runs in Docker Compose, upstream is http://vendor-service:8084 (same Docker network as Kong).
 # Run product-service on host (e.g. port 8085). Swagger UI: /swagger/auth/*, /swagger/users/*
@@ -78,6 +78,15 @@ services:
         paths:
           - /api/v1/search
           - /api/v1/admin/search
+        strip_path: false
+
+  # Transaction service (cart, checkout, orders — fase cart di :8086). Upstream sama jaringan Docker dengan Kong di docker-compose root / infrastructure/docker.
+  - name: transaction-service
+    url: http://transaction-service:8086
+    routes:
+      - name: transaction-cart-route
+        paths:
+          - /api/v1/cart
         strip_path: false
 
   # Opsi C: Kong serve Swagger UI langsung via serverless plugin
