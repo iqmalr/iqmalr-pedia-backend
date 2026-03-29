@@ -519,7 +519,7 @@ THEN I see:
       },
       "description": { "type": "text", "analyzer": "product_analyzer" },
       "price": { "type": "scaled_float", "scaling_factor": 100 },
-      "salePrice": { "type": "scaled_float", "scaling_factor": 100 },
+      "compare_price": { "type": "scaled_float", "scaling_factor": 100 },
       "stock": { "type": "integer" },
       "categoryId": { "type": "keyword" },
       "categoryPath": { "type": "keyword" },
