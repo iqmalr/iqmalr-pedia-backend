@@ -1,4 +1,4 @@
-# Kong-only stack (auth/user di host via host.docker.internal).
+# Kong-only stack (auth/user/product/search di host via host.docker.internal; lihat kong/kong.yml).
 #
 # PENTING: `kong/kong.yml` memetakan vendor-service ke http://vendor-service:8084.
 # Tanpa kontainer `vendor-service` di jaringan yang sama, route vendor gagal DNS.

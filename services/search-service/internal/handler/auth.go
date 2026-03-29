@@ -1,8 +1,12 @@
 package handler
 
+// JWT middleware: auth-service hanya menerbitkan token; setiap layanan yang perlu
+// identitas pengguna memverifikasi Bearer token dengan secret yang sama (JWT_ACCESS_SECRET).
+// Kong di setup ini tidak mem-forward klaim ke upstream untuk product/search, jadi verifikasi
+// tetap dilakukan di sini — sama konsepnya dengan vendor-service memakai pkg/jwt lokal.
+
 import (
 	"net/http"
-	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
@@ -65,20 +69,4 @@ func userIDFromContext(c *gin.Context) (uuid.UUID, bool) {
 	}
 	u, ok := v.(uuid.UUID)
 	return u, ok
-}
-
-func parseBoolQuery(s string) *bool {
-	s = strings.TrimSpace(strings.ToLower(s))
-	if s == "" {
-		return nil
-	}
-	if s == "true" || s == "1" {
-		b := true
-		return &b
-	}
-	if s == "false" || s == "0" {
-		b := false
-		return &b
-	}
-	return nil
 }
