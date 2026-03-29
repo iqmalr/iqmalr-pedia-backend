@@ -10,17 +10,19 @@ Kong berjalan dalam mode **db-less** dengan konfigurasi deklaratif. Semua reques
 
 ## Menjalankan Kong
 
-Dari **root repository**:
+**Stack lengkap (vendor + transaction + Kong)** dari **root repository**:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
 
-Atau dari folder ini:
+**Stack minimal (hanya cart + Kong + Postgres + Redis)** dari folder `infrastructure/docker`:
 
 ```bash
-docker compose -f docker-compose.yml up -d
+docker compose up -d --build
 ```
+
+Jangan menjalankan kedua compose sekaligus pada host yang sama tanpa mengubah port proxy Kong (keduanya memakai `:8000`).
 
 Kong akan listen di:
 
@@ -33,6 +35,7 @@ Kong akan listen di:
 |------|----------|
 | `/api/v1/auth` | http://host.docker.internal:8081 |
 | `/api/v1/users` | http://host.docker.internal:8082 |
+| `/api/v1/cart` | `http://transaction-service:8086` (stack yang menyertakan kontainer `transaction-service`, lihat `docker-compose.yml` di folder ini atau di root repo) |
 
 ## Testing
 
