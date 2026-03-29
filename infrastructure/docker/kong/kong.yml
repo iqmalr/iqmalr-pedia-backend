@@ -77,6 +77,7 @@ services:
       - name: search-route
         paths:
           - /api/v1/search
+          - /api/v1/admin/search
         strip_path: false
 
   # Opsi C: Kong serve Swagger UI langsung via serverless plugin

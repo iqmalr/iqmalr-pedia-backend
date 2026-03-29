@@ -17,10 +17,20 @@ type SearchService struct {
 	es        *elasticsearch.Client
 	recent    *repository.RecentSearchRepository
 	popular   *memory.PopularTracker
+	analytics *repository.AnalyticsRepository
+	config    *repository.SearchConfigRepository
 }
 
-func NewSearchService(client *elasticsearch.Client, recent *repository.RecentSearchRepository, pop *memory.PopularTracker) *SearchService {
-	return &SearchService{es: client, recent: recent, popular: pop}
+func NewSearchService(
+	client *elasticsearch.Client,
+	recent *repository.RecentSearchRepository,
+	pop *memory.PopularTracker,
+	analytics *repository.AnalyticsRepository,
+	config *repository.SearchConfigRepository,
+) *SearchService {
+	return &SearchService{
+		es: client, recent: recent, popular: pop, analytics: analytics, config: config,
+	}
 }
 
 type ProductSearchParams struct {
@@ -65,6 +75,13 @@ func (s *SearchService) SearchProducts(ctx context.Context, p ProductSearchParam
 	}
 	if userID != nil && q != "" && s.recent != nil {
 		_ = s.recent.Add(ctx, *userID, q)
+	}
+	if s.analytics != nil && q != "" {
+		rc := int(out.Total)
+		if rc < 0 {
+			rc = 0
+		}
+		_ = s.analytics.RecordQuery(ctx, q, rc, userID)
 	}
 	return out, nil
 }
@@ -131,7 +148,7 @@ func (s *SearchService) Trending(ctx context.Context, categoryID, period string,
 }
 
 // FacetedSearch runs product search with body filters and attribute facet aggregations.
-func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearchRequest) (*elasticsearch.ProductSearchOutput, map[string]any, error) {
+func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearchRequest, userID *uuid.UUID) (*elasticsearch.ProductSearchOutput, map[string]any, error) {
 	if req == nil {
 		req = &dto.FacetsSearchRequest{}
 	}
@@ -177,6 +194,14 @@ func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearch
 	out, err := s.es.SearchProducts(ctx, in)
 	if err != nil {
 		return nil, nil, err
+	}
+	q := strings.TrimSpace(req.Query)
+	if s.analytics != nil && q != "" {
+		rc := int(out.Total)
+		if rc < 0 {
+			rc = 0
+		}
+		_ = s.analytics.RecordQuery(ctx, q, rc, userID)
 	}
 	MarkAppliedAttributeFacets(&out.Aggs, req.Filters.Attributes)
 	applied := map[string]any{

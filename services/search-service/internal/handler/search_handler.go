@@ -230,7 +230,11 @@ func (h *SearchHandler) Facets(c *gin.Context) {
 		ErrorResponse(c, http.StatusBadRequest, "INVALID_FILTER", err.Error())
 		return
 	}
-	out, applied, err := h.svc.FacetedSearch(c.Request.Context(), &req)
+	var facetUser *uuid.UUID
+	if uid, ok := userIDFromContext(c); ok {
+		facetUser = &uid
+	}
+	out, applied, err := h.svc.FacetedSearch(c.Request.Context(), &req, facetUser)
 	if err != nil {
 		mapSearchError(c, err)
 		return
@@ -245,6 +249,23 @@ func (h *SearchHandler) Facets(c *gin.Context) {
 		"pagination":        paginationJSON(out.Total, out.NextCursor, out.HasMore, clampLimit(req.Limit)),
 	}
 	SuccessResponse(c, http.StatusOK, "Faceted search completed successfully", data)
+}
+
+func (h *SearchHandler) TrackSearchClick(c *gin.Context) {
+	var req dto.SearchClickRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_FILTER", err.Error())
+		return
+	}
+	var userID *uuid.UUID
+	if uid, ok := userIDFromContext(c); ok {
+		userID = &uid
+	}
+	if err := h.svc.RecordResultClick(c.Request.Context(), req.Query, req.ProductID, req.Position, req.SessionID, userID); err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Click recorded successfully", gin.H{})
 }
 
 func mapSearchError(c *gin.Context, err error) {

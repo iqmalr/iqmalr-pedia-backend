@@ -543,6 +543,78 @@ Search dengan filter facets detail.
 
 ---
 
+### 10. Search analytics — result click (US-013)
+
+**Endpoint:** `POST /search/analytics/click`
+
+**Authentication:** Optional (user_id tercatat jika Bearer valid)
+
+**Request body:**
+
+```json
+{
+  "query": "laptop gaming",
+  "product_id": "product-uuid",
+  "position": 1,
+  "session_id": "optional-session"
+}
+```
+
+**Success:** `200 OK` — `data` kosong atau ringkasan konfirmasi.
+
+---
+
+### 11. Admin — search analytics (US-013)
+
+**Endpoint:** `GET /admin/search/analytics`
+
+**Authentication:** Required — JWT dengan role `admin` (atau `super_admin`)
+
+**Query:** `days` (default `7`, max ~1 tahun) — rentang agregasi.
+
+**Success:** `200 OK` — ringkasan: total pencarian, klik, CTR perkiraan, zero-result rate, top queries, zero-result queries, klik per posisi, tren harian (dari `search_db`).
+
+---
+
+### 12. Admin — synonyms (US-012)
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| GET | `/admin/search/synonyms` | Daftar set sinonim (format ES: istilah dipisah koma per baris DB) |
+| POST | `/admin/search/synonyms` | Body `{ "terms": ["laptop", "notebook"] }` — minimal 2 istilah |
+| DELETE | `/admin/search/synonyms/:id` | Hapus satu set sinonim |
+
+**Authentication:** Required — admin JWT.
+
+---
+
+### 13. Admin — stop words (US-012)
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| GET | `/admin/search/stop-words` | Daftar stop word |
+| POST | `/admin/search/stop-words` | Body `{ "words": ["yang", "dan"] }` |
+| DELETE | `/admin/search/stop-words/:id` | Hapus satu kata |
+
+**Authentication:** Required — admin JWT.
+
+Catatan: penyimpanan di PostgreSQL; sinkron ke analyzer Elasticsearch (file/filter) dilakukan oleh pipeline DevOps/index reload terpisah.
+
+---
+
+### 14. Admin — manual ranking boost (US-012)
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| GET | `/admin/search/boost` | Daftar `field_key` + `weight` (default: name, description, short_description, sku) |
+| PUT | `/admin/search/boost` | Body `{ "fields": { "name": 3.5, "description": 1.2 } }` |
+
+**Authentication:** Required — admin JWT.
+
+Catatan: nilai disimpan di DB; penerapan ke query multi_match dilakukan saat builder search membaca konfigurasi ini (evolusi lanjutan).
+
+---
+
 ## Error Codes
 
 
@@ -551,6 +623,8 @@ Search dengan filter facets detail.
 | `INVALID_QUERY`     | 400         | Invalid search query                 |
 | `QUERY_TOO_SHORT`   | 400         | Query too short (min 2 chars)        |
 | `INVALID_FILTER`    | 400         | Invalid filter parameter             |
+| `FORBIDDEN`         | 403         | Admin role required                  |
+| `UNAUTHORIZED`      | 401         | Missing or invalid token (admin)     |
 | `INDEX_UNAVAILABLE` | 503         | Search index temporarily unavailable |
 
 
