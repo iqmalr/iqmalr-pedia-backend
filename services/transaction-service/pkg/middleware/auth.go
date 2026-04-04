@@ -14,6 +14,7 @@ import (
 const (
 	CtxUserID    = "cart_user_id"
 	CtxSessionID = "cart_session_id"
+	CtxRole      = "jwt_role"
 )
 
 // RequireCartIdentity ensures the request has either a valid Bearer user or X-Session-ID for guests.
@@ -26,6 +27,7 @@ func RequireCartIdentity(jwtSecret []byte) gin.HandlerFunc {
 			if err == nil {
 				if uid, err := appjwt.SubjectUUID(claims); err == nil {
 					c.Set(CtxUserID, uid)
+					c.Set(CtxRole, strings.TrimSpace(claims.Role))
 					c.Next()
 					return
 				}
@@ -67,8 +69,14 @@ func RequireUser(jwtSecret []byte) gin.HandlerFunc {
 			return
 		}
 		c.Set(CtxUserID, uid)
+		c.Set(CtxRole, strings.TrimSpace(claims.Role))
 		c.Next()
 	}
+}
+
+// AuthRequired is an alias for RequireUser (Bearer JWT only, no guest session).
+func AuthRequired(jwtSecret []byte) gin.HandlerFunc {
+	return RequireUser(jwtSecret)
 }
 
 // UserIDFromContext returns the authenticated user ID if middleware set it.
@@ -89,4 +97,14 @@ func SessionIDFromContext(c *gin.Context) (string, bool) {
 	}
 	s, ok := v.(string)
 	return s, ok
+}
+
+// RoleFromContext returns the JWT role claim if RequireUser/RequireCartIdentity set it.
+func RoleFromContext(c *gin.Context) string {
+	v, ok := c.Get(CtxRole)
+	if !ok {
+		return ""
+	}
+	s, _ := v.(string)
+	return s
 }

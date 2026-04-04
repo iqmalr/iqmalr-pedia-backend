@@ -48,7 +48,14 @@ func main() {
 	if err != nil {
 		zl.Fatal("gorm open", zap.Error(err))
 	}
-	if err := db.AutoMigrate(&domain.Coupon{}, &domain.Cart{}, &domain.CartItem{}); err != nil {
+	if err := db.AutoMigrate(
+		&domain.Coupon{},
+		&domain.Cart{},
+		&domain.CartItem{},
+		&domain.Order{},
+		&domain.OrderItem{},
+		&domain.OrderStatusHistory{},
+	); err != nil {
 		zl.Fatal("auto migrate", zap.Error(err))
 	}
 	sqlDB, err := db.DB()
@@ -68,12 +75,17 @@ func main() {
 
 	cartRepo := repository.NewCartRepository(db)
 	couponRepo := repository.NewCouponRepository(db)
+	orderRepo := repository.NewOrderRepository(db)
+	orderItemRepo := repository.NewOrderItemRepository(db)
+	orderHistRepo := repository.NewOrderStatusHistoryRepository(db)
 	cartSvc := service.NewCartService(cartRepo, couponRepo, rdb, zl, nil)
+	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, zl)
 	cartHandler := handler.NewCartHandler(cartSvc)
+	orderHandler := handler.NewOrderHandler(orderSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, []byte(cfg.JWT.AccessSecret), func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, []byte(cfg.JWT.AccessSecret), func() bool {
 		return sqlDB.Ping() == nil
 	})
 

@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart and health routes on the Gin engine.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, jwtSecret []byte, dbReady func() bool) {
+// RegisterRoutes registers cart, order, and health routes on the Gin engine.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, jwtSecret []byte, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -37,5 +37,24 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, jwtSecret []byte, dbReady 
 	merge.Use(appmw.RequireUser(jwtSecret))
 	{
 		merge.POST("/merge", cart.MergeCart)
+	}
+
+	auth := appmw.AuthRequired(jwtSecret)
+	orders := api.Group("/orders")
+	orders.Use(auth)
+	{
+		orders.POST("", order.CreateOrder)
+		orders.GET("", order.ListOrders)
+		orders.GET("/number/:orderNumber", order.GetByOrderNumber)
+		orders.GET("/:id", order.GetOrderByID)
+		orders.PUT("/:id/cancel", order.CancelOrder)
+		orders.PUT("/:id/status", order.UpdateOrderStatus)
+		orders.PUT("/:orderId/items/:itemId/fulfillment", order.UpdateFulfillment)
+	}
+
+	vendors := api.Group("/vendors")
+	vendors.Use(auth)
+	{
+		vendors.GET("/:id/order-items", order.GetVendorOrderItems)
 	}
 }
