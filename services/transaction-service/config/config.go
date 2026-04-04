@@ -15,6 +15,7 @@ type Config struct {
 	Database DatabaseConfig
 	Redis    RedisConfig
 	JWT      JWTConfig
+	Stripe   StripeConfig
 }
 
 // ServerConfig defines HTTP server settings.
@@ -53,6 +54,14 @@ type JWTConfig struct {
 	AccessSecret string
 }
 
+// StripeConfig holds Stripe API keys and VA expiry default.
+type StripeConfig struct {
+	SecretKey      string
+	PublishableKey string
+	WebhookSecret  string
+	VAExpiryHours  int
+}
+
 func serviceRoot() string {
 	_, filename, _, _ := runtime.Caller(0)
 	return filepath.Dir(filepath.Dir(filename))
@@ -89,6 +98,12 @@ func Load() (*Config, error) {
 		},
 		JWT: JWTConfig{
 			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
+		},
+		Stripe: StripeConfig{
+			SecretKey:      getEnv("STRIPE_SECRET_KEY", ""),
+			PublishableKey: getEnv("STRIPE_PUBLISHABLE_KEY", ""),
+			WebhookSecret:  getEnv("STRIPE_WEBHOOK_SECRET", ""),
+			VAExpiryHours:  getEnvInt("STRIPE_VA_EXPIRY_HOURS", 24),
 		},
 	}
 	return cfg, nil

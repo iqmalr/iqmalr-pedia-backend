@@ -1,5 +1,5 @@
 # Kong declarative config (db-less)
-# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/vendors -> vendor-service (8084), /api/v1/products -> product-service, /api/v1/categories -> product-service, /api/v1/search -> search-service (8085), /api/v1/cart|orders -> transaction-service (8086). GET /api/v1/vendors/:id/order-items -> transaction-service (regex route priority lebih tinggi dari prefix vendor).
+# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/vendors -> vendor-service (8084), /api/v1/products -> product-service, /api/v1/categories -> product-service, /api/v1/search -> search-service (8085), /api/v1/cart|orders|payments -> transaction-service (8086). GET /api/v1/vendors/:id/order-items -> transaction-service (regex route priority lebih tinggi dari prefix vendor).
 # Vendor API + invitations: JWT plugin (iss=iqmalr-access, HS256 secret must match auth JWT_ACCESS_SECRET).
 # When vendor-service runs in Docker Compose, upstream is http://vendor-service:8084 (same Docker network as Kong).
 # Run product-service on host (e.g. port 8085). Swagger UI: /swagger/auth/*, /swagger/users/*
@@ -94,6 +94,11 @@ services:
       - name: transaction-orders-route
         paths:
           - /api/v1/orders
+        strip_path: false
+        priority: 50
+      - name: transaction-payments-route
+        paths:
+          - /api/v1/payments
         strip_path: false
         priority: 50
       - name: transaction-cart-route

@@ -21,6 +21,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
+	stripegw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/stripe"
 )
 
 func main() {
@@ -55,8 +56,13 @@ func main() {
 		&domain.Order{},
 		&domain.OrderItem{},
 		&domain.OrderStatusHistory{},
+		&domain.PaymentMethod{},
+		&domain.Payment{},
 	); err != nil {
 		zl.Fatal("auto migrate", zap.Error(err))
+	}
+	if err := service.SeedPaymentMethodsIfEmpty(db); err != nil {
+		zl.Fatal("seed payment methods", zap.Error(err))
 	}
 	sqlDB, err := db.DB()
 	if err != nil {
@@ -78,14 +84,19 @@ func main() {
 	orderRepo := repository.NewOrderRepository(db)
 	orderItemRepo := repository.NewOrderItemRepository(db)
 	orderHistRepo := repository.NewOrderStatusHistoryRepository(db)
+	paymentRepo := repository.NewPaymentRepository(db)
+	paymentMethodRepo := repository.NewPaymentMethodRepository(db)
+	stripeClient := stripegw.NewClient(cfg.Stripe.SecretKey, cfg.Stripe.WebhookSecret)
+	paymentSvc := service.NewPaymentService(db, paymentRepo, paymentMethodRepo, orderRepo, orderHistRepo, stripeClient, cfg, zl)
 	cartSvc := service.NewCartService(cartRepo, couponRepo, rdb, zl, nil)
 	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, zl)
 	cartHandler := handler.NewCartHandler(cartSvc)
 	orderHandler := handler.NewOrderHandler(orderSvc)
+	paymentHandler := handler.NewPaymentHandler(paymentSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, orderHandler, []byte(cfg.JWT.AccessSecret), func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, []byte(cfg.JWT.AccessSecret), func() bool {
 		return sqlDB.Ping() == nil
 	})
 
