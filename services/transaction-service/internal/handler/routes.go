@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart, order, payment, and health routes on the Gin engine.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, jwtSecret []byte, dbReady func() bool) {
+// RegisterRoutes registers cart, order, payment, checkout, and health routes on the Gin engine.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, jwtSecret []byte, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -69,5 +69,18 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		payAuth.POST("/process", payment.ProcessPayment)
 		payAuth.GET("/:id", payment.GetPaymentStatus)
 		payAuth.POST("/:id/proof", payment.UploadPaymentProof)
+	}
+
+	ch := api.Group("/checkout")
+	ch.Use(auth)
+	{
+		ch.POST("", checkout.CreateSession)
+		ch.GET("/:id", checkout.GetSession)
+		ch.PUT("/:id/address", checkout.SetShippingAddress)
+		ch.GET("/:id/shipping-methods", checkout.GetShippingMethods)
+		ch.PUT("/:id/shipping", checkout.SetShippingMethod)
+		ch.POST("/:id/apply-promo", checkout.ApplyPromo)
+		ch.DELETE("/:id/promo", checkout.RemovePromo)
+		ch.POST("/:id/pay", checkout.ProcessPayment)
 	}
 }

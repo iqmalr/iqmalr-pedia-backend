@@ -1,4 +1,4 @@
-﻿package service
+package service
 
 import (
 	"context"
@@ -22,6 +22,8 @@ import (
 // OrderService defines customer, vendor, and internal order operations.
 type OrderService interface {
 	CreateOrder(ctx context.Context, userID string, req dto.CreateOrderRequest) (*dto.OrderResponse, error)
+	// CreateOrderForCheckout creates an order from frozen snapshot lines and session pricing; clears the specified cart.
+	CreateOrderForCheckout(ctx context.Context, userID string, cartID uuid.UUID, snapshotItems []domain.CartItem, discountAmount, shippingCost decimal.Decimal, currency string, req dto.CreateOrderRequest) (*dto.OrderResponse, error)
 	GetOrderByID(ctx context.Context, userID string, actorRole string, id string) (*dto.OrderResponse, error)
 	GetByOrderNumber(ctx context.Context, userID string, actorRole string, orderNumber string) (*dto.OrderResponse, error)
 	ListOrders(ctx context.Context, userID string, query dto.ListOrdersQuery) (*dto.OrderListResponse, error)
@@ -210,6 +212,178 @@ func (s *orderService) CreateOrder(ctx context.Context, userID string, req dto.C
 			ChangedByType:     "customer",
 			ChangedBy:         &uid,
 			Metadata:          datatypes.JSON([]byte("{}")),
+		}
+		if err := hRepo.Create(ctx, h); err != nil {
+			return err
+		}
+
+		if err := cRepo.DeleteAllItems(ctx, cart.ID); err != nil {
+			return err
+		}
+		cart.CouponID = nil
+		cart.Subtotal = decimal.Zero
+		cart.DiscountAmount = decimal.Zero
+		cart.ShippingCost = decimal.Zero
+		cart.TaxAmount = decimal.Zero
+		cart.TotalAmount = decimal.Zero
+		if err := cRepo.Save(ctx, cart); err != nil {
+			return err
+		}
+
+		created, err = oRepo.FindByID(ctx, o.ID.String())
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	return s.toOrderResponse(ctx, created, &req)
+}
+
+// CreateOrderForCheckout is used by the checkout flow so order lines match the cart snapshot, not a mutated live cart.
+func (s *orderService) CreateOrderForCheckout(ctx context.Context, userID string, cartID uuid.UUID, snapshotItems []domain.CartItem, discountAmount, shippingCost decimal.Decimal, currency string, req dto.CreateOrderRequest) (*dto.OrderResponse, error) {
+	uid, err := parseUserUUID(userID)
+	if err != nil {
+		return nil, orderBiz("INVALID_BODY", "invalid user")
+	}
+	if req.ShippingAddress == nil {
+		return nil, orderBiz("INVALID_ADDRESS", "shipping_address is required")
+	}
+	if len(snapshotItems) == 0 {
+		return nil, orderBiz("CART_EMPTY", "checkout snapshot has no items")
+	}
+
+	cart, err := s.carts.FindByID(ctx, cartID)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, orderBiz("CART_EMPTY", "cart not found")
+		}
+		return nil, err
+	}
+	if cart.UserID == nil || *cart.UserID != uid {
+		return nil, orderBiz("ORDER_FORBIDDEN", "cart does not belong to user")
+	}
+	if cart.Status != "active" {
+		return nil, orderBiz("CART_EMPTY", "cart is not active")
+	}
+
+	matched, err := matchCartLines(snapshotItems, req.Items)
+	if err != nil {
+		return nil, orderBiz("ORDER_ITEM_MISMATCH", err.Error())
+	}
+
+	shippingJSON, err := json.Marshal(req.ShippingAddress)
+	if err != nil {
+		return nil, err
+	}
+	var billingJSON datatypes.JSON
+	if req.BillingAddress != nil {
+		b, err := json.Marshal(req.BillingAddress)
+		if err != nil {
+			return nil, err
+		}
+		billingJSON = datatypes.JSON(b)
+	} else {
+		billingJSON = datatypes.JSON(shippingJSON)
+	}
+
+	cur := strings.TrimSpace(currency)
+	if cur == "" {
+		cur = cart.Currency
+	}
+
+	var created *domain.Order
+	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		oRepo := s.orders.WithTx(tx)
+		iRepo := s.items.WithTx(tx)
+		hRepo := s.hist.WithTx(tx)
+		cRepo := s.carts.WithTx(tx)
+
+		day := time.Now().UTC()
+		seq, err := oRepo.NextOrderSequence(ctx, day)
+		if err != nil {
+			return err
+		}
+		orderNumber := domain.GenerateOrderNumber(day, seq)
+
+		subtotal := decimal.Zero
+		for _, ci := range matched {
+			subtotal = subtotal.Add(ci.Subtotal)
+		}
+		discount := discountAmount
+		tax := decimal.Zero
+		serviceFee := decimal.Zero
+		total := subtotal.Sub(discount).Add(shippingCost).Add(tax).Add(serviceFee)
+		if total.IsNegative() {
+			total = decimal.Zero
+		}
+
+		o := &domain.Order{
+			UserID:            uid,
+			OrderNumber:       orderNumber,
+			Status:            domain.OrderStatusPending,
+			PaymentStatus:     domain.PaymentStatusPending,
+			FulfillmentStatus: domain.FulfillmentStatusUnfulfilled,
+			ShippingAddress:   datatypes.JSON(shippingJSON),
+			BillingAddress:    billingJSON,
+			Subtotal:          subtotal,
+			DiscountAmount:    discount,
+			ShippingCost:      shippingCost,
+			TaxAmount:         tax,
+			ServiceFee:        serviceFee,
+			TotalAmount:       total,
+			Currency:          cur,
+			Notes:             req.Notes,
+			Source:            "web",
+		}
+		if req.ShippingMethodID != nil {
+			o.ShippingMethod = req.ShippingMethodID
+		}
+		if cart.CouponID != nil {
+			o.CouponID = cart.CouponID
+		}
+		if req.CouponCode != nil && *req.CouponCode != "" {
+			o.CouponCode = req.CouponCode
+		}
+
+		if err := oRepo.Create(ctx, o); err != nil {
+			return err
+		}
+
+		orderItems := make([]domain.OrderItem, 0, len(matched))
+		for _, ci := range matched {
+			oi := domain.OrderItem{
+				OrderID:       o.ID,
+				ProductID:     ci.ProductID,
+				VariantID:     ci.VariantID,
+				VendorID:      ci.VendorID,
+				ProductName:   ci.ProductName,
+				ProductSlug:   ci.ProductSlug,
+				VariantName:   ci.VariantName,
+				ProductImage:  ci.ProductImage,
+				Quantity:      ci.Quantity,
+				Price:         ci.Price,
+				DiscountPrice: ci.DiscountPrice,
+				Subtotal:      ci.Subtotal,
+				Weight:        ci.Weight,
+				Status:        domain.OrderItemStatusPending,
+				IsDigital:     ci.IsDigital,
+			}
+			orderItems = append(orderItems, oi)
+		}
+		if err := iRepo.CreateBatch(ctx, orderItems); err != nil {
+			return err
+		}
+
+		st := string(domain.OrderStatusPending)
+		h := &domain.OrderStatusHistory{
+			OrderID:             o.ID,
+			StatusTo:            st,
+			PaymentStatusTo:     strPtr(string(domain.PaymentStatusPending)),
+			FulfillmentStatusTo: strPtr(string(domain.FulfillmentStatusUnfulfilled)),
+			ChangedByType:       "customer",
+			ChangedBy:           &uid,
+			Metadata:            datatypes.JSON([]byte("{}")),
 		}
 		if err := hRepo.Create(ctx, h); err != nil {
 			return err

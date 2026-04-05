@@ -21,6 +21,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/client"
 	stripegw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/stripe"
 )
 
@@ -58,6 +59,8 @@ func main() {
 		&domain.OrderStatusHistory{},
 		&domain.PaymentMethod{},
 		&domain.Payment{},
+		&domain.CheckoutSession{},
+		&domain.StockReservation{},
 	); err != nil {
 		zl.Fatal("auto migrate", zap.Error(err))
 	}
@@ -90,13 +93,19 @@ func main() {
 	paymentSvc := service.NewPaymentService(db, paymentRepo, paymentMethodRepo, orderRepo, orderHistRepo, stripeClient, cfg, zl)
 	cartSvc := service.NewCartService(cartRepo, couponRepo, rdb, zl, nil)
 	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, zl)
+	checkoutRepo := repository.NewCheckoutRepository(db)
+	stockResRepo := repository.NewStockReservationRepository(db)
+	shippingClient := client.NewShippingClientStub()
+	promotionClient := client.NewPromotionClientStub()
+	checkoutSvc := service.NewCheckoutService(db, checkoutRepo, stockResRepo, cartRepo, orderSvc, paymentSvc, shippingClient, promotionClient, zl)
 	cartHandler := handler.NewCartHandler(cartSvc)
 	orderHandler := handler.NewOrderHandler(orderSvc)
 	paymentHandler := handler.NewPaymentHandler(paymentSvc)
+	checkoutHandler := handler.NewCheckoutHandler(checkoutSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, []byte(cfg.JWT.AccessSecret), func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, []byte(cfg.JWT.AccessSecret), func() bool {
 		return sqlDB.Ping() == nil
 	})
 
