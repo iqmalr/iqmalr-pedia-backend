@@ -91,6 +91,18 @@ services:
           - ~/api/v1/vendors/[^/]+/order-items$
         strip_path: false
         priority: 100
+      - name: transaction-vendor-financials-route
+        paths:
+          - ~/api/v1/vendors/[^/]+/transactions/summary$
+          - ~/api/v1/vendors/[^/]+/transactions$
+          - ~/api/v1/vendors/[^/]+/withdrawals$
+        strip_path: false
+        priority: 100
+      - name: transaction-withdrawals-admin-route
+        paths:
+          - /api/v1/withdrawals
+        strip_path: false
+        priority: 100
       - name: transaction-orders-route
         paths:
           - /api/v1/orders

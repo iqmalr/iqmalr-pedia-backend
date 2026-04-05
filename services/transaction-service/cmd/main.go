@@ -61,6 +61,8 @@ func main() {
 		&domain.Payment{},
 		&domain.CheckoutSession{},
 		&domain.StockReservation{},
+		&domain.Transaction{},
+		&domain.Withdrawal{},
 	); err != nil {
 		zl.Fatal("auto migrate", zap.Error(err))
 	}
@@ -89,8 +91,12 @@ func main() {
 	orderHistRepo := repository.NewOrderStatusHistoryRepository(db)
 	paymentRepo := repository.NewPaymentRepository(db)
 	paymentMethodRepo := repository.NewPaymentMethodRepository(db)
+	txnRepo := repository.NewTransactionRepository(db)
+	withdrawalRepo := repository.NewWithdrawalRepository(db)
+	txnSvc := service.NewTransactionService(db, txnRepo, orderRepo, zl)
+	withdrawalSvc := service.NewWithdrawalService(db, withdrawalRepo, txnRepo, txnSvc)
 	stripeClient := stripegw.NewClient(cfg.Stripe.SecretKey, cfg.Stripe.WebhookSecret)
-	paymentSvc := service.NewPaymentService(db, paymentRepo, paymentMethodRepo, orderRepo, orderHistRepo, stripeClient, cfg, zl)
+	paymentSvc := service.NewPaymentService(db, paymentRepo, paymentMethodRepo, orderRepo, orderHistRepo, stripeClient, cfg, txnSvc, zl)
 	cartSvc := service.NewCartService(cartRepo, couponRepo, rdb, zl, nil)
 	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, zl)
 	checkoutRepo := repository.NewCheckoutRepository(db)
@@ -102,10 +108,12 @@ func main() {
 	orderHandler := handler.NewOrderHandler(orderSvc)
 	paymentHandler := handler.NewPaymentHandler(paymentSvc)
 	checkoutHandler := handler.NewCheckoutHandler(checkoutSvc)
+	txnHandler := handler.NewTransactionHandler(txnSvc)
+	withdrawalHandler := handler.NewWithdrawalHandler(withdrawalSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, []byte(cfg.JWT.AccessSecret), func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, []byte(cfg.JWT.AccessSecret), func() bool {
 		return sqlDB.Ping() == nil
 	})
 

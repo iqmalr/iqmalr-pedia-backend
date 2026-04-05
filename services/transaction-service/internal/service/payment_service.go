@@ -30,14 +30,15 @@ type PaymentService interface {
 }
 
 type paymentService struct {
-	db       *gorm.DB
-	payments repository.PaymentRepository
-	methods  repository.PaymentMethodRepository
-	orders   repository.OrderRepository
-	hist     repository.OrderStatusHistoryRepository
-	stripe   *stripegw.Client
-	cfg      *config.Config
-	log      *zap.Logger
+	db              *gorm.DB
+	payments        repository.PaymentRepository
+	methods         repository.PaymentMethodRepository
+	orders          repository.OrderRepository
+	hist            repository.OrderStatusHistoryRepository
+	stripe          *stripegw.Client
+	cfg             *config.Config
+	transactionSvc  TransactionService
+	log             *zap.Logger
 }
 
 // NewPaymentService wires payment flow dependencies.
@@ -49,20 +50,22 @@ func NewPaymentService(
 	hist repository.OrderStatusHistoryRepository,
 	stripeClient *stripegw.Client,
 	cfg *config.Config,
+	transactionSvc TransactionService,
 	log *zap.Logger,
 ) PaymentService {
 	if log == nil {
 		log = zap.NewNop()
 	}
 	return &paymentService{
-		db:       db,
-		payments: payments,
-		methods:  methods,
-		orders:   orders,
-		hist:     hist,
-		stripe:   stripeClient,
-		cfg:      cfg,
-		log:    log,
+		db:             db,
+		payments:       payments,
+		methods:        methods,
+		orders:         orders,
+		hist:           hist,
+		stripe:         stripeClient,
+		cfg:            cfg,
+		transactionSvc: transactionSvc,
+		log:            log,
 	}
 }
 
@@ -511,6 +514,7 @@ func (s *paymentService) HandleStripeWebhook(ctx context.Context, payload []byte
 		return nil
 	}
 
+	var accrueOrderID string
 	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		pRepo := s.payments.WithTx(tx)
 		oRepo := s.orders.WithTx(tx)
@@ -569,7 +573,11 @@ func (s *paymentService) HandleStripeWebhook(ctx context.Context, payload []byte
 				ChangedByType:     "system",
 				Metadata:          datatypes.JSON([]byte("{}")),
 			}
-			return hRepo.Create(ctx, h)
+			if err := hRepo.Create(ctx, h); err != nil {
+				return err
+			}
+			accrueOrderID = o.ID.String()
+			return nil
 		case "failed":
 			if p.Status == domain.PaymentStatusPaid {
 				return nil
@@ -581,6 +589,11 @@ func (s *paymentService) HandleStripeWebhook(ctx context.Context, payload []byte
 	})
 	if err != nil {
 		s.log.Warn("stripe webhook processing failed", zap.Error(err))
+	}
+	if err == nil && accrueOrderID != "" && s.transactionSvc != nil {
+		if accErr := s.transactionSvc.AccrueVendorEarningsForPaidOrder(ctx, accrueOrderID); accErr != nil {
+			s.log.Warn("vendor earnings accrual failed", zap.String("order_id", accrueOrderID), zap.Error(accErr))
+		}
 	}
 	return nil
 }
