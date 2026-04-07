@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"time"
 
@@ -31,9 +32,20 @@ func (e *BusinessError) Error() string { return e.Msg }
 // ErrInsufficientStock is returned when the catalog rejects a requested quantity.
 var ErrInsufficientStock = errors.New("insufficient stock")
 
-// ProductCatalog abstracts stock validation (stub until Product Service is integrated).
+// ProductInfo holds the current price and stock level for a product/variant as
+// returned by the product-service catalog.
+type ProductInfo struct {
+	CurrentPrice float64
+	Stock        int
+	IsAvailable  bool
+}
+
+// ProductCatalog abstracts stock validation and product info retrieval (stub until Product Service is integrated).
 type ProductCatalog interface {
 	CheckStock(ctx context.Context, productID uuid.UUID, variantID *uuid.UUID, requestedQty int) error
+	// GetProductInfo returns current price and stock for a product/variant.
+	// It must never return a nil *ProductInfo alongside a nil error.
+	GetProductInfo(ctx context.Context, productID uuid.UUID, variantID *uuid.UUID) (*ProductInfo, error)
 }
 
 type noopCatalog struct{}
@@ -41,6 +53,17 @@ type noopCatalog struct{}
 // CheckStock implements ProductCatalog as a no-op for this phase.
 func (noopCatalog) CheckStock(ctx context.Context, productID uuid.UUID, variantID *uuid.UUID, requestedQty int) error {
 	return nil
+}
+
+// GetProductInfo implements ProductCatalog as a no-op stub: reports item as
+// available with unlimited stock and no price change.  Will be replaced when
+// the product-service client is wired in.
+func (noopCatalog) GetProductInfo(ctx context.Context, productID uuid.UUID, variantID *uuid.UUID) (*ProductInfo, error) {
+	return &ProductInfo{
+		CurrentPrice: 0,  // 0 signals "unknown" — ValidateCart treats it as no price change
+		Stock:        999, // effectively unlimited for noop phase
+		IsAvailable:  true,
+	}, nil
 }
 
 // CartService implements cart use cases.
@@ -508,6 +531,101 @@ func (s *CartService) RemoveCoupon(ctx context.Context, userID *uuid.UUID, sessi
 	}
 	s.invalidate(ctx, userID, sessionID)
 	return s.toCartGetDataPtr(full), nil
+}
+
+// ValidateCart checks every cart line against the product-service catalog for
+// current stock and price, and returns a summary the checkout flow can act on.
+// It never mutates the cart — callers must decide whether to remove lines.
+func (s *CartService) ValidateCart(ctx context.Context, userID *uuid.UUID, sessionID string) (*dto.ValidateCartData, error) {
+	cart, err := s.GetOrCreateCart(ctx, userID, sessionID)
+	if err != nil {
+		return nil, err
+	}
+	if err := s.repo.ReloadItems(ctx, cart); err != nil {
+		return nil, err
+	}
+
+	items := make([]dto.ValidateCartItemResult, 0, len(cart.Items))
+	removed := make([]dto.RemovedCartItem, 0)
+	warnings := make([]dto.CartValidationWarning, 0)
+	valid := true
+
+	for _, it := range cart.Items {
+		info, err := s.catalog.GetProductInfo(ctx, it.ProductID, it.VariantID)
+		if err != nil {
+			s.log.Warn("validate cart: product info error",
+				zap.Stringer("product_id", it.ProductID),
+				zap.Error(err),
+			)
+			// Treat catalog errors as "unavailable" so checkout cannot proceed.
+			removed = append(removed, dto.RemovedCartItem{
+				CartItemID:  it.ID,
+				ProductName: it.ProductName,
+				Reason:      "Product unavailable",
+			})
+			valid = false
+			continue
+		}
+
+		if !info.IsAvailable {
+			removed = append(removed, dto.RemovedCartItem{
+				CartItemID:  it.ID,
+				ProductName: it.ProductName,
+				Reason:      "Product unavailable",
+			})
+			valid = false
+			continue
+		}
+
+		// Determine item status based on requested quantity vs available stock.
+		status := "available"
+		if info.Stock <= 0 {
+			status = "unavailable"
+			valid = false
+		} else if info.Stock < it.Quantity {
+			status = "insufficient_stock"
+			valid = false
+		}
+
+		cartPrice := it.Price.InexactFloat64()
+		currentPrice := info.CurrentPrice
+		// When the noop catalog returns 0, treat it as "price unknown — no change".
+		priceChanged := false
+		if currentPrice > 0 && currentPrice != cartPrice {
+			priceChanged = true
+			warnings = append(warnings, dto.CartValidationWarning{
+				Type: "price_change",
+				Message: fmt.Sprintf(
+					"Harga %s berubah dari Rp%.0f menjadi Rp%.0f",
+					it.ProductName, cartPrice, currentPrice,
+				),
+			})
+		}
+		if currentPrice == 0 {
+			// Catalog did not supply a price; echo the cart price so the field is
+			// always populated and price_changed stays false.
+			currentPrice = cartPrice
+		}
+
+		items = append(items, dto.ValidateCartItemResult{
+			CartItemID:        it.ID,
+			ProductID:         it.ProductID,
+			ProductName:       it.ProductName,
+			RequestedQuantity: it.Quantity,
+			AvailableStock:    info.Stock,
+			Status:            status,
+			PriceChanged:      priceChanged,
+			CurrentPrice:      currentPrice,
+			CartPrice:         cartPrice,
+		})
+	}
+
+	return &dto.ValidateCartData{
+		Valid:        valid,
+		Items:        items,
+		RemovedItems: removed,
+		Warnings:     warnings,
+	}, nil
 }
 
 func (s *CartService) recalculateCartByID(ctx context.Context, cartID uuid.UUID) (*domain.Cart, error) {

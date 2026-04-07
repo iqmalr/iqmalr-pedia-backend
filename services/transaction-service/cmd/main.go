@@ -21,6 +21,9 @@ import (
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/worker"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/client"
+	stripegw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/stripe"
 )
 
 func main() {
@@ -48,8 +51,25 @@ func main() {
 	if err != nil {
 		zl.Fatal("gorm open", zap.Error(err))
 	}
-	if err := db.AutoMigrate(&domain.Coupon{}, &domain.Cart{}, &domain.CartItem{}); err != nil {
+	if err := db.AutoMigrate(
+		&domain.Coupon{},
+		&domain.CouponUsage{},
+		&domain.Cart{},
+		&domain.CartItem{},
+		&domain.Order{},
+		&domain.OrderItem{},
+		&domain.OrderStatusHistory{},
+		&domain.PaymentMethod{},
+		&domain.Payment{},
+		&domain.CheckoutSession{},
+		&domain.StockReservation{},
+		&domain.Transaction{},
+		&domain.Withdrawal{},
+	); err != nil {
 		zl.Fatal("auto migrate", zap.Error(err))
+	}
+	if err := service.SeedPaymentMethodsIfEmpty(db); err != nil {
+		zl.Fatal("seed payment methods", zap.Error(err))
 	}
 	sqlDB, err := db.DB()
 	if err != nil {
@@ -68,12 +88,39 @@ func main() {
 
 	cartRepo := repository.NewCartRepository(db)
 	couponRepo := repository.NewCouponRepository(db)
+	couponUsageRepo := repository.NewCouponUsageRepository(db)
+	orderRepo := repository.NewOrderRepository(db)
+	orderItemRepo := repository.NewOrderItemRepository(db)
+	orderHistRepo := repository.NewOrderStatusHistoryRepository(db)
+	paymentRepo := repository.NewPaymentRepository(db)
+	paymentMethodRepo := repository.NewPaymentMethodRepository(db)
+	txnRepo := repository.NewTransactionRepository(db)
+	withdrawalRepo := repository.NewWithdrawalRepository(db)
+	txnSvc := service.NewTransactionService(db, txnRepo, orderRepo, zl)
+	withdrawalSvc := service.NewWithdrawalService(db, withdrawalRepo, txnRepo, txnSvc)
+	stripeClient := stripegw.NewClient(cfg.Stripe.SecretKey, cfg.Stripe.WebhookSecret)
+	paymentSvc := service.NewPaymentService(db, paymentRepo, paymentMethodRepo, orderRepo, orderHistRepo, stripeClient, cfg, txnSvc, couponUsageRepo, couponRepo, zl)
 	cartSvc := service.NewCartService(cartRepo, couponRepo, rdb, zl, nil)
+	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, couponUsageRepo, couponRepo, zl)
+	checkoutRepo := repository.NewCheckoutRepository(db)
+	stockResRepo := repository.NewStockReservationRepository(db)
+	shippingClient := client.NewShippingClientStub()
+	promotionClient := client.NewPromotionClientStub()
+	checkoutSvc := service.NewCheckoutService(db, checkoutRepo, stockResRepo, cartRepo, orderSvc, paymentSvc, shippingClient, promotionClient, zl)
+	scheduler := worker.NewScheduler(zl)
+	scheduler.RegisterJobs(db, checkoutRepo, stockResRepo, paymentRepo, orderRepo, orderHistRepo, couponUsageRepo, couponRepo, cartRepo)
+	scheduler.Start()
+
 	cartHandler := handler.NewCartHandler(cartSvc)
+	orderHandler := handler.NewOrderHandler(orderSvc)
+	paymentHandler := handler.NewPaymentHandler(paymentSvc)
+	checkoutHandler := handler.NewCheckoutHandler(checkoutSvc)
+	txnHandler := handler.NewTransactionHandler(txnSvc)
+	withdrawalHandler := handler.NewWithdrawalHandler(withdrawalSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, []byte(cfg.JWT.AccessSecret), func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, []byte(cfg.JWT.AccessSecret), func() bool {
 		return sqlDB.Ping() == nil
 	})
 
@@ -92,6 +139,9 @@ func main() {
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
+
+	// Drain cron jobs before shutting down HTTP and database connections.
+	scheduler.Stop()
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

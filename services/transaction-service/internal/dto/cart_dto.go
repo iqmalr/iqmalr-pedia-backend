@@ -111,3 +111,38 @@ type MergeCartData struct {
 	SkippedItems int         `json:"skipped_items"`
 	CartSummary  CartSummary `json:"cart_summary"`
 }
+
+// ValidateCartItemResult is the per-line result for POST /api/v1/cart/validate.
+type ValidateCartItemResult struct {
+	CartItemID        uuid.UUID `json:"cart_item_id"`
+	ProductID         uuid.UUID `json:"product_id"`
+	ProductName       string    `json:"product_name"`
+	RequestedQuantity int       `json:"requested_quantity"`
+	AvailableStock    int       `json:"available_stock"`
+	// Status is one of: "available", "insufficient_stock", "unavailable".
+	Status       string  `json:"status"`
+	PriceChanged bool    `json:"price_changed"`
+	CurrentPrice float64 `json:"current_price"`
+	CartPrice    float64 `json:"cart_price"`
+}
+
+// RemovedCartItem describes an item that is no longer available in the cart.
+type RemovedCartItem struct {
+	CartItemID  uuid.UUID `json:"cart_item_id"`
+	ProductName string    `json:"product_name"`
+	Reason      string    `json:"reason"`
+}
+
+// CartValidationWarning is a non-fatal advisory returned during cart validation.
+type CartValidationWarning struct {
+	Type    string `json:"type"`
+	Message string `json:"message"`
+}
+
+// ValidateCartData is the `data` object for POST /api/v1/cart/validate.
+type ValidateCartData struct {
+	Valid        bool                    `json:"valid"`
+	Items        []ValidateCartItemResult `json:"items"`
+	RemovedItems []RemovedCartItem        `json:"removed_items"`
+	Warnings     []CartValidationWarning  `json:"warnings"`
+}

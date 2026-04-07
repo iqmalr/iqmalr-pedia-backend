@@ -1,5 +1,5 @@
 # Kong declarative config (db-less)
-# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/vendors -> vendor-service (8084), /api/v1/products -> product-service, /api/v1/categories -> product-service, /api/v1/search -> search-service (8085), /api/v1/cart -> transaction-service (8086)
+# Routes: /api/v1/auth -> auth-service, /api/v1/users -> user-service, /api/v1/vendors -> vendor-service (8084), /api/v1/products -> product-service, /api/v1/categories -> product-service, /api/v1/search -> search-service (8085), /api/v1/cart|orders|payments|checkout -> transaction-service (8086). GET /api/v1/vendors/:id/order-items -> transaction-service (regex route priority lebih tinggi dari prefix vendor).
 # Vendor API + invitations: JWT plugin (iss=iqmalr-access, HS256 secret must match auth JWT_ACCESS_SECRET).
 # When vendor-service runs in Docker Compose, upstream is http://vendor-service:8084 (same Docker network as Kong).
 # Run product-service on host (e.g. port 8085). Swagger UI: /swagger/auth/*, /swagger/users/*
@@ -46,6 +46,7 @@ services:
           - /api/v1/vendors
           - /api/v1/invitations
         strip_path: false
+        regex_priority: 10
         plugins:
           - name: jwt
             config:
@@ -80,14 +81,48 @@ services:
           - /api/v1/admin/search
         strip_path: false
 
-  # Transaction service (cart, checkout, orders — fase cart di :8086). Upstream sama jaringan Docker dengan Kong di docker-compose root / infrastructure/docker.
+  # Transaction service (cart, orders, checkout nanti) :8086. Upstream sama jaringan Docker dengan Kong.
   - name: transaction-service
     url: http://transaction-service:8086
     routes:
+      # Lebih spesifik dari prefix /api/v1/vendors milik vendor-service (priority 10).
+      - name: transaction-vendor-order-items-route
+        paths:
+          - ~/api/v1/vendors/[^/]+/order-items$
+        strip_path: false
+        regex_priority: 100
+      - name: transaction-vendor-financials-route
+        paths:
+          - ~/api/v1/vendors/[^/]+/transactions/summary$
+          - ~/api/v1/vendors/[^/]+/transactions$
+          - ~/api/v1/vendors/[^/]+/withdrawals$
+        strip_path: false
+        regex_priority: 100
+      - name: transaction-withdrawals-admin-route
+        paths:
+          - /api/v1/withdrawals
+        strip_path: false
+        regex_priority: 100
+      - name: transaction-orders-route
+        paths:
+          - /api/v1/orders
+        strip_path: false
+        regex_priority: 50
+      - name: transaction-payments-route
+        paths:
+          - /api/v1/payments
+        strip_path: false
+        regex_priority: 50
+      - name: transaction-checkout-route
+        paths:
+          - /api/v1/checkout
+        strip_path: false
+        regex_priority: 50
       - name: transaction-cart-route
         paths:
           - /api/v1/cart
         strip_path: false
+        regex_priority: 50
 
   # Opsi C: Kong serve Swagger UI langsung via serverless plugin
   # Akses: http://localhost:8000/docs

@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart and health routes on the Gin engine.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, jwtSecret []byte, dbReady func() bool) {
+// RegisterRoutes registers cart, order, payment, checkout, vendor financials, and health routes on the Gin engine.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, jwtSecret []byte, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -31,11 +31,67 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, jwtSecret []byte, dbReady 
 		cartGroup.DELETE("", cart.ClearCart)
 		cartGroup.POST("/coupon", cart.ApplyCoupon)
 		cartGroup.DELETE("/coupon", cart.RemoveCoupon)
+		cartGroup.POST("/validate", cart.ValidateCart)
 	}
 
 	merge := api.Group("/cart")
 	merge.Use(appmw.RequireUser(jwtSecret))
 	{
 		merge.POST("/merge", cart.MergeCart)
+	}
+
+	auth := appmw.AuthRequired(jwtSecret)
+	orders := api.Group("/orders")
+	orders.Use(auth)
+	{
+		orders.POST("", order.CreateOrder)
+		orders.GET("", order.ListOrders)
+		orders.GET("/number/:orderNumber", order.GetByOrderNumber)
+		orders.GET("/:id", order.GetOrderByID)
+		orders.PUT("/:id/cancel", order.CancelOrder)
+		orders.PUT("/:id/status", order.UpdateOrderStatus)
+		orders.PUT("/:orderId/items/:itemId/fulfillment", order.UpdateFulfillment)
+	}
+
+	vendors := api.Group("/vendors")
+	vendors.Use(auth)
+	{
+		vendors.GET("/:id/transactions/summary", txn.GetTransactionSummary)
+		vendors.GET("/:id/transactions", txn.GetVendorTransactions)
+		vendors.POST("/:id/withdrawals", wdr.CreateWithdrawal)
+		vendors.GET("/:id/withdrawals", wdr.ListWithdrawals)
+		vendors.GET("/:id/order-items", order.GetVendorOrderItems)
+	}
+
+	adminWdr := api.Group("/withdrawals")
+	adminWdr.Use(auth)
+	{
+		adminWdr.PUT("/:id/process", wdr.ProcessWithdrawal)
+	}
+
+	pay := api.Group("/payments")
+	{
+		pay.GET("/methods", payment.GetPaymentMethods)
+		pay.POST("/webhook/stripe", payment.StripeWebhook)
+	}
+	payAuth := api.Group("/payments")
+	payAuth.Use(auth)
+	{
+		payAuth.POST("/process", payment.ProcessPayment)
+		payAuth.GET("/:id", payment.GetPaymentStatus)
+		payAuth.POST("/:id/proof", payment.UploadPaymentProof)
+	}
+
+	ch := api.Group("/checkout")
+	ch.Use(auth)
+	{
+		ch.POST("", checkout.CreateSession)
+		ch.GET("/:id", checkout.GetSession)
+		ch.PUT("/:id/address", checkout.SetShippingAddress)
+		ch.GET("/:id/shipping-methods", checkout.GetShippingMethods)
+		ch.PUT("/:id/shipping", checkout.SetShippingMethod)
+		ch.POST("/:id/apply-promo", checkout.ApplyPromo)
+		ch.DELETE("/:id/promo", checkout.RemovePromo)
+		ch.POST("/:id/pay", checkout.ProcessPayment)
 	}
 }

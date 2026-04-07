@@ -1,0 +1,315 @@
+package repository
+
+import (
+	"context"
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/domain"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/dto"
+	"gorm.io/gorm"
+)
+
+// OrderRepository persists order headers.
+type OrderRepository interface {
+	WithTx(tx *gorm.DB) OrderRepository
+	Create(ctx context.Context, order *domain.Order) error
+	FindByID(ctx context.Context, id string) (*domain.Order, error)
+	FindByOrderNumber(ctx context.Context, orderNumber string) (*domain.Order, error)
+	List(ctx context.Context, userID string, query dto.ListOrdersQuery) ([]domain.Order, int64, error)
+	UpdateStatus(ctx context.Context, id string, status domain.OrderStatus) error
+	UpdatePaymentStatus(ctx context.Context, id string, status domain.PaymentStatus) error
+	UpdateFulfillmentStatus(ctx context.Context, id string, status domain.FulfillmentStatus) error
+	Cancel(ctx context.Context, id string, reason string, cancelledBy string) error
+	SetShipped(ctx context.Context, id string, trackingNumber, provider string) error
+	SetDelivered(ctx context.Context, id string) error
+	NextOrderSequence(ctx context.Context, day time.Time) (int, error)
+}
+
+type orderGormRepo struct {
+	db *gorm.DB
+}
+
+// NewOrderRepository constructs an OrderRepository backed by GORM.
+func NewOrderRepository(db *gorm.DB) OrderRepository {
+	return &orderGormRepo{db: db}
+}
+
+// WithTx returns a repository using the given transaction.
+func (r *orderGormRepo) WithTx(tx *gorm.DB) OrderRepository {
+	if tx == nil {
+		return r
+	}
+	return &orderGormRepo{db: tx}
+}
+
+func (r *orderGormRepo) Create(ctx context.Context, order *domain.Order) error {
+	return r.db.WithContext(ctx).Create(order).Error
+}
+
+func parseUUID(id string) (uuid.UUID, error) {
+	return uuid.Parse(strings.TrimSpace(id))
+}
+
+// FindByID loads an order with items and status history (non-deleted).
+func (r *orderGormRepo) FindByID(ctx context.Context, id string) (*domain.Order, error) {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return nil, err
+	}
+	var o domain.Order
+	err = r.db.WithContext(ctx).
+		Preload("Items").
+		Preload("StatusHistory", func(db *gorm.DB) *gorm.DB {
+			return db.Order("created_at ASC")
+		}).
+		Where("id = ?", uid).
+		First(&o).Error
+	if err != nil {
+		return nil, err
+	}
+	return &o, nil
+}
+
+// FindByOrderNumber finds an order by human-readable order number.
+func (r *orderGormRepo) FindByOrderNumber(ctx context.Context, orderNumber string) (*domain.Order, error) {
+	var o domain.Order
+	err := r.db.WithContext(ctx).
+		Preload("Items").
+		Preload("StatusHistory", func(db *gorm.DB) *gorm.DB {
+			return db.Order("created_at ASC")
+		}).
+		Where("order_number = ?", strings.TrimSpace(orderNumber)).
+		First(&o).Error
+	if err != nil {
+		return nil, err
+	}
+	return &o, nil
+}
+
+func scopeOrderUser(userID uuid.UUID) func(*gorm.DB) *gorm.DB {
+	return func(db *gorm.DB) *gorm.DB {
+		return db.Where("orders.user_id = ?", userID)
+	}
+}
+
+func scopeOrderStatus(status string) func(*gorm.DB) *gorm.DB {
+	return func(db *gorm.DB) *gorm.DB {
+		if strings.TrimSpace(status) == "" {
+			return db
+		}
+		return db.Where("orders.status = ?", strings.TrimSpace(status))
+	}
+}
+
+func scopePaymentStatus(ps string) func(*gorm.DB) *gorm.DB {
+	return func(db *gorm.DB) *gorm.DB {
+		if strings.TrimSpace(ps) == "" {
+			return db
+		}
+		return db.Where("orders.payment_status = ?", strings.TrimSpace(ps))
+	}
+}
+
+func scopeOrderDateRange(start, end string) func(*gorm.DB) *gorm.DB {
+	return func(db *gorm.DB) *gorm.DB {
+		if start != "" {
+			if t, err := time.Parse("2006-01-02", start); err == nil {
+				db = db.Where("orders.created_at >= ?", t.UTC())
+			}
+		}
+		if end != "" {
+			if t, err := time.Parse("2006-01-02", end); err == nil {
+				db = db.Where("orders.created_at < ?", t.UTC().Add(24*time.Hour))
+			}
+		}
+		return db
+	}
+}
+
+// List returns paginated orders for a user with dynamic filters.
+func (r *orderGormRepo) List(ctx context.Context, userID string, q dto.ListOrdersQuery) ([]domain.Order, int64, error) {
+	uid, err := parseUUID(userID)
+	if err != nil {
+		return nil, 0, err
+	}
+	page := q.Page
+	if page < 1 {
+		page = 1
+	}
+	limit := q.Limit
+	if limit < 1 {
+		limit = 10
+	}
+	if limit > 100 {
+		limit = 100
+	}
+	sortCol := "orders.created_at"
+	switch strings.TrimSpace(q.Sort) {
+	case "total_amount":
+		sortCol = "orders.total_amount"
+	case "created_at", "":
+		sortCol = "orders.created_at"
+	}
+	orderDir := "DESC"
+	if strings.EqualFold(strings.TrimSpace(q.Order), "asc") {
+		orderDir = "ASC"
+	}
+
+	scopes := []func(*gorm.DB) *gorm.DB{
+		scopeOrderUser(uid),
+		scopeOrderStatus(q.Status),
+		scopePaymentStatus(q.PaymentStatus),
+		scopeOrderDateRange(q.StartDate, q.EndDate),
+	}
+
+	var total int64
+	if err := r.db.WithContext(ctx).Model(&domain.Order{}).Scopes(scopes...).Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	var rows []domain.Order
+	err = r.db.WithContext(ctx).Model(&domain.Order{}).
+		Scopes(scopes...).
+		Preload("Items").
+		Order(fmt.Sprintf("%s %s", sortCol, orderDir)).
+		Offset((page - 1) * limit).
+		Limit(limit).
+		Find(&rows).Error
+	if err != nil {
+		return nil, 0, err
+	}
+	return rows, total, nil
+}
+
+// UpdateStatus sets order.status.
+func (r *orderGormRepo) UpdateStatus(ctx context.Context, id string, status domain.OrderStatus) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Update("status", string(status)).Error
+}
+
+// UpdatePaymentStatus sets order.payment_status.
+func (r *orderGormRepo) UpdatePaymentStatus(ctx context.Context, id string, status domain.PaymentStatus) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Update("payment_status", string(status)).Error
+}
+
+// UpdateFulfillmentStatus sets order.fulfillment_status.
+func (r *orderGormRepo) UpdateFulfillmentStatus(ctx context.Context, id string, status domain.FulfillmentStatus) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Update("fulfillment_status", string(status)).Error
+}
+
+// Cancel marks the order cancelled with reason and actor.
+func (r *orderGormRepo) Cancel(ctx context.Context, id string, reason string, cancelledBy string) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	var by *uuid.UUID
+	if strings.TrimSpace(cancelledBy) != "" {
+		b, err := parseUUID(cancelledBy)
+		if err == nil {
+			by = &b
+		}
+	}
+	now := time.Now().UTC()
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Updates(map[string]interface{}{
+			"status":               string(domain.OrderStatusCancelled),
+			"cancelled_at":         now,
+			"cancellation_reason":  reason,
+			"cancelled_by":         by,
+			"updated_at":           now,
+		}).Error
+}
+
+// SetShipped sets shipped state and tracking on the order header.
+func (r *orderGormRepo) SetShipped(ctx context.Context, id string, trackingNumber, provider string) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	now := time.Now().UTC()
+	updates := map[string]interface{}{
+		"status":          string(domain.OrderStatusShipped),
+		"tracking_number": trackingNumber,
+		"shipped_at":      now,
+		"updated_at":      now,
+	}
+	if strings.TrimSpace(provider) != "" {
+		updates["shipping_provider"] = strings.TrimSpace(provider)
+	}
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Updates(updates).Error
+}
+
+// SetDelivered sets delivered_at and order status delivered.
+func (r *orderGormRepo) SetDelivered(ctx context.Context, id string) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	now := time.Now().UTC()
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Updates(map[string]interface{}{
+			"status":        string(domain.OrderStatusDelivered),
+			"delivered_at":  now,
+			"updated_at":    now,
+		}).Error
+}
+
+// NextOrderSequence returns the next 1..9999 sequence for the given UTC calendar day (within current DB).
+func (r *orderGormRepo) NextOrderSequence(ctx context.Context, day time.Time) (int, error) {
+	prefix := "ORD-" + day.UTC().Format("20060102") + "-"
+	var lastRows []domain.Order
+	err := r.db.WithContext(ctx).Model(&domain.Order{}).
+		Unscoped().
+		Where("order_number LIKE ?", prefix+"%").
+		Order("order_number DESC").
+		Limit(1).
+		Find(&lastRows).Error
+	if err != nil {
+		return 0, err
+	}
+	if len(lastRows) == 0 {
+		return 1, nil
+	}
+	last := lastRows[0].OrderNumber
+	if last == "" {
+		return 1, nil
+	}
+	parts := strings.Split(last, "-")
+	if len(parts) != 3 {
+		return 1, nil
+	}
+	seq, err := strconv.Atoi(parts[2])
+	if err != nil || seq < 0 {
+		return 1, nil
+	}
+	if seq >= 9999 {
+		return 9999, fmt.Errorf("order sequence exhausted for day")
+	}
+	return seq + 1, nil
+}

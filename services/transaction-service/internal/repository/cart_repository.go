@@ -3,6 +3,7 @@ package repository
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/domain"
@@ -148,6 +149,15 @@ func (r *CartRepository) MarkCartStatus(ctx context.Context, cartID uuid.UUID, s
 	return r.db.WithContext(ctx).Model(&domain.Cart{}).
 		Where("id = ?", cartID).
 		Update("status", status).Error
+}
+
+// MarkAbandonedBefore bulk-updates carts whose status is 'active' and updated_at is before the
+// given cutoff timestamp, setting their status to 'abandoned'. Returns the number of rows updated.
+func (r *CartRepository) MarkAbandonedBefore(ctx context.Context, before time.Time) (int64, error) {
+	result := r.db.WithContext(ctx).Model(&domain.Cart{}).
+		Where("status = ? AND updated_at < ?", string(domain.CartStatusActive), before).
+		Update("status", string(domain.CartStatusAbandoned))
+	return result.RowsAffected, result.Error
 }
 
 // WithTx returns a repository that runs on the given transaction.
