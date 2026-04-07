@@ -16,6 +16,7 @@ import (
 func RegisterRoutes(
 	r *gin.Engine,
 	authHandler *AuthHandler,
+	dashboardHandler *DashboardHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -43,7 +44,13 @@ func RegisterRoutes(
 		middleware.RequireAdmin(jwtSecret, adminUserRepo),
 		middleware.AuditMiddleware(auditRepo),
 	)
-	_ = protected // routes added in subsequent tasks
+
+	// Task 02 — dashboard / metrics / alerts
+	if dashboardHandler != nil {
+		protected.GET("/dashboard", middleware.RequirePermission("dashboard.view"), dashboardHandler.GetDashboard)
+		protected.GET("/metrics", middleware.RequirePermission("dashboard.view"), dashboardHandler.GetMetrics)
+		protected.GET("/alerts", middleware.RequirePermission("dashboard.view"), dashboardHandler.GetAlerts)
+	}
 }
 
 func notImplemented(c *gin.Context) {

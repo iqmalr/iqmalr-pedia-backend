@@ -80,10 +80,11 @@ func main() {
 	productSvc := service.NewProductService(productRepo, categoryRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)
+	productInternalHandler := handler.NewProductInternalHandler(productRepo)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot)
+	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot, productInternalHandler, cfg.Internal.APIToken)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

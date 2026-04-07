@@ -4,11 +4,12 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	appmw "github.com/iqmalr/iqmalr-pedia/user-service/pkg/middleware"
 	swaggerfiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
-func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string) {
+func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string, internalAPIToken string, uih *UserInternalHandler) {
 	r.GET("/swagger/users/*any", ginSwagger.WrapHandler(swaggerfiles.Handler,
 		ginSwagger.URL("/swagger/users/doc.json"),
 	))
@@ -19,6 +20,12 @@ func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string
 		internal := r.Group("/internal")
 		internal.Use(InternalServiceAuth(internalServiceSecret))
 		internal.GET("/users/email/:email", uh.InternalGetUserByEmail)
+
+		if uih != nil {
+			statsGroup := r.Group("/internal")
+			statsGroup.Use(appmw.RequireInternalToken(internalAPIToken))
+			statsGroup.GET("/users/stats", uih.GetUserStats)
+		}
 
 		v1 := r.Group("/api/v1/users")
 		{

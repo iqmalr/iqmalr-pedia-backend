@@ -3,11 +3,19 @@ package repository
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"gorm.io/gorm"
 )
+
+// VendorStatsResult holds aggregate vendor counts for a date range.
+type VendorStatsResult struct {
+	TotalVendors    int64
+	NewVendors      int64
+	ApprovedVendors int64
+}
 
 type VendorRepository struct {
 	db *gorm.DB
@@ -152,4 +160,45 @@ func (r *VendorRepository) UpdateProfileFields(ctx context.Context, id uuid.UUID
 
 func (r *VendorRepository) Save(ctx context.Context, v *domain.VendorStore) error {
 	return r.db.WithContext(ctx).Save(v).Error
+}
+
+// GetStats returns aggregate vendor counts.
+// total_vendors:    COUNT of all non-deleted vendors.
+// new_vendors:      COUNT where created_at is within [from, to).
+// approved_vendors: COUNT where status = 'active' (approved vendors are in active status).
+func (r *VendorRepository) GetStats(ctx context.Context, from, to time.Time) (VendorStatsResult, error) {
+	type row struct {
+		TotalVendors    int64
+		NewVendors      int64
+		ApprovedVendors int64
+	}
+	var res row
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			COUNT(*)                                                          AS total_vendors,
+			COUNT(*) FILTER (WHERE created_at >= ? AND created_at < ?)      AS new_vendors,
+			COUNT(*) FILTER (WHERE status = 'active')                        AS approved_vendors
+		FROM vendor_stores
+		WHERE deleted_at IS NULL
+	`, from, to).Scan(&res).Error
+	if err != nil {
+		return VendorStatsResult{}, err
+	}
+	return VendorStatsResult{
+		TotalVendors:    res.TotalVendors,
+		NewVendors:      res.NewVendors,
+		ApprovedVendors: res.ApprovedVendors,
+	}, nil
+}
+
+// GetPendingCount returns the number of vendors awaiting approval (status = 'pending').
+func (r *VendorRepository) GetPendingCount(ctx context.Context) (int64, error) {
+	var count int64
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT COUNT(*)
+		FROM vendor_stores
+		WHERE status = 'pending'
+		  AND deleted_at IS NULL
+	`).Scan(&count).Error
+	return count, err
 }

@@ -13,6 +13,20 @@ import (
 	"gorm.io/gorm"
 )
 
+// OrderStatsResult holds aggregate counts and revenue for a date range.
+type OrderStatsResult struct {
+	TotalOrders   int64
+	TotalRevenue  string
+	PaidOrders    int64
+}
+
+// RevenueSeriesPoint holds a single day bucket for the revenue time series.
+type RevenueSeriesPoint struct {
+	Date    string
+	Revenue string
+	Orders  int64
+}
+
 // OrderRepository persists order headers.
 type OrderRepository interface {
 	WithTx(tx *gorm.DB) OrderRepository
@@ -27,6 +41,10 @@ type OrderRepository interface {
 	SetShipped(ctx context.Context, id string, trackingNumber, provider string) error
 	SetDelivered(ctx context.Context, id string) error
 	NextOrderSequence(ctx context.Context, day time.Time) (int, error)
+	// Internal stats methods used by admin-service aggregation endpoints.
+	GetStats(ctx context.Context, from, to time.Time) (OrderStatsResult, error)
+	GetRevenueSeries(ctx context.Context, from, to time.Time) ([]RevenueSeriesPoint, error)
+	GetCountByUserIDs(ctx context.Context, userIDs []uuid.UUID) (map[string]int64, error)
 }
 
 type orderGormRepo struct {
@@ -312,4 +330,111 @@ func (r *orderGormRepo) NextOrderSequence(ctx context.Context, day time.Time) (i
 		return 9999, fmt.Errorf("order sequence exhausted for day")
 	}
 	return seq + 1, nil
+}
+
+// activeOrderStatuses are the statuses counted for revenue stats.
+// Excludes pending (not yet confirmed payment), cancelled, refunded, failed.
+var activeOrderStatuses = []string{
+	string(domain.OrderStatusConfirmed),
+	string(domain.OrderStatusProcessing),
+	string(domain.OrderStatusShipped),
+	string(domain.OrderStatusDelivered),
+	string(domain.OrderStatusCompleted),
+}
+
+// GetStats returns aggregate order and revenue counts over the given time range.
+// Only orders whose status is in the active set are counted toward total_orders and total_revenue.
+func (r *orderGormRepo) GetStats(ctx context.Context, from, to time.Time) (OrderStatsResult, error) {
+	type row struct {
+		TotalOrders  int64
+		TotalRevenue string
+		PaidOrders   int64
+	}
+	var res row
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			COUNT(*) FILTER (WHERE status IN ?)                     AS total_orders,
+			COALESCE(SUM(total_amount) FILTER (WHERE status IN ?), 0)::TEXT AS total_revenue,
+			COUNT(*) FILTER (WHERE payment_status = 'paid')         AS paid_orders
+		FROM orders
+		WHERE created_at >= ?
+		  AND created_at < ?
+		  AND deleted_at IS NULL
+	`, activeOrderStatuses, activeOrderStatuses, from, to).Scan(&res).Error
+	if err != nil {
+		return OrderStatsResult{}, err
+	}
+	return OrderStatsResult{
+		TotalOrders:  res.TotalOrders,
+		TotalRevenue: res.TotalRevenue,
+		PaidOrders:   res.PaidOrders,
+	}, nil
+}
+
+// GetRevenueSeries returns daily revenue and order counts grouped by date_trunc('day').
+func (r *orderGormRepo) GetRevenueSeries(ctx context.Context, from, to time.Time) ([]RevenueSeriesPoint, error) {
+	type row struct {
+		Date    time.Time
+		Revenue string
+		Orders  int64
+	}
+	var rows []row
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			date_trunc('day', created_at)           AS date,
+			COALESCE(SUM(total_amount), 0)::TEXT     AS revenue,
+			COUNT(*)                                 AS orders
+		FROM orders
+		WHERE created_at >= ?
+		  AND created_at < ?
+		  AND status IN ?
+		  AND deleted_at IS NULL
+		GROUP BY date_trunc('day', created_at)
+		ORDER BY date_trunc('day', created_at)
+	`, from, to, activeOrderStatuses).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	points := make([]RevenueSeriesPoint, len(rows))
+	for i, r := range rows {
+		points[i] = RevenueSeriesPoint{
+			Date:    r.Date.UTC().Format("2006-01-02"),
+			Revenue: r.Revenue,
+			Orders:  r.Orders,
+		}
+	}
+	return points, nil
+}
+
+// GetCountByUserIDs returns the number of orders per user for the given user IDs.
+func (r *orderGormRepo) GetCountByUserIDs(ctx context.Context, userIDs []uuid.UUID) (map[string]int64, error) {
+	if len(userIDs) == 0 {
+		return map[string]int64{}, nil
+	}
+	type row struct {
+		UserID string
+		Count  int64
+	}
+	var rows []row
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT user_id::TEXT AS user_id, COUNT(*) AS count
+		FROM orders
+		WHERE user_id = ANY(?)
+		  AND deleted_at IS NULL
+		GROUP BY user_id
+	`, userIDs).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	result := make(map[string]int64, len(rows))
+	for _, row := range rows {
+		result[row.UserID] = row.Count
+	}
+	// Ensure every requested user ID appears in the result (with 0 if no orders).
+	for _, uid := range userIDs {
+		if _, ok := result[uid.String()]; !ok {
+			result[uid.String()] = 0
+		}
+	}
+	return result, nil
 }

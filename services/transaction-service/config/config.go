@@ -16,6 +16,12 @@ type Config struct {
 	Redis    RedisConfig
 	JWT      JWTConfig
 	Stripe   StripeConfig
+	Internal InternalConfig
+}
+
+// InternalConfig holds credentials for the internal service-to-service API.
+type InternalConfig struct {
+	APIToken string
 }
 
 // ServerConfig defines HTTP server settings.
@@ -104,6 +110,9 @@ func Load() (*Config, error) {
 			PublishableKey: getEnv("STRIPE_PUBLISHABLE_KEY", ""),
 			WebhookSecret:  getEnv("STRIPE_WEBHOOK_SECRET", ""),
 			VAExpiryHours:  getEnvInt("STRIPE_VA_EXPIRY_HOURS", 24),
+		},
+		Internal: InternalConfig{
+			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
 		},
 	}
 	return cfg, nil

@@ -3,11 +3,19 @@ package repository
 import (
 	"context"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/domain"
 	"gorm.io/gorm"
 )
+
+// UserStatsResult holds aggregate user counts for a date range.
+type UserStatsResult struct {
+	TotalUsers  int64
+	NewUsers    int64
+	ActiveUsers int64
+}
 
 type ProfileRepository struct {
 	db *gorm.DB
@@ -61,4 +69,33 @@ func (r *ProfileRepository) Update(ctx context.Context, id uuid.UUID, fullName, 
 		return nil
 	}
 	return r.db.WithContext(ctx).Model(&domain.Profile{}).Where("id = ?", id).Updates(updates).Error
+}
+
+// GetStats returns aggregate user counts.
+// total_users:  COUNT of all profiles.
+// new_users:    COUNT where created_at is within [from, to).
+// active_users: COUNT where last_login_at >= now-30d (0 if column is unpopulated).
+func (r *ProfileRepository) GetStats(ctx context.Context, from, to time.Time) (UserStatsResult, error) {
+	type row struct {
+		TotalUsers  int64
+		NewUsers    int64
+		ActiveUsers int64
+	}
+	active30DaysAgo := time.Now().UTC().AddDate(0, 0, -30)
+	var res row
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			COUNT(*)                                                              AS total_users,
+			COUNT(*) FILTER (WHERE created_at >= ? AND created_at < ?)          AS new_users,
+			COUNT(*) FILTER (WHERE last_login_at IS NOT NULL AND last_login_at >= ?) AS active_users
+		FROM user_profiles
+	`, from, to, active30DaysAgo).Scan(&res).Error
+	if err != nil {
+		return UserStatsResult{}, err
+	}
+	return UserStatsResult{
+		TotalUsers:  res.TotalUsers,
+		NewUsers:    res.NewUsers,
+		ActiveUsers: res.ActiveUsers,
+	}, nil
 }

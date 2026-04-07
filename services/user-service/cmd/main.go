@@ -65,10 +65,11 @@ func main() {
 	addressRepo := repository.NewAddressRepository(db)
 	svc := service.NewUserService(profileRepo, addressRepo)
 	uh := handler.NewUserHandler(svc, cfg.JWT.AccessSecret)
+	uih := handler.NewUserInternalHandler(profileRepo)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, uh, cfg.Internal.ServiceSecret)
+	handler.RegisterRoutes(router, uh, cfg.Internal.ServiceSecret, cfg.Internal.APIToken, uih)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

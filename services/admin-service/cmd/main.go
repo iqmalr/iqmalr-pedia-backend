@@ -15,11 +15,14 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/iqmalr/iqmalr-pedia/admin-service/config"
+	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/cache"
+	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/migrate"
+	pkgredis "github.com/iqmalr/iqmalr-pedia/admin-service/pkg/redis"
 )
 
 func main() {
@@ -71,12 +74,35 @@ func main() {
 		zl.Fatal("seed super_admin", zap.Error(err))
 	}
 
-	// 7. Construct services + handlers
+	// 7. Redis — optional; fall back to noop cache if unavailable.
+	var appCache cache.Cache
+	redisClient, redisErr := pkgredis.New(cfg.Redis.Addr, cfg.Redis.Password, cfg.Redis.DB)
+	if redisErr != nil {
+		zl.Warn("Redis unavailable — dashboard cache disabled", zap.Error(redisErr))
+		appCache = cache.NewNoopCache()
+	} else {
+		zl.Info("Redis connected", zap.String("addr", cfg.Redis.Addr))
+		appCache = cache.NewRedisCache(redisClient)
+	}
+
+	// 8. Internal HTTP client for upstream services.
+	internalClient := client.New(
+		cfg.Services.TransactionServiceURL,
+		cfg.Services.UserServiceURL,
+		cfg.Services.VendorServiceURL,
+		cfg.Services.ProductServiceURL,
+		cfg.Admin.InternalAPIToken,
+	)
+
+	// 9. Construct services + handlers
 	jwtMgr := jwt.NewManager(cfg.JWT.Secret, time.Duration(cfg.JWT.ExpiryHours)*time.Hour)
 	authSvc := service.NewAuthService(adminRepo, jwtMgr)
 	authHandler := handler.NewAuthHandler(authSvc)
 
-	// 8. Build gin engine and register routes
+	dashboardSvc := service.NewDashboardService(internalClient, appCache, zl)
+	dashboardHandler := handler.NewDashboardHandler(dashboardSvc)
+
+	// 10. Build gin engine and register routes
 	router := gin.New()
 	router.Use(gin.Recovery())
 
@@ -84,9 +110,9 @@ func main() {
 		return sqlDB.PingContext(ctx) == nil
 	}
 
-	handler.RegisterRoutes(router, authHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
+	handler.RegisterRoutes(router, authHandler, dashboardHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
 
-	// 9. Start HTTP server with graceful shutdown
+	// 11. Start HTTP server with graceful shutdown
 	srv := &http.Server{
 		Addr:    ":" + cfg.Server.Port,
 		Handler: router,
@@ -109,5 +135,8 @@ func main() {
 		zl.Warn("server shutdown", zap.Error(err))
 	}
 	_ = sqlDB.Close()
+	if redisClient != nil {
+		_ = redisClient.Close()
+	}
 	zl.Info("admin-service stopped")
 }

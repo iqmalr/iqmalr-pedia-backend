@@ -132,10 +132,11 @@ func main() {
 	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier, userClient)
 	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
 	vh := handler.NewVendorHandler(vendorSvc, teamSvc, supportSvc, cfg.JWT.AccessSecret)
+	vih := handler.NewVendorInternalHandler(vendorRepo)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, vh, storageRoot)
+	handler.RegisterRoutes(router, vh, storageRoot, vih, cfg.Internal.APIToken)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

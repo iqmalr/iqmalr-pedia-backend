@@ -463,3 +463,17 @@ func (r *ProductRepository) SoftDeleteProductImage(ctx context.Context, productI
 	}
 	return nil
 }
+
+// CountLowStock returns the number of active products whose stock_quantity is below the given threshold.
+// Active products are those with status = 'active' and no soft-delete.
+func (r *ProductRepository) CountLowStock(ctx context.Context, threshold int) (int64, error) {
+	var count int64
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT COUNT(*)
+		FROM products
+		WHERE stock_quantity < ?
+		  AND status = 'active'
+		  AND deleted_at IS NULL
+	`, threshold).Scan(&count).Error
+	return count, err
+}

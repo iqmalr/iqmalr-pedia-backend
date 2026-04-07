@@ -15,6 +15,8 @@ type Config struct {
 	Database DatabaseConfig
 	JWT      JWTConfig
 	Admin    AdminConfig
+	Redis    RedisConfig
+	Services ServicesConfig
 }
 
 // ServerConfig defines HTTP server settings.
@@ -63,6 +65,21 @@ type AdminConfig struct {
 	SeedAdminPassword string
 }
 
+// RedisConfig defines Redis connection parameters.
+type RedisConfig struct {
+	Addr     string
+	Password string
+	DB       int
+}
+
+// ServicesConfig holds base URLs for upstream internal service calls.
+type ServicesConfig struct {
+	TransactionServiceURL string
+	UserServiceURL        string
+	VendorServiceURL      string
+	ProductServiceURL     string
+}
+
 func serviceRoot() string {
 	_, filename, _, _ := runtime.Caller(0)
 	return filepath.Dir(filepath.Dir(filename))
@@ -101,6 +118,17 @@ func Load() (*Config, error) {
 			InternalAPIToken:  getEnv("INTERNAL_API_TOKEN", ""),
 			SeedAdminEmail:    getEnv("SEED_ADMIN_EMAIL", ""),
 			SeedAdminPassword: getEnv("SEED_ADMIN_PASSWORD", ""),
+		},
+		Redis: RedisConfig{
+			Addr:     getEnv("REDIS_ADDR", "redis:6379"),
+			Password: getEnv("REDIS_PASSWORD", ""),
+			DB:       getEnvInt("REDIS_DB", 0),
+		},
+		Services: ServicesConfig{
+			TransactionServiceURL: getEnv("TRANSACTION_SERVICE_URL", "http://transaction-service:8086"),
+			UserServiceURL:        getEnv("USER_SERVICE_URL", "http://user-service:8082"),
+			VendorServiceURL:      getEnv("VENDOR_SERVICE_URL", "http://vendor-service:8083"),
+			ProductServiceURL:     getEnv("PRODUCT_SERVICE_URL", "http://product-service:8084"),
 		},
 	}
 	return cfg, nil

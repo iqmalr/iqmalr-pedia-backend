@@ -117,10 +117,11 @@ func main() {
 	checkoutHandler := handler.NewCheckoutHandler(checkoutSvc)
 	txnHandler := handler.NewTransactionHandler(txnSvc)
 	withdrawalHandler := handler.NewWithdrawalHandler(withdrawalSvc)
+	internalHandler := handler.NewInternalHandler(orderRepo)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, []byte(cfg.JWT.AccessSecret), func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, func() bool {
 		return sqlDB.Ping() == nil
 	})
 

@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart, order, payment, checkout, vendor financials, and health routes on the Gin engine.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, jwtSecret []byte, dbReady func() bool) {
+// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, and internal stats routes.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -93,5 +93,15 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		ch.POST("/:id/apply-promo", checkout.ApplyPromo)
 		ch.DELETE("/:id/promo", checkout.RemovePromo)
 		ch.POST("/:id/pay", checkout.ProcessPayment)
+	}
+
+	if internal != nil {
+		internalGroup := r.Group("/internal")
+		internalGroup.Use(appmw.RequireInternalToken(internalToken))
+		{
+			internalGroup.GET("/orders/stats", internal.GetOrderStats)
+			internalGroup.GET("/orders/revenue-series", internal.GetRevenueSeries)
+			internalGroup.GET("/orders/count-by-user", internal.GetCountByUser)
+		}
 	}
 }

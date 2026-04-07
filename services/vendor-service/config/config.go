@@ -20,6 +20,13 @@ type Config struct {
 	App        AppConfig
 	Stripe     StripeConfig
 	UserSvc    UserServiceConfig
+	Internal   InternalConfig
+}
+
+// InternalConfig holds credentials for the internal service-to-service API.
+type InternalConfig struct {
+	// APIToken: shared secret for X-Internal-Token header (admin-service stats endpoints).
+	APIToken string
 }
 
 // UserServiceConfig: HTTP integration for internal lookups (team invitations).
@@ -162,6 +169,9 @@ func Load() (*Config, error) {
 			BaseURL:        strings.TrimRight(getEnv("USER_SERVICE_URL", "http://localhost:8082"), "/"),
 			Timeout:        userServiceTimeout(),
 			InternalSecret: getEnv("INTERNAL_SERVICE_SECRET", ""),
+		},
+		Internal: InternalConfig{
+			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
 		},
 	}
 	return cfg, nil
