@@ -38,6 +38,8 @@ type paymentService struct {
 	stripe          *stripegw.Client
 	cfg             *config.Config
 	transactionSvc  TransactionService
+	couponUsages    repository.CouponUsageRepository
+	coupons         *repository.CouponRepository
 	log             *zap.Logger
 }
 
@@ -51,6 +53,8 @@ func NewPaymentService(
 	stripeClient *stripegw.Client,
 	cfg *config.Config,
 	transactionSvc TransactionService,
+	couponUsages repository.CouponUsageRepository,
+	coupons *repository.CouponRepository,
 	log *zap.Logger,
 ) PaymentService {
 	if log == nil {
@@ -65,6 +69,8 @@ func NewPaymentService(
 		stripe:         stripeClient,
 		cfg:            cfg,
 		transactionSvc: transactionSvc,
+		couponUsages:   couponUsages,
+		coupons:        coupons,
 		log:            log,
 	}
 }
@@ -577,6 +583,72 @@ func (s *paymentService) HandleStripeWebhook(ctx context.Context, payload []byte
 				return err
 			}
 			accrueOrderID = o.ID.String()
+
+			// Log coupon usage if the order had a coupon applied.
+			// Failures here must NEVER roll back the payment transaction — only warn.
+			if o.CouponCode != nil && *o.CouponCode != "" && s.couponUsages != nil && s.coupons != nil {
+				func() {
+					// Idempotency: skip if usage already recorded.
+					existing, err := s.couponUsages.WithTx(tx).FindByOrderID(ctx, o.ID)
+					if err != nil {
+						s.log.Warn("coupon usage idempotency check failed",
+							zap.String("order_id", o.ID.String()),
+							zap.Error(err),
+						)
+						return
+					}
+					if existing != nil {
+						return // already logged
+					}
+
+					coupon, err := s.coupons.WithTx(tx).FindByCode(ctx, *o.CouponCode)
+					if err != nil {
+						s.log.Warn("coupon lookup failed during usage logging",
+							zap.String("code", *o.CouponCode),
+							zap.String("order_id", o.ID.String()),
+							zap.Error(err),
+						)
+						return
+					}
+					if coupon == nil {
+						s.log.Warn("coupon not found during usage logging",
+							zap.String("code", *o.CouponCode),
+							zap.String("order_id", o.ID.String()),
+						)
+						return
+					}
+
+					usage := &domain.CouponUsage{
+						CouponID:       coupon.ID,
+						OrderID:        o.ID,
+						UserID:         o.UserID,
+						DiscountAmount: o.DiscountAmount,
+						DiscountType:   coupon.Type,
+						DiscountValue:  coupon.Value,
+						OrderAmount:    o.TotalAmount,
+						IsValid:        true,
+					}
+					if err := s.couponUsages.WithTx(tx).Create(ctx, usage); err != nil {
+						s.log.Warn("coupon usage create failed",
+							zap.String("coupon_id", coupon.ID.String()),
+							zap.String("order_id", o.ID.String()),
+							zap.Error(err),
+						)
+						return
+					}
+
+					if err := tx.WithContext(ctx).
+						Model(&domain.Coupon{}).
+						Where("id = ?", coupon.ID).
+						Update("used_count", gorm.Expr("used_count + 1")).Error; err != nil {
+						s.log.Warn("coupon used_count increment failed",
+							zap.String("coupon_id", coupon.ID.String()),
+							zap.Error(err),
+						)
+					}
+				}()
+			}
+
 			return nil
 		case "failed":
 			if p.Status == domain.PaymentStatusPaid {

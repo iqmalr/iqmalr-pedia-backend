@@ -46,7 +46,7 @@ services:
           - /api/v1/vendors
           - /api/v1/invitations
         strip_path: false
-        priority: 10
+        regex_priority: 10
         plugins:
           - name: jwt
             config:
@@ -90,39 +90,39 @@ services:
         paths:
           - ~/api/v1/vendors/[^/]+/order-items$
         strip_path: false
-        priority: 100
+        regex_priority: 100
       - name: transaction-vendor-financials-route
         paths:
           - ~/api/v1/vendors/[^/]+/transactions/summary$
           - ~/api/v1/vendors/[^/]+/transactions$
           - ~/api/v1/vendors/[^/]+/withdrawals$
         strip_path: false
-        priority: 100
+        regex_priority: 100
       - name: transaction-withdrawals-admin-route
         paths:
           - /api/v1/withdrawals
         strip_path: false
-        priority: 100
+        regex_priority: 100
       - name: transaction-orders-route
         paths:
           - /api/v1/orders
         strip_path: false
-        priority: 50
+        regex_priority: 50
       - name: transaction-payments-route
         paths:
           - /api/v1/payments
         strip_path: false
-        priority: 50
+        regex_priority: 50
       - name: transaction-checkout-route
         paths:
           - /api/v1/checkout
         strip_path: false
-        priority: 50
+        regex_priority: 50
       - name: transaction-cart-route
         paths:
           - /api/v1/cart
         strip_path: false
-        priority: 50
+        regex_priority: 50
 
   # Opsi C: Kong serve Swagger UI langsung via serverless plugin
   # Akses: http://localhost:8000/docs

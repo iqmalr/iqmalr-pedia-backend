@@ -35,12 +35,14 @@ type OrderService interface {
 }
 
 type orderService struct {
-	db     *gorm.DB
-	orders repository.OrderRepository
-	items  repository.OrderItemRepository
-	hist   repository.OrderStatusHistoryRepository
-	carts  *repository.CartRepository
-	log    *zap.Logger
+	db           *gorm.DB
+	orders       repository.OrderRepository
+	items        repository.OrderItemRepository
+	hist         repository.OrderStatusHistoryRepository
+	carts        *repository.CartRepository
+	couponUsages repository.CouponUsageRepository
+	coupons      *repository.CouponRepository
+	log          *zap.Logger
 }
 
 // NewOrderService wires order repositories and cart access for checkout-from-cart.
@@ -50,12 +52,23 @@ func NewOrderService(
 	items repository.OrderItemRepository,
 	hist repository.OrderStatusHistoryRepository,
 	carts *repository.CartRepository,
+	couponUsages repository.CouponUsageRepository,
+	coupons *repository.CouponRepository,
 	log *zap.Logger,
 ) OrderService {
 	if log == nil {
 		log = zap.NewNop()
 	}
-	return &orderService{db: db, orders: orders, items: items, hist: hist, carts: carts, log: log}
+	return &orderService{
+		db:           db,
+		orders:       orders,
+		items:        items,
+		hist:         hist,
+		carts:        carts,
+		couponUsages: couponUsages,
+		coupons:      coupons,
+		log:          log,
+	}
 }
 
 func orderBiz(code, msg string) error {
@@ -552,7 +565,51 @@ func (s *orderService) CancelOrder(ctx context.Context, userID string, id string
 			ChangedBy:     &uid,
 			Metadata:      datatypes.JSON([]byte("{}")),
 		}
-		return hRepo.Create(ctx, h)
+		if err := hRepo.Create(ctx, h); err != nil {
+			return err
+		}
+
+		// Invalidate coupon usage when a paid order is cancelled.
+		// Failures here must NEVER roll back the cancellation — only warn.
+		if o.CouponCode != nil && *o.CouponCode != "" &&
+			o.PaymentStatus == domain.PaymentStatusPaid &&
+			s.couponUsages != nil && s.coupons != nil {
+			func() {
+				usage, err := s.couponUsages.WithTx(tx).FindByOrderID(ctx, o.ID)
+				if err != nil {
+					s.log.Warn("coupon usage lookup failed during cancel",
+						zap.String("order_id", o.ID.String()),
+						zap.Error(err),
+					)
+					return
+				}
+				if usage == nil || !usage.IsValid {
+					return // nothing to invalidate
+				}
+
+				invalidationReason := "Order cancelled"
+				if err := s.couponUsages.WithTx(tx).Invalidate(ctx, usage.ID, invalidationReason); err != nil {
+					s.log.Warn("coupon usage invalidation failed",
+						zap.String("usage_id", usage.ID.String()),
+						zap.String("order_id", o.ID.String()),
+						zap.Error(err),
+					)
+					return
+				}
+
+				if err := tx.WithContext(ctx).
+					Model(&domain.Coupon{}).
+					Where("id = ?", usage.CouponID).
+					Update("used_count", gorm.Expr("GREATEST(used_count - 1, 0)")).Error; err != nil {
+					s.log.Warn("coupon used_count decrement failed",
+						zap.String("coupon_id", usage.CouponID.String()),
+						zap.Error(err),
+					)
+				}
+			}()
+		}
+
+		return nil
 	})
 }
 

@@ -52,6 +52,7 @@ func main() {
 	}
 	if err := db.AutoMigrate(
 		&domain.Coupon{},
+		&domain.CouponUsage{},
 		&domain.Cart{},
 		&domain.CartItem{},
 		&domain.Order{},
@@ -86,6 +87,7 @@ func main() {
 
 	cartRepo := repository.NewCartRepository(db)
 	couponRepo := repository.NewCouponRepository(db)
+	couponUsageRepo := repository.NewCouponUsageRepository(db)
 	orderRepo := repository.NewOrderRepository(db)
 	orderItemRepo := repository.NewOrderItemRepository(db)
 	orderHistRepo := repository.NewOrderStatusHistoryRepository(db)
@@ -96,9 +98,9 @@ func main() {
 	txnSvc := service.NewTransactionService(db, txnRepo, orderRepo, zl)
 	withdrawalSvc := service.NewWithdrawalService(db, withdrawalRepo, txnRepo, txnSvc)
 	stripeClient := stripegw.NewClient(cfg.Stripe.SecretKey, cfg.Stripe.WebhookSecret)
-	paymentSvc := service.NewPaymentService(db, paymentRepo, paymentMethodRepo, orderRepo, orderHistRepo, stripeClient, cfg, txnSvc, zl)
+	paymentSvc := service.NewPaymentService(db, paymentRepo, paymentMethodRepo, orderRepo, orderHistRepo, stripeClient, cfg, txnSvc, couponUsageRepo, couponRepo, zl)
 	cartSvc := service.NewCartService(cartRepo, couponRepo, rdb, zl, nil)
-	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, zl)
+	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, couponUsageRepo, couponRepo, zl)
 	checkoutRepo := repository.NewCheckoutRepository(db)
 	stockResRepo := repository.NewStockReservationRepository(db)
 	shippingClient := client.NewShippingClientStub()

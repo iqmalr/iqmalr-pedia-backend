@@ -8,6 +8,41 @@ import (
 	"gorm.io/gorm"
 )
 
+// CouponUsage records each time a coupon is redeemed against an order.
+// The composite unique index idx_coupon_order prevents double-logging per order.
+type CouponUsage struct {
+	ID                 uuid.UUID       `gorm:"type:uuid;primaryKey" json:"id"`
+	CouponID           uuid.UUID       `gorm:"type:uuid;not null;uniqueIndex:idx_coupon_order" json:"coupon_id"`
+	OrderID            uuid.UUID       `gorm:"type:uuid;not null;uniqueIndex:idx_coupon_order" json:"order_id"`
+	UserID             uuid.UUID       `gorm:"type:uuid;not null" json:"user_id"`
+	DiscountAmount     decimal.Decimal `gorm:"type:decimal(15,2);not null" json:"discount_amount"`
+	DiscountType       string          `gorm:"size:50;not null" json:"discount_type"`
+	DiscountValue      decimal.Decimal `gorm:"type:decimal(15,2);not null" json:"discount_value"`
+	OrderAmount        decimal.Decimal `gorm:"type:decimal(15,2);not null" json:"order_amount"`
+	IsValid            bool            `gorm:"not null;default:true" json:"is_valid"`
+	InvalidatedAt      *time.Time      `json:"invalidated_at,omitempty"`
+	InvalidationReason *string         `gorm:"size:500" json:"invalidation_reason,omitempty"`
+	CreatedAt          time.Time       `json:"created_at"`
+}
+
+// BeforeCreate assigns a UUID v7 primary key when ID is zero.
+func (cu *CouponUsage) BeforeCreate(tx *gorm.DB) error {
+	if cu.ID != uuid.Nil {
+		return nil
+	}
+	id, err := uuid.NewV7()
+	if err != nil {
+		return err
+	}
+	cu.ID = id
+	return nil
+}
+
+// TableName overrides the GORM default so the table is named coupon_usages.
+func (cu *CouponUsage) TableName() string {
+	return "coupon_usages"
+}
+
 // Coupon is a simplified promotion record used when applying discounts to a cart.
 type Coupon struct {
 	ID             uuid.UUID       `gorm:"type:uuid;primaryKey" json:"id"`

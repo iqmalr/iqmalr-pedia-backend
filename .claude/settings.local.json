@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker restart kong-1:*)",
+      "Bash(docker restart 3bf2fe0b10d5:*)"
+    ]
+  }
+}
