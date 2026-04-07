@@ -18,6 +18,7 @@ func RegisterRoutes(
 	authHandler *AuthHandler,
 	dashboardHandler *DashboardHandler,
 	userAdminHandler *UserAdminHandler,
+	vendorAdminHandler *VendorAdminHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -55,11 +56,26 @@ func RegisterRoutes(
 
 	// Task 03 (wave 2b) — admin user management
 	if userAdminHandler != nil {
-		protected.GET("/users",          middleware.RequirePermission("users.view"),   userAdminHandler.ListUsers)
-		protected.GET("/users/:id",      middleware.RequirePermission("users.view"),   userAdminHandler.GetUser)
-		protected.PUT("/users/:id",      middleware.RequirePermission("users.update"), userAdminHandler.UpdateUser)
-		protected.POST("/users/:id/ban", middleware.RequirePermission("users.ban"),    userAdminHandler.BanUser)
-		protected.POST("/users/:id/unban", middleware.RequirePermission("users.ban"),  userAdminHandler.UnbanUser)
+		protected.GET("/users",            middleware.RequirePermission("users.view"),   userAdminHandler.ListUsers)
+		protected.GET("/users/:id",        middleware.RequirePermission("users.view"),   userAdminHandler.GetUser)
+		protected.PUT("/users/:id",        middleware.RequirePermission("users.update"), userAdminHandler.UpdateUser)
+		protected.POST("/users/:id/ban",   middleware.RequirePermission("users.ban"),    userAdminHandler.BanUser)
+		protected.POST("/users/:id/unban", middleware.RequirePermission("users.ban"),    userAdminHandler.UnbanUser)
+	}
+
+	// Task 04 (wave 3) — admin vendor management
+	// NOTE: PUT /vendors/:id (generic vendor update) is intentionally omitted here.
+	// It requires a future vendor-service PUT /internal/vendors/:id endpoint that does
+	// not yet exist. Add it once that upstream endpoint is implemented.
+	if vendorAdminHandler != nil {
+		protected.GET("/vendors",                  middleware.RequirePermission("vendors.view"),    vendorAdminHandler.ListVendors)
+		protected.GET("/vendors/pending",           middleware.RequirePermission("vendors.verify"),  vendorAdminHandler.ListPendingVendors)
+		protected.GET("/vendors/:id",              middleware.RequirePermission("vendors.view"),    vendorAdminHandler.GetVendor)
+		protected.POST("/vendors/:id/approve",     middleware.RequirePermission("vendors.verify"),  vendorAdminHandler.ApproveVendor)
+		protected.POST("/vendors/:id/reject",      middleware.RequirePermission("vendors.verify"),  vendorAdminHandler.RejectVendor)
+		protected.POST("/vendors/:id/suspend",     middleware.RequirePermission("vendors.suspend"), vendorAdminHandler.SuspendVendor)
+		protected.POST("/vendors/:id/activate",    middleware.RequirePermission("vendors.suspend"), vendorAdminHandler.ActivateVendor)
+		protected.PUT("/vendors/:id/commission",   middleware.RequirePermission("vendors.update"),  vendorAdminHandler.UpdateCommission)
 	}
 }
 

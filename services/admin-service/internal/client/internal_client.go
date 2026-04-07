@@ -434,3 +434,306 @@ func timeQuery(from, to time.Time) string {
 	return "from=" + url.QueryEscape(from.UTC().Format(time.RFC3339)) +
 		"&to=" + url.QueryEscape(to.UTC().Format(time.RFC3339))
 }
+
+// -----------------------------------------------------------------------
+// Sentinel errors
+// -----------------------------------------------------------------------
+
+// ErrVendorStateConflict is returned when a vendor management mutation is
+// rejected by vendor-service because the vendor is not in the required state
+// (upstream returns HTTP 409).
+var ErrVendorStateConflict = fmt.Errorf("vendor state conflict")
+
+// -----------------------------------------------------------------------
+// Vendor management types
+// -----------------------------------------------------------------------
+
+// ListVendorsParams are the query parameters forwarded to GET /internal/vendors.
+type ListVendorsParams struct {
+	Page               int
+	Limit              int
+	Search             string
+	VerificationStatus string
+	Status             string
+	Sort               string
+	Order              string
+}
+
+// VendorListItem mirrors a single row from the vendor-service list response.
+type VendorListItem struct {
+	ID                 string     `json:"id"`
+	Name               string     `json:"name"`
+	Slug               string     `json:"slug"`
+	OwnerEmail         string     `json:"owner_email"`
+	VerificationStatus string     `json:"verification_status"`
+	Status             string     `json:"status"`
+	Rating             float64    `json:"rating"`
+	ReviewCount        int        `json:"review_count"`
+	CommissionRate     float64    `json:"commission_rate"`
+	CreatedAt          string     `json:"created_at"`
+	VerifiedAt         *string    `json:"verified_at"`
+}
+
+// VendorListPagination mirrors the pagination block from vendor-service.
+type VendorListPagination struct {
+	Page       int   `json:"page"`
+	Limit      int   `json:"limit"`
+	Total      int64 `json:"total"`
+	TotalPages int   `json:"total_pages"`
+}
+
+// VendorListResult is what vendor-service wraps inside successWrapper.data for the list endpoint.
+type VendorListResult struct {
+	Data       []VendorListItem     `json:"data"`
+	Pagination VendorListPagination `json:"pagination"`
+}
+
+// VendorFullDTO mirrors the full vendor detail from vendor-service.
+type VendorFullDTO struct {
+	ID                 string      `json:"id"`
+	Name               string      `json:"name"`
+	Slug               string      `json:"slug"`
+	OwnerEmail         string      `json:"owner_email"`
+	Description        string      `json:"description"`
+	VerificationStatus string      `json:"verification_status"`
+	Status             string      `json:"status"`
+	Rating             float64     `json:"rating"`
+	ReviewCount        int         `json:"review_count"`
+	CommissionRate     float64     `json:"commission_rate"`
+	VerificationNotes  *string     `json:"verification_notes"`
+	VerifiedAt         *string     `json:"verified_at"`
+	VerifiedByAdminID  *string     `json:"verified_by_admin_id"`
+	Documents          interface{} `json:"documents"`
+	CreatedAt          string      `json:"created_at"`
+	UpdatedAt          string      `json:"updated_at"`
+}
+
+// VendorDocumentDTO is a placeholder for future vendor document objects.
+// vendor-service currently returns an empty array for all vendors.
+type VendorDocumentDTO struct {
+	// TODO(M6): populated when vendor document storage is implemented.
+}
+
+// VendorSalesDTO mirrors the per-vendor sales aggregate from transaction-service.
+type VendorSalesDTO struct {
+	TotalSales string `json:"total_sales"`
+	OrderCount int64  `json:"order_count"`
+}
+
+// -----------------------------------------------------------------------
+// Vendor-service management endpoints
+// -----------------------------------------------------------------------
+
+// ListVendors fetches a paginated vendor list from vendor-service.
+// Endpoint: GET /internal/vendors?page=...&limit=...&...
+// vendor-service wraps the payload in {"success":true,"data":{"data":[...],"pagination":{...}}}.
+func (c *InternalClient) ListVendors(ctx context.Context, p ListVendorsParams) (*VendorListResult, error) {
+	q := url.Values{}
+	q.Set("page", strconv.Itoa(p.Page))
+	q.Set("limit", strconv.Itoa(p.Limit))
+	if p.Search != "" {
+		q.Set("search", p.Search)
+	}
+	if p.VerificationStatus != "" {
+		q.Set("verification_status", p.VerificationStatus)
+	}
+	if p.Status != "" {
+		q.Set("status", p.Status)
+	}
+	if p.Sort != "" {
+		q.Set("sort", p.Sort)
+	}
+	if p.Order != "" {
+		q.Set("order", p.Order)
+	}
+	rawURL := c.vendorURL + "/internal/vendors?" + q.Encode()
+
+	var wrapper successWrapper[VendorListResult]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	return &wrapper.Data, nil
+}
+
+// GetVendorFull fetches the full profile for a single vendor.
+// Endpoint: GET /internal/vendors/:id/full
+// vendor-service wraps the payload in {"success":true,"data":{...}}.
+func (c *InternalClient) GetVendorFull(ctx context.Context, id string) (*VendorFullDTO, error) {
+	rawURL := c.vendorURL + "/internal/vendors/" + url.PathEscape(id) + "/full"
+	var wrapper successWrapper[VendorFullDTO]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	return &wrapper.Data, nil
+}
+
+// GetVendorDocuments fetches the documents array for a single vendor.
+// Endpoint: GET /internal/vendors/:id/documents
+// vendor-service currently returns {"success":true,"data":{"documents":[]}} for all vendors.
+func (c *InternalClient) GetVendorDocuments(ctx context.Context, id string) ([]VendorDocumentDTO, error) {
+	rawURL := c.vendorURL + "/internal/vendors/" + url.PathEscape(id) + "/documents"
+	var wrapper successWrapper[struct {
+		Documents []VendorDocumentDTO `json:"documents"`
+	}]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	if wrapper.Data.Documents == nil {
+		return []VendorDocumentDTO{}, nil
+	}
+	return wrapper.Data.Documents, nil
+}
+
+// ApproveVendor calls POST /internal/vendors/:id/approve on vendor-service.
+// adminID is sent as X-Admin-Id header.
+// Returns ErrVendorStateConflict when the vendor is not in 'pending' state (upstream 409).
+func (c *InternalClient) ApproveVendor(ctx context.Context, adminID, id, notes string) error {
+	rawURL := c.vendorURL + "/internal/vendors/" + url.PathEscape(id) + "/approve"
+	body := map[string]string{"notes": notes}
+	return c.doMutateWithAdminID(ctx, http.MethodPost, rawURL, adminID, body, nil)
+}
+
+// RejectVendor calls POST /internal/vendors/:id/reject on vendor-service.
+// Returns ErrVendorStateConflict when the vendor is not in 'pending' state (upstream 409).
+func (c *InternalClient) RejectVendor(ctx context.Context, adminID, id, reason string) error {
+	rawURL := c.vendorURL + "/internal/vendors/" + url.PathEscape(id) + "/reject"
+	body := map[string]string{"reason": reason}
+	return c.doMutateWithAdminID(ctx, http.MethodPost, rawURL, adminID, body, nil)
+}
+
+// SuspendVendor calls POST /internal/vendors/:id/suspend on vendor-service.
+// Returns ErrVendorStateConflict when the vendor is not in 'approved' state (upstream 409).
+func (c *InternalClient) SuspendVendor(ctx context.Context, adminID, id, reason string) error {
+	rawURL := c.vendorURL + "/internal/vendors/" + url.PathEscape(id) + "/suspend"
+	body := map[string]string{"reason": reason}
+	return c.doMutateWithAdminID(ctx, http.MethodPost, rawURL, adminID, body, nil)
+}
+
+// ActivateVendor calls POST /internal/vendors/:id/activate on vendor-service.
+// Returns ErrVendorStateConflict when the vendor is not in 'suspended' state (upstream 409).
+func (c *InternalClient) ActivateVendor(ctx context.Context, adminID, id string) error {
+	rawURL := c.vendorURL + "/internal/vendors/" + url.PathEscape(id) + "/activate"
+	return c.doMutateWithAdminID(ctx, http.MethodPost, rawURL, adminID, nil, nil)
+}
+
+// UpdateVendorCommission calls PUT /internal/vendors/:id/commission on vendor-service.
+// adminID is sent as X-Admin-Id header.
+func (c *InternalClient) UpdateVendorCommission(ctx context.Context, adminID, id string, rate float64) error {
+	rawURL := c.vendorURL + "/internal/vendors/" + url.PathEscape(id) + "/commission"
+	body := map[string]float64{"rate": rate}
+	return c.doMutateWithAdminID(ctx, http.MethodPut, rawURL, adminID, body, nil)
+}
+
+// -----------------------------------------------------------------------
+// Product-service — product counts per vendor
+// -----------------------------------------------------------------------
+
+// GetProductCountByVendor calls GET /internal/products/count-by-vendor?vendor_ids=...
+// and returns a map of vendorID -> product count.
+// product-service wraps the payload in {"success":true,"data":{"counts":{...}}}.
+func (c *InternalClient) GetProductCountByVendor(ctx context.Context, vendorIDs []string) (map[string]int64, error) {
+	if len(vendorIDs) == 0 {
+		return map[string]int64{}, nil
+	}
+	rawURL := c.productURL + "/internal/products/count-by-vendor?vendor_ids=" +
+		url.QueryEscape(strings.Join(vendorIDs, ","))
+
+	var wrapper successWrapper[struct {
+		Counts map[string]int64 `json:"counts"`
+	}]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	if wrapper.Data.Counts == nil {
+		return map[string]int64{}, nil
+	}
+	return wrapper.Data.Counts, nil
+}
+
+// -----------------------------------------------------------------------
+// Transaction-service — sales per vendor
+// -----------------------------------------------------------------------
+
+// GetSalesByVendor calls GET /internal/orders/sales-by-vendor?vendor_ids=...&from=...&to=...
+// and returns a map of vendorID -> VendorSalesDTO.
+// from and to are optional; pass nil to omit them.
+func (c *InternalClient) GetSalesByVendor(ctx context.Context, vendorIDs []string, from, to *time.Time) (map[string]VendorSalesDTO, error) {
+	if len(vendorIDs) == 0 {
+		return map[string]VendorSalesDTO{}, nil
+	}
+
+	q := url.Values{}
+	q.Set("vendor_ids", strings.Join(vendorIDs, ","))
+	if from != nil {
+		q.Set("from", from.UTC().Format(time.RFC3339))
+	}
+	if to != nil {
+		q.Set("to", to.UTC().Format(time.RFC3339))
+	}
+	rawURL := c.transactionURL + "/internal/orders/sales-by-vendor?" + q.Encode()
+
+	var resp struct {
+		Sales map[string]VendorSalesDTO `json:"sales"`
+	}
+	if err := c.doGet(ctx, rawURL, &resp); err != nil {
+		return nil, err
+	}
+	if resp.Sales == nil {
+		return map[string]VendorSalesDTO{}, nil
+	}
+	return resp.Sales, nil
+}
+
+// -----------------------------------------------------------------------
+// doMutateWithAdminID — POST/PUT with both X-Internal-Token and X-Admin-Id
+// -----------------------------------------------------------------------
+
+// doMutateWithAdminID is like doMutate but also sets X-Admin-Id header.
+// It maps HTTP 409 responses from upstream to ErrVendorStateConflict.
+func (c *InternalClient) doMutateWithAdminID(ctx context.Context, method, rawURL, adminID string, body any, dest any) error {
+	var reqBody *bytes.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			return fmt.Errorf("marshal body %s: %w", rawURL, err)
+		}
+		reqBody = bytes.NewReader(b)
+	} else {
+		reqBody = bytes.NewReader([]byte{})
+	}
+
+	req, err := http.NewRequestWithContext(ctx, method, rawURL, reqBody)
+	if err != nil {
+		return fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("X-Admin-Id", adminID)
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return fmt.Errorf("%s %s: %w", method, rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	respBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+
+	// Map 409 → sentinel so service layer can translate to HTTP 409 for the admin caller.
+	if resp.StatusCode == http.StatusConflict {
+		return fmt.Errorf("%w: %s %s: %s", ErrVendorStateConflict, method, rawURL, truncate(respBody, 200))
+	}
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("%s %s: status %d: %s", method, rawURL, resp.StatusCode, truncate(respBody, 200))
+	}
+
+	if dest != nil {
+		if err := json.Unmarshal(respBody, dest); err != nil {
+			return fmt.Errorf("decode response %s: %w", rawURL, err)
+		}
+	}
+	return nil
+}

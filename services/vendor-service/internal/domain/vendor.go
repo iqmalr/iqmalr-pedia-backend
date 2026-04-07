@@ -32,11 +32,15 @@ type VendorStore struct {
 	TotalSales    float64   `gorm:"type:decimal(15,2);not null;default:0"`
 	RatingAvg     float64   `gorm:"type:decimal(3,2);not null;default:0"`
 	TotalReviews  int       `gorm:"not null;default:0"`
-	VerifiedAt    *time.Time
-	VerifiedBy    *uuid.UUID `gorm:"type:uuid"`
-	ApprovedAt    *time.Time
-	ApprovedBy    *uuid.UUID `gorm:"type:uuid"`
-	RejectionReason string   `gorm:"type:text"`
+	VerificationStatus  string     `gorm:"size:20;not null;default:pending"`
+	CommissionRate      float64    `gorm:"type:decimal(5,2);not null;default:5.00"`
+	VerificationNotes   *string    `gorm:"type:text"`
+	VerifiedByAdminID   *uuid.UUID `gorm:"type:uuid;column:verified_by_admin_id"`
+	VerifiedAt          *time.Time
+	VerifiedBy          *uuid.UUID `gorm:"type:uuid"`
+	ApprovedAt          *time.Time
+	ApprovedBy          *uuid.UUID `gorm:"type:uuid"`
+	RejectionReason     string     `gorm:"type:text"`
 	Website       string    `gorm:"size:500"`
 	Instagram     string    `gorm:"size:100"`
 	Facebook      string    `gorm:"size:100"`

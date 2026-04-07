@@ -101,6 +101,61 @@ func (h *InternalHandler) GetRevenueSeries(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"series": pts})
 }
 
+// GetSalesByVendor godoc
+// GET /internal/orders/sales-by-vendor?vendor_ids=uuid,uuid,...[&from=RFC3339][&to=RFC3339]
+func (h *InternalHandler) GetSalesByVendor(c *gin.Context) {
+	raw := strings.TrimSpace(c.Query("vendor_ids"))
+	if raw == "" {
+		appresponse.Error(c, http.StatusBadRequest, "INVALID_PARAM", "query param 'vendor_ids' is required", nil)
+		return
+	}
+
+	parts := strings.Split(raw, ",")
+	vids := make([]uuid.UUID, 0, len(parts))
+	for _, p := range parts {
+		p = strings.TrimSpace(p)
+		if p == "" {
+			continue
+		}
+		vid, err := uuid.Parse(p)
+		if err != nil {
+			appresponse.Error(c, http.StatusBadRequest, "INVALID_PARAM", "invalid UUID in vendor_ids: "+p, nil)
+			return
+		}
+		vids = append(vids, vid)
+	}
+	if len(vids) == 0 {
+		appresponse.Error(c, http.StatusBadRequest, "INVALID_PARAM", "vendor_ids must contain at least one valid UUID", nil)
+		return
+	}
+
+	var from, to *time.Time
+	if rawFrom := strings.TrimSpace(c.Query("from")); rawFrom != "" {
+		t, err := time.Parse(time.RFC3339, rawFrom)
+		if err != nil {
+			appresponse.Error(c, http.StatusBadRequest, "INVALID_PARAM", "query param 'from' must be RFC3339 (e.g. 2024-01-01T00:00:00Z)", nil)
+			return
+		}
+		from = &t
+	}
+	if rawTo := strings.TrimSpace(c.Query("to")); rawTo != "" {
+		t, err := time.Parse(time.RFC3339, rawTo)
+		if err != nil {
+			appresponse.Error(c, http.StatusBadRequest, "INVALID_PARAM", "query param 'to' must be RFC3339 (e.g. 2024-01-31T23:59:59Z)", nil)
+			return
+		}
+		to = &t
+	}
+
+	sales, err := h.orderRepo.GetSalesByVendorIDs(c.Request.Context(), vids, from, to)
+	if err != nil {
+		appresponse.Error(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to fetch vendor sales", nil)
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"sales": sales})
+}
+
 // GetCountByUser godoc
 // GET /internal/orders/count-by-user?user_ids=uuid,uuid,...
 func (h *InternalHandler) GetCountByUser(c *gin.Context) {

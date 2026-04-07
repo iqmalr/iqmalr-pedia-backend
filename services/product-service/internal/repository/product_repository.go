@@ -477,3 +477,36 @@ func (r *ProductRepository) CountLowStock(ctx context.Context, threshold int) (i
 	`, threshold).Scan(&count).Error
 	return count, err
 }
+
+// CountByVendorIDs returns a map of vendor_id -> count of active (status='active', not soft-deleted) products
+// for each of the given vendor IDs. IDs with no matching products are included with a zero count.
+func (r *ProductRepository) CountByVendorIDs(ctx context.Context, vendorIDs []uuid.UUID) (map[string]int64, error) {
+	result := make(map[string]int64, len(vendorIDs))
+	for _, id := range vendorIDs {
+		result[id.String()] = 0
+	}
+	if len(vendorIDs) == 0 {
+		return result, nil
+	}
+
+	type row struct {
+		VendorID string `gorm:"column:vendor_id"`
+		Count    int64  `gorm:"column:count"`
+	}
+	var rows []row
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT vendor_id::text, COUNT(*) AS count
+		FROM products
+		WHERE vendor_id = ANY(?)
+		  AND status = 'active'
+		  AND deleted_at IS NULL
+		GROUP BY vendor_id
+	`, vendorIDs).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	for _, rw := range rows {
+		result[rw.VendorID] = rw.Count
+	}
+	return result, nil
+}

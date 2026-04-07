@@ -27,6 +27,12 @@ type RevenueSeriesPoint struct {
 	Orders  int64
 }
 
+// VendorSalesAggregate holds aggregated sales figures for a single vendor.
+type VendorSalesAggregate struct {
+	TotalSales string `json:"total_sales"`
+	OrderCount int64  `json:"order_count"`
+}
+
 // OrderRepository persists order headers.
 type OrderRepository interface {
 	WithTx(tx *gorm.DB) OrderRepository
@@ -45,6 +51,9 @@ type OrderRepository interface {
 	GetStats(ctx context.Context, from, to time.Time) (OrderStatsResult, error)
 	GetRevenueSeries(ctx context.Context, from, to time.Time) ([]RevenueSeriesPoint, error)
 	GetCountByUserIDs(ctx context.Context, userIDs []uuid.UUID) (map[string]int64, error)
+	// GetSalesByVendorIDs returns per-vendor sales aggregates for the given vendor IDs.
+	// from and to are optional date-range filters (both nil = no date filter).
+	GetSalesByVendorIDs(ctx context.Context, vendorIDs []uuid.UUID, from, to *time.Time) (map[string]VendorSalesAggregate, error)
 }
 
 type orderGormRepo struct {
@@ -434,6 +443,67 @@ func (r *orderGormRepo) GetCountByUserIDs(ctx context.Context, userIDs []uuid.UU
 	for _, uid := range userIDs {
 		if _, ok := result[uid.String()]; !ok {
 			result[uid.String()] = 0
+		}
+	}
+	return result, nil
+}
+
+// revenueOrderStatuses are the order statuses that constitute actual revenue (non-pending/cancelled/refunded/failed).
+// Mirrors activeOrderStatuses but named explicitly for the sales-by-vendor aggregation.
+var revenueOrderStatuses = []string{
+	string(domain.OrderStatusConfirmed),
+	string(domain.OrderStatusProcessing),
+	string(domain.OrderStatusShipped),
+	string(domain.OrderStatusDelivered),
+	string(domain.OrderStatusCompleted),
+}
+
+// GetSalesByVendorIDs returns per-vendor sales aggregates (total_sales, order_count) for the given
+// vendor IDs. Sales are computed from order_items (which carries vendor_id) joined to orders for the
+// status filter. from and to are optional; if both nil, no date range is applied.
+func (r *orderGormRepo) GetSalesByVendorIDs(ctx context.Context, vendorIDs []uuid.UUID, from, to *time.Time) (map[string]VendorSalesAggregate, error) {
+	if len(vendorIDs) == 0 {
+		return map[string]VendorSalesAggregate{}, nil
+	}
+
+	type row struct {
+		VendorID   string
+		TotalSales string
+		OrderCount int64
+	}
+
+	// Build the base query. Date filter is applied to orders.created_at when provided.
+	query := r.db.WithContext(ctx).Raw(`
+		SELECT
+			oi.vendor_id::TEXT                    AS vendor_id,
+			COALESCE(SUM(oi.subtotal), 0)::TEXT   AS total_sales,
+			COUNT(DISTINCT oi.order_id)            AS order_count
+		FROM order_items oi
+		JOIN orders o ON o.id = oi.order_id
+		WHERE oi.vendor_id = ANY(?)
+		  AND o.status IN ?
+		  AND o.deleted_at IS NULL
+		  AND (? IS NULL OR o.created_at >= ?)
+		  AND (? IS NULL OR o.created_at < ?)
+		GROUP BY oi.vendor_id
+	`, vendorIDs, revenueOrderStatuses, from, from, to, to)
+
+	var rows []row
+	if err := query.Scan(&rows).Error; err != nil {
+		return nil, err
+	}
+
+	result := make(map[string]VendorSalesAggregate, len(vendorIDs))
+	for _, r := range rows {
+		result[r.VendorID] = VendorSalesAggregate{
+			TotalSales: r.TotalSales,
+			OrderCount: r.OrderCount,
+		}
+	}
+	// Ensure every requested vendor ID appears in the result (zero values if no sales).
+	for _, vid := range vendorIDs {
+		if _, ok := result[vid.String()]; !ok {
+			result[vid.String()] = VendorSalesAggregate{TotalSales: "0", OrderCount: 0}
 		}
 	}
 	return result, nil

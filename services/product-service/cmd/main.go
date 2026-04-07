@@ -13,6 +13,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/product-service/config"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
@@ -77,7 +78,8 @@ func main() {
 		log.Println("product media: local storage at", storageRoot)
 	}
 
-	productSvc := service.NewProductService(productRepo, categoryRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
+	vendorClient := client.NewVendorServiceClient(cfg.Internal.VendorServiceURL, cfg.Internal.APIToken)
+	productSvc := service.NewProductService(productRepo, categoryRepo, cld, storageRoot, cfg.Storage.PublicBaseURL, vendorClient)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)
 	productInternalHandler := handler.NewProductInternalHandler(productRepo)

@@ -105,6 +105,9 @@ func main() {
 	userAdminSvc := service.NewUserAdminService(internalClient, auditRepo, zl)
 	userAdminHandler := handler.NewUserAdminHandler(userAdminSvc)
 
+	vendorAdminSvc := service.NewVendorAdminService(internalClient, auditRepo, zl)
+	vendorAdminHandler := handler.NewVendorAdminHandler(vendorAdminSvc)
+
 	// 10. Build gin engine and register routes
 	router := gin.New()
 	router.Use(gin.Recovery())
@@ -113,7 +116,7 @@ func main() {
 		return sqlDB.PingContext(ctx) == nil
 	}
 
-	handler.RegisterRoutes(router, authHandler, dashboardHandler, userAdminHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
+	handler.RegisterRoutes(router, authHandler, dashboardHandler, userAdminHandler, vendorAdminHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
 
 	// 11. Start HTTP server with graceful shutdown
 	srv := &http.Server{

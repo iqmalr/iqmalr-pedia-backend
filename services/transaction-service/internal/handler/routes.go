@@ -102,6 +102,7 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 			internalGroup.GET("/orders/stats", internal.GetOrderStats)
 			internalGroup.GET("/orders/revenue-series", internal.GetRevenueSeries)
 			internalGroup.GET("/orders/count-by-user", internal.GetCountByUser)
+			internalGroup.GET("/orders/sales-by-vendor", internal.GetSalesByVendor)
 		}
 	}
 }

@@ -20,29 +20,39 @@ import (
 )
 
 var (
-	ErrProductNotFound   = errors.New("product not found")
-	ErrProductSlugExists = errors.New("product slug already exists for this vendor")
-	ErrVariantNotFound   = errors.New("variant not found")
-	ErrImageNotFound     = errors.New("image not found")
+	ErrProductNotFound    = errors.New("product not found")
+	ErrProductSlugExists  = errors.New("product slug already exists for this vendor")
+	ErrVariantNotFound    = errors.New("variant not found")
+	ErrImageNotFound      = errors.New("image not found")
 	ErrVariantSKUExists   = errors.New("variant sku already exists for this vendor")
 	ErrMediaNotConfigured = errors.New("media upload is not configured")
+	ErrVendorNotActive    = errors.New("vendor is not approved or has been suspended")
+	ErrVendorCheckFailed  = errors.New("vendor status check unavailable")
 )
 
-type ProductService struct {
-	repo         *repository.ProductRepository
-	categoryRepo *repository.CategoryRepository
-	cloudinary   *media.Cloudinary
-	storageRoot  string
-	mediaBaseURL string
+// VendorChecker is the interface product-service uses to verify vendor status.
+// Implemented by client.VendorServiceClient.
+type VendorChecker interface {
+	CheckActive(ctx context.Context, vendorID string) (isActive bool, status string, err error)
 }
 
-func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string) *ProductService {
+type ProductService struct {
+	repo          *repository.ProductRepository
+	categoryRepo  *repository.CategoryRepository
+	cloudinary    *media.Cloudinary
+	storageRoot   string
+	mediaBaseURL  string
+	vendorChecker VendorChecker
+}
+
+func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string, vendorChecker VendorChecker) *ProductService {
 	return &ProductService{
-		repo:         repo,
-		categoryRepo: categoryRepo,
-		cloudinary:   cld,
-		storageRoot:  storageRoot,
-		mediaBaseURL: mediaBaseURL,
+		repo:          repo,
+		categoryRepo:  categoryRepo,
+		cloudinary:    cld,
+		storageRoot:   storageRoot,
+		mediaBaseURL:  mediaBaseURL,
+		vendorChecker: vendorChecker,
 	}
 }
 
@@ -170,6 +180,18 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 	vendorID, err := uuid.Parse(req.VendorID)
 	if err != nil {
 		return nil, fmt.Errorf("invalid vendor_id: %w", err)
+	}
+
+	// Vendor active check: fail-closed — a suspended or unverified vendor must not create products.
+	// TODO(M6 RabbitMQ): replace this hot-path call with locally cached vendor status synced via vendor.approved/suspended events
+	if s.vendorChecker != nil {
+		isActive, _, checkErr := s.vendorChecker.CheckActive(ctx, vendorID.String())
+		if checkErr != nil {
+			return nil, ErrVendorCheckFailed
+		}
+		if !isActive {
+			return nil, ErrVendorNotActive
+		}
 	}
 
 	var categoryID *uuid.UUID

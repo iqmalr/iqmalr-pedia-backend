@@ -20,6 +20,7 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uplo
 		internalGroup.Use(appmw.RequireInternalToken(internalToken))
 		{
 			internalGroup.GET("/products/low-stock-count", pih.GetLowStockCount)
+			internalGroup.GET("/products/count-by-vendor", pih.GetCountByVendor)
 		}
 	}
 

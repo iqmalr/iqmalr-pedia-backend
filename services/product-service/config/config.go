@@ -21,6 +21,8 @@ type Config struct {
 type InternalConfig struct {
 	// APIToken: shared secret for X-Internal-Token header (admin-service stats endpoints).
 	APIToken string
+	// VendorServiceURL: base URL for vendor-service internal calls (no trailing slash).
+	VendorServiceURL string
 }
 
 type CloudinaryConfig struct {
@@ -106,7 +108,8 @@ func Load() (*Config, error) {
 			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8084/uploads"), "/"),
 		},
 		Internal: InternalConfig{
-			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
+			APIToken:         getEnv("INTERNAL_API_TOKEN", ""),
+			VendorServiceURL: getEnv("VENDOR_SERVICE_URL", "http://vendor-service:8083"),
 		},
 	}
 	return cfg, nil

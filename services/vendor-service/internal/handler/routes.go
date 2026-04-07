@@ -23,8 +23,20 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *Ve
 		internalGroup := r.Group("/internal")
 		internalGroup.Use(appmw.RequireInternalToken(internalToken))
 		{
+			// Task 02 — stats
 			internalGroup.GET("/vendors/stats", vih.GetVendorStats)
 			internalGroup.GET("/vendors/pending-count", vih.GetVendorPendingCount)
+
+			// Task 04 — vendor management
+			internalGroup.GET("/vendors", vih.ListVendors)
+			internalGroup.GET("/vendors/:id/check-active", vih.CheckVendorActive)
+			internalGroup.GET("/vendors/:id/full", vih.GetVendorFull)
+			internalGroup.GET("/vendors/:id/documents", vih.GetVendorDocuments)
+			internalGroup.POST("/vendors/:id/approve", vih.ApproveVendor)
+			internalGroup.POST("/vendors/:id/reject", vih.RejectVendor)
+			internalGroup.POST("/vendors/:id/suspend", vih.SuspendVendor)
+			internalGroup.POST("/vendors/:id/activate", vih.ActivateVendor)
+			internalGroup.PUT("/vendors/:id/commission", vih.UpdateCommission)
 		}
 	}
 
