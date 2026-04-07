@@ -118,10 +118,9 @@ type UserRepository interface {
 - Do not expose internal errors to client
 
 ### Database Migrations
-- Format: `golang-migrate`
-- Always create `.up.sql` and `.down.sql` in pairs
-- Sequential migration numbers: `000001_`, `000002_`, etc.
-- See `pkg/migrate/migrate.go` for how to run migration
+All services use golang-migrate. Format: golang-migrate. Always create `.up.sql` and `.down.sql` in pairs. Sequential migration numbers: `000001_`, `000002_`, etc. Migrations live in `services/<name>/migrations/`. See `pkg/migrate/migrate.go` for the runner. Schema is the source of truth — GORM is used only as the ORM for repository queries, never for AutoMigrate.
+
+> TODO: transaction-service currently uses GORM AutoMigrate as a temporary deviation; should be converted to golang-migrate before production.
 
 ---
 

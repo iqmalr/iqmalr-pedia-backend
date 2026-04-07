@@ -1,0 +1,65 @@
+package handler
+
+import (
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/middleware"
+)
+
+// RegisterRoutes wires all HTTP routes onto the gin engine.
+//
+// Middleware placement rules:
+//   - /health and /ready: no middleware (liveness/readiness probes must always succeed)
+//   - POST /api/v1/admin/auth/login: no auth middleware (it IS the auth endpoint)
+//   - All other /api/v1/admin/* routes (added in later tasks): RequireAdmin + AuditMiddleware
+func RegisterRoutes(
+	r *gin.Engine,
+	authHandler *AuthHandler,
+	adminUserRepo middleware.AdminUserRepoForMiddleware,
+	auditRepo middleware.AuditLogRepo,
+	jwtSecret []byte,
+	dbPing func() bool,
+) {
+	r.GET("/health", healthCheck)
+	r.GET("/ready", readinessCheck(dbPing))
+
+	v1 := r.Group("/api/v1/admin")
+
+	// Public: login does not require a token.
+	authGroup := v1.Group("/auth")
+	{
+		if authHandler != nil {
+			authGroup.POST("/login", authHandler.Login)
+		} else {
+			authGroup.POST("/login", notImplemented)
+		}
+	}
+
+	// Protected group — middleware applied here; used by tasks 02-10.
+	// AuditMiddleware fires on POST/PUT/PATCH/DELETE only so GET endpoints
+	// are not written to the audit log.
+	protected := v1.Group("",
+		middleware.RequireAdmin(jwtSecret, adminUserRepo),
+		middleware.AuditMiddleware(auditRepo),
+	)
+	_ = protected // routes added in subsequent tasks
+}
+
+func notImplemented(c *gin.Context) {
+	c.JSON(http.StatusNotImplemented, gin.H{"error": "not implemented"})
+}
+
+func healthCheck(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{"status": "ok"})
+}
+
+func readinessCheck(ping func() bool) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if ping != nil && !ping() {
+			c.JSON(http.StatusServiceUnavailable, gin.H{"status": "not ready", "reason": "database unreachable"})
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"status": "ready"})
+	}
+}
