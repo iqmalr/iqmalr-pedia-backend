@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"time"
 
@@ -9,6 +10,34 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/domain"
 	"gorm.io/gorm"
 )
+
+// ListUsersFilter holds filter/pagination params for the admin list endpoint.
+type ListUsersFilter struct {
+	Page   int
+	Limit  int
+	Search string // ILIKE match on full_name OR email
+	Role   string
+	Status string
+	Sort   string // created_at | email | name
+	Order  string // asc | desc
+}
+
+// FullUserProfile is the read-model returned by GetFullProfile.
+// activity_log is intentionally empty (no activity_log table yet — TODO: add when table exists).
+type FullUserProfile struct {
+	ID           uuid.UUID        `json:"id"`
+	Name         *string          `json:"name"`
+	Email        *string          `json:"email"`
+	Phone        *string          `json:"phone"`
+	Role         string           `json:"role"`
+	Status       string           `json:"status"`
+	BannedAt     *time.Time       `json:"banned_at"`
+	BannedReason *string          `json:"banned_reason"`
+	RegisteredAt time.Time        `json:"registered_at"`
+	LastActiveAt *time.Time       `json:"last_active_at"`
+	Addresses    []domain.Address `json:"addresses"`
+	ActivityLog  []interface{}    `json:"activity_log"` // TODO: populate when activity_log table is added
+}
 
 // UserStatsResult holds aggregate user counts for a date range.
 type UserStatsResult struct {
@@ -69,6 +98,185 @@ func (r *ProfileRepository) Update(ctx context.Context, id uuid.UUID, fullName, 
 		return nil
 	}
 	return r.db.WithContext(ctx).Model(&domain.Profile{}).Where("id = ?", id).Updates(updates).Error
+}
+
+// CheckActive returns the status of a user and whether the record was found.
+// Designed for high-frequency calls (auth-service login check) — SELECT 1 column by PK.
+func (r *ProfileRepository) CheckActive(ctx context.Context, id uuid.UUID) (status string, found bool, err error) {
+	type row struct{ Status string }
+	var res row
+	dbErr := r.db.WithContext(ctx).
+		Model(&domain.Profile{}).
+		Select("status").
+		Where("id = ?", id).
+		First(&res).Error
+	if dbErr != nil {
+		if errors.Is(dbErr, gorm.ErrRecordNotFound) {
+			return "", false, nil
+		}
+		return "", false, dbErr
+	}
+	return res.Status, true, nil
+}
+
+// ListWithFilters returns a page of profiles matching the supplied filters.
+// Only columns needed for the list view are SELECTed to keep the result set narrow.
+func (r *ProfileRepository) ListWithFilters(ctx context.Context, f ListUsersFilter) ([]domain.Profile, int64, error) {
+	q := r.db.WithContext(ctx).Model(&domain.Profile{})
+
+	if f.Search != "" {
+		like := "%" + strings.ToLower(f.Search) + "%"
+		q = q.Where("LOWER(full_name) LIKE ? OR LOWER(email) LIKE ?", like, like)
+	}
+	if f.Role != "" {
+		q = q.Where("role = ?", f.Role)
+	}
+	if f.Status != "" {
+		q = q.Where("status = ?", f.Status)
+	}
+
+	var total int64
+	if err := q.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	// Build ORDER BY
+	sortCol := "created_at"
+	switch f.Sort {
+	case "email":
+		sortCol = "email"
+	case "name":
+		sortCol = "full_name"
+	}
+	direction := "asc"
+	if strings.ToLower(f.Order) == "desc" {
+		direction = "desc"
+	}
+
+	limit := f.Limit
+	if limit <= 0 {
+		limit = 50
+	}
+	if limit > 100 {
+		limit = 100
+	}
+	page := f.Page
+	if page <= 0 {
+		page = 1
+	}
+	offset := (page - 1) * limit
+
+	var profiles []domain.Profile
+	err := q.
+		Order(sortCol + " " + direction).
+		Limit(limit).
+		Offset(offset).
+		Find(&profiles).Error
+	if err != nil {
+		return nil, 0, err
+	}
+	return profiles, total, nil
+}
+
+// GetFullProfile returns the full profile joined with addresses for the given user.
+// activity_log is NOT joined here — the caller populates it as an empty slice
+// (TODO: join when an activity_log table is created).
+func (r *ProfileRepository) GetFullProfile(ctx context.Context, id uuid.UUID) (*FullUserProfile, error) {
+	var p domain.Profile
+	if err := r.db.WithContext(ctx).Where("id = ?", id).First(&p).Error; err != nil {
+		return nil, err
+	}
+
+	var addrs []domain.Address
+	if err := r.db.WithContext(ctx).
+		Where("user_id = ? AND deleted_at IS NULL", id).
+		Order("is_default DESC, created_at ASC").
+		Find(&addrs).Error; err != nil {
+		return nil, err
+	}
+
+	for i := range addrs {
+		addrs[i].FullAddress = addrs[i].FullAddressString()
+	}
+
+	full := &FullUserProfile{
+		ID:           p.ID,
+		Name:         p.FullName,
+		Email:        p.Email,
+		Phone:        p.Phone,
+		Role:         p.Role,
+		Status:       p.Status,
+		BannedAt:     p.BannedAt,
+		BannedReason: p.BannedReason,
+		RegisteredAt: p.CreatedAt,
+		LastActiveAt: p.LastLoginAt,
+		Addresses:    addrs,
+		ActivityLog:  []interface{}{}, // TODO: populate when activity_log table exists
+	}
+	return full, nil
+}
+
+// Ban sets status='banned', banned_at=NOW(), banned_reason=reason for the given user.
+// It is idempotent: if the user is already banned the record is still updated with the new reason/timestamp.
+func (r *ProfileRepository) Ban(ctx context.Context, id uuid.UUID, reason string) error {
+	now := time.Now().UTC()
+	res := r.db.WithContext(ctx).
+		Model(&domain.Profile{}).
+		Where("id = ?", id).
+		Updates(map[string]interface{}{
+			"status":        "banned",
+			"banned_at":     now,
+			"banned_reason": reason,
+		})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+// Unban sets status='active', banned_at=NULL, banned_reason=NULL for the given user.
+// It is idempotent: calling it on an already-active user is a no-op (RowsAffected may be 0 without error).
+// gorm.Expr("NULL") is used for the nullable columns because GORM's map path skips nil values.
+func (r *ProfileRepository) Unban(ctx context.Context, id uuid.UUID) error {
+	res := r.db.WithContext(ctx).
+		Model(&domain.Profile{}).
+		Where("id = ?", id).
+		Updates(map[string]interface{}{
+			"status":        "active",
+			"banned_at":     gorm.Expr("NULL"),
+			"banned_reason": gorm.Expr("NULL"),
+		})
+	if res.Error != nil {
+		return res.Error
+	}
+	// RowsAffected == 0 means user not found; we distinguish to return 404 at the handler layer.
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+// UpdatePartial applies a partial update using only the keys present in `fields`.
+// Zero values ARE written because the map path in GORM skips the zero-value guard.
+// Allowed caller-supplied keys: full_name, phone, role.
+func (r *ProfileRepository) UpdatePartial(ctx context.Context, id uuid.UUID, fields map[string]interface{}) error {
+	if len(fields) == 0 {
+		return nil
+	}
+	res := r.db.WithContext(ctx).
+		Model(&domain.Profile{}).
+		Where("id = ?", id).
+		Updates(fields)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
 }
 
 // GetStats returns aggregate user counts.

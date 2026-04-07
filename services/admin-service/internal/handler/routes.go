@@ -17,6 +17,7 @@ func RegisterRoutes(
 	r *gin.Engine,
 	authHandler *AuthHandler,
 	dashboardHandler *DashboardHandler,
+	userAdminHandler *UserAdminHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -50,6 +51,15 @@ func RegisterRoutes(
 		protected.GET("/dashboard", middleware.RequirePermission("dashboard.view"), dashboardHandler.GetDashboard)
 		protected.GET("/metrics", middleware.RequirePermission("dashboard.view"), dashboardHandler.GetMetrics)
 		protected.GET("/alerts", middleware.RequirePermission("dashboard.view"), dashboardHandler.GetAlerts)
+	}
+
+	// Task 03 (wave 2b) — admin user management
+	if userAdminHandler != nil {
+		protected.GET("/users",          middleware.RequirePermission("users.view"),   userAdminHandler.ListUsers)
+		protected.GET("/users/:id",      middleware.RequirePermission("users.view"),   userAdminHandler.GetUser)
+		protected.PUT("/users/:id",      middleware.RequirePermission("users.update"), userAdminHandler.UpdateUser)
+		protected.POST("/users/:id/ban", middleware.RequirePermission("users.ban"),    userAdminHandler.BanUser)
+		protected.POST("/users/:id/unban", middleware.RequirePermission("users.ban"),  userAdminHandler.UnbanUser)
 	}
 }
 

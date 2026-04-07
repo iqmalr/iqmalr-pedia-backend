@@ -4,6 +4,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -11,6 +12,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -221,8 +223,211 @@ func (c *InternalClient) GetLowStockCount(ctx context.Context, threshold int) (i
 }
 
 // -----------------------------------------------------------------------
+// User management types
+// -----------------------------------------------------------------------
+
+// UserListParams are the query parameters forwarded to GET /internal/users.
+type UserListParams struct {
+	Page   int
+	Limit  int
+	Search string
+	Role   string
+	Status string
+	Sort   string
+	Order  string
+}
+
+// UserListItem mirrors a single row from the user-service list response.
+type UserListItem struct {
+	ID           string  `json:"id"`
+	Name         *string `json:"name"`
+	Email        *string `json:"email"`
+	Role         string  `json:"role"`
+	Status       string  `json:"status"`
+	RegisteredAt string  `json:"registered_at"`
+	LastActiveAt *string `json:"last_active_at"`
+}
+
+// UserListPagination mirrors the pagination block returned by user-service.
+type UserListPagination struct {
+	Page       int   `json:"page"`
+	Limit      int   `json:"limit"`
+	Total      int64 `json:"total"`
+	TotalPages int   `json:"total_pages"`
+}
+
+// UserListResult is what user-service wraps inside successWrapper.data for the list endpoint.
+type UserListResult struct {
+	Data       []UserListItem     `json:"data"`
+	Pagination UserListPagination `json:"pagination"`
+}
+
+// UserFullDTO mirrors the full profile passthrough from user-service.
+// The shape is dictated by repository.FullUserProfile in user-service.
+type UserFullDTO struct {
+	ID           string        `json:"id"`
+	Name         *string       `json:"name"`
+	Email        *string       `json:"email"`
+	Phone        *string       `json:"phone"`
+	Role         string        `json:"role"`
+	Status       string        `json:"status"`
+	BannedAt     *string       `json:"banned_at"`
+	BannedReason *string       `json:"banned_reason"`
+	RegisteredAt string        `json:"registered_at"`
+	LastActiveAt *string       `json:"last_active_at"`
+	Addresses    []interface{} `json:"addresses"`
+	ActivityLog  []interface{} `json:"activity_log"`
+}
+
+// -----------------------------------------------------------------------
+// User-service management endpoints
+// -----------------------------------------------------------------------
+
+// ListUsers fetches a paginated user list from user-service.
+// Endpoint: GET /internal/users?page=...&limit=...&...
+// user-service wraps the payload in {"success":true,"data":{"data":[...],"pagination":{...}}}.
+func (c *InternalClient) ListUsers(ctx context.Context, p UserListParams) (*UserListResult, error) {
+	q := url.Values{}
+	q.Set("page", strconv.Itoa(p.Page))
+	q.Set("limit", strconv.Itoa(p.Limit))
+	if p.Search != "" {
+		q.Set("search", p.Search)
+	}
+	if p.Role != "" {
+		q.Set("role", p.Role)
+	}
+	if p.Status != "" {
+		q.Set("status", p.Status)
+	}
+	if p.Sort != "" {
+		q.Set("sort", p.Sort)
+	}
+	if p.Order != "" {
+		q.Set("order", p.Order)
+	}
+	rawURL := c.userURL + "/internal/users?" + q.Encode()
+
+	var wrapper successWrapper[UserListResult]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	return &wrapper.Data, nil
+}
+
+// GetUserFull fetches the full profile for a single user.
+// Endpoint: GET /internal/users/:id/full
+// user-service wraps the payload in {"success":true,"data":{...}}.
+func (c *InternalClient) GetUserFull(ctx context.Context, id string) (*UserFullDTO, error) {
+	rawURL := c.userURL + "/internal/users/" + url.PathEscape(id) + "/full"
+	var wrapper successWrapper[UserFullDTO]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	return &wrapper.Data, nil
+}
+
+// BanUser calls POST /internal/users/:id/ban on user-service.
+func (c *InternalClient) BanUser(ctx context.Context, id, reason string) error {
+	rawURL := c.userURL + "/internal/users/" + url.PathEscape(id) + "/ban"
+	body := map[string]string{"reason": reason}
+	return c.doPost(ctx, rawURL, body, nil)
+}
+
+// UnbanUser calls POST /internal/users/:id/unban on user-service.
+func (c *InternalClient) UnbanUser(ctx context.Context, id string) error {
+	rawURL := c.userURL + "/internal/users/" + url.PathEscape(id) + "/unban"
+	return c.doPost(ctx, rawURL, nil, nil)
+}
+
+// UpdateUser calls PUT /internal/users/:id on user-service with the given field map.
+func (c *InternalClient) UpdateUser(ctx context.Context, id string, fields map[string]any) error {
+	rawURL := c.userURL + "/internal/users/" + url.PathEscape(id)
+	return c.doPut(ctx, rawURL, fields, nil)
+}
+
+// -----------------------------------------------------------------------
+// Transaction-service — order counts per user
+// -----------------------------------------------------------------------
+
+// GetOrderCountsByUser calls GET /internal/orders/count-by-user?user_ids=...
+// and returns a map of userID -> order count.
+// Endpoint already exists from task 02.
+func (c *InternalClient) GetOrderCountsByUser(ctx context.Context, userIDs []string) (map[string]int64, error) {
+	if len(userIDs) == 0 {
+		return map[string]int64{}, nil
+	}
+	rawURL := c.transactionURL + "/internal/orders/count-by-user?user_ids=" +
+		url.QueryEscape(strings.Join(userIDs, ","))
+
+	var resp struct {
+		Counts map[string]int64 `json:"counts"`
+	}
+	if err := c.doGet(ctx, rawURL, &resp); err != nil {
+		return nil, err
+	}
+	if resp.Counts == nil {
+		return map[string]int64{}, nil
+	}
+	return resp.Counts, nil
+}
+
+// -----------------------------------------------------------------------
 // Helpers
 // -----------------------------------------------------------------------
+
+// doPost executes a POST request with the internal token header.
+// body is JSON-encoded if non-nil. dest is decoded from the response if non-nil.
+func (c *InternalClient) doPost(ctx context.Context, rawURL string, body any, dest any) error {
+	return c.doMutate(ctx, http.MethodPost, rawURL, body, dest)
+}
+
+// doPut executes a PUT request with the internal token header.
+func (c *InternalClient) doPut(ctx context.Context, rawURL string, body any, dest any) error {
+	return c.doMutate(ctx, http.MethodPut, rawURL, body, dest)
+}
+
+// doMutate is the shared implementation for POST/PUT.
+func (c *InternalClient) doMutate(ctx context.Context, method, rawURL string, body any, dest any) error {
+	var reqBody *bytes.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			return fmt.Errorf("marshal body %s: %w", rawURL, err)
+		}
+		reqBody = bytes.NewReader(b)
+	} else {
+		reqBody = bytes.NewReader([]byte{})
+	}
+
+	req, err := http.NewRequestWithContext(ctx, method, rawURL, reqBody)
+	if err != nil {
+		return fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return fmt.Errorf("%s %s: %w", method, rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	respBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("%s %s: status %d: %s", method, rawURL, resp.StatusCode, truncate(respBody, 200))
+	}
+
+	if dest != nil {
+		if err := json.Unmarshal(respBody, dest); err != nil {
+			return fmt.Errorf("decode response %s: %w", rawURL, err)
+		}
+	}
+	return nil
+}
 
 // timeQuery builds "from=RFC3339&to=RFC3339" query string.
 func timeQuery(from, to time.Time) string {

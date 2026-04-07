@@ -31,6 +31,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
 	_ "github.com/iqmalr/iqmalr-pedia/auth-service/docs"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/server"
@@ -38,6 +39,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/migrate"
+	"go.uber.org/zap"
 )
 
 func main() {
@@ -72,10 +74,18 @@ func main() {
 	}
 	jwtMgr := jwt.NewManager(cfg.JWT.AccessSecret, cfg.JWT.RefreshSecret, accessExp, refreshExp)
 
+	logger, err := zap.NewProduction()
+	if err != nil {
+		log.Fatalf("init logger: %v", err)
+	}
+	defer func() { _ = logger.Sync() }()
+
+	userClient := client.NewUserServiceClient(cfg.Services.UserServiceURL, cfg.Services.InternalAPIToken)
+
 	userRepo := repository.NewUserRepository(db)
 	refreshRepo := repository.NewRefreshTokenRepository(db)
 	evRepo := repository.NewEmailVerificationRepository(db)
-	authSvc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	authSvc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, userClient, logger)
 	authHandler := handler.NewAuthHandler(authSvc, cfg)
 
 	router := gin.New()

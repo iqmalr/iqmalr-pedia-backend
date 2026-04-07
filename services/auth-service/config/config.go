@@ -14,6 +14,12 @@ type Config struct {
 	Database DatabaseConfig
 	JWT      JWTConfig
 	Google   GoogleOAuthConfig
+	Services ServicesConfig
+}
+
+type ServicesConfig struct {
+	UserServiceURL    string
+	InternalAPIToken  string
 }
 
 type GoogleOAuthConfig struct {
@@ -91,6 +97,10 @@ func Load() (*Config, error) {
 			ClientSecret: getEnv("GOOGLE_CLIENT_SECRET", ""),
 			RedirectURL:  getEnv("GOOGLE_REDIRECT_URL", "http://localhost:8081/api/v1/auth/google/callback"),
 			FrontendURL:  getEnv("GOOGLE_FRONTEND_URL", "http://localhost:3000"),
+		},
+		Services: ServicesConfig{
+			UserServiceURL:   getEnv("USER_SERVICE_URL", "http://user-service:8082"),
+			InternalAPIToken: getEnv("INTERNAL_API_TOKEN", ""),
 		},
 	}
 	return cfg, nil

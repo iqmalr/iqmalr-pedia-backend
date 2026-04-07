@@ -25,6 +25,13 @@ func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string
 			statsGroup := r.Group("/internal")
 			statsGroup.Use(appmw.RequireInternalToken(internalAPIToken))
 			statsGroup.GET("/users/stats", uih.GetUserStats)
+			// Admin user-management endpoints (M6 task 03)
+			statsGroup.GET("/users", uih.ListUsers)
+			statsGroup.GET("/users/:id/check-active", uih.CheckActiveUser)
+			statsGroup.GET("/users/:id/full", uih.GetUserFull)
+			statsGroup.POST("/users/:id/ban", uih.BanUser)
+			statsGroup.POST("/users/:id/unban", uih.UnbanUser)
+			statsGroup.PUT("/users/:id", uih.UpdateUser)
 		}
 
 		v1 := r.Group("/api/v1/users")

@@ -98,6 +98,14 @@ func (h *AuthHandler) Login(c *gin.Context) {
 			ErrorResponse(c, http.StatusUnauthorized, "INVALID_CREDENTIALS", "Invalid email or password", nil)
 			return
 		}
+		if errors.Is(err, service.ErrAccountBanned) {
+			ErrorResponse(c, http.StatusForbidden, "ACCOUNT_BANNED", "Your account has been banned. Please contact support.", nil)
+			return
+		}
+		if errors.Is(err, service.ErrStatusUnavailable) {
+			ErrorResponse(c, http.StatusServiceUnavailable, "SERVICE_UNAVAILABLE", "Unable to verify account status, please try again.", nil)
+			return
+		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Login failed", nil)
 		return
 	}
