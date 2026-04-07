@@ -8,6 +8,16 @@ import (
 	"gorm.io/gorm"
 )
 
+// CartStatus typed string constants for Cart.Status values.
+type CartStatus string
+
+const (
+	CartStatusActive    CartStatus = "active"
+	CartStatusAbandoned CartStatus = "abandoned"
+	CartStatusConverted CartStatus = "converted"
+	CartStatusExpired   CartStatus = "expired"
+)
+
 // Cart represents a shopping cart for an authenticated user or guest session.
 type Cart struct {
 	ID             uuid.UUID       `gorm:"type:uuid;primaryKey" json:"id"` // UUID v7 via BeforeCreate; DB may use uuid_generate_v7() when extension exists

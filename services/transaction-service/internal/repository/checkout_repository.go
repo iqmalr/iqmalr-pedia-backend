@@ -17,6 +17,8 @@ type CheckoutRepository interface {
 	Create(ctx context.Context, session *domain.CheckoutSession) error
 	FindByID(ctx context.Context, id string) (*domain.CheckoutSession, error)
 	FindByCartID(ctx context.Context, cartID string) (*domain.CheckoutSession, error)
+	// FindExpiredActive returns active sessions whose expires_at is in the past.
+	FindExpiredActive(ctx context.Context) ([]domain.CheckoutSession, error)
 	UpdateShippingAddress(ctx context.Context, id string, address datatypes.JSON) error
 	UpdateShippingMethod(ctx context.Context, id string, method string, cost decimal.Decimal) error
 	UpdatePromo(ctx context.Context, id string, code string, discount decimal.Decimal) error
@@ -148,4 +150,13 @@ func (r *checkoutGormRepo) MarkAsExpired(ctx context.Context, id string) error {
 			"status":     string(domain.CheckoutStatusExpired),
 			"updated_at": time.Now().UTC(),
 		}).Error
+}
+
+// FindExpiredActive returns all active checkout sessions that have passed their expires_at time.
+func (r *checkoutGormRepo) FindExpiredActive(ctx context.Context) ([]domain.CheckoutSession, error) {
+	var rows []domain.CheckoutSession
+	err := r.db.WithContext(ctx).
+		Where("status = ? AND expires_at < NOW()", string(domain.CheckoutStatusActive)).
+		Find(&rows).Error
+	return rows, err
 }

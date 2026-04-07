@@ -29,12 +29,13 @@ const (
 type PaymentStatus string
 
 const (
-	PaymentStatusPending          PaymentStatus = "pending"
-	PaymentStatusPaid             PaymentStatus = "paid"
-	PaymentStatusPartial          PaymentStatus = "partial"
-	PaymentStatusFailed           PaymentStatus = "failed"
-	PaymentStatusRefunded         PaymentStatus = "refunded"
-	PaymentStatusPartialRefunded  PaymentStatus = "partial_refunded"
+	PaymentStatusPending         PaymentStatus = "pending"
+	PaymentStatusPaid            PaymentStatus = "paid"
+	PaymentStatusPartial         PaymentStatus = "partial"
+	PaymentStatusFailed          PaymentStatus = "failed"
+	PaymentStatusRefunded        PaymentStatus = "refunded"
+	PaymentStatusPartialRefunded PaymentStatus = "partial_refunded"
+	PaymentStatusExpired         PaymentStatus = "expired"
 )
 
 // FulfillmentStatus mirrors fulfillment_status enum.

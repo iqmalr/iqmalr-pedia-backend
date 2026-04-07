@@ -19,6 +19,9 @@ type PaymentRepository interface {
 	FindByID(ctx context.Context, id string) (*domain.Payment, error)
 	FindLatestByOrderID(ctx context.Context, orderID string) (*domain.Payment, error)
 	FindByProviderPaymentID(ctx context.Context, providerID string) (*domain.Payment, error)
+	// FindExpiredPending returns up to limit pending payment rows whose expired_at is in the past,
+	// ordered by expired_at ASC. Each returned Payment has its Order preloaded.
+	FindExpiredPending(ctx context.Context, limit int) ([]domain.Payment, error)
 	UpdateStatus(ctx context.Context, id string, status domain.PaymentStatus) error
 	UpdatePaid(ctx context.Context, id string, providerPaymentID string) error
 	UpdateCallbackData(ctx context.Context, id string, callbackData datatypes.JSON) error
@@ -152,6 +155,22 @@ func (r *paymentGormRepo) UpdateFailure(ctx context.Context, id string, reason, 
 			"failure_code":    code,
 			"updated_at":      now,
 		}).Error
+}
+
+// FindExpiredPending returns pending payments whose expired_at has passed, ordered oldest-first.
+// Each row has its associated Order preloaded for use in cancellation logic.
+func (r *paymentGormRepo) FindExpiredPending(ctx context.Context, limit int) ([]domain.Payment, error) {
+	if limit <= 0 {
+		limit = 100
+	}
+	var rows []domain.Payment
+	err := r.db.WithContext(ctx).
+		Where("status = ? AND expired_at IS NOT NULL AND expired_at < NOW()", string(domain.PaymentStatusPending)).
+		Order("expired_at ASC").
+		Limit(limit).
+		Preload("Order").
+		Find(&rows).Error
+	return rows, err
 }
 
 func (r *paymentGormRepo) NextPaymentSequence(ctx context.Context, day time.Time) (int, error) {

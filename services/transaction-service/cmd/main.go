@@ -21,6 +21,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/worker"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/client"
 	stripegw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/stripe"
 )
@@ -106,6 +107,10 @@ func main() {
 	shippingClient := client.NewShippingClientStub()
 	promotionClient := client.NewPromotionClientStub()
 	checkoutSvc := service.NewCheckoutService(db, checkoutRepo, stockResRepo, cartRepo, orderSvc, paymentSvc, shippingClient, promotionClient, zl)
+	scheduler := worker.NewScheduler(zl)
+	scheduler.RegisterJobs(db, checkoutRepo, stockResRepo, paymentRepo, orderRepo, orderHistRepo, couponUsageRepo, couponRepo, cartRepo)
+	scheduler.Start()
+
 	cartHandler := handler.NewCartHandler(cartSvc)
 	orderHandler := handler.NewOrderHandler(orderSvc)
 	paymentHandler := handler.NewPaymentHandler(paymentSvc)
@@ -134,6 +139,9 @@ func main() {
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
+
+	// Drain cron jobs before shutting down HTTP and database connections.
+	scheduler.Stop()
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
