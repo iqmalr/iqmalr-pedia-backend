@@ -31,6 +31,7 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		cartGroup.DELETE("", cart.ClearCart)
 		cartGroup.POST("/coupon", cart.ApplyCoupon)
 		cartGroup.DELETE("/coupon", cart.RemoveCoupon)
+		cartGroup.POST("/validate", cart.ValidateCart)
 	}
 
 	merge := api.Group("/cart")

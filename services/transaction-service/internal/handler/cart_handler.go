@@ -154,6 +154,23 @@ func (h *CartHandler) RemoveCoupon(c *gin.Context) {
 	appresp.OK(c, "Coupon removed successfully", data)
 }
 
+// ValidateCart handles POST /api/v1/cart/validate.
+// It checks every cart line against the product catalog for stock and price
+// changes and returns a validation summary without mutating the cart.
+func (h *CartHandler) ValidateCart(c *gin.Context) {
+	uid, sid := cartIdentity(c)
+	data, err := h.svc.ValidateCart(c.Request.Context(), uid, sid)
+	if err != nil {
+		writeHandlerError(c, err)
+		return
+	}
+	msg := "Cart validated successfully"
+	if !data.Valid {
+		msg = "Cart has issues"
+	}
+	appresp.OK(c, msg, data)
+}
+
 // MergeCart handles POST /api/v1/cart/merge (authenticated user only).
 func (h *CartHandler) MergeCart(c *gin.Context) {
 	var req dto.MergeCartRequest
