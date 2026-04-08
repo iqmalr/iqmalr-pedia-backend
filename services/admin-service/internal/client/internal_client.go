@@ -628,6 +628,226 @@ func (c *InternalClient) UpdateVendorCommission(ctx context.Context, adminID, id
 // Product-service — product counts per vendor
 // -----------------------------------------------------------------------
 
+// -----------------------------------------------------------------------
+// Product moderation types
+// -----------------------------------------------------------------------
+
+// ProductModerationPagination mirrors the pagination block from product-service.
+type ProductModerationPagination struct {
+	Page       int   `json:"page"`
+	Limit      int   `json:"limit"`
+	Total      int64 `json:"total"`
+	TotalPages int   `json:"total_pages"`
+}
+
+// ProductListItem mirrors a single product row from product-service moderation list.
+type ProductListItem struct {
+	ID               string   `json:"id"`
+	Name             string   `json:"name"`
+	Slug             string   `json:"slug"`
+	VendorID         string   `json:"vendor_id"`
+	CategoryID       *string  `json:"category_id"`
+	Price            float64  `json:"price"`
+	Status           string   `json:"status"`
+	ModerationStatus string   `json:"moderation_status"`
+	IsFeatured       bool     `json:"is_featured"`
+	IsActive         *bool    `json:"is_active"`
+	CreatedAt        string   `json:"created_at"`
+}
+
+// ProductListResult holds the list + pagination from the product-service moderation endpoint.
+type ProductListResult struct {
+	Data       []ProductListItem           `json:"data"`
+	Pagination ProductModerationPagination `json:"pagination"`
+}
+
+// ProductFullItem mirrors the full product record from product-service GET /internal/products/:id/admin.
+type ProductFullItem struct {
+	ID                  string   `json:"id"`
+	Name                string   `json:"name"`
+	Slug                string   `json:"slug"`
+	VendorID            string   `json:"vendor_id"`
+	CategoryID          *string  `json:"category_id"`
+	SKU                 *string  `json:"sku"`
+	Description         *string  `json:"description"`
+	ShortDesc           *string  `json:"short_desc"`
+	Price               float64  `json:"price"`
+	ComparePrice        *float64 `json:"compare_price"`
+	Currency            string   `json:"currency"`
+	StockQuantity       int      `json:"stock_quantity"`
+	StockStatus         string   `json:"stock_status"`
+	Status              string   `json:"status"`
+	ModerationStatus    string   `json:"moderation_status"`
+	ModerationNotes     *string  `json:"moderation_notes"`
+	ModeratedByAdminID  *string  `json:"moderated_by_admin_id"`
+	ModeratedAt         *string  `json:"moderated_at"`
+	IsFeatured          bool     `json:"is_featured"`
+	IsActive            *bool    `json:"is_active"`
+	Brand               *string  `json:"brand"`
+	RatingAvg           float64  `json:"rating_avg"`
+	TotalReviews        int      `json:"total_reviews"`
+	TotalSold           int      `json:"total_sold"`
+	CreatedAt           string   `json:"created_at"`
+	UpdatedAt           string   `json:"updated_at"`
+}
+
+// -----------------------------------------------------------------------
+// ErrProductStateConflict — returned on upstream HTTP 409 for product actions.
+// -----------------------------------------------------------------------
+
+// ErrProductStateConflict is returned when a product moderation mutation is
+// rejected by product-service because the product is not in the required state
+// (upstream returns HTTP 409).
+var ErrProductStateConflict = fmt.Errorf("product state conflict")
+
+// -----------------------------------------------------------------------
+// Product moderation endpoints
+// -----------------------------------------------------------------------
+
+// ListProductsForModeration calls GET /internal/products/moderation on product-service.
+// Returns a paginated list of products in the moderation queue.
+func (c *InternalClient) ListProductsForModeration(ctx context.Context, adminID string, q url.Values) (*ProductListResult, error) {
+	rawURL := c.productURL + "/internal/products/moderation"
+	if len(q) > 0 {
+		rawURL += "?" + q.Encode()
+	}
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("X-Admin-Id", adminID)
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("GET %s: %w", rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("GET %s: status %d: %s", rawURL, resp.StatusCode, truncate(body, 200))
+	}
+
+	var wrapper successWrapper[ProductListResult]
+	if err := json.Unmarshal(body, &wrapper); err != nil {
+		return nil, fmt.Errorf("decode response %s: %w", rawURL, err)
+	}
+	return &wrapper.Data, nil
+}
+
+// GetProductForAdmin calls GET /internal/products/:id/admin on product-service.
+// Returns the full product record including moderation fields.
+func (c *InternalClient) GetProductForAdmin(ctx context.Context, adminID, id string) (*ProductFullItem, error) {
+	rawURL := c.productURL + "/internal/products/" + url.PathEscape(id) + "/admin"
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("X-Admin-Id", adminID)
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("GET %s: %w", rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("GET %s: status %d: %s", rawURL, resp.StatusCode, truncate(body, 200))
+	}
+
+	var wrapper successWrapper[ProductFullItem]
+	if err := json.Unmarshal(body, &wrapper); err != nil {
+		return nil, fmt.Errorf("decode response %s: %w", rawURL, err)
+	}
+	return &wrapper.Data, nil
+}
+
+// ModerateProduct calls POST /internal/products/:id/moderate on product-service.
+// adminID is sent as X-Admin-Id header.
+// Returns ErrProductStateConflict on HTTP 409.
+func (c *InternalClient) ModerateProduct(ctx context.Context, adminID, id, action, notes string) (*ProductFullItem, error) {
+	rawURL := c.productURL + "/internal/products/" + url.PathEscape(id) + "/moderate"
+	body := map[string]string{"action": action, "notes": notes}
+
+	var result successWrapper[ProductFullItem]
+	if err := c.doMutateWithAdminIDAndDest(ctx, http.MethodPost, rawURL, adminID, body, &result); err != nil {
+		return nil, err
+	}
+	return &result.Data, nil
+}
+
+// FeatureProduct calls POST /internal/products/:id/feature on product-service.
+// adminID is sent as X-Admin-Id header.
+func (c *InternalClient) FeatureProduct(ctx context.Context, adminID, id string, featured bool) (*ProductFullItem, error) {
+	rawURL := c.productURL + "/internal/products/" + url.PathEscape(id) + "/feature"
+	body := map[string]bool{"featured": featured}
+
+	var result successWrapper[ProductFullItem]
+	if err := c.doMutateWithAdminIDAndDest(ctx, http.MethodPost, rawURL, adminID, body, &result); err != nil {
+		return nil, err
+	}
+	return &result.Data, nil
+}
+
+// doMutateWithAdminIDAndDest is like doMutateWithAdminID but always decodes the response.
+// It maps HTTP 409 to ErrProductStateConflict.
+func (c *InternalClient) doMutateWithAdminIDAndDest(ctx context.Context, method, rawURL, adminID string, body any, dest any) error {
+	var reqBody *bytes.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			return fmt.Errorf("marshal body %s: %w", rawURL, err)
+		}
+		reqBody = bytes.NewReader(b)
+	} else {
+		reqBody = bytes.NewReader([]byte{})
+	}
+
+	req, err := http.NewRequestWithContext(ctx, method, rawURL, reqBody)
+	if err != nil {
+		return fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("X-Admin-Id", adminID)
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return fmt.Errorf("%s %s: %w", method, rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	respBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+
+	if resp.StatusCode == http.StatusConflict {
+		return fmt.Errorf("%w: %s %s: %s", ErrProductStateConflict, method, rawURL, truncate(respBody, 200))
+	}
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("%s %s: status %d: %s", method, rawURL, resp.StatusCode, truncate(respBody, 200))
+	}
+
+	if dest != nil {
+		if err := json.Unmarshal(respBody, dest); err != nil {
+			return fmt.Errorf("decode response %s: %w", rawURL, err)
+		}
+	}
+	return nil
+}
+
 // GetProductCountByVendor calls GET /internal/products/count-by-vendor?vendor_ids=...
 // and returns a map of vendorID -> product count.
 // product-service wraps the payload in {"success":true,"data":{"counts":{...}}}.

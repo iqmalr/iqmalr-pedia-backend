@@ -510,3 +510,151 @@ func (r *ProductRepository) CountByVendorIDs(ctx context.Context, vendorIDs []uu
 	}
 	return result, nil
 }
+
+// -----------------------------------------------------------------------
+// Moderation filter
+// -----------------------------------------------------------------------
+
+// ModerationFilter holds the query parameters for the admin moderation list.
+type ModerationFilter struct {
+	Status     string
+	VendorID   *uuid.UUID
+	CategoryID *uuid.UUID
+	From       *time.Time
+	To         *time.Time
+	Page       int
+	Limit      int
+}
+
+// ListForModeration returns products for the admin moderation queue, oldest-first.
+// When Status is empty, all non-approved products are returned.
+func (r *ProductRepository) ListForModeration(ctx context.Context, f ModerationFilter) ([]*domain.Product, int64, error) {
+	base := r.db.WithContext(ctx).Model(&domain.Product{}).Where("deleted_at IS NULL")
+
+	if f.Status != "" {
+		base = base.Where("moderation_status = ?", f.Status)
+	} else {
+		base = base.Where("moderation_status != ?", "approved")
+	}
+	if f.VendorID != nil {
+		base = base.Where("vendor_id = ?", *f.VendorID)
+	}
+	if f.CategoryID != nil {
+		base = base.Where("category_id = ?", *f.CategoryID)
+	}
+	if f.From != nil {
+		base = base.Where("created_at >= ?", *f.From)
+	}
+	if f.To != nil {
+		base = base.Where("created_at <= ?", *f.To)
+	}
+
+	var total int64
+	if err := base.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	limit := f.Limit
+	if limit <= 0 {
+		limit = 20
+	}
+	if limit > 100 {
+		limit = 100
+	}
+	page := f.Page
+	if page <= 0 {
+		page = 1
+	}
+	offset := (page - 1) * limit
+
+	var list []*domain.Product
+	if err := base.Order("created_at ASC").Limit(limit).Offset(offset).Find(&list).Error; err != nil {
+		return nil, 0, err
+	}
+	return list, total, nil
+}
+
+// GetForAdmin fetches the full product record including moderation fields.
+// Soft-deleted products are excluded.
+func (r *ProductRepository) GetForAdmin(ctx context.Context, id uuid.UUID) (*domain.Product, error) {
+	var p domain.Product
+	err := r.db.WithContext(ctx).Where("id = ? AND deleted_at IS NULL", id).First(&p).Error
+	if err != nil {
+		return nil, err
+	}
+	return &p, nil
+}
+
+// Moderate applies a moderation action to a product and returns the updated product.
+// Transitions:
+//   - approve        → moderation_status=approved, is_active=true
+//   - reject         → moderation_status=rejected, is_active=false
+//   - request_changes → moderation_status=changes_requested
+//   - takedown       → moderation_status=taken_down, is_active=false  (immediate listing removal)
+//
+// Returns gorm.ErrRecordNotFound when the product does not exist.
+func (r *ProductRepository) Moderate(ctx context.Context, id uuid.UUID, action, notes string, adminID uuid.UUID) (*domain.Product, error) {
+	now := time.Now().UTC()
+
+	updates := map[string]interface{}{
+		"moderated_by_admin_id": adminID,
+		"moderated_at":          now,
+		"updated_at":            now,
+	}
+	if notes != "" {
+		updates["moderation_notes"] = notes
+	}
+
+	switch action {
+	case "approve":
+		updates["moderation_status"] = "approved"
+		updates["is_active"] = true
+	case "reject":
+		updates["moderation_status"] = "rejected"
+		updates["is_active"] = false
+	case "request_changes":
+		updates["moderation_status"] = "changes_requested"
+	case "takedown":
+		updates["moderation_status"] = "taken_down"
+		updates["is_active"] = false
+		// TODO(M6-event): emit product.taken_down RabbitMQ event once broker is set up.
+		// TODO(M6-search): trigger search-service reindex removal on takedown.
+	default:
+		return nil, errors.New("invalid moderation action: " + action)
+	}
+
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).
+		Where("id = ? AND deleted_at IS NULL", id).
+		Updates(updates)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if res.RowsAffected == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+
+	// TODO(M6-search): trigger search-service reindex on approve so listing is
+	// immediately visible. Deferred until RabbitMQ / search event pipeline is ready.
+
+	return r.GetForAdmin(ctx, id)
+}
+
+// SetFeatured updates the is_featured flag for a product.
+// Returns gorm.ErrRecordNotFound when the product does not exist.
+func (r *ProductRepository) SetFeatured(ctx context.Context, id uuid.UUID, featured bool, adminID uuid.UUID) (*domain.Product, error) {
+	now := time.Now().UTC()
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).
+		Where("id = ? AND deleted_at IS NULL", id).
+		Updates(map[string]interface{}{
+			"is_featured":           featured,
+			"moderated_by_admin_id": adminID,
+			"updated_at":            now,
+		})
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if res.RowsAffected == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+	return r.GetForAdmin(ctx, id)
+}

@@ -19,6 +19,7 @@ func RegisterRoutes(
 	dashboardHandler *DashboardHandler,
 	userAdminHandler *UserAdminHandler,
 	vendorAdminHandler *VendorAdminHandler,
+	productAdminHandler *ProductAdminHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -76,6 +77,20 @@ func RegisterRoutes(
 		protected.POST("/vendors/:id/suspend",     middleware.RequirePermission("vendors.suspend"), vendorAdminHandler.SuspendVendor)
 		protected.POST("/vendors/:id/activate",    middleware.RequirePermission("vendors.suspend"), vendorAdminHandler.ActivateVendor)
 		protected.PUT("/vendors/:id/commission",   middleware.RequirePermission("vendors.update"),  vendorAdminHandler.UpdateCommission)
+	}
+
+	// Task 05 — admin product moderation
+	// NOTE: The route order matters: /moderation-queue must be registered before /:id
+	// so that Gin does not interpret "moderation-queue" as an :id parameter.
+	if productAdminHandler != nil {
+		protected.GET("/products",                          middleware.RequirePermission("products.view"),     productAdminHandler.ListProducts)
+		protected.GET("/products/moderation-queue",         middleware.RequirePermission("products.moderate"), productAdminHandler.ListModerationQueue)
+		protected.GET("/products/:id",                      middleware.RequirePermission("products.view"),     productAdminHandler.GetProduct)
+		protected.POST("/products/:id/approve",             middleware.RequirePermission("products.moderate"), productAdminHandler.ApproveProduct)
+		protected.POST("/products/:id/reject",              middleware.RequirePermission("products.moderate"), productAdminHandler.RejectProduct)
+		protected.POST("/products/:id/request-changes",     middleware.RequirePermission("products.moderate"), productAdminHandler.RequestChangesProduct)
+		protected.POST("/products/:id/takedown",            middleware.RequirePermission("products.moderate"), productAdminHandler.TakedownProduct)
+		protected.POST("/products/:id/feature",             middleware.RequirePermission("products.update"),   productAdminHandler.FeatureProduct)
 	}
 }
 

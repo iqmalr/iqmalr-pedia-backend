@@ -21,6 +21,10 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uplo
 		{
 			internalGroup.GET("/products/low-stock-count", pih.GetLowStockCount)
 			internalGroup.GET("/products/count-by-vendor", pih.GetCountByVendor)
+			internalGroup.GET("/products/moderation", pih.ListForModeration)
+			internalGroup.GET("/products/:id/admin", pih.GetProductForAdmin)
+			internalGroup.POST("/products/:id/moderate", pih.ModerateProduct)
+			internalGroup.POST("/products/:id/feature", pih.FeatureProduct)
 		}
 	}
 
