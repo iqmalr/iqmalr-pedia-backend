@@ -28,4 +28,4 @@ transaction-service is fully on golang-migrate. AutoMigrate call removed from `c
 
 **Config change:** Added `MigrateDSN()` method to `DatabaseConfig` in `config/config.go` (same pattern as admin-service).
 
-**How to apply:** Next transaction-service migration is `000004_*`. Always use `IF NOT EXISTS` for table/index creation. Down migration must `DROP TABLE IF EXISTS ... CASCADE` in reverse FK order.
+**How to apply:** Next transaction-service migration is `000005_*` (000004 was used by M6 task 07 report indexes). Always use `IF NOT EXISTS` for table/index creation. Down migration must `DROP TABLE IF EXISTS ... CASCADE` in reverse FK order.

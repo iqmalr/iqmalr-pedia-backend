@@ -75,6 +75,7 @@ func main() {
 		zl.Fatal("redis ping", zap.Error(err))
 	}
 
+	reportRepo := repository.NewReportRepository(db)
 	cartRepo := repository.NewCartRepository(db)
 	couponRepo := repository.NewCouponRepository(db)
 	couponUsageRepo := repository.NewCouponUsageRepository(db)
@@ -109,10 +110,11 @@ func main() {
 	withdrawalHandler := handler.NewWithdrawalHandler(withdrawalSvc)
 	internalHandler := handler.NewInternalHandler(orderRepo)
 	internalAdminHandler := handler.NewInternalAdminHandler(orderRepo, orderHistRepo, paymentRepo, disputeRepo, stripeClient, db)
+	internalReportHandler := handler.NewInternalReportHandler(reportRepo)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, internalAdminHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, internalAdminHandler, internalReportHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, func() bool {
 		return sqlDB.Ping() == nil
 	})
 

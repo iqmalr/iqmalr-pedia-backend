@@ -1293,6 +1293,209 @@ func (c *InternalClient) doMutateWithOrderConflict(ctx context.Context, method, 
 	return nil
 }
 
+// -----------------------------------------------------------------------
+// Transaction-service — report aggregate endpoints (M6 task 07)
+// -----------------------------------------------------------------------
+
+// ReportSalesAggregateParams holds query parameters for GET /internal/reports/sales-aggregate.
+type ReportSalesAggregateParams struct {
+	From        time.Time
+	To          time.Time
+	Granularity string  // day | week | month
+	VendorID    string  // optional
+	ProductIDs  []string // optional; comma-joined on the wire
+}
+
+// SalesAggregateResponse mirrors the raw JSON returned by transaction-service.
+// Admin-service enriches product/vendor names after receiving this.
+type SalesAggregateResponse struct {
+	Summary struct {
+		TotalRevenue      float64 `json:"total_revenue"`
+		TotalOrders       int64   `json:"total_orders"`
+		AverageOrderValue float64 `json:"average_order_value"`
+		UniqueCustomers   int64   `json:"unique_customers"`
+	} `json:"summary"`
+	TimeSeries []struct {
+		Bucket          string  `json:"bucket"`
+		Revenue         float64 `json:"revenue"`
+		Orders          int64   `json:"orders"`
+		UniqueCustomers int64   `json:"unique_customers"`
+	} `json:"time_series"`
+	TopProducts []struct {
+		ProductID string  `json:"product_id"`
+		UnitsSold int64   `json:"units_sold"`
+		Revenue   float64 `json:"revenue"`
+	} `json:"top_products"`
+	TopVendors []struct {
+		VendorID string  `json:"vendor_id"`
+		Revenue  float64 `json:"revenue"`
+		Orders   int64   `json:"orders"`
+	} `json:"top_vendors"`
+}
+
+// OrdersAggregateResponse mirrors the raw JSON returned by transaction-service.
+type OrdersAggregateResponse struct {
+	ByStatus []struct {
+		Status     string  `json:"status"`
+		Count      int64   `json:"count"`
+		Percentage float64 `json:"percentage"`
+	} `json:"by_status"`
+	FulfillmentAvgHours float64 `json:"fulfillment_avg_hours"`
+	CancellationRate    float64 `json:"cancellation_rate"`
+	ReturnRate          float64 `json:"return_rate"`
+	TimeSeries          []struct {
+		Bucket    string `json:"bucket"`
+		Created   int64  `json:"created"`
+		Completed int64  `json:"completed"`
+		Cancelled int64  `json:"cancelled"`
+	} `json:"time_series"`
+}
+
+// FinancialAggregateResponse mirrors the raw JSON returned by transaction-service.
+type FinancialAggregateResponse struct {
+	GMV             float64 `json:"gmv"`
+	CommissionFees  float64 `json:"commission_fees"`
+	PaymentFees     float64 `json:"payment_fees"`
+	PromotionCosts  float64 `json:"promotion_costs"`
+	NetRevenue      float64 `json:"net_revenue"`
+	PayoutsPending  struct {
+		Count  int64   `json:"count"`
+		Amount float64 `json:"amount"`
+	} `json:"payouts_pending"`
+	PayoutsCompleted struct {
+		Count  int64   `json:"count"`
+		Amount float64 `json:"amount"`
+	} `json:"payouts_completed"`
+	RefundAmount float64 `json:"refund_amount"`
+	RefundCount  int64   `json:"refund_count"`
+}
+
+// GetSalesAggregate calls GET /internal/reports/sales-aggregate on transaction-service.
+func (c *InternalClient) GetSalesAggregate(ctx context.Context, p ReportSalesAggregateParams) (*SalesAggregateResponse, error) {
+	q := url.Values{}
+	q.Set("from", p.From.UTC().Format(time.RFC3339))
+	q.Set("to", p.To.UTC().Format(time.RFC3339))
+	if p.Granularity != "" {
+		q.Set("granularity", p.Granularity)
+	}
+	if p.VendorID != "" {
+		q.Set("vendor_id", p.VendorID)
+	}
+	if len(p.ProductIDs) > 0 {
+		q.Set("product_ids", strings.Join(p.ProductIDs, ","))
+	}
+	rawURL := c.transactionURL + "/internal/reports/sales-aggregate?" + q.Encode()
+
+	var result SalesAggregateResponse
+	if err := c.doGet(ctx, rawURL, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// GetOrdersAggregate calls GET /internal/reports/orders-aggregate on transaction-service.
+func (c *InternalClient) GetOrdersAggregate(ctx context.Context, from, to time.Time, granularity, vendorID string) (*OrdersAggregateResponse, error) {
+	q := url.Values{}
+	q.Set("from", from.UTC().Format(time.RFC3339))
+	q.Set("to", to.UTC().Format(time.RFC3339))
+	if granularity != "" {
+		q.Set("granularity", granularity)
+	}
+	if vendorID != "" {
+		q.Set("vendor_id", vendorID)
+	}
+	rawURL := c.transactionURL + "/internal/reports/orders-aggregate?" + q.Encode()
+
+	var result OrdersAggregateResponse
+	if err := c.doGet(ctx, rawURL, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// GetFinancialAggregate calls GET /internal/reports/financial-aggregate on transaction-service.
+func (c *InternalClient) GetFinancialAggregate(ctx context.Context, from, to time.Time, vendorID string) (*FinancialAggregateResponse, error) {
+	q := url.Values{}
+	q.Set("from", from.UTC().Format(time.RFC3339))
+	q.Set("to", to.UTC().Format(time.RFC3339))
+	if vendorID != "" {
+		q.Set("vendor_id", vendorID)
+	}
+	rawURL := c.transactionURL + "/internal/reports/financial-aggregate?" + q.Encode()
+
+	var result FinancialAggregateResponse
+	if err := c.doGet(ctx, rawURL, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// -----------------------------------------------------------------------
+// Product-service — category resolution for report enrichment (M6 task 07)
+// -----------------------------------------------------------------------
+
+// ProductCategoryItem mirrors the minimal product shape used for category resolution.
+type ProductCategoryItem struct {
+	ID         string  `json:"id"`
+	Name       string  `json:"name"`
+	CategoryID *string `json:"category_id"`
+}
+
+// GetProductsByIDs resolves product names/category IDs for a list of product UUIDs.
+// Endpoint: GET /internal/products/batch?ids=uuid,uuid,...
+// product-service wraps the payload in {"success":true,"data":{"products":[...]}}.
+// If product-service does not support this endpoint yet, returns empty slice — caller must handle.
+func (c *InternalClient) GetProductsByIDs(ctx context.Context, ids []string) ([]ProductCategoryItem, error) {
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	rawURL := c.productURL + "/internal/products/batch?ids=" + url.QueryEscape(strings.Join(ids, ","))
+
+	var wrapper successWrapper[struct {
+		Products []ProductCategoryItem `json:"products"`
+	}]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		// Non-fatal: enrichment failure degrades gracefully (names stay empty).
+		return nil, err
+	}
+	return wrapper.Data.Products, nil
+}
+
+// GetCategoryName resolves a category name by ID.
+// Endpoint: GET /internal/categories/:id
+// product-service wraps the payload in {"success":true,"data":{"id":...,"name":...}}.
+func (c *InternalClient) GetCategoryName(ctx context.Context, categoryID string) (string, error) {
+	rawURL := c.productURL + "/internal/categories/" + url.PathEscape(categoryID)
+	var wrapper successWrapper[struct {
+		Name string `json:"name"`
+	}]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return "", err
+	}
+	return wrapper.Data.Name, nil
+}
+
+// GetVendorNamesByIDs resolves vendor names for a list of vendor UUIDs.
+// Endpoint: GET /internal/vendors/names?ids=uuid,uuid,...
+// vendor-service wraps the payload in {"success":true,"data":{"names":{vendorID:name,...}}}.
+func (c *InternalClient) GetVendorNamesByIDs(ctx context.Context, ids []string) (map[string]string, error) {
+	if len(ids) == 0 {
+		return map[string]string{}, nil
+	}
+	rawURL := c.vendorURL + "/internal/vendors/names?ids=" + url.QueryEscape(strings.Join(ids, ","))
+
+	var wrapper successWrapper[struct {
+		Names map[string]string `json:"names"`
+	}]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	if wrapper.Data.Names == nil {
+		return map[string]string{}, nil
+	}
+	return wrapper.Data.Names, nil
+}
+
 // doMutateWithDisputeConflict is like doMutate but maps HTTP 409 to ErrDisputeAlreadyResolved.
 func (c *InternalClient) doMutateWithDisputeConflict(ctx context.Context, method, rawURL, adminID string, body any, dest any) error {
 	var reqBody *bytes.Reader

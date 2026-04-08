@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, and admin order/dispute routes.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
+// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, admin order/dispute, and report aggregate routes.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, internalReport *InternalReportHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -95,7 +95,7 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		ch.POST("/:id/pay", checkout.ProcessPayment)
 	}
 
-	if internal != nil || internalAdmin != nil {
+	if internal != nil || internalAdmin != nil || internalReport != nil {
 		internalGroup := r.Group("/internal")
 		internalGroup.Use(appmw.RequireInternalToken(internalToken))
 		{
@@ -117,6 +117,12 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 				internalGroup.POST("/disputes", internalAdmin.CreateDispute)
 				internalGroup.GET("/disputes/:id", internalAdmin.AdminGetDispute)
 				internalGroup.POST("/disputes/:id/resolve", internalAdmin.AdminResolveDispute)
+			}
+			if internalReport != nil {
+				// Report aggregate endpoints (M6 task 07).
+				internalGroup.GET("/reports/sales-aggregate", internalReport.GetSalesAggregate)
+				internalGroup.GET("/reports/orders-aggregate", internalReport.GetOrdersAggregate)
+				internalGroup.GET("/reports/financial-aggregate", internalReport.GetFinancialAggregate)
 			}
 		}
 	}

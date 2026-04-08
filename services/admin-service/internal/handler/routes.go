@@ -22,6 +22,7 @@ func RegisterRoutes(
 	productAdminHandler *ProductAdminHandler,
 	orderAdminHandler *OrderAdminHandler,
 	disputeAdminHandler *DisputeAdminHandler,
+	reportHandler *ReportHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -108,6 +109,13 @@ func RegisterRoutes(
 		protected.GET("/disputes",              middleware.RequirePermission("disputes.view"),    disputeAdminHandler.ListDisputes)
 		protected.GET("/disputes/:id",          middleware.RequirePermission("disputes.view"),    disputeAdminHandler.GetDispute)
 		protected.POST("/disputes/:id/resolve", middleware.RequirePermission("disputes.resolve"), disputeAdminHandler.ResolveDispute)
+	}
+
+	// Task 07 — sales & financial reports
+	if reportHandler != nil {
+		protected.GET("/reports/sales",      middleware.RequirePermission("reports.view"),      reportHandler.GetSalesReport)
+		protected.GET("/reports/orders",     middleware.RequirePermission("reports.view"),      reportHandler.GetOrdersReport)
+		protected.GET("/reports/financial",  middleware.RequirePermission("reports.financial"), reportHandler.GetFinancialReport)
 	}
 }
 
