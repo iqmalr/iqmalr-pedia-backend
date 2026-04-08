@@ -118,10 +118,7 @@ type UserRepository interface {
 - Do not expose internal errors to client
 
 ### Database Migrations
-- Format: `golang-migrate`
-- Always create `.up.sql` and `.down.sql` in pairs
-- Sequential migration numbers: `000001_`, `000002_`, etc.
-- See `pkg/migrate/migrate.go` for how to run migration
+All services use golang-migrate. Format: golang-migrate. Always create `.up.sql` and `.down.sql` in pairs. Sequential migration numbers: `000001_`, `000002_`, etc. Migrations live in `services/<name>/migrations/`. See `pkg/migrate/migrate.go` for the runner. Schema is the source of truth — GORM is used only as the ORM for repository queries, never for AutoMigrate.
 
 ---
 
@@ -147,6 +144,18 @@ type UserRepository interface {
 
 ---
 
+### Commit Message Rules
+
+Format: `<type>(<scope>): <subject>`
+
+- **scope**: use service name, not milestone (`transaction-service`, not `m6`)
+- **subject**: max 72 chars, imperative mood ("add" not "added")
+- **body**: explain *what* and *why*, not *how* — avoid restating the diff
+- **no task file references** in commit body (e.g. `project_xxx_task08.md`)
+- One logical change per commit when possible; if bundled, keep body bullets focused
+
+---
+
 ## AI Team Roles
 
 This project uses an AI team with the following role distribution:
@@ -155,6 +164,11 @@ This project uses an AI team with the following role distribution:
 - **@project-manager** — Break down milestone into technical tasks & acceptance criteria
 - **@backend-developer** — Go implementation: handler, service, repository, migration
 - **@devops** — Docker, docker-compose, Kong config, CI/CD, environment setup
+- **@spec-reviewer** — Compliance checker. Cross-references implementation against API
+  contracts, PRD requirements, architecture rules, DB schema, and CLAUDE.md conventions.
+  Outputs a structured PASS/FAIL/DEVIATION report per service and milestone.
+  Does NOT fix issues — flags them for @backend-developer or @orchestrator.
+  Trigger: `@spec-reviewer review <service-name> against <milestone>`
 
 Always start a new session by informing the milestone/service currently being worked on.
 

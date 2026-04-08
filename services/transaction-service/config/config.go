@@ -16,6 +16,12 @@ type Config struct {
 	Redis    RedisConfig
 	JWT      JWTConfig
 	Stripe   StripeConfig
+	Internal InternalConfig
+}
+
+// InternalConfig holds credentials for the internal service-to-service API.
+type InternalConfig struct {
+	APIToken string
 }
 
 // ServerConfig defines HTTP server settings.
@@ -39,6 +45,14 @@ func (d DatabaseConfig) DSN() string {
 	return fmt.Sprintf(
 		"host=%s user=%s password=%s dbname=%s port=%d sslmode=%s",
 		d.Host, d.User, d.Password, d.DBName, d.Port, d.SSLMode,
+	)
+}
+
+// MigrateDSN returns a postgres:// URL for golang-migrate.
+func (d DatabaseConfig) MigrateDSN() string {
+	return fmt.Sprintf(
+		"postgres://%s:%s@%s:%d/%s?sslmode=%s",
+		d.User, d.Password, d.Host, d.Port, d.DBName, d.SSLMode,
 	)
 }
 
@@ -104,6 +118,9 @@ func Load() (*Config, error) {
 			PublishableKey: getEnv("STRIPE_PUBLISHABLE_KEY", ""),
 			WebhookSecret:  getEnv("STRIPE_WEBHOOK_SECRET", ""),
 			VAExpiryHours:  getEnvInt("STRIPE_VA_EXPIRY_HOURS", 24),
+		},
+		Internal: InternalConfig{
+			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
 		},
 	}
 	return cfg, nil

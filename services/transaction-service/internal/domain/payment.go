@@ -1,3 +1,6 @@
+// Package domain defines pure data structs for the transaction-service.
+// Schema is managed by golang-migrate (migrations/000001_init.up.sql).
+// GORM tags are retained for repository queries but AutoMigrate is NOT used.
 package domain
 
 import (

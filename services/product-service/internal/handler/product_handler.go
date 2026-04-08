@@ -181,6 +181,14 @@ func (h *ProductHandler) Create(c *gin.Context) {
 			ErrorResponse(c, http.StatusConflict, "SLUG_CONFLICT", "Product with this name/slug already exists for this vendor")
 			return
 		}
+		if err == service.ErrVendorNotActive {
+			ErrorResponse(c, http.StatusForbidden, "VENDOR_NOT_ACTIVE", "Vendor is not approved or has been suspended.")
+			return
+		}
+		if err == service.ErrVendorCheckFailed {
+			ErrorResponse(c, http.StatusServiceUnavailable, "SERVICE_UNAVAILABLE", "vendor status check is temporarily unavailable")
+			return
+		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
 		return
 	}

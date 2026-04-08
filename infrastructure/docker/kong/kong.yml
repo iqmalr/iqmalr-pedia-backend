@@ -81,6 +81,50 @@ services:
           - /api/v1/admin/search
         strip_path: false
 
+  # Admin service :8090. JWT validation handled internally by admin-service (separate secret).
+  # No Kong-level JWT plugin here — admin-service verifies ADMIN_JWT_SECRET itself.
+  - name: admin-service
+    url: http://admin-service:8090
+    routes:
+      - name: admin-route
+        paths:
+          - /api/v1/admin
+        strip_path: false
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
+          - HEAD
+        plugins:
+          - name: cors
+            config:
+              origins:
+                - "*"
+              methods:
+                - GET
+                - POST
+                - PUT
+                - PATCH
+                - DELETE
+                - OPTIONS
+                - HEAD
+              headers:
+                - Accept
+                - Authorization
+                - Content-Type
+                - X-Request-ID
+              exposed_headers:
+                - X-Auth-Token
+              credentials: true
+              max_age: 3600
+          - name: rate-limiting
+            config:
+              minute: 60
+              policy: local
+
   # Transaction service (cart, orders, checkout nanti) :8086. Upstream sama jaringan Docker dengan Kong.
   - name: transaction-service
     url: http://transaction-service:8086

@@ -4,14 +4,28 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	appmw "github.com/iqmalr/iqmalr-pedia/product-service/pkg/middleware"
 )
 
-func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string) {
+func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken string) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
 
 	if uploadsDir != "" {
 		r.Static("/uploads", uploadsDir)
+	}
+
+	if pih != nil {
+		internalGroup := r.Group("/internal")
+		internalGroup.Use(appmw.RequireInternalToken(internalToken))
+		{
+			internalGroup.GET("/products/low-stock-count", pih.GetLowStockCount)
+			internalGroup.GET("/products/count-by-vendor", pih.GetCountByVendor)
+			internalGroup.GET("/products/moderation", pih.ListForModeration)
+			internalGroup.GET("/products/:id/admin", pih.GetProductForAdmin)
+			internalGroup.POST("/products/:id/moderate", pih.ModerateProduct)
+			internalGroup.POST("/products/:id/feature", pih.FeatureProduct)
+		}
 	}
 
 	api := r.Group("/api/v1")

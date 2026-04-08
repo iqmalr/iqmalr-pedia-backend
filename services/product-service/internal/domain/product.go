@@ -44,10 +44,14 @@ type Product struct {
 	WishlistCount     int            `gorm:"not null;default:0" json:"wishlist_count"`
 	ShippingInfo      []byte         `gorm:"type:jsonb" json:"-"`
 	Metadata          []byte         `gorm:"type:jsonb" json:"-"`
-	RejectedReason    *string        `gorm:"type:text" json:"rejected_reason"`
-	ApprovedBy        *uuid.UUID     `gorm:"type:uuid" json:"approved_by"`
-	ApprovedAt        *time.Time     `json:"approved_at"`
-	PublishedAt       *time.Time     `json:"published_at"`
+	ModerationStatus    string     `gorm:"not null;default:pending" json:"moderation_status"`
+	ModerationNotes     *string    `gorm:"type:text" json:"moderation_notes"`
+	ModeratedByAdminID  *uuid.UUID `gorm:"type:uuid" json:"moderated_by_admin_id"`
+	ModeratedAt         *time.Time `json:"moderated_at"`
+	RejectedReason      *string    `gorm:"type:text" json:"rejected_reason"`
+	ApprovedBy          *uuid.UUID `gorm:"type:uuid" json:"approved_by"`
+	ApprovedAt          *time.Time `json:"approved_at"`
+	PublishedAt         *time.Time `json:"published_at"`
 	CreatedAt         time.Time      `gorm:"autoCreateTime" json:"created_at"`
 	UpdatedAt         time.Time      `gorm:"autoUpdateTime" json:"updated_at"`
 	DeletedAt         gorm.DeletedAt `gorm:"index" json:"-"`

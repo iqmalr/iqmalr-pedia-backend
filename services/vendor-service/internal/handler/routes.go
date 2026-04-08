@@ -5,17 +5,44 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
+	appmw "github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/middleware"
 	swaggerfiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
-func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
+func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *VendorInternalHandler, internalToken string) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
 
 	if uploadsDir != "" {
 		r.Static("/uploads", uploadsDir)
+	}
+
+	if vih != nil {
+		internalGroup := r.Group("/internal")
+		internalGroup.Use(appmw.RequireInternalToken(internalToken))
+		{
+			// Task 02 — stats
+			internalGroup.GET("/vendors/stats", vih.GetVendorStats)
+			internalGroup.GET("/vendors/pending-count", vih.GetVendorPendingCount)
+
+			// Task 04 — vendor management
+			internalGroup.GET("/vendors", vih.ListVendors)
+			internalGroup.GET("/vendors/:id/check-active", vih.CheckVendorActive)
+			internalGroup.GET("/vendors/:id/full", vih.GetVendorFull)
+			internalGroup.GET("/vendors/:id/documents", vih.GetVendorDocuments)
+			internalGroup.POST("/vendors/:id/approve", vih.ApproveVendor)
+			internalGroup.POST("/vendors/:id/reject", vih.RejectVendor)
+			internalGroup.POST("/vendors/:id/suspend", vih.SuspendVendor)
+			internalGroup.POST("/vendors/:id/activate", vih.ActivateVendor)
+			internalGroup.PUT("/vendors/:id/commission", vih.UpdateCommission)
+
+			// Task 08 — vendor performance report
+			// NOTE: /vendors/performance must be registered before /vendors/:id/* to
+			// prevent Gin routing ambiguity ("performance" vs UUID path param).
+			internalGroup.GET("/vendors/performance", vih.GetVendorPerformance)
+		}
 	}
 
 	if vh == nil {

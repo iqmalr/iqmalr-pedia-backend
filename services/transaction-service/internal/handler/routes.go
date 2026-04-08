@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart, order, payment, checkout, vendor financials, and health routes on the Gin engine.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, jwtSecret []byte, dbReady func() bool) {
+// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, admin order/dispute, report aggregate, and cohort routes.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, internalReport *InternalReportHandler, internalCohort *InternalCohortHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -93,5 +93,44 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		ch.POST("/:id/apply-promo", checkout.ApplyPromo)
 		ch.DELETE("/:id/promo", checkout.RemovePromo)
 		ch.POST("/:id/pay", checkout.ProcessPayment)
+	}
+
+	if internal != nil || internalAdmin != nil || internalReport != nil || internalCohort != nil {
+		internalGroup := r.Group("/internal")
+		internalGroup.Use(appmw.RequireInternalToken(internalToken))
+		{
+			if internal != nil {
+				internalGroup.GET("/orders/stats", internal.GetOrderStats)
+				internalGroup.GET("/orders/revenue-series", internal.GetRevenueSeries)
+				internalGroup.GET("/orders/count-by-user", internal.GetCountByUser)
+				internalGroup.GET("/orders/sales-by-vendor", internal.GetSalesByVendor)
+			}
+			if internalAdmin != nil {
+				// Admin order management — static paths before /:id to prevent Gin routing ambiguity.
+				internalGroup.GET("/orders/admin-list", internalAdmin.AdminListOrders)
+				internalGroup.GET("/orders/:id/admin-detail", internalAdmin.AdminGetOrder)
+				internalGroup.PUT("/orders/:id/admin-status-override", internalAdmin.AdminStatusOverride)
+				internalGroup.POST("/orders/:id/refund", internalAdmin.AdminRefundOrder)
+
+				// Dispute management — static paths before /:id.
+				internalGroup.GET("/disputes", internalAdmin.AdminListDisputes)
+				internalGroup.POST("/disputes", internalAdmin.CreateDispute)
+				internalGroup.GET("/disputes/:id", internalAdmin.AdminGetDispute)
+				internalGroup.POST("/disputes/:id/resolve", internalAdmin.AdminResolveDispute)
+			}
+			if internalReport != nil {
+				// Report aggregate endpoints (M6 task 07).
+				internalGroup.GET("/reports/sales-aggregate", internalReport.GetSalesAggregate)
+				internalGroup.GET("/reports/orders-aggregate", internalReport.GetOrdersAggregate)
+				internalGroup.GET("/reports/financial-aggregate", internalReport.GetFinancialAggregate)
+			}
+			if internalCohort != nil {
+				// Task 08 — coupon usage aggregate and retention cohort.
+				// NOTE: /orders/retention-cohort must be registered before /orders/:id/* to
+				// prevent Gin routing ambiguity ("retention-cohort" vs UUID path param).
+				internalGroup.GET("/orders/retention-cohort", internalCohort.GetRetentionCohort)
+				internalGroup.GET("/coupons/usage-aggregate", internalCohort.GetCouponUsageAggregate)
+			}
+		}
 	}
 }
