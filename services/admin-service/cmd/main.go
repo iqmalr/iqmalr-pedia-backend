@@ -111,7 +111,11 @@ func main() {
 	vendorAdminSvc := service.NewVendorAdminService(internalClient, auditRepo, appCache, service.NoopVendorEventPublisher{}, zl)
 	vendorAdminHandler := handler.NewVendorAdminHandler(vendorAdminSvc)
 
-	productAdminSvc := service.NewProductAdminService(internalClient, auditRepo, zl)
+	// TODO(M6 RabbitMQ): replace NoopProductEventPublisher with real amqp publisher once
+	// RabbitMQ connection is established. The publisher must use durable exchange
+	// "product_events" with routing key == event_type (e.g. "product.taken_down").
+	// search-service and notification-service are the primary consumers.
+	productAdminSvc := service.NewProductAdminService(internalClient, auditRepo, service.NoopProductEventPublisher{}, zl)
 	productAdminHandler := handler.NewProductAdminHandler(productAdminSvc)
 
 	orderAdminSvc := service.NewOrderAdminService(internalClient, auditRepo, zl)

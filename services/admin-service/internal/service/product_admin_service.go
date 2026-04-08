@@ -20,6 +20,43 @@ import (
 // on product moderation actions.
 var ErrProductStateConflict = errors.New("product state conflict")
 
+// -----------------------------------------------------------------------
+// ProductEventPublisher
+// -----------------------------------------------------------------------
+
+// ProductEvent is the payload published to the message broker for product
+// lifecycle events (product.taken_down, product.approved, etc.).
+//
+// Schema version 1 — bump when fields are added/removed.
+type ProductEvent struct {
+	EventType string `json:"event_type"` // product.taken_down | product.approved | product.rejected
+	ProductID string `json:"product_id"`
+	AdminID   string `json:"admin_id"`
+	Reason    string `json:"reason,omitempty"` // populated for takedown/reject
+	Notes     string `json:"notes,omitempty"`  // populated for approve/request_changes
+	SchemaVer int    `json:"schema_version"`   // always 1 for now
+}
+
+// ProductEventPublisher publishes product lifecycle events to the message broker.
+// Implemented by NoopProductEventPublisher (development/test) and, once
+// RabbitMQ infra is wired, by a real amqp publisher.
+//
+// TODO(M6 RabbitMQ): implement RabbitMQ publisher — durable exchange
+// "product_events", routing key == event_type (e.g. "product.taken_down").
+// search-service and notification-service are the primary consumers.
+type ProductEventPublisher interface {
+	PublishProductEvent(ctx context.Context, event ProductEvent) error
+}
+
+// NoopProductEventPublisher is a no-op implementation used until the RabbitMQ
+// publisher is wired. It satisfies the interface so the service compiles and
+// tests pass without a running broker.
+type NoopProductEventPublisher struct{}
+
+func (NoopProductEventPublisher) PublishProductEvent(_ context.Context, _ ProductEvent) error {
+	return nil
+}
+
 // ProductAdminService handles admin-initiated product moderation operations.
 // All state-changing mutations produce a semantic audit log row in addition
 // to the generic HTTP-level row written by AuditMiddleware.
@@ -44,20 +81,24 @@ type ProductAdminService interface {
 }
 
 type productAdminService struct {
-	internalClient *client.InternalClient
+	internalClient client.ProductAdminClient
 	auditRepo      repository.AdminAuditLogRepository
+	publisher      ProductEventPublisher
 	log            *zap.Logger
 }
 
 // NewProductAdminService constructs a ProductAdminService.
+// publisher may be NoopProductEventPublisher{} until RabbitMQ is wired.
 func NewProductAdminService(
-	ic *client.InternalClient,
+	ic client.ProductAdminClient,
 	auditRepo repository.AdminAuditLogRepository,
+	publisher ProductEventPublisher,
 	log *zap.Logger,
 ) ProductAdminService {
 	return &productAdminService{
 		internalClient: ic,
 		auditRepo:      auditRepo,
+		publisher:      publisher,
 		log:            log,
 	}
 }
@@ -190,6 +231,18 @@ func (s *productAdminService) Approve(ctx context.Context, adminID uuid.UUID, id
 		s.log.Warn("failed to write approve audit log", zap.String("product_id", id), zap.Error(auditErr))
 	}
 
+	// Publish reindex event so search-service picks up the now-active product.
+	// TODO(M6 RabbitMQ): replace NoopProductEventPublisher with real broker publisher.
+	if pubErr := s.publisher.PublishProductEvent(ctx, ProductEvent{
+		EventType: "product.approved",
+		ProductID: id,
+		AdminID:   adminID.String(),
+		Notes:     notes,
+		SchemaVer: 1,
+	}); pubErr != nil {
+		s.log.Warn("failed to publish product.approved event", zap.String("product_id", id), zap.Error(pubErr))
+	}
+
 	return nil
 }
 
@@ -315,6 +368,18 @@ func (s *productAdminService) Takedown(ctx context.Context, adminID uuid.UUID, i
 		Payload:      payload,
 	}); auditErr != nil {
 		s.log.Warn("failed to write takedown audit log", zap.String("product_id", id), zap.Error(auditErr))
+	}
+
+	// Emit product.taken_down — consumers remove the product from public listing.
+	// TODO(M6 RabbitMQ): replace NoopProductEventPublisher with real broker publisher.
+	if pubErr := s.publisher.PublishProductEvent(ctx, ProductEvent{
+		EventType: "product.taken_down",
+		ProductID: id,
+		AdminID:   adminID.String(),
+		Reason:    notes,
+		SchemaVer: 1,
+	}); pubErr != nil {
+		s.log.Warn("failed to publish product.taken_down event", zap.String("product_id", id), zap.Error(pubErr))
 	}
 
 	return nil
