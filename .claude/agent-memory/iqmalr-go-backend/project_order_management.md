@@ -20,5 +20,17 @@ M6 task 06 implemented admin order management and dispute handling across transa
 - `extractField(v interface{}, field string)` helper added to `order_admin_service.go` for safely pulling string fields from JSON-decoded `interface{}`.
 - Route ordering in admin routes.go: `/orders` GET before `/orders/:id`, `/disputes` GET before `/disputes/:id`.
 - `isNotFoundError` was intentionally renamed to match existing `isNotFound` helper already defined in `user_admin_handler.go`.
+- Interface refactor (2026-04-08): `orderAdminService` and `disputeAdminService` now accept `client.OrderAdminClient` and `client.DisputeAdminClient` interfaces respectively — NOT `*client.InternalClient` directly. Compile-time assertions in `order_admin_iface.go` and `dispute_admin_iface.go`. Service constructors updated accordingly. `main.go` passes `*InternalClient` which satisfies both interfaces.
+- Unit tests: `order_admin_service_test.go` (18 cases) and `dispute_admin_service_test.go` (13 cases) in `internal/service` package. Mock pattern: hand-written struct, compile-time assertion, reuse `mockAuditRepo` from `user_admin_service_test.go`.
+
+**Upstream gaps (transaction-service endpoints not yet implemented):**
+- GET /internal/orders/admin-list
+- GET /internal/orders/:id/admin-detail
+- PUT /internal/orders/:id/admin-status-override
+- POST /internal/orders/:id/refund
+- GET /internal/disputes
+- GET /internal/disputes/:id
+- POST /internal/disputes/:id/resolve
+All stubs/TODO comments are in `client/order_admin_iface.go` and `client/dispute_admin_iface.go`.
 
 **How to apply:** For further order/dispute admin actions, extend `OrderAdminService`/`DisputeAdminService` interfaces and add methods following the OverrideStatus/Resolve pattern. Client methods for new transaction-service endpoints follow `doMutateWithOrderConflict` pattern.

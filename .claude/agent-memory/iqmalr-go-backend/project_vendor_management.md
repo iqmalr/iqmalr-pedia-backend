@@ -29,3 +29,15 @@ Wave 3 additions (admin-service):
 - Errgroup fan-out for product+sales enrichment is non-fatal in both ListVendors and GetVendor (same pattern as dashboard).
 - `PUT /vendors/:id` (generic update) is intentionally skipped in routes.go — requires future vendor-service upstream endpoint.
 - `RegisterRoutes` signature now includes `*VendorAdminHandler` as 4th arg (after userAdminHandler).
+
+Wave 4 additions (task 04 gap closure):
+- `client/vendor_admin_iface.go` — `VendorAdminClient` interface with compile-time assertion; mirrors `UserAdminClient` pattern.
+- `vendorAdminService.internalClient` field changed from `*client.InternalClient` to `client.VendorAdminClient` — service is now mockable.
+- `VendorEventPublisher` interface + `VendorEvent` struct + `NoopVendorEventPublisher{}` added to `vendor_admin_service.go`.
+  - RabbitMQ infra not yet wired anywhere in project; Noop is passed at startup with TODO comment.
+  - `NewVendorAdminService` now takes `VendorEventPublisher` as 4th param (before `*zap.Logger`).
+  - `cmd/main.go` updated to pass `service.NoopVendorEventPublisher{}`.
+- Events published (non-fatal, warn-only on failure): `vendor.approved`, `vendor.rejected`, `vendor.suspended`.
+  - ActivateVendor and UpdateCommission intentionally do NOT publish events (no spec requirement).
+- `vendor_admin_service_test.go` — 27 tests covering all service methods; uses `mockVendorAdminClient`, `mockVendorEventPublisher`, `capturingVendorClient`, reuses `mockAuditRepo` from user tests.
+- RabbitMQ gap: exchange name should be `vendor_events`, routing key = event_type. Implement amqp publisher there when broker infra is added.
