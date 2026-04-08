@@ -1,0 +1,2 @@
+- [M6 Admin Service — Scope Decisions and Doc Gaps](project_m6_admin_scope.md) — M6 descoped items (shipping, ClickHouse, frontend) and missing API/DB spec docs
+- [admin-service Architecture Pattern](project_admin_service_architecture.md) — BFF aggregator at :8090; all domain data via internal REST; full list of required upstream /internal/* endpoints
