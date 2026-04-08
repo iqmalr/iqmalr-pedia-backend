@@ -23,6 +23,8 @@ func RegisterRoutes(
 	orderAdminHandler *OrderAdminHandler,
 	disputeAdminHandler *DisputeAdminHandler,
 	reportHandler *ReportHandler,
+	adminUserHandler *AdminUserHandler,
+	adminRoleHandler *AdminRoleHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -124,6 +126,28 @@ func RegisterRoutes(
 
 		// Task 09 — export endpoint (financial gate enforced inside handler)
 		protected.GET("/reports/export", middleware.RequirePermission("reports.view"), reportHandler.GetReportExport)
+	}
+
+	// Task 10 — admin user management (super_admin only)
+	if adminUserHandler != nil {
+		adminUsersGroup := protected.Group("/admin-users", middleware.RequireRole("super_admin"))
+		{
+			adminUsersGroup.GET("",                    middleware.RequirePermission("admin_users.view"),   adminUserHandler.ListAdminUsers)
+			adminUsersGroup.POST("",                   middleware.RequirePermission("admin_users.create"), adminUserHandler.CreateAdminUser)
+			adminUsersGroup.GET("/:id",                middleware.RequirePermission("admin_users.view"),   adminUserHandler.GetAdminUser)
+			adminUsersGroup.PUT("/:id",                middleware.RequirePermission("admin_users.update"), adminUserHandler.UpdateAdminUser)
+			adminUsersGroup.POST("/:id/reset-password", middleware.RequirePermission("admin_users.update"), adminUserHandler.ResetPassword)
+			adminUsersGroup.POST("/:id/deactivate",    middleware.RequirePermission("admin_users.update"), adminUserHandler.DeactivateAdminUser)
+			adminUsersGroup.GET("/:id/audit-log",      middleware.RequirePermission("admin_users.view"),   adminUserHandler.GetAuditLog)
+		}
+	}
+
+	// Task 10 — role listing (super_admin only)
+	if adminRoleHandler != nil {
+		rolesGroup := protected.Group("/roles", middleware.RequireRole("super_admin"))
+		{
+			rolesGroup.GET("", middleware.RequirePermission("admin_users.view"), adminRoleHandler.ListRoles)
+		}
 	}
 }
 

@@ -43,7 +43,7 @@ func (s *SeedService) SeedSuperAdmin(ctx context.Context, email, password string
 		return err
 	}
 
-	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	hash, err := bcrypt.GenerateFromPassword([]byte(password), 12) // cost 12 per password policy — M6 task 10
 	if err != nil {
 		return err
 	}
