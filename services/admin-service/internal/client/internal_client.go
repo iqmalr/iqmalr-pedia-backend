@@ -1475,6 +1475,159 @@ func (c *InternalClient) GetCategoryName(ctx context.Context, categoryID string)
 	return wrapper.Data.Name, nil
 }
 
+// -----------------------------------------------------------------------
+// Task 08 — vendor performance, user cohort, coupon usage, retention cohort
+// -----------------------------------------------------------------------
+
+// VendorPerformanceRow mirrors one row from GET /internal/vendors/performance.
+type VendorPerformanceRow struct {
+	VendorID             string  `json:"vendor_id"`
+	Name                 string  `json:"name"`
+	AvgRating            float64 `json:"avg_rating"`
+	AvgResponseTimeHours float64 `json:"avg_response_time_hours"` // always 0.0 until backing column exists
+}
+
+// VendorPerformancePagination mirrors the pagination block from vendor-service /performance.
+type VendorPerformancePagination struct {
+	Page       int   `json:"page"`
+	Limit      int   `json:"limit"`
+	Total      int64 `json:"total"`
+	TotalPages int   `json:"total_pages"`
+}
+
+// VendorPerformanceResult is the envelope from GET /internal/vendors/performance.
+type VendorPerformanceResult struct {
+	Data       []VendorPerformanceRow      `json:"data"`
+	Pagination VendorPerformancePagination `json:"pagination"`
+}
+
+// UserCohortActiveUsers mirrors the active_users block from GET /internal/users/cohort.
+type UserCohortActiveUsers struct {
+	DAU int64 `json:"dau"`
+	WAU int64 `json:"wau"`
+	MAU int64 `json:"mau"`
+}
+
+// UserCohortRegPoint mirrors one registration_series entry.
+type UserCohortRegPoint struct {
+	Date  string `json:"date"`
+	Count int64  `json:"count"`
+}
+
+// UserCohortChannel mirrors one acquisition_channels entry.
+type UserCohortChannel struct {
+	Channel string `json:"channel"`
+	Count   int64  `json:"count"`
+}
+
+// UserCohortSignupMonth mirrors one signup_months entry for cohort matrix enrichment.
+type UserCohortSignupMonth struct {
+	UserID      string `json:"user_id"`
+	SignupMonth string `json:"signup_month"` // YYYY-MM
+}
+
+// UserCohortResult is the full payload from GET /internal/users/cohort.
+type UserCohortResult struct {
+	RegistrationSeries  []UserCohortRegPoint    `json:"registration_series"`
+	ActiveUsers         UserCohortActiveUsers   `json:"active_users"`
+	AcquisitionChannels []UserCohortChannel     `json:"acquisition_channels"`
+	SignupMonths        []UserCohortSignupMonth  `json:"signup_months"`
+}
+
+// CouponUsageRow mirrors one row from GET /internal/coupons/usage-aggregate.
+type CouponUsageRow struct {
+	CouponID          string  `json:"coupon_id"`
+	Code              string  `json:"code"`
+	Name              string  `json:"name"`
+	Redemptions       int64   `json:"redemptions"`
+	DiscountTotal     float64 `json:"discount_total"`
+	AttributedRevenue float64 `json:"attributed_revenue"`
+}
+
+// CouponUsageAggregateResult is the envelope from GET /internal/coupons/usage-aggregate.
+type CouponUsageAggregateResult struct {
+	Coupons []CouponUsageRow `json:"coupons"`
+}
+
+// UserOrderMonths mirrors one entry from GET /internal/orders/retention-cohort.
+type UserOrderMonths struct {
+	UserID      string   `json:"user_id"`
+	OrderMonths []string `json:"order_months"` // YYYY-MM
+}
+
+// RetentionCohortResult is the envelope from GET /internal/orders/retention-cohort.
+type RetentionCohortResult struct {
+	Users []UserOrderMonths `json:"users"`
+}
+
+// FetchVendorPerformance calls GET /internal/vendors/performance on vendor-service.
+// vendor-service wraps the payload in {"success":true,"data":{...}}.
+func (c *InternalClient) FetchVendorPerformance(ctx context.Context, from, to time.Time, page, limit int, sort, order string) (*VendorPerformanceResult, error) {
+	q := url.Values{}
+	q.Set("from", from.UTC().Format(time.RFC3339))
+	q.Set("to", to.UTC().Format(time.RFC3339))
+	q.Set("page", strconv.Itoa(page))
+	q.Set("limit", strconv.Itoa(limit))
+	if sort != "" {
+		q.Set("sort", sort)
+	}
+	if order != "" {
+		q.Set("order", order)
+	}
+	rawURL := c.vendorURL + "/internal/vendors/performance?" + q.Encode()
+
+	var wrapper successWrapper[VendorPerformanceResult]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	return &wrapper.Data, nil
+}
+
+// FetchUserCohort calls GET /internal/users/cohort on user-service.
+// user-service wraps the payload in {"success":true,"data":{...}}.
+func (c *InternalClient) FetchUserCohort(ctx context.Context, from, to time.Time) (*UserCohortResult, error) {
+	q := url.Values{}
+	q.Set("from", from.UTC().Format(time.RFC3339))
+	q.Set("to", to.UTC().Format(time.RFC3339))
+	rawURL := c.userURL + "/internal/users/cohort?" + q.Encode()
+
+	var wrapper successWrapper[UserCohortResult]
+	if err := c.doGet(ctx, rawURL, &wrapper); err != nil {
+		return nil, err
+	}
+	return &wrapper.Data, nil
+}
+
+// FetchCouponUsageAggregate calls GET /internal/coupons/usage-aggregate on transaction-service.
+// transaction-service returns the payload directly (no wrapper).
+func (c *InternalClient) FetchCouponUsageAggregate(ctx context.Context, from, to time.Time) (*CouponUsageAggregateResult, error) {
+	q := url.Values{}
+	q.Set("from", from.UTC().Format(time.RFC3339))
+	q.Set("to", to.UTC().Format(time.RFC3339))
+	rawURL := c.transactionURL + "/internal/coupons/usage-aggregate?" + q.Encode()
+
+	var result CouponUsageAggregateResult
+	if err := c.doGet(ctx, rawURL, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// FetchOrderRetentionCohort calls GET /internal/orders/retention-cohort on transaction-service.
+// transaction-service returns the payload directly (no wrapper).
+func (c *InternalClient) FetchOrderRetentionCohort(ctx context.Context, from, to time.Time) (*RetentionCohortResult, error) {
+	q := url.Values{}
+	q.Set("from", from.UTC().Format(time.RFC3339))
+	q.Set("to", to.UTC().Format(time.RFC3339))
+	rawURL := c.transactionURL + "/internal/orders/retention-cohort?" + q.Encode()
+
+	var result RetentionCohortResult
+	if err := c.doGet(ctx, rawURL, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 // GetVendorNamesByIDs resolves vendor names for a list of vendor UUIDs.
 // Endpoint: GET /internal/vendors/names?ids=uuid,uuid,...
 // vendor-service wraps the payload in {"success":true,"data":{"names":{vendorID:name,...}}}.

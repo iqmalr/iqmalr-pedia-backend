@@ -29,6 +29,9 @@ type vendorManagementRepo interface {
 	Suspend(ctx context.Context, id, adminID uuid.UUID, reason string) error
 	Activate(ctx context.Context, id, adminID uuid.UUID) error
 	UpdateCommission(ctx context.Context, id uuid.UUID, rate float64) error
+
+	// performance report (task 08)
+	GetPerformance(ctx context.Context, f repository.VendorPerformanceFilter) ([]repository.VendorPerformanceRow, int64, error)
 }
 
 // VendorInternalHandler exposes aggregate stats and management endpoints for admin-service consumption.
@@ -484,5 +487,63 @@ func (h *VendorInternalHandler) UpdateCommission(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "commission updated", gin.H{
 		"vendor_id":       id.String(),
 		"commission_rate": rate,
+	})
+}
+
+// --------------------------------------------------------------------------
+// Task 08 endpoints (vendor performance report)
+// --------------------------------------------------------------------------
+
+// GetVendorPerformance godoc
+// GET /internal/vendors/performance?from=RFC3339&to=RFC3339&page=1&limit=50&sort=name&order=asc
+//
+// avg_response_time_hours is always 0.0 — no backing column exists yet (TODO M6).
+func (h *VendorInternalHandler) GetVendorPerformance(c *gin.Context) {
+	from, ok := parseVendorTimeParam(c, "from")
+	if !ok {
+		return
+	}
+	to, ok := parseVendorTimeParam(c, "to")
+	if !ok {
+		return
+	}
+
+	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
+	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "50"))
+	if page < 1 {
+		page = 1
+	}
+	if limit < 1 || limit > 100 {
+		limit = 50
+	}
+
+	f := repository.VendorPerformanceFilter{
+		From:  from,
+		To:    to,
+		Page:  page,
+		Limit: limit,
+		Sort:  strings.TrimSpace(c.Query("sort")),
+		Order: strings.TrimSpace(c.Query("order")),
+	}
+
+	rows, total, err := h.vendorRepo.GetPerformance(c.Request.Context(), f)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to fetch vendor performance")
+		return
+	}
+
+	totalPages := int(total) / limit
+	if int(total)%limit != 0 {
+		totalPages++
+	}
+
+	SuccessResponse(c, http.StatusOK, "ok", gin.H{
+		"data": rows,
+		"pagination": gin.H{
+			"page":        page,
+			"limit":       limit,
+			"total":       total,
+			"total_pages": totalPages,
+		},
 	})
 }

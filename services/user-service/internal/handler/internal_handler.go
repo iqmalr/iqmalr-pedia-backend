@@ -19,6 +19,7 @@ import (
 // userStatsProvider is the minimal interface the internal handler needs from ProfileRepository.
 type userStatsProvider interface {
 	GetStats(ctx context.Context, from, to time.Time) (repository.UserStatsResult, error)
+	GetCohort(ctx context.Context, from, to time.Time) (*repository.CohortResult, error)
 }
 
 // userAdminProvider is the interface for admin user-management operations.
@@ -335,6 +336,38 @@ func (h *UserInternalHandler) UpdateUser(c *gin.Context) {
 		"role":   p.Role,
 		"status": p.Status,
 	})
+}
+
+// GetUserCohort godoc
+// GET /internal/users/cohort?from=RFC3339&to=RFC3339
+//
+// Returns:
+//   - registration_series: day-by-day new signups within [from, to)
+//   - active_users: DAU/WAU (both 7-day window), MAU (30-day window), based on last_login_at at query time
+//   - acquisition_channels: stub — no referrer column yet; returns [{channel:"direct", count:all_users}]
+//   - signup_months: per-user signup month for the 6 months ending at `to` — consumed by admin-service
+//     for cohort retention matrix enrichment
+func (h *UserInternalHandler) GetUserCohort(c *gin.Context) {
+	from, ok := parseInternalTimeParam(c, "from")
+	if !ok {
+		return
+	}
+	to, ok := parseInternalTimeParam(c, "to")
+	if !ok {
+		return
+	}
+	if !to.After(from) {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_PARAM", "'to' must be after 'from'")
+		return
+	}
+
+	result, err := h.profileRepo.GetCohort(c.Request.Context(), from, to)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to fetch user cohort")
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "ok", result)
 }
 
 // parseUUIDParam parses a named Gin path parameter as a UUID; aborts with 400 on failure.

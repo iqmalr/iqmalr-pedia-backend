@@ -37,6 +37,11 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *Ve
 			internalGroup.POST("/vendors/:id/suspend", vih.SuspendVendor)
 			internalGroup.POST("/vendors/:id/activate", vih.ActivateVendor)
 			internalGroup.PUT("/vendors/:id/commission", vih.UpdateCommission)
+
+			// Task 08 — vendor performance report
+			// NOTE: /vendors/performance must be registered before /vendors/:id/* to
+			// prevent Gin routing ambiguity ("performance" vs UUID path param).
+			internalGroup.GET("/vendors/performance", vih.GetVendorPerformance)
 		}
 	}
 

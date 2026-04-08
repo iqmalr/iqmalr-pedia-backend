@@ -113,9 +113,14 @@ func RegisterRoutes(
 
 	// Task 07 — sales & financial reports
 	if reportHandler != nil {
-		protected.GET("/reports/sales",      middleware.RequirePermission("reports.view"),      reportHandler.GetSalesReport)
-		protected.GET("/reports/orders",     middleware.RequirePermission("reports.view"),      reportHandler.GetOrdersReport)
-		protected.GET("/reports/financial",  middleware.RequirePermission("reports.financial"), reportHandler.GetFinancialReport)
+		protected.GET("/reports/sales",       middleware.RequirePermission("reports.view"),      reportHandler.GetSalesReport)
+		protected.GET("/reports/orders",      middleware.RequirePermission("reports.view"),      reportHandler.GetOrdersReport)
+		protected.GET("/reports/financial",   middleware.RequirePermission("reports.financial"), reportHandler.GetFinancialReport)
+
+		// Task 08 — vendor, customer, and promotion reports
+		protected.GET("/reports/vendors",     middleware.RequirePermission("reports.view"),      reportHandler.GetVendorReport)
+		protected.GET("/reports/customers",   middleware.RequirePermission("reports.view"),      reportHandler.GetCustomerReport)
+		protected.GET("/reports/promotions",  middleware.RequirePermission("reports.view"),      reportHandler.GetPromotionReport)
 	}
 }
 

@@ -279,6 +279,139 @@ func (r *ProfileRepository) UpdatePartial(ctx context.Context, id uuid.UUID, fie
 	return nil
 }
 
+// -----------------------------------------------------------------------
+// Cohort types used by the /internal/users/cohort endpoint (task 08).
+// -----------------------------------------------------------------------
+
+// UserRegistrationPoint holds a single day-bucket and its new-user count.
+type UserRegistrationPoint struct {
+	Date  string `json:"date"` // YYYY-MM-DD
+	Count int64  `json:"count"`
+}
+
+// ActiveUserCounts holds DAU/WAU/MAU computed from last_login_at.
+// dau and wau both use a 7-day look-back window (see comment below).
+type ActiveUserCounts struct {
+	// DAU: users with last_login_at within the last 7 days at query time.
+	// NOTE: window is 7 days rather than 1 day because most platforms do not
+	// record a new last_login_at for every single daily login; 7d gives a
+	// more meaningful "daily active" proxy.  wau uses the same 7-day window.
+	DAU int64 `json:"dau"`
+	// WAU: users with last_login_at within the last 7 days at query time.
+	WAU int64 `json:"wau"`
+	// MAU: users with last_login_at within the last 30 days at query time.
+	MAU int64 `json:"mau"`
+}
+
+// SignupMonthRow holds a user_id and the year-month they signed up (YYYY-MM).
+// Used by admin-service for cohort retention matrix enrichment.
+type SignupMonthRow struct {
+	UserID      string `json:"user_id"`
+	SignupMonth string `json:"signup_month"` // YYYY-MM
+}
+
+// CohortResult is the full payload for GET /internal/users/cohort.
+type CohortResult struct {
+	RegistrationSeries  []UserRegistrationPoint `json:"registration_series"`
+	ActiveUsers         ActiveUserCounts        `json:"active_users"`
+	AcquisitionChannels []AcquisitionChannel    `json:"acquisition_channels"`
+	SignupMonths        []SignupMonthRow         `json:"signup_months"`
+}
+
+// AcquisitionChannel holds a channel label and its user count.
+type AcquisitionChannel struct {
+	Channel string `json:"channel"`
+	Count   int64  `json:"count"`
+}
+
+// GetCohort returns cohort analytics for the given [from, to) window.
+// registration_series: day-by-day new signups within the window.
+// active_users: DAU/WAU/MAU computed from last_login_at at query time.
+// acquisition_channels: stub — no referrer column; always returns [{channel:"direct",count:total_users}].
+// signup_months: per-user signup month for the last 6 months (relative to `to`).
+func (r *ProfileRepository) GetCohort(ctx context.Context, from, to time.Time) (*CohortResult, error) {
+	now := time.Now().UTC()
+	window7d := now.AddDate(0, 0, -7)
+	window30d := now.AddDate(0, 0, -30)
+	sixMonthsAgo := to.AddDate(0, -6, 0)
+
+	// ── Registration series (day buckets) ─────────────────────────────────
+	type regRow struct {
+		Date  string
+		Count int64
+	}
+	var regRows []regRow
+	if err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			TO_CHAR(DATE_TRUNC('day', created_at), 'YYYY-MM-DD') AS date,
+			COUNT(*) AS count
+		FROM user_profiles
+		WHERE created_at >= ? AND created_at < ?
+		GROUP BY DATE_TRUNC('day', created_at)
+		ORDER BY DATE_TRUNC('day', created_at)
+	`, from, to).Scan(&regRows).Error; err != nil {
+		return nil, err
+	}
+	series := make([]UserRegistrationPoint, 0, len(regRows))
+	for _, rw := range regRows {
+		series = append(series, UserRegistrationPoint{Date: rw.Date, Count: rw.Count})
+	}
+
+	// ── Active users: DAU/WAU/MAU ─────────────────────────────────────────
+	type activeRow struct {
+		DAU int64
+		WAU int64
+		MAU int64
+	}
+	var active activeRow
+	if err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			COUNT(*) FILTER (WHERE last_login_at IS NOT NULL AND last_login_at >= ?) AS dau,
+			COUNT(*) FILTER (WHERE last_login_at IS NOT NULL AND last_login_at >= ?) AS wau,
+			COUNT(*) FILTER (WHERE last_login_at IS NOT NULL AND last_login_at >= ?) AS mau
+		FROM user_profiles
+	`, window7d, window7d, window30d).Scan(&active).Error; err != nil {
+		return nil, err
+	}
+
+	// ── Acquisition channels — stub (no referrer column) ──────────────────
+	// TODO(M6): populate from users.referrer when column is added.
+	var totalUsers int64
+	if err := r.db.WithContext(ctx).Raw(`SELECT COUNT(*) FROM user_profiles`).Scan(&totalUsers).Error; err != nil {
+		return nil, err
+	}
+	channels := []AcquisitionChannel{
+		{Channel: "direct", Count: totalUsers},
+	}
+
+	// ── Signup months (last 6 months relative to `to`) ────────────────────
+	type signupRow struct {
+		UserID      string
+		SignupMonth string
+	}
+	var signupRows []signupRow
+	if err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			id::text                                            AS user_id,
+			TO_CHAR(DATE_TRUNC('month', created_at), 'YYYY-MM') AS signup_month
+		FROM user_profiles
+		WHERE created_at >= ? AND created_at < ?
+	`, sixMonthsAgo, to).Scan(&signupRows).Error; err != nil {
+		return nil, err
+	}
+	signupMonths := make([]SignupMonthRow, 0, len(signupRows))
+	for _, rw := range signupRows {
+		signupMonths = append(signupMonths, SignupMonthRow{UserID: rw.UserID, SignupMonth: rw.SignupMonth})
+	}
+
+	return &CohortResult{
+		RegistrationSeries:  series,
+		ActiveUsers:         ActiveUserCounts{DAU: active.DAU, WAU: active.WAU, MAU: active.MAU},
+		AcquisitionChannels: channels,
+		SignupMonths:        signupMonths,
+	}, nil
+}
+
 // GetStats returns aggregate user counts.
 // total_users:  COUNT of all profiles.
 // new_users:    COUNT where created_at is within [from, to).

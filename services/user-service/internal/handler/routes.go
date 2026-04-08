@@ -25,6 +25,9 @@ func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string
 			statsGroup := r.Group("/internal")
 			statsGroup.Use(appmw.RequireInternalToken(internalAPIToken))
 			statsGroup.GET("/users/stats", uih.GetUserStats)
+			// Task 08 — cohort analytics for admin report
+			// NOTE: /users/cohort must appear before /users/:id/* to avoid routing ambiguity.
+			statsGroup.GET("/users/cohort", uih.GetUserCohort)
 			// Admin user-management endpoints (M6 task 03)
 			statsGroup.GET("/users", uih.ListUsers)
 			statsGroup.GET("/users/:id/check-active", uih.CheckActiveUser)

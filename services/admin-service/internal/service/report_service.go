@@ -5,12 +5,15 @@ import (
 	"crypto/sha1"
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
 	"go.uber.org/zap"
+	"golang.org/x/sync/errgroup"
 
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/cache"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/client"
@@ -39,6 +42,12 @@ type ReportService interface {
 	Orders(ctx context.Context, adminID uuid.UUID, req dto.ReportQueryRequest) (*dto.OrdersReportDTO, error)
 	// Financial returns the financial report for the given filters.
 	Financial(ctx context.Context, adminID uuid.UUID, req dto.ReportQueryRequest, canBypassCache bool) (*dto.FinancialReportDTO, error)
+	// VendorReport returns the vendor performance report for the given filters (task 08).
+	VendorReport(ctx context.Context, adminID uuid.UUID, f dto.VendorReportFilter) (*dto.VendorReportResponse, error)
+	// CustomerReport returns the customer cohort report (task 08).
+	CustomerReport(ctx context.Context, adminID uuid.UUID, f dto.CustomerReportFilter) (*dto.CustomerReportDTO, error)
+	// PromotionReport returns the coupon promotion report (task 08).
+	PromotionReport(ctx context.Context, adminID uuid.UUID, f dto.PromotionReportFilter) (*dto.PromotionReportDTO, error)
 }
 
 type reportService struct {
@@ -491,6 +500,386 @@ func (s *reportService) Financial(ctx context.Context, adminID uuid.UUID, req dt
 	}
 
 	s.auditReportView(ctx, adminID, "financial", filters)
+	return result, nil
+}
+
+// -----------------------------------------------------------------------
+// VendorReport (task 08)
+// Fan-out goroutines per vendor using errgroup + context deadline.
+// Assembles: total_sales, order_count, cancellation_rate, return_rate,
+//   avg_fulfillment_time_hours from orders-aggregate;
+//   commission_earned, total_payouts from financial-aggregate;
+//   avg_rating, avg_response_time_hours from vendor-service performance endpoint.
+// -----------------------------------------------------------------------
+
+// vendorReportRow is an internal accumulator before converting to DTO.
+type vendorReportRow struct {
+	vendorID               string
+	name                   string
+	totalSales             float64
+	orderCount             int64
+	cancellationRate       float64
+	returnRate             float64
+	avgRating              float64
+	avgResponseTimeHours   float64
+	avgFulfillmentTimeHours float64
+	commissionEarned       float64
+	totalPayouts           float64
+}
+
+func (s *reportService) VendorReport(ctx context.Context, adminID uuid.UUID, f dto.VendorReportFilter) (*dto.VendorReportResponse, error) {
+	from, to, err := parseWindow(f.From, f.To)
+	if err != nil {
+		return nil, fmt.Errorf("validation: %w", err)
+	}
+
+	page := f.Page
+	if page <= 0 {
+		page = 1
+	}
+	limit := f.Limit
+	if limit <= 0 || limit > 100 {
+		limit = 50
+	}
+
+	filters := map[string]string{
+		"from":  f.From,
+		"to":    f.To,
+		"page":  fmt.Sprintf("%d", page),
+		"limit": fmt.Sprintf("%d", limit),
+		"sort":  f.Sort,
+		"order": f.Order,
+	}
+	key := cacheKey("vendor_report", filters)
+
+	var cached dto.VendorReportResponse
+	if hit, _ := s.cache.Get(ctx, key, &cached); hit {
+		s.log.Debug("vendor report cache hit", zap.String("key", key))
+		s.auditReportView(ctx, adminID, "vendors", filters)
+		return &cached, nil
+	}
+
+	// Step 1: fetch paginated vendor performance list from vendor-service.
+	perfResult, err := s.internalClient.FetchVendorPerformance(ctx, from, to, page, limit, f.Sort, f.Order)
+	if err != nil {
+		return nil, fmt.Errorf("vendor performance upstream: %w", err)
+	}
+
+	// Step 2: fan-out per vendor to fetch sales+orders+financial aggregates.
+	// Context deadline: 10s total for all goroutines.
+	fanCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+
+	rows := make([]vendorReportRow, len(perfResult.Data))
+	for i, v := range perfResult.Data {
+		rows[i] = vendorReportRow{
+			vendorID:             v.VendorID,
+			name:                 v.Name,
+			avgRating:            v.AvgRating,
+			avgResponseTimeHours: v.AvgResponseTimeHours,
+		}
+	}
+
+	var mu sync.Mutex
+	eg, egCtx := errgroup.WithContext(fanCtx)
+
+	for i := range rows {
+		i := i // capture loop var
+		vendorID := rows[i].vendorID
+		eg.Go(func() error {
+			// Fetch orders aggregate (cancellation_rate, return_rate, avg_fulfillment).
+			ordersRaw, ordErr := s.internalClient.GetOrdersAggregate(egCtx, from, to, "day", vendorID)
+			// Fetch financial aggregate (commission, payouts).
+			finRaw, finErr := s.internalClient.GetFinancialAggregate(egCtx, from, to, vendorID)
+			// Fetch sales aggregate (total_sales, order_count).
+			salesRaw, salesErr := s.internalClient.GetSalesAggregate(egCtx, client.ReportSalesAggregateParams{
+				From:     from,
+				To:       to,
+				VendorID: vendorID,
+			})
+
+			mu.Lock()
+			defer mu.Unlock()
+
+			if salesErr == nil && salesRaw != nil {
+				rows[i].totalSales = salesRaw.Summary.TotalRevenue
+				rows[i].orderCount = salesRaw.Summary.TotalOrders
+			} else if salesErr != nil {
+				s.log.Warn("vendor sales aggregate upstream error", zap.String("vendor_id", vendorID), zap.Error(salesErr))
+			}
+			if ordErr == nil && ordersRaw != nil {
+				rows[i].cancellationRate = ordersRaw.CancellationRate
+				rows[i].returnRate = ordersRaw.ReturnRate
+				rows[i].avgFulfillmentTimeHours = ordersRaw.FulfillmentAvgHours
+			} else if ordErr != nil {
+				s.log.Warn("vendor orders aggregate upstream error", zap.String("vendor_id", vendorID), zap.Error(ordErr))
+			}
+			if finErr == nil && finRaw != nil {
+				rows[i].commissionEarned = finRaw.CommissionFees
+				rows[i].totalPayouts = finRaw.PayoutsCompleted.Amount
+			} else if finErr != nil {
+				s.log.Warn("vendor financial aggregate upstream error", zap.String("vendor_id", vendorID), zap.Error(finErr))
+			}
+			return nil // errors are logged, not fatal for individual vendors
+		})
+	}
+	// Wait for all goroutines; ignore errgroup error since individual errors are logged.
+	_ = eg.Wait()
+
+	// Assemble DTO.
+	dtoRows := make([]dto.VendorReportRowDTO, 0, len(rows))
+	for _, rw := range rows {
+		currentBalance := rw.commissionEarned - rw.totalPayouts // TODO(M6): proper balance needs withdrawal reconciliation
+		dtoRows = append(dtoRows, dto.VendorReportRowDTO{
+			VendorID:                rw.vendorID,
+			Name:                    rw.name,
+			TotalSales:              rw.totalSales,
+			OrderCount:              rw.orderCount,
+			CancellationRate:        rw.cancellationRate,
+			ReturnRate:              rw.returnRate,
+			AvgRating:               rw.avgRating,
+			AvgResponseTimeHours:    rw.avgResponseTimeHours,
+			AvgFulfillmentTimeHours: rw.avgFulfillmentTimeHours,
+			CommissionEarned:        rw.commissionEarned,
+			TotalPayouts:            rw.totalPayouts,
+			CurrentBalance:          currentBalance,
+		})
+	}
+
+	result := &dto.VendorReportResponse{Data: dtoRows}
+	result.Pagination.Page = page
+	result.Pagination.Limit = limit
+	result.Pagination.Total = perfResult.Pagination.Total
+	totalPages := int(math.Ceil(float64(perfResult.Pagination.Total) / float64(limit)))
+	if totalPages < 1 {
+		totalPages = 1
+	}
+	result.Pagination.TotalPages = totalPages
+
+	if err := s.cache.Set(ctx, key, result, reportCacheTTL); err != nil {
+		s.log.Warn("vendor report cache set failed", zap.Error(err))
+	}
+	s.auditReportView(ctx, adminID, "vendors", filters)
+	return result, nil
+}
+
+// -----------------------------------------------------------------------
+// CustomerReport (task 08)
+// -----------------------------------------------------------------------
+
+func (s *reportService) CustomerReport(ctx context.Context, adminID uuid.UUID, f dto.CustomerReportFilter) (*dto.CustomerReportDTO, error) {
+	from, to, err := parseWindow(f.From, f.To)
+	if err != nil {
+		return nil, fmt.Errorf("validation: %w", err)
+	}
+
+	filters := map[string]string{"from": f.From, "to": f.To}
+	key := cacheKey("customer_report", filters)
+
+	var cached dto.CustomerReportDTO
+	if hit, _ := s.cache.Get(ctx, key, &cached); hit {
+		s.log.Debug("customer report cache hit", zap.String("key", key))
+		s.auditReportView(ctx, adminID, "customers", filters)
+		return &cached, nil
+	}
+
+	// Fetch user cohort from user-service (registration_series, active_users, acquisition_channels, signup_months).
+	cohort, err := s.internalClient.FetchUserCohort(ctx, from, to)
+	if err != nil {
+		return nil, fmt.Errorf("user cohort upstream: %w", err)
+	}
+
+	// Fetch retention cohort from transaction-service (per-user order months).
+	retentionRaw, retErr := s.internalClient.FetchOrderRetentionCohort(ctx, from, to)
+	if retErr != nil {
+		s.log.Warn("retention cohort upstream error", zap.Error(retErr))
+		retentionRaw = nil
+	}
+
+	// Fetch sales aggregate for clv_avg and repeat_purchase_rate.
+	salesRaw, salesErr := s.internalClient.GetSalesAggregate(ctx, client.ReportSalesAggregateParams{
+		From: from,
+		To:   to,
+	})
+	if salesErr != nil {
+		s.log.Warn("customer sales aggregate upstream error", zap.Error(salesErr))
+	}
+
+	// ── registration_series ───────────────────────────────────────────────
+	series := make([]dto.CustomerRegPoint, 0, len(cohort.RegistrationSeries))
+	for _, rp := range cohort.RegistrationSeries {
+		series = append(series, dto.CustomerRegPoint{Date: rp.Date, Count: rp.Count})
+	}
+
+	// ── active_users ──────────────────────────────────────────────────────
+	activeUsers := dto.CustomerActiveUsersDTO{
+		DAU: cohort.ActiveUsers.DAU,
+		WAU: cohort.ActiveUsers.WAU,
+		MAU: cohort.ActiveUsers.MAU,
+	}
+
+	// ── segments (new/returning/vip) — stub (requires order-count-by-user cross-join) ──
+	// TODO(M6): populate once a reliable order-count-per-user endpoint is available.
+	// /internal/orders/count-by-user exists but taking a full user list and fanning out
+	// is expensive. For now, return the three segment labels with count=0.
+	segments := []dto.CustomerSegmentDTO{
+		{Name: "new", Count: 0, RevenueShare: 0},
+		{Name: "returning", Count: 0, RevenueShare: 0},
+		{Name: "vip", Count: 0, RevenueShare: 0},
+	}
+
+	// ── clv_avg and repeat_purchase_rate from sales aggregate ─────────────
+	clvAvg := 0.0
+	repeatPurchaseRate := 0.0
+	if salesErr == nil && salesRaw != nil && salesRaw.Summary.UniqueCustomers > 0 {
+		clvAvg = salesRaw.Summary.TotalRevenue / float64(salesRaw.Summary.UniqueCustomers)
+		// repeat_purchase_rate = orders with >1 purchase / unique customers.
+		// Transaction-service does not expose per-user order counts in aggregate form.
+		// TODO(M6): compute from /internal/orders/count-by-user when batch query is efficient.
+	}
+
+	// ── cohort_retention matrix ────────────────────────────────────────────
+	// Join signup_months (from user-service) with order_months (from transaction-service).
+	//
+	// Algorithm:
+	//   For each signup_month M (from cohort.SignupMonths):
+	//     For month offset 0..5:
+	//       pct = (# users in cohort M who ordered in month M+offset) / (cohort size) * 100
+	cohortRetention := buildRetentionMatrix(cohort.SignupMonths, retentionRaw)
+
+	// ── acquisition_channels ─────────────────────────────────────────────
+	channels := make([]dto.CustomerChannelDTO, 0, len(cohort.AcquisitionChannels))
+	for _, ch := range cohort.AcquisitionChannels {
+		channels = append(channels, dto.CustomerChannelDTO{Channel: ch.Channel, Count: ch.Count})
+	}
+
+	result := &dto.CustomerReportDTO{
+		NewRegistrationsSeries: series,
+		ActiveUsers:            activeUsers,
+		Segments:               segments,
+		RepeatPurchaseRate:     repeatPurchaseRate,
+		CLVAvg:                 clvAvg,
+		CohortRetention:        cohortRetention,
+		AcquisitionChannels:    channels,
+	}
+
+	if err := s.cache.Set(ctx, key, result, reportCacheTTL); err != nil {
+		s.log.Warn("customer report cache set failed", zap.Error(err))
+	}
+	s.auditReportView(ctx, adminID, "customers", filters)
+	return result, nil
+}
+
+// buildRetentionMatrix builds the cohort × month-offset retention percentage matrix.
+//
+// signupMonths: [{user_id, signup_month "YYYY-MM"}, ...]  from user-service.
+// retentionRaw: [{user_id, order_months ["YYYY-MM", ...]}] from transaction-service.
+// Returns CohortRetentionMatrix: signup_month → slice of pct for offsets 0..5.
+func buildRetentionMatrix(
+	signupMonths []client.UserCohortSignupMonth,
+	retentionRaw *client.RetentionCohortResult,
+) dto.CohortRetentionMatrix {
+	if len(signupMonths) == 0 {
+		return dto.CohortRetentionMatrix{}
+	}
+
+	// Build lookup: user_id → set of order months.
+	orderMonthSet := make(map[string]map[string]struct{})
+	if retentionRaw != nil {
+		for _, u := range retentionRaw.Users {
+			set := make(map[string]struct{}, len(u.OrderMonths))
+			for _, m := range u.OrderMonths {
+				set[m] = struct{}{}
+			}
+			orderMonthSet[u.UserID] = set
+		}
+	}
+
+	// Group user_ids by signup_month.
+	cohortUsers := make(map[string][]string) // signup_month → []user_id
+	for _, sm := range signupMonths {
+		cohortUsers[sm.SignupMonth] = append(cohortUsers[sm.SignupMonth], sm.UserID)
+	}
+
+	matrix := make(dto.CohortRetentionMatrix, len(cohortUsers))
+	for signupMonth, users := range cohortUsers {
+		offsets := make([]float64, 6) // offsets 0–5
+		cohortSize := float64(len(users))
+		if cohortSize == 0 {
+			matrix[signupMonth] = offsets
+			continue
+		}
+		// Parse signup month into a time.Time for offset arithmetic.
+		base, parseErr := time.Parse("2006-01", signupMonth)
+		if parseErr != nil {
+			matrix[signupMonth] = offsets
+			continue
+		}
+		for offset := 0; offset < 6; offset++ {
+			targetMonth := base.AddDate(0, offset, 0).Format("2006-01")
+			retained := 0
+			for _, uid := range users {
+				if set, ok := orderMonthSet[uid]; ok {
+					if _, ordered := set[targetMonth]; ordered {
+						retained++
+					}
+				}
+			}
+			offsets[offset] = math.Round(float64(retained)/cohortSize*100*100) / 100 // 2 decimal places
+		}
+		matrix[signupMonth] = offsets
+	}
+	return matrix
+}
+
+// -----------------------------------------------------------------------
+// PromotionReport (task 08)
+// -----------------------------------------------------------------------
+
+func (s *reportService) PromotionReport(ctx context.Context, adminID uuid.UUID, f dto.PromotionReportFilter) (*dto.PromotionReportDTO, error) {
+	from, to, err := parseWindow(f.From, f.To)
+	if err != nil {
+		return nil, fmt.Errorf("validation: %w", err)
+	}
+
+	filters := map[string]string{"from": f.From, "to": f.To}
+	key := cacheKey("promotion_report", filters)
+
+	var cached dto.PromotionReportDTO
+	if hit, _ := s.cache.Get(ctx, key, &cached); hit {
+		s.log.Debug("promotion report cache hit", zap.String("key", key))
+		s.auditReportView(ctx, adminID, "promotions", filters)
+		return &cached, nil
+	}
+
+	raw, err := s.internalClient.FetchCouponUsageAggregate(ctx, from, to)
+	if err != nil {
+		return nil, fmt.Errorf("coupon usage aggregate upstream: %w", err)
+	}
+
+	coupons := make([]dto.PromotionCouponRowDTO, 0, len(raw.Coupons))
+	for _, rw := range raw.Coupons {
+		roiPct := 0.0
+		if rw.DiscountTotal != 0 {
+			roiPct = (rw.AttributedRevenue - rw.DiscountTotal) / rw.DiscountTotal * 100
+		}
+		coupons = append(coupons, dto.PromotionCouponRowDTO{
+			CouponID:          rw.CouponID,
+			Code:              rw.Code,
+			Name:              rw.Name,
+			Redemptions:       rw.Redemptions,
+			DiscountTotal:     rw.DiscountTotal,
+			AttributedRevenue: rw.AttributedRevenue,
+			ROIPct:            roiPct,
+		})
+	}
+
+	result := &dto.PromotionReportDTO{Coupons: coupons}
+
+	if err := s.cache.Set(ctx, key, result, reportCacheTTL); err != nil {
+		s.log.Warn("promotion report cache set failed", zap.Error(err))
+	}
+	s.auditReportView(ctx, adminID, "promotions", filters)
 	return result, nil
 }
 

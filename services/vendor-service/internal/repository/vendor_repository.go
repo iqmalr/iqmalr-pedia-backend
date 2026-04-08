@@ -281,6 +281,92 @@ func (r *VendorRepository) ListWithFilters(ctx context.Context, f ListVendorsFil
 	return rows, total, nil
 }
 
+// VendorPerformanceRow holds per-vendor performance metrics for the admin report.
+type VendorPerformanceRow struct {
+	VendorID            string  `json:"vendor_id"`
+	Name                string  `json:"name"`
+	AvgRating           float64 `json:"avg_rating"`
+	AvgResponseTimeHours float64 `json:"avg_response_time_hours"` // TODO(M6): no backing column yet; always 0
+}
+
+// VendorPerformanceFilter holds filter, sort, and pagination parameters.
+type VendorPerformanceFilter struct {
+	From   time.Time
+	To     time.Time
+	Page   int
+	Limit  int
+	Sort   string // vendor column name; validated in handler
+	Order  string // asc | desc
+}
+
+// GetPerformance returns a paginated, sortable list of vendor performance metrics.
+// avg_response_time_hours is always 0.0 — no backing column exists yet.
+func (r *VendorRepository) GetPerformance(ctx context.Context, f VendorPerformanceFilter) ([]VendorPerformanceRow, int64, error) {
+	if f.Limit <= 0 || f.Limit > 100 {
+		f.Limit = 50
+	}
+	if f.Page <= 0 {
+		f.Page = 1
+	}
+
+	// Allowed sort columns to prevent SQL injection.
+	allowedSort := map[string]bool{
+		"name":       true,
+		"avg_rating": true,
+		"created_at": true,
+	}
+	sortCol := "name"
+	if allowedSort[f.Sort] {
+		sortCol = f.Sort
+	}
+	ord := "asc"
+	if f.Order == "desc" {
+		ord = "desc"
+	}
+
+	offset := (f.Page - 1) * f.Limit
+
+	var total int64
+	if err := r.db.WithContext(ctx).Raw(`
+		SELECT COUNT(*)
+		FROM vendor_stores
+		WHERE deleted_at IS NULL
+	`).Scan(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	type rawRow struct {
+		VendorID  string
+		Name      string
+		AvgRating float64
+	}
+	var rows []rawRow
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			id::text       AS vendor_id,
+			name           AS name,
+			rating_avg     AS avg_rating
+		FROM vendor_stores
+		WHERE deleted_at IS NULL
+		ORDER BY `+sortCol+` `+ord+`
+		LIMIT ? OFFSET ?
+	`, f.Limit, offset).Scan(&rows).Error
+	if err != nil {
+		return nil, 0, err
+	}
+
+	result := make([]VendorPerformanceRow, 0, len(rows))
+	for _, rw := range rows {
+		result = append(result, VendorPerformanceRow{
+			VendorID:             rw.VendorID,
+			Name:                 rw.Name,
+			AvgRating:            rw.AvgRating,
+			AvgResponseTimeHours: 0, // TODO(M6): populate when avg_response_time_hours column is added
+		})
+	}
+	return result, total, nil
+}
+
 // GetFull returns the complete vendor record including all management fields.
 func (r *VendorRepository) GetFull(ctx context.Context, id uuid.UUID) (*domain.VendorStore, error) {
 	var v domain.VendorStore

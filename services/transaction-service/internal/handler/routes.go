@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, admin order/dispute, and report aggregate routes.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, internalReport *InternalReportHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
+// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, admin order/dispute, report aggregate, and cohort routes.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, internalReport *InternalReportHandler, internalCohort *InternalCohortHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -95,7 +95,7 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		ch.POST("/:id/pay", checkout.ProcessPayment)
 	}
 
-	if internal != nil || internalAdmin != nil || internalReport != nil {
+	if internal != nil || internalAdmin != nil || internalReport != nil || internalCohort != nil {
 		internalGroup := r.Group("/internal")
 		internalGroup.Use(appmw.RequireInternalToken(internalToken))
 		{
@@ -123,6 +123,13 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 				internalGroup.GET("/reports/sales-aggregate", internalReport.GetSalesAggregate)
 				internalGroup.GET("/reports/orders-aggregate", internalReport.GetOrdersAggregate)
 				internalGroup.GET("/reports/financial-aggregate", internalReport.GetFinancialAggregate)
+			}
+			if internalCohort != nil {
+				// Task 08 — coupon usage aggregate and retention cohort.
+				// NOTE: /orders/retention-cohort must be registered before /orders/:id/* to
+				// prevent Gin routing ambiguity ("retention-cohort" vs UUID path param).
+				internalGroup.GET("/orders/retention-cohort", internalCohort.GetRetentionCohort)
+				internalGroup.GET("/coupons/usage-aggregate", internalCohort.GetCouponUsageAggregate)
 			}
 		}
 	}

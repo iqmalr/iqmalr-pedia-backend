@@ -107,11 +107,54 @@ type ReportFilter struct {
 	Granularity string  // "day" | "week" | "month"
 }
 
+// -----------------------------------------------------------------------
+// Coupon usage aggregate result types (task 08).
+// -----------------------------------------------------------------------
+
+// CouponUsageRow holds the aggregate metrics for one coupon (task 08).
+// roi_pct is NOT computed here — admin-service computes it as
+// (attributed_revenue - discount_total) / discount_total * 100.
+type CouponUsageRow struct {
+	CouponID          string  `json:"coupon_id"`
+	Code              string  `json:"code"`
+	Name              string  `json:"name"`
+	Redemptions       int64   `json:"redemptions"`
+	DiscountTotal     float64 `json:"discount_total"`
+	AttributedRevenue float64 `json:"attributed_revenue"`
+}
+
+// CouponUsageAggregateResult is the payload for GET /internal/coupons/usage-aggregate.
+type CouponUsageAggregateResult struct {
+	Coupons []CouponUsageRow `json:"coupons"`
+}
+
+// -----------------------------------------------------------------------
+// Retention cohort result types (task 08).
+// -----------------------------------------------------------------------
+
+// UserOrderMonths holds the distinct order months for one user within the window.
+// order_months contains YYYY-MM strings for each month the user placed at least one order.
+type UserOrderMonths struct {
+	UserID      string   `json:"user_id"`
+	OrderMonths []string `json:"order_months"`
+}
+
+// RetentionCohortResult is the payload for GET /internal/orders/retention-cohort.
+type RetentionCohortResult struct {
+	Users []UserOrderMonths `json:"users"`
+}
+
 // ReportRepository provides batch SQL aggregate queries for admin reporting.
 type ReportRepository interface {
 	GetSalesAggregate(ctx context.Context, f ReportFilter) (*SalesAggregateResult, error)
 	GetOrdersAggregate(ctx context.Context, f ReportFilter) (*OrdersAggregateResult, error)
 	GetFinancialAggregate(ctx context.Context, f ReportFilter) (*FinancialAggregateResult, error)
+
+	// Task 08 endpoints:
+	// GetCouponUsageAggregate returns per-coupon redemption metrics for the window.
+	GetCouponUsageAggregate(ctx context.Context, from, to time.Time) (*CouponUsageAggregateResult, error)
+	// GetRetentionCohort returns per-user distinct order months within the 6-month window.
+	GetRetentionCohort(ctx context.Context, from, to time.Time) (*RetentionCohortResult, error)
 }
 
 type reportGormRepo struct {
@@ -603,4 +646,115 @@ func (r *reportGormRepo) vendorFilterWithdrawalsArgs(f ReportFilter) []interface
 		return nil
 	}
 	return []interface{}{f.VendorID}
+}
+
+// -----------------------------------------------------------------------
+// GetCouponUsageAggregate (task 08)
+// SQL spec (from task definition):
+//   SELECT c.id, c.code, c.name,
+//          COUNT(*) redemptions,
+//          SUM(cu.discount_amount) discount_total,
+//          SUM(o.total_amount)     attributed_revenue
+//   FROM coupon_usages cu
+//   JOIN coupons c ON c.id = cu.coupon_id
+//   JOIN orders  o ON o.id = cu.order_id
+//   WHERE cu.created_at BETWEEN ? AND ?
+//   GROUP BY c.id, c.code, c.name
+// -----------------------------------------------------------------------
+
+func (r *reportGormRepo) GetCouponUsageAggregate(ctx context.Context, from, to time.Time) (*CouponUsageAggregateResult, error) {
+	type rawRow struct {
+		CouponID          string
+		Code              string
+		Name              string
+		Redemptions       int64
+		DiscountTotal     float64
+		AttributedRevenue float64
+	}
+	var rows []rawRow
+
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			c.id::text                              AS coupon_id,
+			c.code                                  AS code,
+			c.name                                  AS name,
+			COUNT(*)                                AS redemptions,
+			COALESCE(SUM(cu.discount_amount), 0)   AS discount_total,
+			COALESCE(SUM(o.total_amount), 0)        AS attributed_revenue
+		FROM coupon_usages cu
+		JOIN coupons c ON c.id = cu.coupon_id
+		JOIN orders  o ON o.id = cu.order_id
+		WHERE cu.created_at >= ? AND cu.created_at < ?
+		  AND o.deleted_at IS NULL
+		GROUP BY c.id, c.code, c.name
+		ORDER BY redemptions DESC
+	`, from, to).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+
+	result := make([]CouponUsageRow, 0, len(rows))
+	for _, rw := range rows {
+		result = append(result, CouponUsageRow{
+			CouponID:          rw.CouponID,
+			Code:              rw.Code,
+			Name:              rw.Name,
+			Redemptions:       rw.Redemptions,
+			DiscountTotal:     rw.DiscountTotal,
+			AttributedRevenue: rw.AttributedRevenue,
+		})
+	}
+	return &CouponUsageAggregateResult{Coupons: result}, nil
+}
+
+// -----------------------------------------------------------------------
+// GetRetentionCohort (task 08)
+// Returns per-user distinct order months within the 6-month window.
+// Admin-service joins this with signup_months from user-service to
+// compute the cohort × month-offset retention matrix.
+// -----------------------------------------------------------------------
+
+func (r *reportGormRepo) GetRetentionCohort(ctx context.Context, from, to time.Time) (*RetentionCohortResult, error) {
+	// Fetch all (user_id, order_month) pairs in the window.
+	// We only count orders in terminal/revenue statuses.
+	type rawRow struct {
+		UserID     string
+		OrderMonth string
+	}
+	var rows []rawRow
+
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT
+			o.user_id::text                                             AS user_id,
+			TO_CHAR(DATE_TRUNC('month', o.created_at), 'YYYY-MM')       AS order_month
+		FROM orders o
+		WHERE o.deleted_at IS NULL
+		  AND o.status IN ?
+		  AND o.created_at >= ? AND o.created_at < ?
+		GROUP BY o.user_id, DATE_TRUNC('month', o.created_at)
+		ORDER BY o.user_id, DATE_TRUNC('month', o.created_at)
+	`, revenueStatuses, from, to).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+
+	// Group months by user_id.
+	userMonths := make(map[string][]string)
+	userOrder := make([]string, 0) // preserve insertion order
+	for _, rw := range rows {
+		if _, seen := userMonths[rw.UserID]; !seen {
+			userOrder = append(userOrder, rw.UserID)
+			userMonths[rw.UserID] = []string{}
+		}
+		userMonths[rw.UserID] = append(userMonths[rw.UserID], rw.OrderMonth)
+	}
+
+	users := make([]UserOrderMonths, 0, len(userOrder))
+	for _, uid := range userOrder {
+		users = append(users, UserOrderMonths{
+			UserID:      uid,
+			OrderMonths: userMonths[uid],
+		})
+	}
+	return &RetentionCohortResult{Users: users}, nil
 }

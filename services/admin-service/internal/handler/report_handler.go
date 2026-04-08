@@ -117,6 +117,84 @@ func (h *ReportHandler) GetFinancialReport(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "financial report retrieved", result)
 }
 
+// GetVendorReport godoc
+// GET /api/v1/admin/reports/vendors
+// Permission: reports.view
+// Query: from (required), to (required), page, limit, sort, order
+func (h *ReportHandler) GetVendorReport(c *gin.Context) {
+	var req dto.VendorReportFilter
+	if err := c.ShouldBindQuery(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), nil)
+		return
+	}
+
+	adminID := adminIDFromCtx(c)
+
+	result, err := h.reportSvc.VendorReport(c.Request.Context(), adminID, req)
+	if err != nil {
+		if isReportValidationError(err) {
+			ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), nil)
+			return
+		}
+		ErrorResponse(c, http.StatusBadGateway, "UPSTREAM_ERROR", "failed to compute vendor report", nil)
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "vendor report retrieved", result)
+}
+
+// GetCustomerReport godoc
+// GET /api/v1/admin/reports/customers
+// Permission: reports.view
+// Query: from (required), to (required)
+func (h *ReportHandler) GetCustomerReport(c *gin.Context) {
+	var req dto.CustomerReportFilter
+	if err := c.ShouldBindQuery(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), nil)
+		return
+	}
+
+	adminID := adminIDFromCtx(c)
+
+	result, err := h.reportSvc.CustomerReport(c.Request.Context(), adminID, req)
+	if err != nil {
+		if isReportValidationError(err) {
+			ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), nil)
+			return
+		}
+		ErrorResponse(c, http.StatusBadGateway, "UPSTREAM_ERROR", "failed to compute customer report", nil)
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "customer report retrieved", result)
+}
+
+// GetPromotionReport godoc
+// GET /api/v1/admin/reports/promotions
+// Permission: reports.view
+// Query: from (required), to (required)
+func (h *ReportHandler) GetPromotionReport(c *gin.Context) {
+	var req dto.PromotionReportFilter
+	if err := c.ShouldBindQuery(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), nil)
+		return
+	}
+
+	adminID := adminIDFromCtx(c)
+
+	result, err := h.reportSvc.PromotionReport(c.Request.Context(), adminID, req)
+	if err != nil {
+		if isReportValidationError(err) {
+			ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), nil)
+			return
+		}
+		ErrorResponse(c, http.StatusBadGateway, "UPSTREAM_ERROR", "failed to compute promotion report", nil)
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "promotion report retrieved", result)
+}
+
 // -----------------------------------------------------------------------
 // Helpers
 // -----------------------------------------------------------------------

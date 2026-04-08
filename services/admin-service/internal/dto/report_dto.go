@@ -135,3 +135,126 @@ type FinancialReportDTO struct {
 	Refunds        RefundSummary   `json:"refunds"`
 	NetRevenue     float64         `json:"net_revenue"`
 }
+
+// -----------------------------------------------------------------------
+// Vendor report (task 08)
+// -----------------------------------------------------------------------
+
+// VendorReportFilter holds the query parameters for the vendor report endpoint.
+type VendorReportFilter struct {
+	From  string `form:"from"  binding:"required"`
+	To    string `form:"to"    binding:"required"`
+	Page  int    `form:"page"`
+	Limit int    `form:"limit"`
+	Sort  string `form:"sort"`
+	Order string `form:"order"`
+}
+
+// VendorReportRowDTO holds per-vendor aggregate metrics.
+type VendorReportRowDTO struct {
+	VendorID               string  `json:"vendor_id"`
+	Name                   string  `json:"name"`
+	TotalSales             float64 `json:"total_sales"`
+	OrderCount             int64   `json:"order_count"`
+	CancellationRate       float64 `json:"cancellation_rate"`
+	ReturnRate             float64 `json:"return_rate"`
+	AvgRating              float64 `json:"avg_rating"`
+	AvgResponseTimeHours   float64 `json:"avg_response_time_hours"` // always 0.0; no backing column
+	AvgFulfillmentTimeHours float64 `json:"avg_fulfillment_time_hours"`
+	CommissionEarned       float64 `json:"commission_earned"`
+	TotalPayouts           float64 `json:"total_payouts"`
+	CurrentBalance         float64 `json:"current_balance"` // TODO: commission_earned - total_payouts stub
+}
+
+// VendorReportResponse wraps vendor report rows with pagination.
+type VendorReportResponse struct {
+	Data       []VendorReportRowDTO `json:"data"`
+	Pagination struct {
+		Page       int   `json:"page"`
+		Limit      int   `json:"limit"`
+		Total      int64 `json:"total"`
+		TotalPages int   `json:"total_pages"`
+	} `json:"pagination"`
+}
+
+// -----------------------------------------------------------------------
+// Customer report (task 08)
+// -----------------------------------------------------------------------
+
+// CustomerReportFilter holds query parameters for the customer report endpoint.
+type CustomerReportFilter struct {
+	From string `form:"from" binding:"required"`
+	To   string `form:"to"   binding:"required"`
+}
+
+// CustomerSegmentDTO holds a named customer segment with count and revenue share.
+type CustomerSegmentDTO struct {
+	Name         string  `json:"name"`          // new | returning | vip
+	Count        int64   `json:"count"`
+	RevenueShare float64 `json:"revenue_share"` // fraction 0.0–1.0
+}
+
+// CustomerActiveUsersDTO holds DAU/WAU/MAU counts.
+type CustomerActiveUsersDTO struct {
+	// DAU: users with last_login_at within the last 7 days at query time.
+	// NOTE: window is 7 days (not 1 day) — most platforms do not log every daily login;
+	// 7d gives a more meaningful "daily active" proxy. wau uses the same 7-day window.
+	DAU int64 `json:"dau"`
+	WAU int64 `json:"wau"`
+	MAU int64 `json:"mau"`
+}
+
+// CohortRetentionMatrix is the retention matrix: signup_month → [pct for offset 0,1,2,...]
+// Keys are YYYY-MM signup months; values are slices where index = month_offset.
+type CohortRetentionMatrix map[string][]float64
+
+// CustomerReportDTO is the full customer report payload.
+type CustomerReportDTO struct {
+	NewRegistrationsSeries []CustomerRegPoint      `json:"new_registrations_series"`
+	ActiveUsers            CustomerActiveUsersDTO  `json:"active_users"`
+	Segments               []CustomerSegmentDTO    `json:"segments"`
+	RepeatPurchaseRate     float64                 `json:"repeat_purchase_rate"`
+	CLVAvg                 float64                 `json:"clv_avg"`
+	CohortRetention        CohortRetentionMatrix   `json:"cohort_retention"`
+	AcquisitionChannels    []CustomerChannelDTO    `json:"acquisition_channels"`
+}
+
+// CustomerRegPoint mirrors one registration_series entry.
+type CustomerRegPoint struct {
+	Date  string `json:"date"`
+	Count int64  `json:"count"`
+}
+
+// CustomerChannelDTO mirrors one acquisition_channels entry.
+type CustomerChannelDTO struct {
+	Channel string `json:"channel"`
+	Count   int64  `json:"count"`
+}
+
+// -----------------------------------------------------------------------
+// Promotion report (task 08)
+// -----------------------------------------------------------------------
+
+// PromotionReportFilter holds query parameters for the promotion report endpoint.
+type PromotionReportFilter struct {
+	From string `form:"from" binding:"required"`
+	To   string `form:"to"   binding:"required"`
+}
+
+// PromotionCouponRowDTO holds per-coupon metrics including computed ROI.
+type PromotionCouponRowDTO struct {
+	CouponID          string  `json:"coupon_id"`
+	Code              string  `json:"code"`
+	Name              string  `json:"name"`
+	Redemptions       int64   `json:"redemptions"`
+	DiscountTotal     float64 `json:"discount_total"`
+	AttributedRevenue float64 `json:"attributed_revenue"`
+	// roi_pct = (attributed_revenue - discount_total) / discount_total * 100
+	// Returns 0.0 when discount_total == 0 to guard against divide-by-zero.
+	ROIPct float64 `json:"roi_pct"`
+}
+
+// PromotionReportDTO is the full promotion report payload.
+type PromotionReportDTO struct {
+	Coupons []PromotionCouponRowDTO `json:"coupons"`
+}

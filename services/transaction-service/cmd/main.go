@@ -111,10 +111,11 @@ func main() {
 	internalHandler := handler.NewInternalHandler(orderRepo)
 	internalAdminHandler := handler.NewInternalAdminHandler(orderRepo, orderHistRepo, paymentRepo, disputeRepo, stripeClient, db)
 	internalReportHandler := handler.NewInternalReportHandler(reportRepo)
+	internalCohortHandler := handler.NewInternalCohortHandler(reportRepo)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, internalAdminHandler, internalReportHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, internalAdminHandler, internalReportHandler, internalCohortHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, func() bool {
 		return sqlDB.Ping() == nil
 	})
 
