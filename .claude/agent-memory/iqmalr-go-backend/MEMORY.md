@@ -5,4 +5,5 @@
 - [Internal Stats Endpoints](project_internal_stats_endpoints.md) — /internal/* stats endpoints added to 4 services for M6 admin dashboard (task 02)
 - [Vendor Management Wave 1](project_vendor_management.md) — M6 task 04: verification_status column, state-machine transitions, new internal endpoints
 - [Product Moderation](project_product_moderation.md) — M6 task 05: moderation_status on products, product_reports table, 4 internal endpoints, admin proxy layer
-- [Order Management](project_order_management.md) — M6 task 06: disputes table, Stripe refund, admin order/dispute endpoints, new permissions migration 000002
+- [Order Management](project_order_management.md) — M6 task 06: disputes table (now 000003), Stripe refund, admin order/dispute endpoints, new permissions migration 000002
+- [TX Service Migrate Conversion](project_tx_migrate_conversion.md) — AutoMigrate→golang-migrate, migration numbering state, FK judgment calls, table name gotcha

@@ -17,12 +17,12 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/config"
-	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/worker"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/client"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/migrate"
 	stripegw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/stripe"
 )
 
@@ -47,26 +47,15 @@ func main() {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
+	// Run database migrations (golang-migrate). Schema is managed by SQL files
+	// in migrations/; GORM is used only for repository queries.
+	if err := migrate.Up(cfg.Database.MigrateDSN(), "file://migrations"); err != nil {
+		zl.Fatal("migrate up", zap.Error(err))
+	}
+
 	db, err := gorm.Open(postgres.Open(cfg.Database.DSN()), &gorm.Config{})
 	if err != nil {
 		zl.Fatal("gorm open", zap.Error(err))
-	}
-	if err := db.AutoMigrate(
-		&domain.Coupon{},
-		&domain.CouponUsage{},
-		&domain.Cart{},
-		&domain.CartItem{},
-		&domain.Order{},
-		&domain.OrderItem{},
-		&domain.OrderStatusHistory{},
-		&domain.PaymentMethod{},
-		&domain.Payment{},
-		&domain.CheckoutSession{},
-		&domain.StockReservation{},
-		&domain.Transaction{},
-		&domain.Withdrawal{},
-	); err != nil {
-		zl.Fatal("auto migrate", zap.Error(err))
 	}
 	if err := service.SeedPaymentMethodsIfEmpty(db); err != nil {
 		zl.Fatal("seed payment methods", zap.Error(err))

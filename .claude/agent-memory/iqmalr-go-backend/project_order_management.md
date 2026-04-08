@@ -9,7 +9,7 @@ M6 task 06 implemented admin order management and dispute handling across transa
 **Why:** Admin needs full order visibility without user scoping, ability to override order status (bypass state machine), issue Stripe refunds, and manage customer disputes.
 
 **Key decisions:**
-- `disputes` table added via golang-migrate `000002_disputes.*` (NOT AutoMigrate). GORM domain struct `domain.Dispute` created for queries only — NOT registered in main.go AutoMigrate list.
+- `disputes` table added via golang-migrate. Was originally `000002_disputes.*`; after the AutoMigrate→golang-migrate conversion (chore: 2026-04-08) it was renumbered to `000003_disputes.*`. GORM domain struct `domain.Dispute` created for queries only — NOT registered in any AutoMigrate call.
 - Stripe refund: new `pkg/stripe/refund.go` adds `Client.CreateRefund(paymentIntentID, orderID, amountIDR, reason)`. Uses `payment.ProviderPaymentID` (the `pi_xxx`) from `FindLatestByOrderID`.
 - `OrderRepository` interface extended with `AdminList`, `AdminUpdateStatus`, `AdminUpdatePaymentStatus` — no user scoping, full filter set.
 - New `InternalAdminHandler` in transaction-service handles 8 new /internal endpoints. Registered alongside existing `InternalHandler` in routes.go; both nil-guarded.
