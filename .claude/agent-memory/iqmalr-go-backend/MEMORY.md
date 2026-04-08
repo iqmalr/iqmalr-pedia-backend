@@ -10,3 +10,4 @@
 - [Sales & Financial Reports](project_reports_task07.md) — M6 task 07: 3 report endpoints, category filter decision, vendor tier TODO, cache/bypass rules, migration numbers
 - [Vendor & Customer Reports](project_vendor_customer_reports_task08.md) — M6 task 08: vendor/customer/promotion reports, retention cohort split, stubs, fan-out pattern
 - [Export & Cache Layer](project_export_cache_task09.md) — M6 task 09: CSV/XLSX export endpoint, Cache.DeleteByPrefix, vendor list caching with invalidation
+- [Admin Users & RBAC](project_admin_rbac_task10.md) — M6 task 10: HasPermission domain fn, 307 tests across service/handler/middleware
