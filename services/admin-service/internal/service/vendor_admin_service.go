@@ -2,18 +2,24 @@ package service
 
 import (
 	"context"
+	"crypto/sha1"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/google/uuid"
 	"go.uber.org/zap"
 	"golang.org/x/sync/errgroup"
 
+	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/cache"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/repository"
 )
+
+const vendorListCacheTTL = 300 * time.Second
 
 // ErrStateConflict is the service-layer sentinel for upstream 409 conflicts.
 // Handlers translate this to HTTP 409 with code VENDOR_STATE_CONFLICT.
@@ -36,6 +42,7 @@ type VendorAdminService interface {
 type vendorAdminService struct {
 	internalClient *client.InternalClient
 	auditRepo      repository.AdminAuditLogRepository
+	cache          cache.Cache
 	log            *zap.Logger
 }
 
@@ -43,11 +50,13 @@ type vendorAdminService struct {
 func NewVendorAdminService(
 	ic *client.InternalClient,
 	auditRepo repository.AdminAuditLogRepository,
+	c cache.Cache,
 	log *zap.Logger,
 ) VendorAdminService {
 	return &vendorAdminService{
 		internalClient: ic,
 		auditRepo:      auditRepo,
+		cache:          c,
 		log:            log,
 	}
 }
@@ -56,12 +65,37 @@ func NewVendorAdminService(
 // ListVendors
 // -----------------------------------------------------------------------
 
+// vendorListCacheKey returns a deterministic cache key for the given request
+// using SHA-1 of the JSON-serialised request struct.
+func vendorListCacheKey(req dto.ListVendorsRequest) string {
+	b, _ := json.Marshal(req)
+	h := sha1.Sum(b)
+	return fmt.Sprintf("admin:vendor:list:%x", h)
+}
+
+// invalidateVendorListCache removes all vendor list cache entries.
+// Failures are logged as warnings; the mutation is NOT rolled back.
+func (s *vendorAdminService) invalidateVendorListCache(ctx context.Context, op string) {
+	if err := s.cache.DeleteByPrefix(ctx, "admin:vendor:list:*"); err != nil {
+		s.log.Warn("vendor list cache invalidation failed",
+			zap.String("op", op), zap.Error(err))
+	}
+}
+
 // ListVendors fetches a paginated vendor list from vendor-service and enriches
 // each row with product_count (product-service) and total_sales
 // (transaction-service) via parallel batch calls.
 // If either batch call fails, the list is still returned with those fields at
 // their zero values — degraded but not 500.
+// Results are cached for vendorListCacheTTL to reduce upstream fan-out load.
 func (s *vendorAdminService) ListVendors(ctx context.Context, req dto.ListVendorsRequest) (*dto.VendorListResponse, error) {
+	cacheKey := vendorListCacheKey(req)
+	var cached dto.VendorListResponse
+	if hit, _ := s.cache.Get(ctx, cacheKey, &cached); hit {
+		s.log.Debug("vendor list cache hit", zap.String("key", cacheKey))
+		return &cached, nil
+	}
+
 	p := client.ListVendorsParams{
 		Page:               req.Page,
 		Limit:              req.Limit,
@@ -139,7 +173,7 @@ func (s *vendorAdminService) ListVendors(ctx context.Context, req dto.ListVendor
 		})
 	}
 
-	return &dto.VendorListResponse{
+	resp := &dto.VendorListResponse{
 		Data: items,
 		Pagination: dto.PaginationDTO{
 			Page:       result.Pagination.Page,
@@ -147,7 +181,13 @@ func (s *vendorAdminService) ListVendors(ctx context.Context, req dto.ListVendor
 			Total:      result.Pagination.Total,
 			TotalPages: result.Pagination.TotalPages,
 		},
-	}, nil
+	}
+
+	if err := s.cache.Set(ctx, cacheKey, resp, vendorListCacheTTL); err != nil {
+		s.log.Warn("vendor list cache set failed", zap.String("key", cacheKey), zap.Error(err))
+	}
+
+	return resp, nil
 }
 
 // -----------------------------------------------------------------------
@@ -276,6 +316,7 @@ func (s *vendorAdminService) ApproveVendor(ctx context.Context, adminID uuid.UUI
 		s.log.Warn("failed to write approve audit log", zap.String("vendor_id", id), zap.Error(auditErr))
 	}
 
+	s.invalidateVendorListCache(ctx, "approve")
 	return nil
 }
 
@@ -318,6 +359,7 @@ func (s *vendorAdminService) RejectVendor(ctx context.Context, adminID uuid.UUID
 		s.log.Warn("failed to write reject audit log", zap.String("vendor_id", id), zap.Error(auditErr))
 	}
 
+	s.invalidateVendorListCache(ctx, "reject")
 	return nil
 }
 
@@ -360,6 +402,7 @@ func (s *vendorAdminService) SuspendVendor(ctx context.Context, adminID uuid.UUI
 		s.log.Warn("failed to write suspend audit log", zap.String("vendor_id", id), zap.Error(auditErr))
 	}
 
+	s.invalidateVendorListCache(ctx, "suspend")
 	return nil
 }
 
@@ -398,6 +441,7 @@ func (s *vendorAdminService) ActivateVendor(ctx context.Context, adminID uuid.UU
 		s.log.Warn("failed to write activate audit log", zap.String("vendor_id", id), zap.Error(auditErr))
 	}
 
+	s.invalidateVendorListCache(ctx, "activate")
 	return nil
 }
 
@@ -441,5 +485,6 @@ func (s *vendorAdminService) UpdateCommission(ctx context.Context, adminID uuid.
 		s.log.Warn("failed to write commission audit log", zap.String("vendor_id", id), zap.Error(auditErr))
 	}
 
+	s.invalidateVendorListCache(ctx, "update_commission")
 	return nil
 }

@@ -7,6 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/export"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/middleware"
 )
@@ -14,11 +15,12 @@ import (
 // ReportHandler handles admin report endpoints.
 type ReportHandler struct {
 	reportSvc service.ReportService
+	exportSvc service.ExportService
 }
 
 // NewReportHandler creates a ReportHandler.
-func NewReportHandler(svc service.ReportService) *ReportHandler {
-	return &ReportHandler{reportSvc: svc}
+func NewReportHandler(svc service.ReportService, exportSvc service.ExportService) *ReportHandler {
+	return &ReportHandler{reportSvc: svc, exportSvc: exportSvc}
 }
 
 // GetSalesReport godoc
@@ -193,6 +195,78 @@ func (h *ReportHandler) GetPromotionReport(c *gin.Context) {
 	}
 
 	SuccessResponse(c, http.StatusOK, "promotion report retrieved", result)
+}
+
+// GetReportExport godoc
+// GET /api/v1/admin/reports/export
+// Permission: reports.view (reports.financial required for type=financial)
+// Query: type (required), format (required: csv|xlsx), from (required), to (required),
+//        granularity, vendor_id, product_ids, page, limit, sort, order
+func (h *ReportHandler) GetReportExport(c *gin.Context) {
+	reportType := strings.TrimSpace(c.Query("type"))
+	format := strings.TrimSpace(c.Query("format"))
+
+	validTypes := map[string]bool{
+		"sales": true, "orders": true, "financial": true,
+		"vendors": true, "customers": true, "promotions": true,
+	}
+	if !validTypes[reportType] {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR",
+			"type must be one of: sales, orders, financial, vendors, customers, promotions", nil)
+		return
+	}
+
+	if format != "csv" && format != "xlsx" {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR",
+			"format must be csv or xlsx", nil)
+		return
+	}
+
+	// Financial reports require reports.financial permission even for export.
+	if reportType == "financial" && !callerHasPermission(c, "reports.financial") {
+		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN",
+			"financial report export requires reports.financial permission", nil)
+		return
+	}
+
+	from := c.Query("from")
+	to := c.Query("to")
+	if from == "" || to == "" {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR",
+			"from and to query parameters are required", nil)
+		return
+	}
+
+	adminID := adminIDFromCtx(c)
+
+	rows, filename, _, err := h.exportSvc.Export(
+		c.Request.Context(),
+		adminID,
+		reportType,
+		format,
+		c.Request.URL.Query(),
+	)
+	if err != nil {
+		if isReportValidationError(err) {
+			ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error(), nil)
+			return
+		}
+		ErrorResponse(c, http.StatusBadGateway, "UPSTREAM_ERROR", "failed to generate export", nil)
+		return
+	}
+
+	var streamer export.Streamer
+	switch format {
+	case "xlsx":
+		streamer = export.NewXLSXStreamer()
+	default:
+		streamer = export.NewCSVStreamer()
+	}
+
+	if streamErr := streamer.Stream(c.Writer, rows, filename); streamErr != nil {
+		// Headers may already be written at this point; only log.
+		_ = streamErr
+	}
 }
 
 // -----------------------------------------------------------------------

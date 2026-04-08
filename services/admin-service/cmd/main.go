@@ -105,7 +105,7 @@ func main() {
 	userAdminSvc := service.NewUserAdminService(internalClient, auditRepo, zl)
 	userAdminHandler := handler.NewUserAdminHandler(userAdminSvc)
 
-	vendorAdminSvc := service.NewVendorAdminService(internalClient, auditRepo, zl)
+	vendorAdminSvc := service.NewVendorAdminService(internalClient, auditRepo, appCache, zl)
 	vendorAdminHandler := handler.NewVendorAdminHandler(vendorAdminSvc)
 
 	productAdminSvc := service.NewProductAdminService(internalClient, auditRepo, zl)
@@ -118,7 +118,8 @@ func main() {
 	disputeAdminHandler := handler.NewDisputeAdminHandler(disputeAdminSvc)
 
 	reportSvc := service.NewReportService(internalClient, auditRepo, appCache, zl)
-	reportHandler := handler.NewReportHandler(reportSvc)
+	exportSvc := service.NewExportService(reportSvc, auditRepo, zl)
+	reportHandler := handler.NewReportHandler(reportSvc, exportSvc)
 
 	// 10. Build gin engine and register routes
 	router := gin.New()

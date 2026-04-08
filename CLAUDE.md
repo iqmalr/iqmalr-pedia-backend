@@ -144,6 +144,18 @@ All services use golang-migrate. Format: golang-migrate. Always create `.up.sql`
 
 ---
 
+### Commit Message Rules
+
+Format: `<type>(<scope>): <subject>`
+
+- **scope**: use service name, not milestone (`transaction-service`, not `m6`)
+- **subject**: max 72 chars, imperative mood ("add" not "added")
+- **body**: explain *what* and *why*, not *how* — avoid restating the diff
+- **no task file references** in commit body (e.g. `project_xxx_task08.md`)
+- One logical change per commit when possible; if bundled, keep body bullets focused
+
+---
+
 ## AI Team Roles
 
 This project uses an AI team with the following role distribution:

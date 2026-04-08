@@ -121,6 +121,9 @@ func RegisterRoutes(
 		protected.GET("/reports/vendors",     middleware.RequirePermission("reports.view"),      reportHandler.GetVendorReport)
 		protected.GET("/reports/customers",   middleware.RequirePermission("reports.view"),      reportHandler.GetCustomerReport)
 		protected.GET("/reports/promotions",  middleware.RequirePermission("reports.view"),      reportHandler.GetPromotionReport)
+
+		// Task 09 — export endpoint (financial gate enforced inside handler)
+		protected.GET("/reports/export", middleware.RequirePermission("reports.view"), reportHandler.GetReportExport)
 	}
 }
 

@@ -55,3 +55,26 @@ func (r *RedisCache) Delete(ctx context.Context, key string) error {
 	}
 	return nil
 }
+
+// DeleteByPrefix iteratively scans for keys matching pattern (glob) and
+// deletes them in batches. It uses SCAN to avoid blocking the Redis server
+// and stops once the cursor returns to 0.
+func (r *RedisCache) DeleteByPrefix(ctx context.Context, pattern string) error {
+	var cursor uint64
+	for {
+		keys, nextCursor, err := r.client.Scan(ctx, cursor, pattern, 100).Result()
+		if err != nil {
+			return fmt.Errorf("cache scan %q: %w", pattern, err)
+		}
+		if len(keys) > 0 {
+			if err := r.client.Del(ctx, keys...).Err(); err != nil {
+				return fmt.Errorf("cache del batch %q: %w", pattern, err)
+			}
+		}
+		cursor = nextCursor
+		if cursor == 0 {
+			break
+		}
+	}
+	return nil
+}

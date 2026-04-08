@@ -23,3 +23,7 @@ func (n *NoopCache) Set(_ context.Context, _ string, _ any, _ time.Duration) err
 func (n *NoopCache) Delete(_ context.Context, _ string) error {
 	return nil
 }
+
+func (n *NoopCache) DeleteByPrefix(_ context.Context, _ string) error {
+	return nil
+}

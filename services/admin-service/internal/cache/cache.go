@@ -17,4 +17,8 @@ type Cache interface {
 
 	// Delete removes the key.
 	Delete(ctx context.Context, key string) error
+
+	// DeleteByPrefix removes all keys matching the given glob pattern using
+	// an iterative SCAN+DEL strategy. For NoopCache this is a no-op.
+	DeleteByPrefix(ctx context.Context, pattern string) error
 }
