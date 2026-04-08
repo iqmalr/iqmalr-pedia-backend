@@ -164,6 +164,11 @@ This project uses an AI team with the following role distribution:
 - **@project-manager** — Break down milestone into technical tasks & acceptance criteria
 - **@backend-developer** — Go implementation: handler, service, repository, migration
 - **@devops** — Docker, docker-compose, Kong config, CI/CD, environment setup
+- **@spec-reviewer** — Compliance checker. Cross-references implementation against API
+  contracts, PRD requirements, architecture rules, DB schema, and CLAUDE.md conventions.
+  Outputs a structured PASS/FAIL/DEVIATION report per service and milestone.
+  Does NOT fix issues — flags them for @backend-developer or @orchestrator.
+  Trigger: `@spec-reviewer review <service-name> against <milestone>`
 
 Always start a new session by informing the milestone/service currently being worked on.
 
