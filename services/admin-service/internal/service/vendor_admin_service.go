@@ -25,6 +25,43 @@ const vendorListCacheTTL = 300 * time.Second
 // Handlers translate this to HTTP 409 with code VENDOR_STATE_CONFLICT.
 var ErrStateConflict = errors.New("vendor state conflict")
 
+// -----------------------------------------------------------------------
+// EventPublisher
+// -----------------------------------------------------------------------
+
+// VendorEvent is the payload published to the message broker for vendor
+// lifecycle events (vendor.approved, vendor.rejected, vendor.suspended, etc.).
+//
+// Schema version 1 — bump when fields are added/removed.
+type VendorEvent struct {
+	EventType string `json:"event_type"` // vendor.approved | vendor.rejected | vendor.suspended | vendor.activated
+	VendorID  string `json:"vendor_id"`
+	AdminID   string `json:"admin_id"`
+	Reason    string `json:"reason,omitempty"` // populated for reject/suspend
+	Notes     string `json:"notes,omitempty"`  // populated for approve
+	SchemaVer int    `json:"schema_version"`   // always 1 for now
+}
+
+// VendorEventPublisher publishes vendor lifecycle events to the message broker.
+// Implemented by NoopVendorEventPublisher (development/test) and, once
+// RabbitMQ infra is wired, by a real amqp publisher.
+//
+// TODO(M6 RabbitMQ): implement RabbitMQ publisher — durable exchange
+// "vendor_events", routing key == event_type (e.g. "vendor.approved").
+// notification-service is the primary consumer.
+type VendorEventPublisher interface {
+	PublishVendorEvent(ctx context.Context, event VendorEvent) error
+}
+
+// NoopVendorEventPublisher is a no-op implementation used until the RabbitMQ
+// publisher is wired. It satisfies the interface so the service compiles and
+// tests pass without a running broker.
+type NoopVendorEventPublisher struct{}
+
+func (NoopVendorEventPublisher) PublishVendorEvent(_ context.Context, _ VendorEvent) error {
+	return nil
+}
+
 // VendorAdminService handles admin-initiated vendor management operations.
 // All state-changing mutations produce a semantic audit log row in addition
 // to the generic HTTP-level row written by AuditMiddleware.
@@ -40,23 +77,27 @@ type VendorAdminService interface {
 }
 
 type vendorAdminService struct {
-	internalClient *client.InternalClient
+	internalClient client.VendorAdminClient
 	auditRepo      repository.AdminAuditLogRepository
 	cache          cache.Cache
+	publisher      VendorEventPublisher
 	log            *zap.Logger
 }
 
 // NewVendorAdminService constructs a VendorAdminService.
+// publisher may be NoopVendorEventPublisher{} until RabbitMQ is wired.
 func NewVendorAdminService(
-	ic *client.InternalClient,
+	ic client.VendorAdminClient,
 	auditRepo repository.AdminAuditLogRepository,
 	c cache.Cache,
+	publisher VendorEventPublisher,
 	log *zap.Logger,
 ) VendorAdminService {
 	return &vendorAdminService{
 		internalClient: ic,
 		auditRepo:      auditRepo,
 		cache:          c,
+		publisher:      publisher,
 		log:            log,
 	}
 }
@@ -316,6 +357,19 @@ func (s *vendorAdminService) ApproveVendor(ctx context.Context, adminID uuid.UUI
 		s.log.Warn("failed to write approve audit log", zap.String("vendor_id", id), zap.Error(auditErr))
 	}
 
+	// Publish vendor.approved event for notification-service.
+	// Non-fatal: log warning if the broker is unavailable.
+	if pubErr := s.publisher.PublishVendorEvent(ctx, VendorEvent{
+		EventType: "vendor.approved",
+		VendorID:  id,
+		AdminID:   adminID.String(),
+		Notes:     notes,
+		SchemaVer: 1,
+	}); pubErr != nil {
+		s.log.Warn("failed to publish vendor.approved event",
+			zap.String("vendor_id", id), zap.Error(pubErr))
+	}
+
 	s.invalidateVendorListCache(ctx, "approve")
 	return nil
 }
@@ -359,6 +413,18 @@ func (s *vendorAdminService) RejectVendor(ctx context.Context, adminID uuid.UUID
 		s.log.Warn("failed to write reject audit log", zap.String("vendor_id", id), zap.Error(auditErr))
 	}
 
+	// Publish vendor.rejected event for notification-service.
+	if pubErr := s.publisher.PublishVendorEvent(ctx, VendorEvent{
+		EventType: "vendor.rejected",
+		VendorID:  id,
+		AdminID:   adminID.String(),
+		Reason:    reason,
+		SchemaVer: 1,
+	}); pubErr != nil {
+		s.log.Warn("failed to publish vendor.rejected event",
+			zap.String("vendor_id", id), zap.Error(pubErr))
+	}
+
 	s.invalidateVendorListCache(ctx, "reject")
 	return nil
 }
@@ -400,6 +466,18 @@ func (s *vendorAdminService) SuspendVendor(ctx context.Context, adminID uuid.UUI
 		Payload:      payload,
 	}); auditErr != nil {
 		s.log.Warn("failed to write suspend audit log", zap.String("vendor_id", id), zap.Error(auditErr))
+	}
+
+	// Publish vendor.suspended event for notification-service.
+	if pubErr := s.publisher.PublishVendorEvent(ctx, VendorEvent{
+		EventType: "vendor.suspended",
+		VendorID:  id,
+		AdminID:   adminID.String(),
+		Reason:    reason,
+		SchemaVer: 1,
+	}); pubErr != nil {
+		s.log.Warn("failed to publish vendor.suspended event",
+			zap.String("vendor_id", id), zap.Error(pubErr))
 	}
 
 	s.invalidateVendorListCache(ctx, "suspend")
