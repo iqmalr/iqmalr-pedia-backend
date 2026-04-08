@@ -38,4 +38,14 @@ M6 task 09 added the export endpoint, XLSX streaming, and vendor list caching.
 
 **Dependency added:** github.com/xuri/excelize/v2 v2.10.1
 
-**How to apply:** Pattern for future export types: add builder in columns.go, add case in export_service.go, extend validTypes map in handler.
+**Tests added (Task 09 completion):**
+- `internal/service/export_service_test.go` — 24 tests: all 6 report types, audit log behavior, filename determinism, error propagation, cache bypass semantics, row count, format parity CSV vs XLSX, helper functions
+- `internal/handler/export_handler_test.go` — 23 tests: type/format/from/to validation, financial permission gate (exact/wildcard/prefix), CSV content-type+disposition, XLSX content-type+disposition, upstream error 502, validation error 400, callerHasPermission helper (5 cases), empty rows
+- `internal/cache/cache_test.go` — 21 tests: NoopCache (get/set/delete/deleteByPrefix all no-ops), Cache contract (get/set/delete/deleteByPrefix via stubCache), TTL storage per key convention (dashboard=60s, report=3600s, vendor-list=300s), cache invalidation, bypass pattern
+
+**Upstream gaps (TODO(upstream)):**
+- No /internal/coupons/usage-aggregate endpoint in promotion-service yet (FetchCouponUsageAggregate stub)
+- No /internal/orders/retention-cohort endpoint in transaction-service yet (FetchOrderRetentionCohort stub)
+- No /internal/users/cohort endpoint in user-service yet (FetchUserCohort stub)
+
+**How to apply:** Pattern for future export types: add builder in columns.go, add case in export_service.go, extend validTypes map in handler. Tests use separate audit repos for report-svc and export-svc to avoid double-counting audit entries.
