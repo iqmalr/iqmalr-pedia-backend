@@ -40,3 +40,10 @@ M6 task 07 implemented three report endpoints across transaction-service (aggreg
 - `admin-service/cmd/main.go` — wires `NewReportService` + `NewReportHandler`
 
 **How to apply:** For future report types, add a method to ReportService interface and a new handler method; register in routes.go. Cache key convention: `admin:report:<type>:<hash>`.
+
+**Interface refactor (task 07 revisit):**
+- `reportService.internalClient` changed from `*client.InternalClient` to `client.SalesReportClient` interface.
+- New file: `admin-service/internal/client/sales_report_iface.go` — `SalesReportClient` interface with 9 methods (all methods called by `reportService`); compile-time assertion `var _ SalesReportClient = (*InternalClient)(nil)`.
+- `NewReportService` now accepts `client.SalesReportClient`; callers pass `*client.InternalClient` as before (no change to `cmd/main.go`).
+- New file: `admin-service/internal/service/report_service_test.go` — 35 tests; `mockSalesReportClient` + `altSalesAggMock` + `altFinancialAggMock` for sequenced calls; reuses `mockAuditRepo` and `stubCache` from existing test files in package. All 121 service tests pass.
+- Pattern: all "per-call-sequence" mocks embed `mockSalesReportClient` and override the specific method; use `errOnCall int` (`-1` = never error).

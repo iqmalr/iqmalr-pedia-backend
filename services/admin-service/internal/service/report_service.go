@@ -51,15 +51,16 @@ type ReportService interface {
 }
 
 type reportService struct {
-	internalClient *client.InternalClient
+	internalClient client.SalesReportClient
 	auditRepo      repository.AdminAuditLogRepository
 	cache          cache.Cache
 	log            *zap.Logger
 }
 
 // NewReportService constructs a ReportService.
+// ic must satisfy client.SalesReportClient; in production pass *client.InternalClient.
 func NewReportService(
-	ic *client.InternalClient,
+	ic client.SalesReportClient,
 	auditRepo repository.AdminAuditLogRepository,
 	c cache.Cache,
 	log *zap.Logger,
