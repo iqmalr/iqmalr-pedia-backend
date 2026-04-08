@@ -7,8 +7,8 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
-// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, and internal stats routes.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
+// RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, and admin order/dispute routes.
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -95,14 +95,29 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		ch.POST("/:id/pay", checkout.ProcessPayment)
 	}
 
-	if internal != nil {
+	if internal != nil || internalAdmin != nil {
 		internalGroup := r.Group("/internal")
 		internalGroup.Use(appmw.RequireInternalToken(internalToken))
 		{
-			internalGroup.GET("/orders/stats", internal.GetOrderStats)
-			internalGroup.GET("/orders/revenue-series", internal.GetRevenueSeries)
-			internalGroup.GET("/orders/count-by-user", internal.GetCountByUser)
-			internalGroup.GET("/orders/sales-by-vendor", internal.GetSalesByVendor)
+			if internal != nil {
+				internalGroup.GET("/orders/stats", internal.GetOrderStats)
+				internalGroup.GET("/orders/revenue-series", internal.GetRevenueSeries)
+				internalGroup.GET("/orders/count-by-user", internal.GetCountByUser)
+				internalGroup.GET("/orders/sales-by-vendor", internal.GetSalesByVendor)
+			}
+			if internalAdmin != nil {
+				// Admin order management — static paths before /:id to prevent Gin routing ambiguity.
+				internalGroup.GET("/orders/admin-list", internalAdmin.AdminListOrders)
+				internalGroup.GET("/orders/:id/admin-detail", internalAdmin.AdminGetOrder)
+				internalGroup.PUT("/orders/:id/admin-status-override", internalAdmin.AdminStatusOverride)
+				internalGroup.POST("/orders/:id/refund", internalAdmin.AdminRefundOrder)
+
+				// Dispute management — static paths before /:id.
+				internalGroup.GET("/disputes", internalAdmin.AdminListDisputes)
+				internalGroup.POST("/disputes", internalAdmin.CreateDispute)
+				internalGroup.GET("/disputes/:id", internalAdmin.AdminGetDispute)
+				internalGroup.POST("/disputes/:id/resolve", internalAdmin.AdminResolveDispute)
+			}
 		}
 	}
 }

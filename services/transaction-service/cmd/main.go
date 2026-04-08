@@ -96,6 +96,7 @@ func main() {
 	paymentMethodRepo := repository.NewPaymentMethodRepository(db)
 	txnRepo := repository.NewTransactionRepository(db)
 	withdrawalRepo := repository.NewWithdrawalRepository(db)
+	disputeRepo := repository.NewDisputeRepository(db)
 	txnSvc := service.NewTransactionService(db, txnRepo, orderRepo, zl)
 	withdrawalSvc := service.NewWithdrawalService(db, withdrawalRepo, txnRepo, txnSvc)
 	stripeClient := stripegw.NewClient(cfg.Stripe.SecretKey, cfg.Stripe.WebhookSecret)
@@ -118,10 +119,11 @@ func main() {
 	txnHandler := handler.NewTransactionHandler(txnSvc)
 	withdrawalHandler := handler.NewWithdrawalHandler(withdrawalSvc)
 	internalHandler := handler.NewInternalHandler(orderRepo)
+	internalAdminHandler := handler.NewInternalAdminHandler(orderRepo, orderHistRepo, paymentRepo, disputeRepo, stripeClient, db)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, func() bool {
+	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, internalAdminHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, func() bool {
 		return sqlDB.Ping() == nil
 	})
 

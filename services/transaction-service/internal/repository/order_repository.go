@@ -33,6 +33,21 @@ type VendorSalesAggregate struct {
 	OrderCount int64  `json:"order_count"`
 }
 
+// AdminListOrdersFilter holds the full admin filter set for order listing.
+type AdminListOrdersFilter struct {
+	Status        string
+	PaymentStatus string
+	VendorID      string
+	UserID        string
+	StartDate     string // YYYY-MM-DD
+	EndDate       string // YYYY-MM-DD
+	Search        string // order_number partial match
+	MinAmount     string // decimal string
+	MaxAmount     string // decimal string
+	Page          int
+	Limit         int
+}
+
 // OrderRepository persists order headers.
 type OrderRepository interface {
 	WithTx(tx *gorm.DB) OrderRepository
@@ -54,6 +69,10 @@ type OrderRepository interface {
 	// GetSalesByVendorIDs returns per-vendor sales aggregates for the given vendor IDs.
 	// from and to are optional date-range filters (both nil = no date filter).
 	GetSalesByVendorIDs(ctx context.Context, vendorIDs []uuid.UUID, from, to *time.Time) (map[string]VendorSalesAggregate, error)
+	// Admin-specific methods — no user scoping.
+	AdminList(ctx context.Context, f AdminListOrdersFilter) ([]domain.Order, int64, error)
+	AdminUpdateStatus(ctx context.Context, id string, status domain.OrderStatus, trackingNumber *string) error
+	AdminUpdatePaymentStatus(ctx context.Context, id string, status domain.PaymentStatus) error
 }
 
 type orderGormRepo struct {
@@ -507,4 +526,111 @@ func (r *orderGormRepo) GetSalesByVendorIDs(ctx context.Context, vendorIDs []uui
 		}
 	}
 	return result, nil
+}
+
+// -----------------------------------------------------------------------
+// Admin-specific order methods (no user scoping)
+// -----------------------------------------------------------------------
+
+// AdminList returns paginated orders using the full admin filter set.
+// All filter fields are optional; missing fields are ignored.
+func (r *orderGormRepo) AdminList(ctx context.Context, f AdminListOrdersFilter) ([]domain.Order, int64, error) {
+	page := f.Page
+	if page < 1 {
+		page = 1
+	}
+	limit := f.Limit
+	if limit < 1 {
+		limit = 20
+	}
+	if limit > 100 {
+		limit = 100
+	}
+
+	q := r.db.WithContext(ctx).Model(&domain.Order{})
+
+	if strings.TrimSpace(f.Status) != "" {
+		q = q.Where("orders.status = ?", strings.TrimSpace(f.Status))
+	}
+	if strings.TrimSpace(f.PaymentStatus) != "" {
+		q = q.Where("orders.payment_status = ?", strings.TrimSpace(f.PaymentStatus))
+	}
+	if strings.TrimSpace(f.UserID) != "" {
+		if uid, err := uuid.Parse(strings.TrimSpace(f.UserID)); err == nil {
+			q = q.Where("orders.user_id = ?", uid)
+		}
+	}
+	if strings.TrimSpace(f.VendorID) != "" {
+		// Filter by vendor_id via EXISTS on order_items
+		if vid, err := uuid.Parse(strings.TrimSpace(f.VendorID)); err == nil {
+			q = q.Where("EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = orders.id AND oi.vendor_id = ?)", vid)
+		}
+	}
+	if strings.TrimSpace(f.Search) != "" {
+		q = q.Where("orders.order_number ILIKE ?", "%"+strings.TrimSpace(f.Search)+"%")
+	}
+	if strings.TrimSpace(f.StartDate) != "" {
+		if t, err := time.Parse("2006-01-02", f.StartDate); err == nil {
+			q = q.Where("orders.created_at >= ?", t.UTC())
+		}
+	}
+	if strings.TrimSpace(f.EndDate) != "" {
+		if t, err := time.Parse("2006-01-02", f.EndDate); err == nil {
+			q = q.Where("orders.created_at < ?", t.UTC().Add(24*time.Hour))
+		}
+	}
+	if strings.TrimSpace(f.MinAmount) != "" {
+		q = q.Where("orders.total_amount >= ?", f.MinAmount)
+	}
+	if strings.TrimSpace(f.MaxAmount) != "" {
+		q = q.Where("orders.total_amount <= ?", f.MaxAmount)
+	}
+
+	var total int64
+	if err := q.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	var rows []domain.Order
+	err := q.Order("orders.created_at DESC").
+		Offset((page - 1) * limit).
+		Limit(limit).
+		Find(&rows).Error
+	if err != nil {
+		return nil, 0, err
+	}
+	return rows, total, nil
+}
+
+// AdminUpdateStatus sets order.status without any state-machine guard.
+// If trackingNumber is non-nil, it is written to orders.tracking_number.
+func (r *orderGormRepo) AdminUpdateStatus(ctx context.Context, id string, status domain.OrderStatus, trackingNumber *string) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	updates := map[string]interface{}{
+		"status":     string(status),
+		"updated_at": time.Now().UTC(),
+	}
+	if trackingNumber != nil {
+		updates["tracking_number"] = *trackingNumber
+	}
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Updates(updates).Error
+}
+
+// AdminUpdatePaymentStatus sets order.payment_status without guards.
+func (r *orderGormRepo) AdminUpdatePaymentStatus(ctx context.Context, id string, status domain.PaymentStatus) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	return r.db.WithContext(ctx).Model(&domain.Order{}).
+		Where("id = ?", uid).
+		Updates(map[string]interface{}{
+			"payment_status": string(status),
+			"updated_at":     time.Now().UTC(),
+		}).Error
 }

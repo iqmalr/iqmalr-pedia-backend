@@ -111,6 +111,12 @@ func main() {
 	productAdminSvc := service.NewProductAdminService(internalClient, auditRepo, zl)
 	productAdminHandler := handler.NewProductAdminHandler(productAdminSvc)
 
+	orderAdminSvc := service.NewOrderAdminService(internalClient, auditRepo, zl)
+	orderAdminHandler := handler.NewOrderAdminHandler(orderAdminSvc)
+
+	disputeAdminSvc := service.NewDisputeAdminService(internalClient, auditRepo, zl)
+	disputeAdminHandler := handler.NewDisputeAdminHandler(disputeAdminSvc)
+
 	// 10. Build gin engine and register routes
 	router := gin.New()
 	router.Use(gin.Recovery())
@@ -119,7 +125,7 @@ func main() {
 		return sqlDB.PingContext(ctx) == nil
 	}
 
-	handler.RegisterRoutes(router, authHandler, dashboardHandler, userAdminHandler, vendorAdminHandler, productAdminHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
+	handler.RegisterRoutes(router, authHandler, dashboardHandler, userAdminHandler, vendorAdminHandler, productAdminHandler, orderAdminHandler, disputeAdminHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
 
 	// 11. Start HTTP server with graceful shutdown
 	srv := &http.Server{

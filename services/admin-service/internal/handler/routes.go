@@ -20,6 +20,8 @@ func RegisterRoutes(
 	userAdminHandler *UserAdminHandler,
 	vendorAdminHandler *VendorAdminHandler,
 	productAdminHandler *ProductAdminHandler,
+	orderAdminHandler *OrderAdminHandler,
+	disputeAdminHandler *DisputeAdminHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -91,6 +93,21 @@ func RegisterRoutes(
 		protected.POST("/products/:id/request-changes",     middleware.RequirePermission("products.moderate"), productAdminHandler.RequestChangesProduct)
 		protected.POST("/products/:id/takedown",            middleware.RequirePermission("products.moderate"), productAdminHandler.TakedownProduct)
 		protected.POST("/products/:id/feature",             middleware.RequirePermission("products.update"),   productAdminHandler.FeatureProduct)
+	}
+
+	// Task 06 — admin order management + dispute management
+	// NOTE: Route order matters: static sub-paths (/orders) must be registered before /:id.
+	if orderAdminHandler != nil {
+		protected.GET("/orders",              middleware.RequirePermission("orders.view"),   orderAdminHandler.ListOrders)
+		protected.GET("/orders/:id",          middleware.RequirePermission("orders.view"),   orderAdminHandler.GetOrder)
+		protected.PUT("/orders/:id/status",   middleware.RequirePermission("orders.update"), orderAdminHandler.UpdateOrderStatus)
+		protected.POST("/orders/:id/refund",  middleware.RequirePermission("orders.refund"), orderAdminHandler.RefundOrder)
+	}
+
+	if disputeAdminHandler != nil {
+		protected.GET("/disputes",              middleware.RequirePermission("disputes.view"),    disputeAdminHandler.ListDisputes)
+		protected.GET("/disputes/:id",          middleware.RequirePermission("disputes.view"),    disputeAdminHandler.GetDispute)
+		protected.POST("/disputes/:id/resolve", middleware.RequirePermission("disputes.resolve"), disputeAdminHandler.ResolveDispute)
 	}
 }
 

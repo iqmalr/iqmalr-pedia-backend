@@ -957,3 +957,385 @@ func (c *InternalClient) doMutateWithAdminID(ctx context.Context, method, rawURL
 	}
 	return nil
 }
+
+// -----------------------------------------------------------------------
+// Sentinel errors for order / dispute state conflicts
+// -----------------------------------------------------------------------
+
+// ErrOrderStateConflict is returned when an order management mutation is
+// rejected by transaction-service because the order is not in a valid state
+// (upstream returns HTTP 409).
+var ErrOrderStateConflict = fmt.Errorf("order state conflict")
+
+// ErrDisputeAlreadyResolved is returned when a dispute resolve action is
+// rejected by transaction-service because the dispute is already resolved
+// (upstream returns HTTP 409).
+var ErrDisputeAlreadyResolved = fmt.Errorf("dispute already resolved")
+
+// -----------------------------------------------------------------------
+// Admin order management types
+// -----------------------------------------------------------------------
+
+// AdminOrderListPagination mirrors the pagination block from transaction-service admin-list.
+type AdminOrderListPagination struct {
+	Total      int64 `json:"total"`
+	Page       int   `json:"page"`
+	Limit      int   `json:"limit"`
+	TotalPages int   `json:"total_pages"`
+}
+
+// AdminOrderListResult is the envelope from GET /internal/orders/admin-list.
+type AdminOrderListResult struct {
+	Data       []interface{}            `json:"data"`
+	Pagination AdminOrderListPagination `json:"pagination"`
+}
+
+// AdminOrderListParams are the query parameters forwarded to GET /internal/orders/admin-list.
+type AdminOrderListParams struct {
+	Page          int
+	Limit         int
+	Status        string
+	PaymentStatus string
+	VendorID      string
+	UserID        string
+	StartDate     string
+	EndDate       string
+	Search        string
+	MinAmount     string
+	MaxAmount     string
+}
+
+// -----------------------------------------------------------------------
+// Admin dispute management types
+// -----------------------------------------------------------------------
+
+// AdminDisputeListPagination mirrors the pagination block from transaction-service disputes list.
+type AdminDisputeListPagination struct {
+	Total      int64 `json:"total"`
+	Page       int   `json:"page"`
+	Limit      int   `json:"limit"`
+	TotalPages int   `json:"total_pages"`
+}
+
+// AdminDisputeListResult is the envelope from GET /internal/disputes.
+type AdminDisputeListResult struct {
+	Data       []interface{}              `json:"data"`
+	Pagination AdminDisputeListPagination `json:"pagination"`
+}
+
+// AdminDisputeListParams are the query parameters forwarded to GET /internal/disputes.
+type AdminDisputeListParams struct {
+	Page    int
+	Limit   int
+	OrderID string
+	UserID  string
+	Status  string
+	From    string
+	To      string
+}
+
+// AdminDisputeRefundInput mirrors the optional refund block for dispute resolution.
+type AdminDisputeRefundInput struct {
+	Amount string `json:"amount"`
+	Reason string `json:"reason"`
+}
+
+// -----------------------------------------------------------------------
+// Admin order management endpoints
+// -----------------------------------------------------------------------
+
+// AdminListOrders calls GET /internal/orders/admin-list on transaction-service.
+// Returns the raw list + pagination envelope.
+func (c *InternalClient) AdminListOrders(ctx context.Context, p AdminOrderListParams) (*AdminOrderListResult, error) {
+	q := url.Values{}
+	q.Set("page", strconv.Itoa(p.Page))
+	q.Set("limit", strconv.Itoa(p.Limit))
+	if p.Status != "" {
+		q.Set("status", p.Status)
+	}
+	if p.PaymentStatus != "" {
+		q.Set("payment_status", p.PaymentStatus)
+	}
+	if p.VendorID != "" {
+		q.Set("vendor_id", p.VendorID)
+	}
+	if p.UserID != "" {
+		q.Set("user_id", p.UserID)
+	}
+	if p.StartDate != "" {
+		q.Set("start_date", p.StartDate)
+	}
+	if p.EndDate != "" {
+		q.Set("end_date", p.EndDate)
+	}
+	if p.Search != "" {
+		q.Set("search", p.Search)
+	}
+	if p.MinAmount != "" {
+		q.Set("min_amount", p.MinAmount)
+	}
+	if p.MaxAmount != "" {
+		q.Set("max_amount", p.MaxAmount)
+	}
+	rawURL := c.transactionURL + "/internal/orders/admin-list?" + q.Encode()
+
+	var result AdminOrderListResult
+	if err := c.doGet(ctx, rawURL, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// AdminGetOrder calls GET /internal/orders/:id/admin-detail on transaction-service.
+// Returns the raw order detail as interface{} (passed through to admin caller).
+func (c *InternalClient) AdminGetOrder(ctx context.Context, adminID, id string) (interface{}, error) {
+	rawURL := c.transactionURL + "/internal/orders/" + url.PathEscape(id) + "/admin-detail"
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("X-Admin-Id", adminID)
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("GET %s: %w", rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+	if resp.StatusCode == http.StatusNotFound {
+		return nil, fmt.Errorf("not found: %s", id)
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("GET %s: status %d: %s", rawURL, resp.StatusCode, truncate(body, 200))
+	}
+
+	var wrapper struct {
+		Data interface{} `json:"data"`
+	}
+	if err := json.Unmarshal(body, &wrapper); err != nil {
+		return nil, fmt.Errorf("decode response %s: %w", rawURL, err)
+	}
+	return wrapper.Data, nil
+}
+
+// AdminOverrideOrderStatus calls PUT /internal/orders/:id/admin-status-override on transaction-service.
+// Returns ErrOrderStateConflict on HTTP 409.
+func (c *InternalClient) AdminOverrideOrderStatus(ctx context.Context, adminID, id, status, reason string, trackingNumber *string) error {
+	rawURL := c.transactionURL + "/internal/orders/" + url.PathEscape(id) + "/admin-status-override"
+	body := map[string]interface{}{
+		"status":   status,
+		"reason":   reason,
+		"admin_id": adminID,
+	}
+	if trackingNumber != nil {
+		body["tracking_number"] = *trackingNumber
+	}
+	return c.doMutateWithOrderConflict(ctx, http.MethodPut, rawURL, adminID, body, nil)
+}
+
+// AdminRefundOrder calls POST /internal/orders/:id/refund on transaction-service.
+func (c *InternalClient) AdminRefundOrder(ctx context.Context, adminID, id, amount, reason string) (map[string]interface{}, error) {
+	rawURL := c.transactionURL + "/internal/orders/" + url.PathEscape(id) + "/refund"
+	body := map[string]string{
+		"amount":   amount,
+		"reason":   reason,
+		"admin_id": adminID,
+	}
+	var result map[string]interface{}
+	if err := c.doMutateWithOrderConflict(ctx, http.MethodPost, rawURL, adminID, body, &result); err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// -----------------------------------------------------------------------
+// Admin dispute management endpoints
+// -----------------------------------------------------------------------
+
+// AdminListDisputes calls GET /internal/disputes on transaction-service.
+func (c *InternalClient) AdminListDisputes(ctx context.Context, p AdminDisputeListParams) (*AdminDisputeListResult, error) {
+	q := url.Values{}
+	q.Set("page", strconv.Itoa(p.Page))
+	q.Set("limit", strconv.Itoa(p.Limit))
+	if p.OrderID != "" {
+		q.Set("order_id", p.OrderID)
+	}
+	if p.UserID != "" {
+		q.Set("user_id", p.UserID)
+	}
+	if p.Status != "" {
+		q.Set("status", p.Status)
+	}
+	if p.From != "" {
+		q.Set("from", p.From)
+	}
+	if p.To != "" {
+		q.Set("to", p.To)
+	}
+	rawURL := c.transactionURL + "/internal/disputes?" + q.Encode()
+
+	var result AdminDisputeListResult
+	if err := c.doGet(ctx, rawURL, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// AdminGetDispute calls GET /internal/disputes/:id on transaction-service.
+func (c *InternalClient) AdminGetDispute(ctx context.Context, id string) (interface{}, error) {
+	rawURL := c.transactionURL + "/internal/disputes/" + url.PathEscape(id)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("GET %s: %w", rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+	if resp.StatusCode == http.StatusNotFound {
+		return nil, fmt.Errorf("not found: %s", id)
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("GET %s: status %d: %s", rawURL, resp.StatusCode, truncate(body, 200))
+	}
+
+	var wrapper struct {
+		Data interface{} `json:"data"`
+	}
+	if err := json.Unmarshal(body, &wrapper); err != nil {
+		return nil, fmt.Errorf("decode response %s: %w", rawURL, err)
+	}
+	return wrapper.Data, nil
+}
+
+// AdminResolveDispute calls POST /internal/disputes/:id/resolve on transaction-service.
+// Returns ErrDisputeAlreadyResolved on HTTP 409.
+func (c *InternalClient) AdminResolveDispute(ctx context.Context, adminID, id, resolutionNotes string, refund *AdminDisputeRefundInput) (map[string]interface{}, error) {
+	rawURL := c.transactionURL + "/internal/disputes/" + url.PathEscape(id) + "/resolve"
+	body := map[string]interface{}{
+		"resolution_notes": resolutionNotes,
+		"admin_id":         adminID,
+	}
+	if refund != nil {
+		body["refund"] = refund
+	}
+
+	var result map[string]interface{}
+	if err := c.doMutateWithDisputeConflict(ctx, http.MethodPost, rawURL, adminID, body, &result); err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// -----------------------------------------------------------------------
+// doMutateWithOrderConflict / doMutateWithDisputeConflict
+// -----------------------------------------------------------------------
+
+// doMutateWithOrderConflict is like doMutate but maps HTTP 409 to ErrOrderStateConflict.
+func (c *InternalClient) doMutateWithOrderConflict(ctx context.Context, method, rawURL, adminID string, body any, dest any) error {
+	var reqBody *bytes.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			return fmt.Errorf("marshal body %s: %w", rawURL, err)
+		}
+		reqBody = bytes.NewReader(b)
+	} else {
+		reqBody = bytes.NewReader([]byte{})
+	}
+
+	req, err := http.NewRequestWithContext(ctx, method, rawURL, reqBody)
+	if err != nil {
+		return fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("X-Admin-Id", adminID)
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return fmt.Errorf("%s %s: %w", method, rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	respBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+
+	if resp.StatusCode == http.StatusConflict {
+		return fmt.Errorf("%w: %s %s: %s", ErrOrderStateConflict, method, rawURL, truncate(respBody, 200))
+	}
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("%s %s: status %d: %s", method, rawURL, resp.StatusCode, truncate(respBody, 200))
+	}
+
+	if dest != nil {
+		if err := json.Unmarshal(respBody, dest); err != nil {
+			return fmt.Errorf("decode response %s: %w", rawURL, err)
+		}
+	}
+	return nil
+}
+
+// doMutateWithDisputeConflict is like doMutate but maps HTTP 409 to ErrDisputeAlreadyResolved.
+func (c *InternalClient) doMutateWithDisputeConflict(ctx context.Context, method, rawURL, adminID string, body any, dest any) error {
+	var reqBody *bytes.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			return fmt.Errorf("marshal body %s: %w", rawURL, err)
+		}
+		reqBody = bytes.NewReader(b)
+	} else {
+		reqBody = bytes.NewReader([]byte{})
+	}
+
+	req, err := http.NewRequestWithContext(ctx, method, rawURL, reqBody)
+	if err != nil {
+		return fmt.Errorf("build request: %w", err)
+	}
+	req.Header.Set("X-Internal-Token", c.token)
+	req.Header.Set("X-Admin-Id", adminID)
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return fmt.Errorf("%s %s: %w", method, rawURL, err)
+	}
+	defer resp.Body.Close()
+
+	respBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("read body %s: %w", rawURL, err)
+	}
+
+	if resp.StatusCode == http.StatusConflict {
+		return fmt.Errorf("%w: %s %s: %s", ErrDisputeAlreadyResolved, method, rawURL, truncate(respBody, 200))
+	}
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("%s %s: status %d: %s", method, rawURL, resp.StatusCode, truncate(respBody, 200))
+	}
+
+	if dest != nil {
+		if err := json.Unmarshal(respBody, dest); err != nil {
+			return fmt.Errorf("decode response %s: %w", rawURL, err)
+		}
+	}
+	return nil
+}
