@@ -30,14 +30,14 @@ type OrderAdminService interface {
 }
 
 type orderAdminService struct {
-	internalClient *client.InternalClient
+	internalClient client.OrderAdminClient
 	auditRepo      repository.AdminAuditLogRepository
 	log            *zap.Logger
 }
 
 // NewOrderAdminService constructs an OrderAdminService.
 func NewOrderAdminService(
-	ic *client.InternalClient,
+	ic client.OrderAdminClient,
 	auditRepo repository.AdminAuditLogRepository,
 	log *zap.Logger,
 ) OrderAdminService {

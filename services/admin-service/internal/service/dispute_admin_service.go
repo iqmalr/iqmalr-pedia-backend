@@ -28,14 +28,14 @@ type DisputeAdminService interface {
 }
 
 type disputeAdminService struct {
-	internalClient *client.InternalClient
+	internalClient client.DisputeAdminClient
 	auditRepo      repository.AdminAuditLogRepository
 	log            *zap.Logger
 }
 
 // NewDisputeAdminService constructs a DisputeAdminService.
 func NewDisputeAdminService(
-	ic *client.InternalClient,
+	ic client.DisputeAdminClient,
 	auditRepo repository.AdminAuditLogRepository,
 	log *zap.Logger,
 ) DisputeAdminService {
