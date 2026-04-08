@@ -797,3 +797,746 @@ func (m *altFinancialAggMock) GetFinancialAggregate(_ context.Context, _, _ time
 
 // compile-time assertion for altFinancialAggMock.
 var _ client.SalesReportClient = (*altFinancialAggMock)(nil)
+
+// -----------------------------------------------------------------------
+// VendorReport tests (task 08)
+// -----------------------------------------------------------------------
+
+// minimalVendorPerf returns a VendorPerformanceResult with two vendor rows.
+func minimalVendorPerf() *client.VendorPerformanceResult {
+	return &client.VendorPerformanceResult{
+		Data: []client.VendorPerformanceRow{
+			{VendorID: "v-001", Name: "Toko Elektronik Jaya", AvgRating: 4.8, AvgResponseTimeHours: 0.0},
+			{VendorID: "v-002", Name: "Warung Baju Murah", AvgRating: 4.2, AvgResponseTimeHours: 0.0},
+		},
+		Pagination: client.VendorPerformancePagination{Page: 1, Limit: 50, Total: 2, TotalPages: 1},
+	}
+}
+
+// minimalSalesAggForVendor returns a SalesAggregateResponse sized for a single vendor.
+func minimalSalesAggForVendor(revenue float64, orders int64) *client.SalesAggregateResponse {
+	r := &client.SalesAggregateResponse{}
+	r.Summary.TotalRevenue = revenue
+	r.Summary.TotalOrders = orders
+	return r
+}
+
+// minimalOrdersAggForVendor returns an OrdersAggregateResponse with vendor-level rates.
+func minimalOrdersAggForVendor(cancelRate, returnRate, fulfillHours float64) *client.OrdersAggregateResponse {
+	return &client.OrdersAggregateResponse{
+		CancellationRate:    cancelRate,
+		ReturnRate:          returnRate,
+		FulfillmentAvgHours: fulfillHours,
+	}
+}
+
+// minimalFinancialAggForVendor returns a FinancialAggregateResponse for one vendor.
+func minimalFinancialAggForVendor(commission, payouts float64) *client.FinancialAggregateResponse {
+	r := &client.FinancialAggregateResponse{CommissionFees: commission}
+	r.PayoutsCompleted.Amount = payouts
+	return r
+}
+
+func validVendorFilter() dto.VendorReportFilter {
+	return dto.VendorReportFilter{From: "2026-01-01", To: "2026-03-31", Page: 1, Limit: 50}
+}
+
+func TestVendorReport_HappyPath(t *testing.T) {
+	mc := &mockSalesReportClient{
+		vendorPerformance: minimalVendorPerf(),
+		salesAgg:          minimalSalesAggForVendor(300_000_000, 200),
+		ordersAgg:         minimalOrdersAggForVendor(0.05, 0.02, 24.5),
+		financialAgg:      minimalFinancialAggForVendor(15_000_000, 12_000_000),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.NoError(t, err)
+	require.NotNil(t, result)
+	require.Len(t, result.Data, 2)
+
+	first := result.Data[0]
+	assert.Equal(t, "v-001", first.VendorID)
+	assert.Equal(t, "Toko Elektronik Jaya", first.Name)
+	assert.InDelta(t, 4.8, first.AvgRating, 0.001)
+	assert.InDelta(t, 0.0, first.AvgResponseTimeHours, 0.001)
+	assert.Equal(t, float64(300_000_000), first.TotalSales)
+	assert.Equal(t, int64(200), first.OrderCount)
+	assert.InDelta(t, 0.05, first.CancellationRate, 0.001)
+	assert.InDelta(t, 0.02, first.ReturnRate, 0.001)
+	assert.InDelta(t, 24.5, first.AvgFulfillmentTimeHours, 0.001)
+	assert.Equal(t, float64(15_000_000), first.CommissionEarned)
+	assert.Equal(t, float64(12_000_000), first.TotalPayouts)
+	// current_balance = commission_earned - total_payouts
+	assert.InDelta(t, 3_000_000, first.CurrentBalance, 0.001)
+}
+
+func TestVendorReport_Pagination_Defaults(t *testing.T) {
+	// page<=0 and limit<=0 must default to page=1 and limit=50.
+	mc := &mockSalesReportClient{
+		vendorPerformance: &client.VendorPerformanceResult{
+			Data:       []client.VendorPerformanceRow{{VendorID: "v-001", Name: "A"}},
+			Pagination: client.VendorPerformancePagination{Page: 1, Limit: 50, Total: 1, TotalPages: 1},
+		},
+		salesAgg:     &client.SalesAggregateResponse{},
+		ordersAgg:    &client.OrdersAggregateResponse{},
+		financialAgg: &client.FinancialAggregateResponse{},
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	f := dto.VendorReportFilter{From: "2026-01-01", To: "2026-03-31", Page: 0, Limit: 0}
+	result, err := svc.VendorReport(context.Background(), uuid.New(), f)
+
+	require.NoError(t, err)
+	assert.Equal(t, 1, result.Pagination.Page)
+	assert.Equal(t, 50, result.Pagination.Limit)
+}
+
+func TestVendorReport_PaginationLimit_ClampedAt100(t *testing.T) {
+	// limit > 100 must be clamped to 50 (spec default maximum).
+	mc := &mockSalesReportClient{
+		vendorPerformance: &client.VendorPerformanceResult{
+			Data:       []client.VendorPerformanceRow{},
+			Pagination: client.VendorPerformancePagination{Page: 1, Limit: 50, Total: 0, TotalPages: 1},
+		},
+		salesAgg:     &client.SalesAggregateResponse{},
+		ordersAgg:    &client.OrdersAggregateResponse{},
+		financialAgg: &client.FinancialAggregateResponse{},
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	f := dto.VendorReportFilter{From: "2026-01-01", To: "2026-03-31", Page: 1, Limit: 999}
+	result, err := svc.VendorReport(context.Background(), uuid.New(), f)
+
+	require.NoError(t, err)
+	assert.Equal(t, 50, result.Pagination.Limit)
+}
+
+func TestVendorReport_TotalPages_ComputedCorrectly(t *testing.T) {
+	// 80 vendors with limit=50 → 2 pages.
+	mc := &mockSalesReportClient{
+		vendorPerformance: &client.VendorPerformanceResult{
+			Data:       make([]client.VendorPerformanceRow, 50), // page 1
+			Pagination: client.VendorPerformancePagination{Page: 1, Limit: 50, Total: 80, TotalPages: 2},
+		},
+		salesAgg:     &client.SalesAggregateResponse{},
+		ordersAgg:    &client.OrdersAggregateResponse{},
+		financialAgg: &client.FinancialAggregateResponse{},
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.NoError(t, err)
+	assert.Equal(t, int64(80), result.Pagination.Total)
+	assert.Equal(t, 2, result.Pagination.TotalPages)
+}
+
+func TestVendorReport_ValidationError_ToBeforeFrom(t *testing.T) {
+	mc := &mockSalesReportClient{}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	f := dto.VendorReportFilter{From: "2026-12-01", To: "2026-01-01"}
+	_, err := svc.VendorReport(context.Background(), uuid.New(), f)
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "validation:")
+}
+
+func TestVendorReport_UpstreamPerformanceError_PropagatesError(t *testing.T) {
+	mc := &mockSalesReportClient{
+		vendorPerformanceErr: errors.New("vendor-service unavailable"),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	_, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "vendor performance upstream")
+}
+
+func TestVendorReport_DegradedSalesAggregate_ZerosForAffectedVendors(t *testing.T) {
+	// sales aggregate fails; the row must still be returned with zero sales/orders.
+	mc := &mockSalesReportClient{
+		vendorPerformance: minimalVendorPerf(),
+		salesAggErr:       errors.New("tx-service down"),
+		ordersAgg:         minimalOrdersAggForVendor(0.05, 0.02, 24.5),
+		financialAgg:      minimalFinancialAggForVendor(15_000_000, 12_000_000),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.NoError(t, err, "sales aggregate failure must not propagate as error")
+	require.Len(t, result.Data, 2)
+	assert.Equal(t, float64(0), result.Data[0].TotalSales, "sales must be zero when upstream fails")
+	assert.Equal(t, int64(0), result.Data[0].OrderCount, "order_count must be zero when upstream fails")
+}
+
+func TestVendorReport_DegradedOrdersAggregate_ZerosForRates(t *testing.T) {
+	// orders aggregate fails; cancellation_rate/return_rate/avg_fulfillment_time_hours must be zero.
+	mc := &mockSalesReportClient{
+		vendorPerformance: minimalVendorPerf(),
+		salesAgg:          minimalSalesAggForVendor(300_000_000, 200),
+		ordersAggErr:      errors.New("tx-service orders endpoint down"),
+		financialAgg:      minimalFinancialAggForVendor(15_000_000, 12_000_000),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.NoError(t, err, "orders aggregate failure must degrade gracefully")
+	assert.Equal(t, float64(0), result.Data[0].CancellationRate)
+	assert.Equal(t, float64(0), result.Data[0].ReturnRate)
+	assert.Equal(t, float64(0), result.Data[0].AvgFulfillmentTimeHours)
+}
+
+func TestVendorReport_DegradedFinancialAggregate_ZerosForCommission(t *testing.T) {
+	mc := &mockSalesReportClient{
+		vendorPerformance: minimalVendorPerf(),
+		salesAgg:          minimalSalesAggForVendor(300_000_000, 200),
+		ordersAgg:         minimalOrdersAggForVendor(0.05, 0.02, 24.5),
+		financialAggErr:   errors.New("tx-service financial endpoint down"),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.NoError(t, err, "financial aggregate failure must degrade gracefully")
+	assert.Equal(t, float64(0), result.Data[0].CommissionEarned)
+	assert.Equal(t, float64(0), result.Data[0].TotalPayouts)
+	assert.Equal(t, float64(0), result.Data[0].CurrentBalance)
+}
+
+func TestVendorReport_CacheHit_SkipsUpstream(t *testing.T) {
+	mc := &mockSalesReportClient{
+		vendorPerformanceErr: errors.New("must not be called"),
+	}
+	cachedPayload := `{
+		"data":[{"vendor_id":"v-cached","name":"Cached Vendor","total_sales":999,"order_count":5,
+		"cancellation_rate":0.01,"return_rate":0.005,"avg_rating":4.5,
+		"avg_response_time_hours":0,"avg_fulfillment_time_hours":12,
+		"commission_earned":100,"total_payouts":80,"current_balance":20}],
+		"pagination":{"page":1,"limit":50,"total":1,"total_pages":1}
+	}`
+	stub := &stubCache{hit: true, raw: cachedPayload}
+	svc := newReportSvc(t, mc, stub)
+
+	result, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.NoError(t, err)
+	require.Len(t, result.Data, 1)
+	assert.Equal(t, "v-cached", result.Data[0].VendorID, "must return cached data, not call upstream")
+}
+
+func TestVendorReport_EmptyVendorList_ReturnsEmptyData(t *testing.T) {
+	mc := &mockSalesReportClient{
+		vendorPerformance: &client.VendorPerformanceResult{
+			Data:       []client.VendorPerformanceRow{},
+			Pagination: client.VendorPerformancePagination{Page: 1, Limit: 50, Total: 0, TotalPages: 1},
+		},
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.VendorReport(context.Background(), uuid.New(), validVendorFilter())
+
+	require.NoError(t, err)
+	assert.Empty(t, result.Data)
+	assert.Equal(t, int64(0), result.Pagination.Total)
+}
+
+// -----------------------------------------------------------------------
+// CustomerReport tests (task 08)
+// -----------------------------------------------------------------------
+
+// minimalUserCohort returns a UserCohortResult covering a 3-month window.
+func minimalUserCohort() *client.UserCohortResult {
+	return &client.UserCohortResult{
+		RegistrationSeries: []client.UserCohortRegPoint{
+			{Date: "2026-01-01", Count: 15},
+			{Date: "2026-02-01", Count: 20},
+		},
+		ActiveUsers: client.UserCohortActiveUsers{DAU: 420, WAU: 420, MAU: 1850},
+		AcquisitionChannels: []client.UserCohortChannel{
+			{Channel: "organic", Count: 600},
+			{Channel: "referral", Count: 200},
+		},
+		SignupMonths: []client.UserCohortSignupMonth{
+			{UserID: "u-001", SignupMonth: "2026-01"},
+			{UserID: "u-002", SignupMonth: "2026-01"},
+			{UserID: "u-003", SignupMonth: "2026-02"},
+		},
+	}
+}
+
+// minimalRetentionCohort returns a RetentionCohortResult where u-001 and u-003
+// ordered in their signup month (offset 0); u-001 also ordered in offset 1.
+func minimalRetentionCohort() *client.RetentionCohortResult {
+	return &client.RetentionCohortResult{
+		Users: []client.UserOrderMonths{
+			{UserID: "u-001", OrderMonths: []string{"2026-01", "2026-02"}}, // offset 0 and 1 for cohort 2026-01
+			{UserID: "u-003", OrderMonths: []string{"2026-02"}},            // offset 0 for cohort 2026-02
+		},
+	}
+}
+
+func validCustomerFilter() dto.CustomerReportFilter {
+	return dto.CustomerReportFilter{From: "2026-01-01", To: "2026-03-31"}
+}
+
+func TestCustomerReport_HappyPath(t *testing.T) {
+	mc := &mockSalesReportClient{
+		userCohort:      minimalUserCohort(),
+		retentionCohort: minimalRetentionCohort(),
+		salesAgg:        minimalSalesAgg(), // UniqueCustomers=215, TotalRevenue=450M → clv_avg≈2M
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	// registration_series must map upstream entries 1:1.
+	require.Len(t, result.NewRegistrationsSeries, 2)
+	assert.Equal(t, "2026-01-01", result.NewRegistrationsSeries[0].Date)
+	assert.Equal(t, int64(15), result.NewRegistrationsSeries[0].Count)
+	assert.Equal(t, "2026-02-01", result.NewRegistrationsSeries[1].Date)
+
+	// active_users must map directly from upstream.
+	assert.Equal(t, int64(420), result.ActiveUsers.DAU)
+	assert.Equal(t, int64(420), result.ActiveUsers.WAU)
+	assert.Equal(t, int64(1850), result.ActiveUsers.MAU)
+
+	// segments must always have 3 stub entries (new/returning/vip).
+	require.Len(t, result.Segments, 3)
+	assert.Equal(t, "new", result.Segments[0].Name)
+	assert.Equal(t, "returning", result.Segments[1].Name)
+	assert.Equal(t, "vip", result.Segments[2].Name)
+
+	// clv_avg = TotalRevenue / UniqueCustomers = 450M / 215 ≈ 2,093,023
+	expectedCLV := 450_000_000.0 / 215.0
+	assert.InDelta(t, expectedCLV, result.CLVAvg, 1.0)
+
+	// acquisition_channels must map from upstream.
+	require.Len(t, result.AcquisitionChannels, 2)
+	assert.Equal(t, "organic", result.AcquisitionChannels[0].Channel)
+	assert.Equal(t, int64(600), result.AcquisitionChannels[0].Count)
+}
+
+func TestCustomerReport_CohortRetention_Matrix(t *testing.T) {
+	// Cohort 2026-01 has 2 users (u-001, u-002).
+	//   offset 0 (2026-01): only u-001 ordered → 1/2 = 50.0%
+	//   offset 1 (2026-02): u-001 ordered in 2026-02 → 1/2 = 50.0%
+	//   offsets 2–5: no orders → 0.0%
+	//
+	// Cohort 2026-02 has 1 user (u-003).
+	//   offset 0 (2026-02): u-003 ordered → 1/1 = 100.0%
+	//   offsets 1–5: no orders → 0.0%
+	mc := &mockSalesReportClient{
+		userCohort:      minimalUserCohort(),
+		retentionCohort: minimalRetentionCohort(),
+		salesAgg:        minimalSalesAgg(),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+	require.NoError(t, err)
+
+	jan := result.CohortRetention["2026-01"]
+	require.NotNil(t, jan, "cohort 2026-01 must be present in matrix")
+	require.Len(t, jan, 6, "matrix must have 6 offsets (0–5)")
+	assert.InDelta(t, 50.0, jan[0], 0.01, "offset 0: 1 of 2 users ordered in 2026-01")
+	assert.InDelta(t, 50.0, jan[1], 0.01, "offset 1: u-001 also ordered in 2026-02")
+	assert.InDelta(t, 0.0, jan[2], 0.01, "offset 2: no orders in 2026-03 window")
+
+	feb := result.CohortRetention["2026-02"]
+	require.NotNil(t, feb, "cohort 2026-02 must be present in matrix")
+	require.Len(t, feb, 6)
+	assert.InDelta(t, 100.0, feb[0], 0.01, "offset 0: u-003 ordered in their signup month")
+	assert.InDelta(t, 0.0, feb[1], 0.01, "offset 1: u-003 has no orders in 2026-03")
+}
+
+func TestCustomerReport_RetentionCohort_NilUpstream_MatrixStillBuilt(t *testing.T) {
+	// retention cohort fails; matrix should still be built (all zeros for each cohort).
+	mc := &mockSalesReportClient{
+		userCohort:         minimalUserCohort(),
+		retentionCohortErr: errors.New("tx-service retention unavailable"),
+		salesAgg:           minimalSalesAgg(),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+
+	require.NoError(t, err, "retention cohort upstream error must degrade gracefully")
+	// Matrix is still populated from signup_months; all offsets are 0.
+	jan, ok := result.CohortRetention["2026-01"]
+	require.True(t, ok, "cohort 2026-01 must still appear even without retention data")
+	require.Len(t, jan, 6)
+	for i, pct := range jan {
+		assert.Equal(t, float64(0), pct, "offset %d must be 0 when retention data is missing", i)
+	}
+}
+
+func TestCustomerReport_CLVAvg_ZeroWhenNoUniqueCustomers(t *testing.T) {
+	// salesAgg.UniqueCustomers = 0 → clv_avg must be 0 (guard against divide-by-zero).
+	emptySalesAgg := &client.SalesAggregateResponse{}
+	emptySalesAgg.Summary.TotalRevenue = 1_000_000
+	emptySalesAgg.Summary.UniqueCustomers = 0
+
+	mc := &mockSalesReportClient{
+		userCohort:      minimalUserCohort(),
+		retentionCohort: minimalRetentionCohort(),
+		salesAgg:        emptySalesAgg,
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+
+	require.NoError(t, err)
+	assert.Equal(t, float64(0), result.CLVAvg, "clv_avg must be 0 when unique_customers is 0")
+}
+
+func TestCustomerReport_SalesAggregateFailure_CLVZero_NoError(t *testing.T) {
+	mc := &mockSalesReportClient{
+		userCohort:      minimalUserCohort(),
+		retentionCohort: minimalRetentionCohort(),
+		salesAggErr:     errors.New("tx-service unavailable"),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+
+	require.NoError(t, err, "sales aggregate failure must degrade gracefully")
+	assert.Equal(t, float64(0), result.CLVAvg, "clv_avg must be 0 when sales upstream fails")
+}
+
+func TestCustomerReport_UserCohortUpstreamError_PropagatesError(t *testing.T) {
+	// user-service is the primary source; its failure is fatal.
+	mc := &mockSalesReportClient{
+		userCohortErr: errors.New("user-service unavailable"),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	_, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "user cohort upstream")
+}
+
+func TestCustomerReport_CacheHit_SkipsUpstream(t *testing.T) {
+	mc := &mockSalesReportClient{
+		userCohortErr: errors.New("must not be called"),
+	}
+	cachedPayload := `{
+		"new_registrations_series":[{"date":"2026-01-01","count":99}],
+		"active_users":{"dau":1,"wau":7,"mau":30},
+		"segments":[],
+		"repeat_purchase_rate":0,"clv_avg":500000,
+		"cohort_retention":{},"acquisition_channels":[]
+	}`
+	stub := &stubCache{hit: true, raw: cachedPayload}
+	svc := newReportSvc(t, mc, stub)
+
+	result, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+
+	require.NoError(t, err)
+	require.Len(t, result.NewRegistrationsSeries, 1)
+	assert.Equal(t, int64(99), result.NewRegistrationsSeries[0].Count)
+}
+
+func TestCustomerReport_ValidationError_InvalidDateRange(t *testing.T) {
+	mc := &mockSalesReportClient{}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	f := dto.CustomerReportFilter{From: "2026-06-01", To: "2026-01-01"}
+	_, err := svc.CustomerReport(context.Background(), uuid.New(), f)
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "validation:")
+}
+
+func TestCustomerReport_EmptySignupMonths_EmptyMatrix(t *testing.T) {
+	cohort := minimalUserCohort()
+	cohort.SignupMonths = nil // no signup data from user-service
+
+	mc := &mockSalesReportClient{
+		userCohort:      cohort,
+		retentionCohort: minimalRetentionCohort(),
+		salesAgg:        minimalSalesAgg(),
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.CustomerReport(context.Background(), uuid.New(), validCustomerFilter())
+
+	require.NoError(t, err)
+	assert.Empty(t, result.CohortRetention, "matrix must be empty when there are no signup months")
+}
+
+// -----------------------------------------------------------------------
+// buildRetentionMatrix unit tests (task 08)
+// -----------------------------------------------------------------------
+
+func TestBuildRetentionMatrix_Empty_SignupMonths(t *testing.T) {
+	matrix := buildRetentionMatrix(nil, nil)
+	assert.Empty(t, matrix)
+}
+
+func TestBuildRetentionMatrix_NilRetentionRaw_AllZeros(t *testing.T) {
+	signups := []client.UserCohortSignupMonth{
+		{UserID: "u-a", SignupMonth: "2026-01"},
+		{UserID: "u-b", SignupMonth: "2026-01"},
+	}
+	matrix := buildRetentionMatrix(signups, nil)
+
+	jan, ok := matrix["2026-01"]
+	require.True(t, ok)
+	require.Len(t, jan, 6)
+	for _, v := range jan {
+		assert.Equal(t, float64(0), v)
+	}
+}
+
+func TestBuildRetentionMatrix_Offset0_AllOrdered(t *testing.T) {
+	// Both cohort members ordered in signup month → offset 0 = 100.0%.
+	signups := []client.UserCohortSignupMonth{
+		{UserID: "u-a", SignupMonth: "2026-03"},
+		{UserID: "u-b", SignupMonth: "2026-03"},
+	}
+	retention := &client.RetentionCohortResult{
+		Users: []client.UserOrderMonths{
+			{UserID: "u-a", OrderMonths: []string{"2026-03", "2026-04"}},
+			{UserID: "u-b", OrderMonths: []string{"2026-03"}},
+		},
+	}
+	matrix := buildRetentionMatrix(signups, retention)
+
+	row := matrix["2026-03"]
+	require.Len(t, row, 6)
+	assert.InDelta(t, 100.0, row[0], 0.01, "all 2 users ordered in signup month")
+	assert.InDelta(t, 50.0, row[1], 0.01, "only u-a ordered in next month")
+	assert.InDelta(t, 0.0, row[2], 0.01)
+}
+
+func TestBuildRetentionMatrix_SingleUserCohort_PrecisionTwoDecimals(t *testing.T) {
+	// 1 user, ordered only at offset 0 → 100.00%; offsets 1–5 → 0.00%.
+	signups := []client.UserCohortSignupMonth{{UserID: "u-solo", SignupMonth: "2026-02"}}
+	retention := &client.RetentionCohortResult{
+		Users: []client.UserOrderMonths{
+			{UserID: "u-solo", OrderMonths: []string{"2026-02"}},
+		},
+	}
+	matrix := buildRetentionMatrix(signups, retention)
+
+	row := matrix["2026-02"]
+	require.Len(t, row, 6)
+	assert.Equal(t, 100.0, row[0])
+	assert.Equal(t, float64(0), row[1])
+}
+
+func TestBuildRetentionMatrix_MultipleCohortsIndependent(t *testing.T) {
+	signups := []client.UserCohortSignupMonth{
+		{UserID: "u-jan", SignupMonth: "2026-01"},
+		{UserID: "u-feb", SignupMonth: "2026-02"},
+	}
+	retention := &client.RetentionCohortResult{
+		Users: []client.UserOrderMonths{
+			{UserID: "u-jan", OrderMonths: []string{"2026-01"}},
+			{UserID: "u-feb", OrderMonths: []string{"2026-02", "2026-03"}},
+		},
+	}
+	matrix := buildRetentionMatrix(signups, retention)
+
+	// 2026-01 cohort: 1 user, ordered at offset 0 only.
+	jan := matrix["2026-01"]
+	require.Len(t, jan, 6)
+	assert.InDelta(t, 100.0, jan[0], 0.01)
+	assert.InDelta(t, 0.0, jan[1], 0.01)
+
+	// 2026-02 cohort: 1 user, ordered at offsets 0 and 1.
+	feb := matrix["2026-02"]
+	require.Len(t, feb, 6)
+	assert.InDelta(t, 100.0, feb[0], 0.01)
+	assert.InDelta(t, 100.0, feb[1], 0.01)
+	assert.InDelta(t, 0.0, feb[2], 0.01)
+}
+
+func TestBuildRetentionMatrix_InvalidSignupMonthFormat_SkipsRow(t *testing.T) {
+	// Malformed signup month must not panic; row gets all-zero offsets.
+	signups := []client.UserCohortSignupMonth{
+		{UserID: "u-bad", SignupMonth: "not-a-month"},
+	}
+	retention := &client.RetentionCohortResult{
+		Users: []client.UserOrderMonths{
+			{UserID: "u-bad", OrderMonths: []string{"2026-01"}},
+		},
+	}
+	// Must not panic.
+	matrix := buildRetentionMatrix(signups, retention)
+	row := matrix["not-a-month"]
+	require.NotNil(t, row)
+	for _, v := range row {
+		assert.Equal(t, float64(0), v, "invalid signup month must yield zero offsets")
+	}
+}
+
+// -----------------------------------------------------------------------
+// PromotionReport tests (task 08)
+// -----------------------------------------------------------------------
+
+// minimalCouponUsage returns a CouponUsageAggregateResult with two coupons.
+func minimalCouponUsage() *client.CouponUsageAggregateResult {
+	return &client.CouponUsageAggregateResult{
+		Coupons: []client.CouponUsageRow{
+			{
+				CouponID:          "coupon-001",
+				Code:              "SUMMER10",
+				Name:              "Summer 10% Off",
+				Redemptions:       85,
+				DiscountTotal:     4_250_000,
+				AttributedRevenue: 42_500_000,
+			},
+			{
+				CouponID:          "coupon-002",
+				Code:              "FREESHIP",
+				Name:              "Free Shipping",
+				Redemptions:       200,
+				DiscountTotal:     1_000_000,
+				AttributedRevenue: 20_000_000,
+			},
+		},
+	}
+}
+
+func validPromotionFilter() dto.PromotionReportFilter {
+	return dto.PromotionReportFilter{From: "2026-01-01", To: "2026-03-31"}
+}
+
+func TestPromotionReport_HappyPath(t *testing.T) {
+	mc := &mockSalesReportClient{couponUsage: minimalCouponUsage()}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.PromotionReport(context.Background(), uuid.New(), validPromotionFilter())
+
+	require.NoError(t, err)
+	require.NotNil(t, result)
+	require.Len(t, result.Coupons, 2)
+
+	first := result.Coupons[0]
+	assert.Equal(t, "coupon-001", first.CouponID)
+	assert.Equal(t, "SUMMER10", first.Code)
+	assert.Equal(t, "Summer 10% Off", first.Name)
+	assert.Equal(t, int64(85), first.Redemptions)
+	assert.Equal(t, float64(4_250_000), first.DiscountTotal)
+	assert.Equal(t, float64(42_500_000), first.AttributedRevenue)
+	// roi_pct = (42_500_000 - 4_250_000) / 4_250_000 * 100 = 900.0
+	assert.InDelta(t, 900.0, first.ROIPct, 0.01)
+
+	second := result.Coupons[1]
+	assert.Equal(t, "coupon-002", second.CouponID)
+	// roi_pct = (20_000_000 - 1_000_000) / 1_000_000 * 100 = 1900.0
+	assert.InDelta(t, 1900.0, second.ROIPct, 0.01)
+}
+
+func TestPromotionReport_ROI_ZeroDiscountTotal_ReturnsZero(t *testing.T) {
+	// Coupon with discount_total=0 must not divide by zero → roi_pct=0.
+	mc := &mockSalesReportClient{
+		couponUsage: &client.CouponUsageAggregateResult{
+			Coupons: []client.CouponUsageRow{
+				{
+					CouponID:          "coupon-zero",
+					Code:              "FREEBIE",
+					Name:              "Zero Discount",
+					Redemptions:       10,
+					DiscountTotal:     0,     // zero → divide-by-zero guard
+					AttributedRevenue: 50_000,
+				},
+			},
+		},
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.PromotionReport(context.Background(), uuid.New(), validPromotionFilter())
+
+	require.NoError(t, err)
+	require.Len(t, result.Coupons, 1)
+	assert.Equal(t, float64(0), result.Coupons[0].ROIPct, "roi_pct must be 0 when discount_total is 0")
+}
+
+func TestPromotionReport_EmptyCoupons_ReturnsEmptySlice(t *testing.T) {
+	mc := &mockSalesReportClient{
+		couponUsage: &client.CouponUsageAggregateResult{Coupons: []client.CouponUsageRow{}},
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.PromotionReport(context.Background(), uuid.New(), validPromotionFilter())
+
+	require.NoError(t, err)
+	assert.NotNil(t, result.Coupons, "coupons must never be nil")
+	assert.Empty(t, result.Coupons)
+}
+
+func TestPromotionReport_UpstreamError_PropagatesError(t *testing.T) {
+	mc := &mockSalesReportClient{couponUsageErr: errors.New("tx-service coupon endpoint down")}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	_, err := svc.PromotionReport(context.Background(), uuid.New(), validPromotionFilter())
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "coupon usage aggregate upstream")
+}
+
+func TestPromotionReport_CacheHit_SkipsUpstream(t *testing.T) {
+	mc := &mockSalesReportClient{
+		couponUsageErr: errors.New("must not be called"),
+	}
+	cachedPayload := `{
+		"coupons":[{"coupon_id":"cached-001","code":"CACHED","name":"Cached Coupon",
+		"redemptions":5,"discount_total":100000,"attributed_revenue":1000000,"roi_pct":900}]
+	}`
+	stub := &stubCache{hit: true, raw: cachedPayload}
+	svc := newReportSvc(t, mc, stub)
+
+	result, err := svc.PromotionReport(context.Background(), uuid.New(), validPromotionFilter())
+
+	require.NoError(t, err)
+	require.Len(t, result.Coupons, 1)
+	assert.Equal(t, "cached-001", result.Coupons[0].CouponID)
+}
+
+func TestPromotionReport_ValidationError_ToBeforeFrom(t *testing.T) {
+	mc := &mockSalesReportClient{}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	f := dto.PromotionReportFilter{From: "2026-12-01", To: "2026-01-01"}
+	_, err := svc.PromotionReport(context.Background(), uuid.New(), f)
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "validation:")
+}
+
+func TestPromotionReport_NegativeROI_ComputedCorrectly(t *testing.T) {
+	// attributed_revenue < discount_total → negative ROI is valid.
+	mc := &mockSalesReportClient{
+		couponUsage: &client.CouponUsageAggregateResult{
+			Coupons: []client.CouponUsageRow{
+				{
+					CouponID:          "coupon-neg",
+					Code:              "LOSS",
+					Name:              "Loss Leader",
+					Redemptions:       50,
+					DiscountTotal:     5_000_000,
+					AttributedRevenue: 3_000_000, // less than discount
+				},
+			},
+		},
+	}
+	svc := newReportSvc(t, mc, cache.NewNoopCache())
+
+	result, err := svc.PromotionReport(context.Background(), uuid.New(), validPromotionFilter())
+
+	require.NoError(t, err)
+	// roi_pct = (3M - 5M) / 5M * 100 = -40.0
+	assert.InDelta(t, -40.0, result.Coupons[0].ROIPct, 0.01)
+}

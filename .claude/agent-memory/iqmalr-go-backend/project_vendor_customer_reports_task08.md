@@ -60,4 +60,14 @@ M6 task 08 added vendor, customer, and promotion report endpoints across all fou
 - `admin-service/internal/handler/report_handler.go` — 3 new handler methods
 - `admin-service/internal/handler/routes.go` — 3 new routes
 
+**mockable client interface:** All three task-08 methods (`FetchVendorPerformance`, `FetchUserCohort`, `FetchCouponUsageAggregate`) are covered by the existing `SalesReportClient` interface in `sales_report_iface.go`. No new interface file was needed.
+
+**Test coverage added (report_service_test.go, lines 800+):**
+- VendorReport: 10 tests — happy path, pagination defaults/clamp/total-pages, validation, upstream fatal error, three degraded-upstream variants (sales/orders/financial), cache hit, empty list
+- CustomerReport: 8 tests — happy path, cohort matrix spot-check, nil retention cohort degrades gracefully, CLV divide-by-zero guard, sales-agg failure, user-cohort fatal error, cache hit, validation
+- buildRetentionMatrix: 6 unit tests — empty input, nil retention raw, all-ordered, single-user precision, multiple independent cohorts, invalid signup month format
+- PromotionReport: 7 tests — happy path (ROI=900%, ROI=1900%), divide-by-zero guard, empty list, upstream error, cache hit, validation, negative ROI
+
+All 37 tests PASS. `go build ./...` and `go vet ./...` clean.
+
 **How to apply:** Retention matrix is in `buildRetentionMatrix()`. Cache key convention unchanged: `admin:report:<type>:<sha1>`.
