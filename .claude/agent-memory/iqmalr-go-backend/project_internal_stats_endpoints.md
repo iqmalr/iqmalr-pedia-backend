@@ -1,10 +1,10 @@
 ---
-name: Internal Stats Endpoints (M6 task 02)
-description: Key facts about the /internal/* stats endpoints added to four services for admin-service consumption
+name: Internal Stats Endpoints & Dashboard Layer (M6 task 02)
+description: /internal/* stats endpoints in 4 services + admin-service dashboard/metrics/alerts layer; DashboardClient interface; nocache bypass; dispute stub
 type: project
 ---
 
-M6 task 02 added internal stats endpoints to transaction-service, user-service, vendor-service, and product-service.
+M6 task 02 added internal stats endpoints to transaction-service, user-service, vendor-service, and product-service. The admin-service dashboard/metrics/alerts layer was also completed in this session.
 
 **Why:** Admin-service (M6) needs to aggregate stats across services. These endpoints are protected by `X-Internal-Token` header middleware.
 
@@ -26,4 +26,11 @@ M6 task 02 added internal stats endpoints to transaction-service, user-service, 
 - vendor-service: 000005 (was at 000004)
 - product-service: 000007 (was at 000006)
 
-**How to apply:** When adding more internal stats endpoints, follow the same pattern: add repo method, create `internal_handler.go` in service's handler package, register on `/internal` group behind `RequireInternalToken`.
+**Admin-service dashboard layer (completed this session):**
+- `internal/client/dashboard_iface.go` — `DashboardClient` interface covering 7 methods; `*InternalClient` satisfies it at compile time.
+- `InternalClient.GetDisputePendingCount` is a STUB returning `(0, nil)`. Real endpoint `GET /internal/disputes/pending-count` is missing from transaction-service. TODO comment inside both `dashboard_iface.go` and `internal_client.go`.
+- `dashboardService` uses `client.DashboardClient` interface (not concrete `*InternalClient`) — enables mock in tests.
+- `DashboardService.GetDashboard` signature changed to `GetDashboard(ctx, bypassCache bool)`. Handler reads `?nocache=1` and passes `bypassCache=true`.
+- Tests in `internal/service/dashboard_service_test.go` — 12 cases, all pass.
+
+**How to apply:** When adding more internal stats endpoints, follow the same pattern: add repo method, create `internal_handler.go` in service's handler package, register on `/internal` group behind `RequireInternalToken`. When wiring dispute pending count, implement `GET /internal/disputes/pending-count` in transaction-service, remove the stub from `GetDisputePendingCount` in `internal_client.go`.

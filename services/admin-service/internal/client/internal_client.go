@@ -223,6 +223,27 @@ func (c *InternalClient) GetLowStockCount(ctx context.Context, threshold int) (i
 }
 
 // -----------------------------------------------------------------------
+// Transaction-service — dispute pending count
+// -----------------------------------------------------------------------
+
+// GetDisputePendingCount returns the number of open/unresolved disputes.
+//
+// TODO(task-02): transaction-service does not yet expose
+// GET /internal/disputes/pending-count. This is a stub that always returns
+// (0, nil) so that the dashboard compiles and remains testable.
+// Replace the body below with a real HTTP call once the upstream endpoint
+// is available:
+//
+//	u := c.transactionURL + "/internal/disputes/pending-count"
+//	var wrapper successWrapper[struct{ Count int64 `json:"count"` }]
+//	if err := c.doGet(ctx, u, &wrapper); err != nil { return 0, err }
+//	return wrapper.Data.Count, nil
+func (c *InternalClient) GetDisputePendingCount(_ context.Context) (int64, error) {
+	// STUB — see TODO above.
+	return 0, nil
+}
+
+// -----------------------------------------------------------------------
 // User management types
 // -----------------------------------------------------------------------
 

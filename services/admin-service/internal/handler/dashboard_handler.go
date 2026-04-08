@@ -20,8 +20,10 @@ func NewDashboardHandler(dashboardSvc service.DashboardService) *DashboardHandle
 // GetDashboard godoc
 // GET /api/v1/admin/dashboard
 // Response is cached up to 60s in Redis; returns partial data if any upstream is unavailable.
+// Pass ?nocache=1 to bypass the cache (debugging only).
 func (h *DashboardHandler) GetDashboard(c *gin.Context) {
-	dashboard, err := h.dashboardSvc.GetDashboard(c.Request.Context())
+	bypassCache := c.Query("nocache") == "1"
+	dashboard, err := h.dashboardSvc.GetDashboard(c.Request.Context(), bypassCache)
 	if err != nil {
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to fetch dashboard data", nil)
 		return

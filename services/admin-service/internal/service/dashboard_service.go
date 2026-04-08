@@ -20,20 +20,22 @@ const (
 
 // DashboardService fetches and aggregates data from upstream services.
 type DashboardService interface {
-	GetDashboard(ctx context.Context) (*dto.DashboardDTO, error)
+	// GetDashboard returns the full dashboard payload. When bypassCache is true
+	// the Redis cache is skipped entirely (equivalent to ?nocache=1).
+	GetDashboard(ctx context.Context, bypassCache bool) (*dto.DashboardDTO, error)
 	GetMetrics(ctx context.Context) (*dto.MetricsDTO, error)
 	GetAlerts(ctx context.Context) (*dto.AlertsDTO, error)
 }
 
 // dashboardService is the concrete implementation.
 type dashboardService struct {
-	internalClient *client.InternalClient
+	internalClient client.DashboardClient
 	cache          cache.Cache
 	log            *zap.Logger
 }
 
 // NewDashboardService creates a DashboardService.
-func NewDashboardService(ic *client.InternalClient, c cache.Cache, log *zap.Logger) DashboardService {
+func NewDashboardService(ic client.DashboardClient, c cache.Cache, log *zap.Logger) DashboardService {
 	return &dashboardService{
 		internalClient: ic,
 		cache:          c,
@@ -46,18 +48,22 @@ func NewDashboardService(ic *client.InternalClient, c cache.Cache, log *zap.Logg
 // If a single upstream fails, that field is zeroed and a warning is logged.
 // -----------------------------------------------------------------------
 
-func (s *dashboardService) GetDashboard(ctx context.Context) (*dto.DashboardDTO, error) {
-	// Cache check
-	var cached dto.DashboardDTO
-	hit, err := s.cache.Get(ctx, dashboardCacheKey, &cached)
-	if err != nil {
-		s.log.Warn("dashboard cache get error", zap.Error(err))
+func (s *dashboardService) GetDashboard(ctx context.Context, bypassCache bool) (*dto.DashboardDTO, error) {
+	// Cache check — skipped when bypassCache is true (e.g. ?nocache=1).
+	if !bypassCache {
+		var cached dto.DashboardDTO
+		hit, err := s.cache.Get(ctx, dashboardCacheKey, &cached)
+		if err != nil {
+			s.log.Warn("dashboard cache get error", zap.Error(err))
+		}
+		if hit {
+			s.log.Debug("dashboard cache hit")
+			return &cached, nil
+		}
+		s.log.Debug("dashboard cache miss")
+	} else {
+		s.log.Debug("dashboard cache bypassed via nocache flag")
 	}
-	if hit {
-		s.log.Debug("dashboard cache hit")
-		return &cached, nil
-	}
-	s.log.Debug("dashboard cache miss")
 
 	dashboard, err := s.fetchDashboard(ctx)
 	if err != nil {
@@ -89,6 +95,7 @@ func (s *dashboardService) fetchDashboard(ctx context.Context) (*dto.DashboardDT
 		vendorStatsToday  *client.VendorStats
 		pendingVendors    int64
 		lowStockProducts  int64
+		unresolvedDisputes int64
 	)
 
 	g, gctx := errgroup.WithContext(ctx)
@@ -181,6 +188,19 @@ func (s *dashboardService) fetchDashboard(ctx context.Context) (*dto.DashboardDT
 		return nil
 	})
 
+	// Unresolved dispute count
+	// TODO(task-02): returns 0 until transaction-service exposes
+	// GET /internal/disputes/pending-count (see client.GetDisputePendingCount stub).
+	g.Go(func() error {
+		count, err := s.internalClient.GetDisputePendingCount(gctx)
+		if err != nil {
+			s.log.Warn("GetDisputePendingCount failed", zap.Error(err))
+			return nil
+		}
+		unresolvedDisputes = count
+		return nil
+	})
+
 	// errgroup never returns an error (we swallow upstream errors above), but
 	// we still call Wait to ensure all goroutines finish.
 	if err := g.Wait(); err != nil {
@@ -231,7 +251,7 @@ func (s *dashboardService) fetchDashboard(ctx context.Context) (*dto.DashboardDT
 	// -----------------------------------------------------------------------
 	alertsCount := dto.DashboardAlertsCount{
 		PendingVendorVerifications: pendingVendors,
-		UnresolvedDisputes:         0, // TODO: implement when disputes service is ready
+		UnresolvedDisputes:         unresolvedDisputes,
 		LowStockProducts:           lowStockProducts,
 	}
 
@@ -314,8 +334,9 @@ func (s *dashboardService) GetAlerts(ctx context.Context) (*dto.AlertsDTO, error
 	g, gctx := errgroup.WithContext(ctx)
 
 	var (
-		pendingVendors   int64
-		lowStockProducts int64
+		pendingVendors     int64
+		lowStockProducts   int64
+		unresolvedDisputes int64
 	)
 
 	g.Go(func() error {
@@ -338,13 +359,25 @@ func (s *dashboardService) GetAlerts(ctx context.Context) (*dto.AlertsDTO, error
 		return nil
 	})
 
+	// TODO(task-02): stub — returns 0 until transaction-service exposes
+	// GET /internal/disputes/pending-count.
+	g.Go(func() error {
+		count, err := s.internalClient.GetDisputePendingCount(gctx)
+		if err != nil {
+			s.log.Warn("GetAlerts: GetDisputePendingCount failed", zap.Error(err))
+			return nil
+		}
+		unresolvedDisputes = count
+		return nil
+	})
+
 	if err := g.Wait(); err != nil {
 		return nil, err
 	}
 
 	return &dto.AlertsDTO{
 		PendingVendorVerifications: pendingVendors,
-		UnresolvedDisputes:         0, // TODO: implement when disputes service is ready
+		UnresolvedDisputes:         unresolvedDisputes,
 		LowStockProducts:           lowStockProducts,
 	}, nil
 }
