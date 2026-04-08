@@ -25,14 +25,16 @@ type UserAdminService interface {
 }
 
 type userAdminService struct {
-	internalClient *client.InternalClient
+	internalClient client.UserAdminClient
 	auditRepo      repository.AdminAuditLogRepository
 	log            *zap.Logger
 }
 
 // NewUserAdminService constructs a UserAdminService.
+// ic accepts any value satisfying client.UserAdminClient — in production this
+// is *client.InternalClient; in tests it is a hand-written mock.
 func NewUserAdminService(
-	ic *client.InternalClient,
+	ic client.UserAdminClient,
 	auditRepo repository.AdminAuditLogRepository,
 	log *zap.Logger,
 ) UserAdminService {
