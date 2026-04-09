@@ -21,6 +21,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/migrate"
+	"go.uber.org/zap"
 )
 
 func main() {
@@ -29,18 +30,29 @@ func main() {
 		log.Fatalf("load config: %v", err)
 	}
 
+	var zl *zap.Logger
+	if cfg.Server.Env == "production" {
+		zl, err = zap.NewProduction()
+	} else {
+		zl, err = zap.NewDevelopment()
+	}
+	if err != nil {
+		log.Fatalf("init logger: %v", err)
+	}
+	defer func() { _ = zl.Sync() }()
+
 	if cfg.Server.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
 	if err := migrate.Up(cfg.Database.DSN(), "file://migrations"); err != nil {
-		log.Fatalf("migrate up: %v", err)
+		zl.Fatal("migrate up", zap.Error(err))
 	}
 
 	ctx := context.Background()
 	db, err := database.Connect(ctx, cfg.Database)
 	if err != nil {
-		log.Fatalf("database: %v", err)
+		zl.Fatal("database connect", zap.Error(err))
 	}
 	defer func() { _ = database.Close(db) }()
 
@@ -57,9 +69,9 @@ func main() {
 			cld, cldErr = media.NewCloudinaryFromKeys(cfg.Cloudinary.CloudName, cfg.Cloudinary.APIKey, cfg.Cloudinary.APISecret)
 		}
 		if cldErr != nil {
-			log.Fatalf("cloudinary: %v", cldErr)
+			zl.Fatal("cloudinary init", zap.Error(cldErr))
 		}
-		log.Println("product media: Cloudinary enabled")
+		zl.Info("product media: Cloudinary enabled")
 	}
 
 	var storageRoot string
@@ -68,14 +80,14 @@ func main() {
 		if !filepath.IsAbs(storageRoot) {
 			wd, err := os.Getwd()
 			if err != nil {
-				log.Fatalf("getwd: %v", err)
+				zl.Fatal("getwd", zap.Error(err))
 			}
 			storageRoot = filepath.Clean(filepath.Join(wd, storageRoot))
 		}
 		if err := os.MkdirAll(storageRoot, 0755); err != nil {
-			log.Fatalf("storage dir: %v", err)
+			zl.Fatal("storage dir", zap.Error(err))
 		}
-		log.Println("product media: local storage at", storageRoot)
+		zl.Info("product media: local storage", zap.String("path", storageRoot))
 	}
 
 	vendorClient := client.NewVendorServiceClient(cfg.Internal.VendorServiceURL, cfg.Internal.APIToken)
@@ -91,9 +103,9 @@ func main() {
 	srv := server.New(router, ":"+cfg.Server.Port)
 
 	go func() {
-		log.Printf("product-service listening on %s", srv.Addr)
+		zl.Info("product-service listening", zap.String("addr", srv.Addr))
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("listen: %v", err)
+			zl.Fatal("listen", zap.Error(err))
 		}
 	}()
 
@@ -101,11 +113,11 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 
-	log.Println("shutting down server...")
+	zl.Info("shutting down server")
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	if err := srv.Shutdown(shutdownCtx); err != nil {
-		log.Fatalf("server shutdown: %v", err)
+		zl.Error("server shutdown", zap.Error(err))
 	}
-	log.Println("server stopped")
+	zl.Info("server stopped")
 }

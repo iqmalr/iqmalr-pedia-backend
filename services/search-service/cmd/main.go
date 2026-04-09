@@ -19,6 +19,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/migrate"
+	"go.uber.org/zap"
 )
 
 func main() {
@@ -27,18 +28,29 @@ func main() {
 		log.Fatalf("load config: %v", err)
 	}
 
+	var zl *zap.Logger
+	if cfg.Server.Env == "production" {
+		zl, err = zap.NewProduction()
+	} else {
+		zl, err = zap.NewDevelopment()
+	}
+	if err != nil {
+		log.Fatalf("init logger: %v", err)
+	}
+	defer func() { _ = zl.Sync() }()
+
 	if cfg.Server.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
 	if err := migrate.Up(cfg.Database.DSN(), "file://migrations"); err != nil {
-		log.Fatalf("migrate up: %v", err)
+		zl.Fatal("migrate up", zap.Error(err))
 	}
 
 	ctx := context.Background()
 	pool, err := database.ConnectPool(ctx, cfg.Database)
 	if err != nil {
-		log.Fatalf("database: %v", err)
+		zl.Fatal("database connect", zap.Error(err))
 	}
 	defer pool.Close()
 
@@ -48,7 +60,7 @@ func main() {
 		Categories: cfg.Search.Categories,
 	})
 	if err != nil {
-		log.Fatalf("elasticsearch: %v", err)
+		zl.Fatal("elasticsearch init", zap.Error(err))
 	}
 
 	recentRepo := repository.NewRecentSearchRepository(pool)
@@ -71,9 +83,9 @@ func main() {
 	srv := server.New(router, ":"+cfg.Server.Port)
 
 	go func() {
-		log.Printf("search-service listening on %s", srv.Addr)
+		zl.Info("search-service listening", zap.String("addr", srv.Addr))
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("listen: %v", err)
+			zl.Fatal("listen", zap.Error(err))
 		}
 	}()
 
@@ -81,11 +93,11 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 
-	log.Println("shutting down server...")
+	zl.Info("shutting down server")
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	if err := srv.Shutdown(shutdownCtx); err != nil {
-		log.Fatalf("server shutdown: %v", err)
+		zl.Error("server shutdown", zap.Error(err))
 	}
-	log.Println("server stopped")
+	zl.Info("server stopped")
 }

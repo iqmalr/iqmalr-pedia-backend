@@ -44,6 +44,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/email"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/migrate"
+	"go.uber.org/zap"
 )
 
 func main() {
@@ -52,18 +53,29 @@ func main() {
 		log.Fatalf("load config: %v", err)
 	}
 
+	var zl *zap.Logger
+	if cfg.Server.Env == "production" {
+		zl, err = zap.NewProduction()
+	} else {
+		zl, err = zap.NewDevelopment()
+	}
+	if err != nil {
+		log.Fatalf("init logger: %v", err)
+	}
+	defer func() { _ = zl.Sync() }()
+
 	if cfg.Server.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
 	if err := migrate.Up(cfg.Database.DSN(), "file://migrations"); err != nil {
-		log.Fatalf("migrate up: %v", err)
+		zl.Fatal("migrate up", zap.Error(err))
 	}
 
 	ctx := context.Background()
 	db, err := database.Connect(ctx, cfg.Database)
 	if err != nil {
-		log.Fatalf("database: %v", err)
+		zl.Fatal("database connect", zap.Error(err))
 	}
 	defer func() { _ = database.Close(db) }()
 
@@ -76,9 +88,9 @@ func main() {
 			cld, err = media.NewCloudinaryFromKeys(cfg.Cloudinary.CloudName, cfg.Cloudinary.APIKey, cfg.Cloudinary.APISecret)
 		}
 		if err != nil {
-			log.Fatalf("cloudinary: %v", err)
+			zl.Fatal("cloudinary init", zap.Error(err))
 		}
-		log.Println("vendor media: Cloudinary enabled")
+		zl.Info("vendor media: Cloudinary enabled")
 	}
 
 	var storageRoot string
@@ -87,14 +99,14 @@ func main() {
 		if !filepath.IsAbs(storageRoot) {
 			wd, err := os.Getwd()
 			if err != nil {
-				log.Fatalf("getwd: %v", err)
+				zl.Fatal("getwd", zap.Error(err))
 			}
 			storageRoot = filepath.Clean(filepath.Join(wd, storageRoot))
 		}
 		if err := os.MkdirAll(storageRoot, 0755); err != nil {
-			log.Fatalf("storage dir: %v", err)
+			zl.Fatal("storage dir", zap.Error(err))
 		}
-		log.Println("vendor media: local storage at", storageRoot)
+		zl.Info("vendor media: local storage", zap.String("path", storageRoot))
 	}
 
 	vendorRepo := repository.NewVendorRepository(db)
@@ -106,9 +118,9 @@ func main() {
 	if cfg.Stripe.Enabled() {
 		stripe.Key = cfg.Stripe.SecretKey
 		payoutSvc = payout.NewStripeService()
-		log.Println("payout: Stripe token validation enabled (STRIPE_SECRET_KEY set)")
+		zl.Info("payout: Stripe token validation enabled")
 	} else {
-		log.Println("payout: STRIPE_SECRET_KEY not set; bank token validation uses noop (development only)")
+		zl.Warn("payout: STRIPE_SECRET_KEY not set; bank token validation uses noop (development only)")
 	}
 
 	supportSvc := service.NewVendorSupportService(vendorRepo, bankRepo, settingsRepo, payoutSvc)
@@ -120,14 +132,14 @@ func main() {
 			Client:     smtpClient,
 			AppBaseURL: cfg.App.PublicURL,
 		}
-		log.Println("notifications: SMTP (Mailtrap) enabled")
+		zl.Info("notifications: SMTP enabled")
 	} else {
 		notifier = service.MockNotificationService{}
-		log.Println("notifications: SMTP_USER/SMTP_PASS not set, using mock (console log)")
+		zl.Warn("notifications: SMTP_USER/SMTP_PASS not set, using mock (development only)")
 	}
 
 	userClient := client.NewUserClient(cfg.UserSvc.BaseURL, cfg.UserSvc.InternalSecret, cfg.UserSvc.Timeout)
-	log.Printf("user-service client: base URL %s (timeout %v)", cfg.UserSvc.BaseURL, cfg.UserSvc.Timeout)
+	zl.Info("user-service client configured", zap.String("base_url", cfg.UserSvc.BaseURL), zap.Duration("timeout", cfg.UserSvc.Timeout))
 
 	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier, userClient)
 	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
@@ -141,9 +153,9 @@ func main() {
 	srv := server.New(router, ":"+cfg.Server.Port)
 
 	go func() {
-		log.Printf("vendor-service listening on %s", srv.Addr)
+		zl.Info("vendor-service listening", zap.String("addr", srv.Addr))
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("listen: %v", err)
+			zl.Fatal("listen", zap.Error(err))
 		}
 	}()
 
@@ -151,11 +163,11 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 
-	log.Println("shutting down server...")
+	zl.Info("shutting down server")
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	if err := srv.Shutdown(shutdownCtx); err != nil {
-		log.Fatalf("server shutdown: %v", err)
+		zl.Error("server shutdown", zap.Error(err))
 	}
-	log.Println("server stopped")
+	zl.Info("server stopped")
 }
