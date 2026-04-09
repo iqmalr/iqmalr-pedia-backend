@@ -15,7 +15,7 @@ type Meta struct {
 func SuccessResponse(c *gin.Context, status int, message string, data interface{}) {
 	reqID := c.GetString("request_id")
 	if reqID == "" {
-		reqID = uuid.New().String()
+		reqID = uuid.Must(uuid.NewV7()).String()
 	}
 	c.JSON(status, gin.H{
 		"success": true,
@@ -31,7 +31,7 @@ func SuccessResponse(c *gin.Context, status int, message string, data interface{
 func ErrorResponse(c *gin.Context, status int, code, message string) {
 	reqID := c.GetString("request_id")
 	if reqID == "" {
-		reqID = uuid.New().String()
+		reqID = uuid.Must(uuid.NewV7()).String()
 	}
 	c.JSON(status, gin.H{
 		"success": false,

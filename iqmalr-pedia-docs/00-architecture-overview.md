@@ -186,7 +186,7 @@
 | **HTTP Framework**          | **Gin**                     | **v1.9+** | Fast, minimalist web framework      |
 | **Database Driver**         | **pgx**                     | v5        | High-performance PostgreSQL driver  |
 | **ORM / Query Builder**     | **GORM**                    | v1.25     | (Opsional) Bisa diganti SQLC/Ent    |
-| **Dependency Injection**    | **Google Wire**             | v0.5      | Compile-time dependency injection   |
+| **Dependency Injection**    | **Manual (cmd/main.go)**    | -         | Simple constructor injection        |
 | **Configuration**           | **Viper**                   | v1.18     | Environment variables, config files |
 | **Validation**              | **go-playground/validator** | v10       | Tag-based validation                |
 | **Security (Sanitization)** | **Bluemonday**              | latest    | HTML sanitization (Anti-XSS)        |
@@ -308,10 +308,6 @@ services/auth-service/
 │   ├── repository/            # Data Access Layer
 │   │   └── auth_repository.go
 │   └── dto/                   # Data Transfer Objects
-│
-├── wire/                      # Google Wire (Dependency Injection)
-│   ├── wire.go                # DI Setup
-│   └── wire_gen.go            # Generated file
 │
 ├── migrations/                # Database migration files (.sql)
 ├── Dockerfile

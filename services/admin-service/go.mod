@@ -1,6 +1,6 @@
 module github.com/iqmalr/iqmalr-pedia/admin-service
 
-go 1.25.0
+go 1.26
 
 require (
 	github.com/gin-gonic/gin v1.10.0

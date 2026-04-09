@@ -96,7 +96,7 @@ func (s *UserService) GetAddress(ctx context.Context, id, userID uuid.UUID) (*do
 }
 
 func (s *UserService) CreateAddress(ctx context.Context, userID uuid.UUID, a *domain.Address) (*domain.Address, error) {
-	a.ID = uuid.New()
+	a.ID = uuid.Must(uuid.NewV7())
 	a.UserID = userID
 	// Sanitize free-text address fields before persisting (ADR-006).
 	a.RecipientName = sanitizer.SanitizeStrict(a.RecipientName)

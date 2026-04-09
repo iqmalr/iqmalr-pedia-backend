@@ -1,6 +1,6 @@
 module github.com/iqmalr/iqmalr-pedia/search-service
 
-go 1.24.0
+go 1.26
 
 require (
 	github.com/elastic/go-elasticsearch/v8 v8.19.0
