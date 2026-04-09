@@ -13,7 +13,7 @@ WORKDIR /app
 COPY --from=build /out/vendor-service /app/vendor-service
 COPY --from=build /src/migrations /app/migrations
 
-ENV SERVER_PORT=8084
-EXPOSE 8084
+ENV SERVER_PORT=8083
+EXPOSE 8083
 USER nonroot:nonroot
 ENTRYPOINT ["/app/vendor-service"]

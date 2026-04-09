@@ -14,7 +14,7 @@
         },
         "version": "1.0"
     },
-    "host": "localhost:8084",
+    "host": "localhost:8083",
     "basePath": "/api/v1",
     "paths": {
         "/health": {

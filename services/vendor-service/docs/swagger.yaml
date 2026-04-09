@@ -706,7 +706,7 @@ definitions:
       website:
         type: string
     type: object
-host: localhost:8084
+host: localhost:8083
 info:
   contact:
     name: iqmalr

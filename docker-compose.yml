@@ -71,7 +71,7 @@ services:
       context: ./services/vendor-service
       dockerfile: Dockerfile
     environment:
-      SERVER_PORT: "8084"
+      SERVER_PORT: "8083"
       SERVER_ENV: production
       DB_HOST: postgres
       DB_PORT: "5432"
