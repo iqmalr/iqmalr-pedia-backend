@@ -142,6 +142,8 @@ All services use golang-migrate. Format: golang-migrate. Always create `.up.sql`
    - `docs:` documentation change
    - `test:` test addition/change
 
+7. **Never commit unless explicitly instructed.** Do not run `git commit` (or any git write command: `git add`, `git push`, `git merge`, `git rebase`) unless the user explicitly says to commit. This applies even if a task is fully complete, even if asked repeatedly in the same session. Always stop at "ready to commit" and wait for the instruction.
+
 ---
 
 ### Commit Message Rules
@@ -153,6 +155,7 @@ Format: `<type>(<scope>): <subject>`
 - **body**: explain *what* and *why*, not *how* — avoid restating the diff
 - **no task file references** in commit body (e.g. `project_xxx_task08.md`)
 - One logical change per commit when possible; if bundled, keep body bullets focused
+- **Trigger**: Commits are only executed when the user explicitly says "commit", "commit this", or equivalent. Completing a task does NOT imply permission to commit.
 
 ---
 
