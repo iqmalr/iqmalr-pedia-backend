@@ -10,6 +10,12 @@ import (
 	"strings"
 )
 
+// FieldBoost carries a field name and its multiplier for multi_match queries.
+type FieldBoost struct {
+	FieldKey string
+	Weight   float64
+}
+
 type ProductSearchInput struct {
 	Query           string
 	CategoryID      string
@@ -29,6 +35,8 @@ type ProductSearchInput struct {
 	ExtraMust              []any
 	SkipAggregations       bool
 	IncludeAttributeFacets bool
+	// FieldBoosts overrides the default multi_match field weights when non-empty.
+	FieldBoosts []FieldBoost
 }
 
 type ProductHit struct {
@@ -240,7 +248,7 @@ func (c *Client) buildProductSearchBody(in ProductSearchInput, limit int, search
 		must = append(must, map[string]interface{}{
 			"multi_match": map[string]interface{}{
 				"query":     q,
-				"fields":    []string{"name^3", "name.ngram", "description", "short_description", "sku"},
+				"fields":    buildBoostFields(in.FieldBoosts),
 				"type":      "best_fields",
 				"fuzziness": "AUTO",
 			},
@@ -663,6 +671,51 @@ func parseProductAggs(aggs map[string]interface{}, in ProductSearchInput) Produc
 	}
 
 	return pa
+}
+
+// defaultBoostFields are the multi_match fields used when no DB boost config is loaded.
+var defaultBoostFields = []string{"name^3", "name.ngram", "description", "short_description", "sku"}
+
+// buildBoostFields returns ES field specifiers ("field^weight") from the provided boosts.
+// When boosts is empty the default weights are used.
+// Only the fields present in the boost config replace their defaults; any boost
+// weight <= 0 is treated as 1.0 (neutral).
+func buildBoostFields(boosts []FieldBoost) []string {
+	if len(boosts) == 0 {
+		return defaultBoostFields
+	}
+	// Build a lookup of field -> weight from the DB config.
+	bmap := make(map[string]float64, len(boosts))
+	for _, b := range boosts {
+		bmap[b.FieldKey] = b.Weight
+	}
+
+	// Start from the canonical set of searchable fields and apply overrides.
+	// Fields not present in the DB config keep their default boost (or 1.0).
+	canonical := []struct {
+		field        string
+		defaultBoost float64
+	}{
+		{"name", 3},
+		{"name.ngram", 1},
+		{"description", 1},
+		{"short_description", 1},
+		{"sku", 1},
+	}
+
+	out := make([]string, 0, len(canonical))
+	for _, c := range canonical {
+		w := c.defaultBoost
+		if dbw, ok := bmap[c.field]; ok && dbw > 0 {
+			w = dbw
+		}
+		if w == 1 {
+			out = append(out, c.field)
+		} else {
+			out = append(out, fmt.Sprintf("%s^%g", c.field, w))
+		}
+	}
+	return out
 }
 
 func strKey(m map[string]interface{}, k string) string {

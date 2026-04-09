@@ -15,6 +15,7 @@ type Config struct {
 	Elasticsearch ElasticsearchConfig
 	JWT           JWTConfig
 	Search        SearchIndexConfig
+	Redis         RedisConfig
 }
 
 type ServerConfig struct {
@@ -47,9 +48,16 @@ type JWTConfig struct {
 }
 
 type SearchIndexConfig struct {
-	Products string
-	Vendors  string
+	Products   string
+	Vendors    string
 	Categories string
+}
+
+// RedisConfig defines Redis connection parameters.
+type RedisConfig struct {
+	Addr     string
+	Password string
+	DB       int
 }
 
 func serviceRoot() string {
@@ -91,6 +99,11 @@ func Load() (*Config, error) {
 			Products:   getEnv("ES_INDEX_PRODUCTS", "products"),
 			Vendors:    getEnv("ES_INDEX_VENDORS", "vendors"),
 			Categories: getEnv("ES_INDEX_CATEGORIES", "categories"),
+		},
+		Redis: RedisConfig{
+			Addr:     getEnv("REDIS_ADDR", "redis:6379"),
+			Password: getEnv("REDIS_PASSWORD", ""),
+			DB:       getEnvInt("REDIS_DB", 0),
 		},
 	}
 	return cfg, nil

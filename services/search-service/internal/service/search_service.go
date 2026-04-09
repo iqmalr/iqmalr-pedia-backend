@@ -3,14 +3,60 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/google/uuid"
-	"github.com/iqmalr/iqmalr-pedia/search-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/cache"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/domain"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/elasticsearch"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/memory"
+)
+
+// boostCache holds field boost weights loaded from PostgreSQL and refreshes
+// periodically so a running process picks up admin changes without restarting.
+type boostCache struct {
+	mu        sync.RWMutex
+	boosts    []elasticsearch.FieldBoost
+	loadedAt  time.Time
+	ttl       time.Duration
+}
+
+func (bc *boostCache) get() []elasticsearch.FieldBoost {
+	bc.mu.RLock()
+	defer bc.mu.RUnlock()
+	out := make([]elasticsearch.FieldBoost, len(bc.boosts))
+	copy(out, bc.boosts)
+	return out
+}
+
+func (bc *boostCache) refresh(ctx context.Context, repo *repository.SearchConfigRepository) {
+	bc.mu.Lock()
+	defer bc.mu.Unlock()
+	if time.Since(bc.loadedAt) < bc.ttl {
+		return
+	}
+	rows, err := repo.ListBoosts(ctx)
+	if err != nil || len(rows) == 0 {
+		bc.loadedAt = time.Now() // back off; don't hammer DB on error
+		return
+	}
+	bc.boosts = make([]elasticsearch.FieldBoost, len(rows))
+	for i, r := range rows {
+		bc.boosts[i] = elasticsearch.FieldBoost{FieldKey: r.FieldKey, Weight: r.Weight}
+	}
+	bc.loadedAt = time.Now()
+}
+
+// TTLs for Redis cache keys.
+const (
+	ttlPopular    = 60 * time.Second
+	ttlCategories = 300 * time.Second
+	ttlSuggest    = 300 * time.Second
 )
 
 type SearchService struct {
@@ -19,6 +65,8 @@ type SearchService struct {
 	popular   *memory.PopularTracker
 	analytics *repository.AnalyticsRepository
 	config    *repository.SearchConfigRepository
+	cache     cache.Cache
+	bc        *boostCache
 }
 
 func NewSearchService(
@@ -26,11 +74,23 @@ func NewSearchService(
 	recent *repository.RecentSearchRepository,
 	pop *memory.PopularTracker,
 	analytics *repository.AnalyticsRepository,
-	config *repository.SearchConfigRepository,
+	configRepo *repository.SearchConfigRepository,
+	c cache.Cache,
 ) *SearchService {
-	return &SearchService{
-		es: client, recent: recent, popular: pop, analytics: analytics, config: config,
+	svc := &SearchService{
+		es:        client,
+		recent:    recent,
+		popular:   pop,
+		analytics: analytics,
+		config:    configRepo,
+		cache:     c,
+		bc: &boostCache{
+			ttl: 5 * time.Minute,
+		},
 	}
+	// Pre-warm the boost cache at startup; errors are non-fatal.
+	svc.bc.refresh(context.Background(), configRepo)
+	return svc
 }
 
 type ProductSearchParams struct {
@@ -50,6 +110,9 @@ type ProductSearchParams struct {
 }
 
 func (s *SearchService) SearchProducts(ctx context.Context, p ProductSearchParams, userID *uuid.UUID) (*elasticsearch.ProductSearchOutput, error) {
+	// Refresh boost cache in the background if stale (non-blocking fast path via RLock).
+	s.bc.refresh(ctx, s.config)
+
 	in := elasticsearch.ProductSearchInput{
 		Query:          p.Query,
 		CategoryID:     p.CategoryID,
@@ -64,6 +127,7 @@ func (s *SearchService) SearchProducts(ctx context.Context, p ProductSearchParam
 		Sort:           p.Sort,
 		Cursor:         p.Cursor,
 		Limit:          p.Limit,
+		FieldBoosts:    s.bc.get(),
 	}
 	out, err := s.es.SearchProducts(ctx, in)
 	if err != nil {
@@ -87,10 +151,23 @@ func (s *SearchService) SearchProducts(ctx context.Context, p ProductSearchParam
 }
 
 func (s *SearchService) Suggest(ctx context.Context, q string, limit int) (*elasticsearch.SuggestOutput, error) {
-	if len(strings.TrimSpace(q)) < 2 {
+	q = strings.TrimSpace(q)
+	if len(q) < 2 {
 		return nil, ErrQueryTooShort
 	}
-	return s.es.Suggest(ctx, q, limit)
+
+	cacheKey := fmt.Sprintf("search:suggest:%s:%d", q, limit)
+	var cached elasticsearch.SuggestOutput
+	if hit, _ := s.cache.Get(ctx, cacheKey, &cached); hit {
+		return &cached, nil
+	}
+
+	out, err := s.es.Suggest(ctx, q, limit)
+	if err != nil {
+		return nil, err
+	}
+	_ = s.cache.Set(ctx, cacheKey, out, ttlSuggest)
+	return out, nil
 }
 
 var ErrQueryTooShort = errors.New("query too short")
@@ -115,7 +192,18 @@ func (s *SearchService) SearchVendors(ctx context.Context, p VendorSearchParams)
 }
 
 func (s *SearchService) SearchCategories(ctx context.Context, q string, limit int) ([]elasticsearch.CategoryListHit, error) {
-	return s.es.SearchCategoriesList(ctx, q, limit)
+	cacheKey := fmt.Sprintf("search:categories:%s:%d", strings.TrimSpace(q), limit)
+	var cached []elasticsearch.CategoryListHit
+	if hit, _ := s.cache.Get(ctx, cacheKey, &cached); hit {
+		return cached, nil
+	}
+
+	result, err := s.es.SearchCategoriesList(ctx, q, limit)
+	if err != nil {
+		return nil, err
+	}
+	_ = s.cache.Set(ctx, cacheKey, result, ttlCategories)
+	return result, nil
 }
 
 func (s *SearchService) Popular(ctx context.Context, limit int, period string) ([]memory.KeywordCount, string) {
@@ -126,7 +214,16 @@ func (s *SearchService) Popular(ctx context.Context, limit int, period string) (
 	if period == "" {
 		period = "week"
 	}
-	return s.popular.Top(limit), period
+
+	cacheKey := fmt.Sprintf("search:popular:%s:%d", period, limit)
+	var cached []memory.KeywordCount
+	if hit, _ := s.cache.Get(ctx, cacheKey, &cached); hit {
+		return cached, period
+	}
+
+	result := s.popular.Top(limit, period)
+	_ = s.cache.Set(ctx, cacheKey, result, ttlPopular)
+	return result, period
 }
 
 func (s *SearchService) ListRecent(ctx context.Context, userID uuid.UUID, limit int) ([]domain.RecentSearch, error) {
@@ -180,6 +277,7 @@ func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearch
 		}
 	}
 
+	s.bc.refresh(ctx, s.config)
 	extraFilters, extraMust := facetFiltersToES(req.Filters)
 
 	in := elasticsearch.ProductSearchInput{
@@ -190,6 +288,7 @@ func (s *SearchService) FacetedSearch(ctx context.Context, req *dto.FacetsSearch
 		ExtraFilters:           extraFilters,
 		ExtraMust:              extraMust,
 		IncludeAttributeFacets: true,
+		FieldBoosts:            s.bc.get(),
 	}
 	out, err := s.es.SearchProducts(ctx, in)
 	if err != nil {

@@ -11,6 +11,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/search-service/config"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/cache"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/elasticsearch"
@@ -19,6 +20,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/migrate"
+	pkgredis "github.com/iqmalr/iqmalr-pedia/search-service/pkg/redis"
 	"go.uber.org/zap"
 )
 
@@ -63,11 +65,22 @@ func main() {
 		zl.Fatal("elasticsearch init", zap.Error(err))
 	}
 
+	// Redis — graceful degradation: if Redis is unavailable, fall back to NoopCache.
+	var appCache cache.Cache
+	redisClient, err := pkgredis.New(cfg.Redis.Addr, cfg.Redis.Password, cfg.Redis.DB)
+	if err != nil {
+		zl.Warn("redis unavailable, using noop cache", zap.Error(err))
+		appCache = cache.NewNoopCache()
+	} else {
+		zl.Info("redis connected", zap.String("addr", cfg.Redis.Addr))
+		appCache = cache.NewRedisCache(redisClient)
+	}
+
 	recentRepo := repository.NewRecentSearchRepository(pool)
 	analyticsRepo := repository.NewAnalyticsRepository(pool)
 	configRepo := repository.NewSearchConfigRepository(pool)
 	popTracker := memory.NewPopularTracker()
-	searchSvc := service.NewSearchService(esClient, recentRepo, popTracker, analyticsRepo, configRepo)
+	searchSvc := service.NewSearchService(esClient, recentRepo, popTracker, analyticsRepo, configRepo, appCache)
 	searchHandler := handler.NewSearchHandler(searchSvc)
 	adminHandler := handler.NewAdminSearchHandler(searchSvc)
 
