@@ -4,11 +4,12 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/redis/go-redis/v9"
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
 // RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, admin order/dispute, report aggregate, and cohort routes.
-func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, internalReport *InternalReportHandler, internalCohort *InternalCohortHandler, jwtSecret []byte, internalToken string, dbReady func() bool) {
+func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, internalReport *InternalReportHandler, internalCohort *InternalCohortHandler, jwtSecret []byte, internalToken string, rdb *redis.Client, dbReady func() bool) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
@@ -77,7 +78,7 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 	payAuth := api.Group("/payments")
 	payAuth.Use(auth)
 	{
-		payAuth.POST("/process", payment.ProcessPayment)
+		payAuth.POST("/process", appmw.Idempotency(rdb), payment.ProcessPayment)
 		payAuth.GET("/:id", payment.GetPaymentStatus)
 		payAuth.POST("/:id/proof", payment.UploadPaymentProof)
 	}
@@ -92,7 +93,7 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		ch.PUT("/:id/shipping", checkout.SetShippingMethod)
 		ch.POST("/:id/apply-promo", checkout.ApplyPromo)
 		ch.DELETE("/:id/promo", checkout.RemovePromo)
-		ch.POST("/:id/pay", checkout.ProcessPayment)
+		ch.POST("/:id/pay", appmw.Idempotency(rdb), checkout.ProcessPayment)
 	}
 
 	if internal != nil || internalAdmin != nil || internalReport != nil || internalCohort != nil {

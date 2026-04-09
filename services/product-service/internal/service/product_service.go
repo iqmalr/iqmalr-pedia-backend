@@ -15,6 +15,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/sanitizer"
 	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/slug"
 	"gorm.io/gorm"
 )
@@ -210,7 +211,18 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 		categoryID = &cid
 	}
 
-	slugStr := slug.From(req.Name)
+	// Sanitize free-text fields before persisting (ADR-006).
+	cleanName := sanitizer.SanitizeStrict(req.Name)
+	if req.Description != nil {
+		clean := sanitizer.SanitizeStrict(*req.Description)
+		req.Description = &clean
+	}
+	if req.ShortDescription != nil {
+		clean := sanitizer.SanitizeStrict(*req.ShortDescription)
+		req.ShortDescription = &clean
+	}
+
+	slugStr := slug.From(cleanName)
 	if slugStr == "" {
 		return nil, fmt.Errorf("invalid name for slug")
 	}
@@ -251,7 +263,7 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 		ID:                uuid.Must(uuid.NewV7()),
 		CategoryID:        categoryID,
 		VendorID:          vendorID,
-		Name:              req.Name,
+		Name:              cleanName,
 		Slug:              slugStr,
 		SKU:               req.SKU,
 		Description:       req.Description,
@@ -319,7 +331,9 @@ func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.Updat
 	}
 	// Apply partial update
 	if req.Name != nil && *req.Name != "" {
-		p.Name = *req.Name
+		// Sanitize name before persisting (ADR-006).
+		cleanName := sanitizer.SanitizeStrict(*req.Name)
+		p.Name = cleanName
 		slugStr := slug.From(p.Name)
 		if slugStr != "" {
 			exists, err := s.repo.ExistsSlugForVendor(ctx, slugStr, p.VendorID, &p.ID)
@@ -333,10 +347,12 @@ func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.Updat
 		}
 	}
 	if req.Description != nil {
-		p.Description = req.Description
+		clean := sanitizer.SanitizeStrict(*req.Description)
+		p.Description = &clean
 	}
 	if req.ShortDescription != nil {
-		p.ShortDesc = req.ShortDescription
+		clean := sanitizer.SanitizeStrict(*req.ShortDescription)
+		p.ShortDesc = &clean
 	}
 	if req.CategoryID != nil {
 		if *req.CategoryID == "" {

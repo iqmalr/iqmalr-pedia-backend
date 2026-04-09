@@ -15,6 +15,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/sanitizer"
 	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/gorm"
 )
@@ -89,7 +90,15 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 		country = "Indonesia"
 	}
 
-	baseSlug := slugifyName(req.Name)
+	// Sanitize free-text fields before persisting (ADR-006).
+	name := sanitizer.SanitizeStrict(req.Name)
+	description := sanitizer.SanitizeStrict(req.Description)
+	addressLine1 := sanitizer.SanitizeStrict(req.AddressLine1)
+	addressLine2 := sanitizer.SanitizeStrict(req.AddressLine2)
+	city := sanitizer.SanitizeStrict(req.City)
+	state := sanitizer.SanitizeStrict(req.State)
+
+	baseSlug := slugifyName(name)
 	slug, err := s.allocateSlug(ctx, baseSlug)
 	if err != nil {
 		return nil, err
@@ -103,18 +112,18 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 	store := &domain.VendorStore{
 		ID:           id,
 		OwnerID:      ownerID,
-		Name:         req.Name,
+		Name:         name,
 		Slug:         slug,
-		Description:  req.Description,
+		Description:  description,
 		ContactEmail: req.ContactEmail,
 		ContactPhone: req.ContactPhone,
 		BusinessType: businessType,
 		TaxID:        req.TaxID,
 		Status:       "pending",
-		AddressLine1: req.AddressLine1,
-		AddressLine2: req.AddressLine2,
-		City:         req.City,
-		State:        req.State,
+		AddressLine1: addressLine1,
+		AddressLine2: addressLine2,
+		City:         city,
+		State:        state,
 		PostalCode:   req.PostalCode,
 		Country:      country,
 		Website:      req.Website,
@@ -234,10 +243,10 @@ func (s *VendorService) GetBySlug(ctx context.Context, slug string, viewerUserID
 func profileUpdateMap(req *dto.UpdateVendorRequest) map[string]interface{} {
 	m := make(map[string]interface{})
 	if req.Name != nil {
-		m["name"] = *req.Name
+		m["name"] = sanitizer.SanitizeStrict(*req.Name)
 	}
 	if req.Description != nil {
-		m["description"] = *req.Description
+		m["description"] = sanitizer.SanitizeStrict(*req.Description)
 	}
 	if req.ContactEmail != nil {
 		m["contact_email"] = *req.ContactEmail
@@ -252,16 +261,16 @@ func profileUpdateMap(req *dto.UpdateVendorRequest) map[string]interface{} {
 		m["tax_id"] = *req.TaxID
 	}
 	if req.AddressLine1 != nil {
-		m["address_line1"] = *req.AddressLine1
+		m["address_line1"] = sanitizer.SanitizeStrict(*req.AddressLine1)
 	}
 	if req.AddressLine2 != nil {
-		m["address_line2"] = *req.AddressLine2
+		m["address_line2"] = sanitizer.SanitizeStrict(*req.AddressLine2)
 	}
 	if req.City != nil {
-		m["city"] = *req.City
+		m["city"] = sanitizer.SanitizeStrict(*req.City)
 	}
 	if req.State != nil {
-		m["state"] = *req.State
+		m["state"] = sanitizer.SanitizeStrict(*req.State)
 	}
 	if req.PostalCode != nil {
 		m["postal_code"] = *req.PostalCode

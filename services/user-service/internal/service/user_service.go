@@ -8,6 +8,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/user-service/pkg/sanitizer"
 	"gorm.io/gorm"
 )
 
@@ -63,6 +64,11 @@ func (s *UserService) GetMe(ctx context.Context, userID uuid.UUID) (*domain.Prof
 }
 
 func (s *UserService) Update(ctx context.Context, id uuid.UUID, fullName, avatarURL, email *string) (*domain.Profile, error) {
+	// Sanitize display name before persisting (ADR-006).
+	if fullName != nil {
+		clean := sanitizer.SanitizeStrict(*fullName)
+		fullName = &clean
+	}
 	if err := s.repo.Update(ctx, id, fullName, avatarURL, email); err != nil {
 		return nil, err
 	}
@@ -92,6 +98,19 @@ func (s *UserService) GetAddress(ctx context.Context, id, userID uuid.UUID) (*do
 func (s *UserService) CreateAddress(ctx context.Context, userID uuid.UUID, a *domain.Address) (*domain.Address, error) {
 	a.ID = uuid.New()
 	a.UserID = userID
+	// Sanitize free-text address fields before persisting (ADR-006).
+	a.RecipientName = sanitizer.SanitizeStrict(a.RecipientName)
+	a.AddressLine1 = sanitizer.SanitizeStrict(a.AddressLine1)
+	if a.AddressLine2 != nil {
+		clean := sanitizer.SanitizeStrict(*a.AddressLine2)
+		a.AddressLine2 = &clean
+	}
+	if a.Label != nil {
+		clean := sanitizer.SanitizeStrict(*a.Label)
+		a.Label = &clean
+	}
+	a.City = sanitizer.SanitizeStrict(a.City)
+	a.State = sanitizer.SanitizeStrict(a.State)
 	if a.Country == "" {
 		a.Country = "Indonesia"
 	}
@@ -113,25 +132,27 @@ func (s *UserService) UpdateAddress(ctx context.Context, id, userID uuid.UUID, r
 		return nil, ErrAddressNotFound
 	}
 	if req.Label != nil {
-		existing.Label = req.Label
+		clean := sanitizer.SanitizeStrict(*req.Label)
+		existing.Label = &clean
 	}
 	if req.RecipientName != nil {
-		existing.RecipientName = *req.RecipientName
+		existing.RecipientName = sanitizer.SanitizeStrict(*req.RecipientName)
 	}
 	if req.Phone != nil {
 		existing.Phone = *req.Phone
 	}
 	if req.AddressLine1 != nil {
-		existing.AddressLine1 = *req.AddressLine1
+		existing.AddressLine1 = sanitizer.SanitizeStrict(*req.AddressLine1)
 	}
 	if req.AddressLine2 != nil {
-		existing.AddressLine2 = req.AddressLine2
+		clean := sanitizer.SanitizeStrict(*req.AddressLine2)
+		existing.AddressLine2 = &clean
 	}
 	if req.City != nil {
-		existing.City = *req.City
+		existing.City = sanitizer.SanitizeStrict(*req.City)
 	}
 	if req.State != nil {
-		existing.State = *req.State
+		existing.State = sanitizer.SanitizeStrict(*req.State)
 	}
 	if req.PostalCode != nil {
 		existing.PostalCode = *req.PostalCode
