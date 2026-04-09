@@ -84,6 +84,7 @@
 | Promotion          | `08-promotion-database.md`    | `08-promotion-service-api.md`    | `03-transaction-flow-sequence.md` | M5  |
 | Notification       | `09-notification-database.md` | `09-notification-service-api.md` | -                                 | M5  |
 | Media (Cloudinary) | `10-media-database.md`        | `10-media-service-api.md`        | -                                 | M2  |
+| Admin & Reporting  | `12-admin-database.md`        | `13-admin-service-api.md`        | -                                 | M6  |
 
 ---
 
@@ -134,6 +135,13 @@
 │ Port: 8087  │          │ Port: 8088  │          │ Port: 8089  │
 └──────┬──────┘          └──────┬──────┘          └──────┬──────┘
        │                        │                        │
+       ▼                        │                        │
+┌─────────────┐                 │                        │
+│ Admin Svc   │                 │                        │
+│ (Go/Gin)    │                 │                        │
+│ Port: 8090  │                 │                        │
+└──────┬──────┘                 │                        │
+       │                        │                        │
        └────────────────────────┼────────────────────────┘
                                 │
                                 ▼
@@ -164,6 +172,7 @@
 | **Shipping Service**     | 8087 | shipping_db     | International rates, FedEx tracking, customs   |
 | **Promotion Service**    | 8088 | promotion_db    | Promotions, vouchers, loyalty points           |
 | **Notification Service** | 8089 | notification_db | Email, push, SMS, in-app notifications         |
+| **Admin Service**        | 8090 | admin_db        | Admin dashboard, reports, user/vendor/product moderation, RBAC |
 
 ---
 
