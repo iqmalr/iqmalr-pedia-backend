@@ -15,6 +15,15 @@ type Config struct {
 	JWT      JWTConfig
 	Google   GoogleOAuthConfig
 	Services ServicesConfig
+	RabbitMQ RabbitMQConfig
+}
+
+type RabbitMQConfig struct {
+	URL string
+}
+
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
 }
 
 type ServicesConfig struct {
@@ -101,6 +110,9 @@ func Load() (*Config, error) {
 		Services: ServicesConfig{
 			UserServiceURL:   getEnv("USER_SERVICE_URL", "http://user-service:8082"),
 			InternalAPIToken: getEnv("INTERNAL_API_TOKEN", ""),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

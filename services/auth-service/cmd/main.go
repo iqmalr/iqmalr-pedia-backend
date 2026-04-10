@@ -32,6 +32,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
 	_ "github.com/iqmalr/iqmalr-pedia/auth-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/client"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/server"
@@ -82,10 +83,27 @@ func main() {
 
 	userClient := client.NewUserServiceClient(cfg.Services.UserServiceURL, cfg.Services.InternalAPIToken)
 
+	// --- RabbitMQ ---
+	var eventPub event.Publisher
+	if cfg.RabbitMQ.Enabled() {
+		rmqPub, rmqErr := event.NewRabbitMQPublisher(cfg.RabbitMQ.URL, logger)
+		if rmqErr != nil {
+			logger.Warn("rabbitmq unavailable, using noop publisher", zap.Error(rmqErr))
+			eventPub = &event.NoopPublisher{Logger: logger}
+		} else {
+			eventPub = rmqPub
+			logger.Info("rabbitmq connected")
+			defer func() { _ = rmqPub.Close() }()
+		}
+	} else {
+		eventPub = &event.NoopPublisher{Logger: logger}
+		logger.Warn("RABBITMQ_URL not set, using noop publisher")
+	}
+
 	userRepo := repository.NewUserRepository(db)
 	refreshRepo := repository.NewRefreshTokenRepository(db)
 	evRepo := repository.NewEmailVerificationRepository(db)
-	authSvc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, userClient, logger)
+	authSvc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, userClient, eventPub, logger)
 	authHandler := handler.NewAuthHandler(authSvc, cfg)
 
 	router := gin.New()

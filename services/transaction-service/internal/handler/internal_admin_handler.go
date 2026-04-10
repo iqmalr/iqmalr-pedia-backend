@@ -10,6 +10,7 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/domain"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
 	stripegw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/stripe"
 	appresponse "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/response"
@@ -23,6 +24,7 @@ type InternalAdminHandler struct {
 	disputeRepo     repository.DisputeRepository
 	stripeClient    *stripegw.Client
 	db              *gorm.DB
+	eventPub        event.Publisher
 }
 
 // NewInternalAdminHandler constructs an InternalAdminHandler.
@@ -33,6 +35,7 @@ func NewInternalAdminHandler(
 	disputeRepo repository.DisputeRepository,
 	stripeClient *stripegw.Client,
 	db *gorm.DB,
+	eventPub event.Publisher,
 ) *InternalAdminHandler {
 	return &InternalAdminHandler{
 		orderRepo:     orderRepo,
@@ -41,6 +44,7 @@ func NewInternalAdminHandler(
 		disputeRepo:   disputeRepo,
 		stripeClient:  stripeClient,
 		db:            db,
+		eventPub:      eventPub,
 	}
 }
 
@@ -209,7 +213,14 @@ func (h *InternalAdminHandler) AdminStatusOverride(c *gin.Context) {
 		_ = err
 	}
 
-	// TODO: emit event order.status_override for downstream consumers (e.g. notification-service)
+	_ = h.eventPub.Publish(c.Request.Context(), event.OrderStatusOverride, map[string]any{
+		"order_id":     order.ID,
+		"user_id":      order.UserID,
+		"order_number": order.OrderNumber,
+		"new_status":   string(newStatus),
+		"reason":       reason,
+		"changed_by":   adminUID,
+	})
 
 	order.Status = newStatus
 	if req.TrackingNumber != nil {
@@ -306,7 +317,15 @@ func (h *InternalAdminHandler) AdminRefundOrder(c *gin.Context) {
 		_ = err
 	}
 
-	// TODO: emit event order.refund for notification-service
+	_ = h.eventPub.Publish(c.Request.Context(), event.OrderRefund, map[string]any{
+		"order_id":     order.ID,
+		"user_id":      order.UserID,
+		"order_number": order.OrderNumber,
+		"refund_id":    refundResult.RefundID,
+		"amount":       req.Amount,
+		"reason":       req.Reason,
+		"changed_by":   adminUID,
+	})
 
 	c.JSON(http.StatusOK, gin.H{
 		"message":   "refund issued",
@@ -553,7 +572,11 @@ func (h *InternalAdminHandler) AdminResolveDispute(c *gin.Context) {
 		return
 	}
 
-	// TODO: emit event dispute.resolved for notification-service
+	_ = h.eventPub.Publish(c.Request.Context(), event.DisputeResolved, map[string]any{
+		"dispute_id":      id,
+		"resolution_notes": req.ResolutionNotes,
+		"resolved_by":     adminUID,
+	})
 
 	resp := gin.H{
 		"message": "dispute resolved",

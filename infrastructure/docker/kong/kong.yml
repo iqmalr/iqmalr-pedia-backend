@@ -168,6 +168,27 @@ services:
         strip_path: false
         regex_priority: 50
 
+  # Notification service :8089. User notifications, preferences, device tokens, templates.
+  # JWT validation handled internally by notification-service.
+  - name: notification-service
+    url: http://notification-service:8089
+    routes:
+      - name: notification-route
+        paths:
+          - /api/v1/notifications
+        strip_path: false
+        regex_priority: 50
+      - name: device-route
+        paths:
+          - /api/v1/devices
+        strip_path: false
+        regex_priority: 50
+      - name: template-route
+        paths:
+          - /api/v1/templates
+        strip_path: false
+        regex_priority: 50
+
   # Promotion service :8088. Coupons, flash sales, vouchers, loyalty, banners.
   # JWT validation handled internally by promotion-service.
   - name: promotion-service

@@ -10,6 +10,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/randtoken"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/tokenhash"
@@ -37,6 +38,7 @@ type AuthService struct {
 	evRepo      EmailVerificationRepository
 	jwt         JWTManager
 	userClient  client.UserStatusChecker
+	eventPub    event.Publisher
 	logger      *zap.Logger
 }
 
@@ -46,6 +48,7 @@ func NewAuthService(
 	evRepo EmailVerificationRepository,
 	jwtMgr JWTManager,
 	userClient client.UserStatusChecker,
+	eventPub event.Publisher,
 	logger *zap.Logger,
 ) *AuthService {
 	return &AuthService{
@@ -54,6 +57,7 @@ func NewAuthService(
 		evRepo:      evRepo,
 		jwt:         jwtMgr,
 		userClient:  userClient,
+		eventPub:    eventPub,
 		logger:      logger,
 	}
 }
@@ -95,6 +99,15 @@ func (s *AuthService) Register(ctx context.Context, req dto.RegisterRequest) (*d
 	if err := s.userRepo.Create(ctx, user); err != nil {
 		return nil, err
 	}
+
+	// Publish user.registered event (non-blocking — log and continue on failure).
+	_ = s.eventPub.Publish(ctx, event.UserRegistered, map[string]any{
+		"user_id":       user.ID.String(),
+		"email":         user.Email,
+		"full_name":     req.FullName,
+		"role":          string(role),
+		"registered_at": user.CreatedAt,
+	})
 
 	rawToken, err := randtoken.GenerateHex(32)
 	if err != nil {

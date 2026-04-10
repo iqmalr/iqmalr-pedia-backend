@@ -15,6 +15,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
@@ -43,7 +44,7 @@ func newSvcForHandler(
 	evRepo service.EmailVerificationRepository,
 	jwtMgr service.JWTManager,
 ) *service.AuthService {
-	return service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, &noopUserClientForHandler{}, zap.NewNop())
+	return service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, &noopUserClientForHandler{}, &event.NoopPublisher{}, zap.NewNop())
 }
 
 func setupRouterWithHandler(t *testing.T, authSvc *service.AuthService) *gin.Engine {

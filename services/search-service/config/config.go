@@ -16,7 +16,16 @@ type Config struct {
 	JWT           JWTConfig
 	Search        SearchIndexConfig
 	Redis         RedisConfig
+	RabbitMQ      RabbitMQConfig
 }
+
+// RabbitMQConfig holds the AMQP connection URL.
+type RabbitMQConfig struct {
+	URL string
+}
+
+// Enabled returns true when a non-empty URL is configured.
+func (r RabbitMQConfig) Enabled() bool { return strings.TrimSpace(r.URL) != "" }
 
 type ServerConfig struct {
 	Port string
@@ -104,6 +113,9 @@ func Load() (*Config, error) {
 			Addr:     getEnv("REDIS_ADDR", "redis:6379"),
 			Password: getEnv("REDIS_PASSWORD", ""),
 			DB:       getEnvInt("REDIS_DB", 0),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

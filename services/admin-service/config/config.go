@@ -17,6 +17,7 @@ type Config struct {
 	Admin    AdminConfig
 	Redis    RedisConfig
 	Services ServicesConfig
+	RabbitMQ RabbitMQConfig
 }
 
 // ServerConfig defines HTTP server settings.
@@ -80,6 +81,17 @@ type ServicesConfig struct {
 	ProductServiceURL     string
 }
 
+// RabbitMQConfig holds the broker connection URL.
+// URL is sourced from RABBITMQ_URL; when empty, the service falls back to Noop publishers.
+type RabbitMQConfig struct {
+	URL string
+}
+
+// Enabled returns true when a non-empty broker URL is configured.
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
+}
+
 func serviceRoot() string {
 	_, filename, _, _ := runtime.Caller(0)
 	return filepath.Dir(filepath.Dir(filename))
@@ -129,6 +141,9 @@ func Load() (*Config, error) {
 			UserServiceURL:        getEnv("USER_SERVICE_URL", "http://user-service:8082"),
 			VendorServiceURL:      getEnv("VENDOR_SERVICE_URL", "http://vendor-service:8083"),
 			ProductServiceURL:     getEnv("PRODUCT_SERVICE_URL", "http://product-service:8084"),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

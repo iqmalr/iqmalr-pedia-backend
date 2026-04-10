@@ -1,4 +1,4 @@
-# IqmalrPedia — Kong + Postgres + vendor-service + transaction-service + promotion-service (+ Redis) (+ Swagger UI)
+# IqmalrPedia — Kong + Postgres + vendor-service + transaction-service + promotion-service (+ Redis + RabbitMQ) (+ Swagger UI)
 # Auth / user di host (8081, 8082); product :8084, search :8085 (sesuai 00-architecture-overview.md); vendor, transaction, DB, Redis di container.
 # Akses gateway: http://localhost:8000/api/v1/vendors  (JWT Bearer, iss=iqmalr-access)
 # Search: http://localhost:8000/api/v1/search?q=...
@@ -39,6 +39,26 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
+    networks:
+      - iqmalr
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "15672:15672"
+    expose:
+      - "5672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
     networks:
       - iqmalr
 
@@ -120,10 +140,13 @@ services:
       REDIS_PASSWORD: ""
       REDIS_DB: "0"
       JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     depends_on:
       postgres:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
       kong:
         condition: service_healthy
@@ -156,8 +179,11 @@ services:
       USER_SERVICE_URL: http://user-service:8082
       VENDOR_SERVICE_URL: http://vendor-service:8083
       PRODUCT_SERVICE_URL: http://product-service:8084
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     depends_on:
       postgres:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
     expose:
       - "8090"
@@ -195,10 +221,54 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
     expose:
       - "8088"
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8088/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - iqmalr
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8089"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: notification_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      SMTP_HOST: sandbox.smtp.mailtrap.io
+      SMTP_PORT: "2525"
+      SMTP_USER: ""
+      SMTP_PASS: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+      - "8089"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8089/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -232,3 +302,4 @@ networks:
 
 volumes:
   vendor_pgdata:
+  rabbitmq_data:

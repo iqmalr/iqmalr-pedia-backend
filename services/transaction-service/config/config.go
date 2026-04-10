@@ -17,6 +17,16 @@ type Config struct {
 	JWT      JWTConfig
 	Stripe   StripeConfig
 	Internal InternalConfig
+	RabbitMQ RabbitMQConfig
+}
+
+// RabbitMQConfig defines AMQP connection parameters.
+type RabbitMQConfig struct {
+	URL string
+}
+
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
 }
 
 // InternalConfig holds credentials for the internal service-to-service API.
@@ -121,6 +131,9 @@ func Load() (*Config, error) {
 		},
 		Internal: InternalConfig{
 			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

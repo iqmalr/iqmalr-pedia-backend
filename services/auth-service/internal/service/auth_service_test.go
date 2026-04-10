@@ -8,6 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
 	"gorm.io/gorm"
@@ -33,7 +34,7 @@ func newAuthServiceForTest(
 	evRepo EmailVerificationRepository,
 	jwtMgr JWTManager,
 ) *AuthService {
-	return NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, &noopUserClient{}, zap.NewNop())
+	return NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, &noopUserClient{}, &event.NoopPublisher{}, zap.NewNop())
 }
 
 // mockUserRepo mengimplementasikan UserRepository untuk testing.

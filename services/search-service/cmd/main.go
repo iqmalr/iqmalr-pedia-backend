@@ -18,6 +18,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/memory"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/search-service/internal/worker"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/migrate"
 	pkgredis "github.com/iqmalr/iqmalr-pedia/search-service/pkg/redis"
@@ -89,6 +90,32 @@ func main() {
 		return pool.Ping(context.Background()) == nil
 	}
 
+	// RabbitMQ index event consumer — optional, gracefully skipped when unconfigured.
+	consumerCtx, cancelConsumer := context.WithCancel(context.Background())
+	defer cancelConsumer()
+
+	var indexConsumer *worker.IndexEventConsumer
+	if cfg.RabbitMQ.Enabled() {
+		c, err := worker.NewIndexEventConsumer(
+			cfg.RabbitMQ.URL,
+			esClient,
+			cfg.Search.Products,
+			zl,
+		)
+		if err != nil {
+			zl.Warn("rabbitmq consumer init failed, indexing disabled", zap.Error(err))
+		} else {
+			indexConsumer = c
+			go func() {
+				if err := indexConsumer.Start(consumerCtx); err != nil {
+					zl.Error("index event consumer exited", zap.Error(err))
+				}
+			}()
+		}
+	} else {
+		zl.Warn("RABBITMQ_URL not configured — search index will not be updated from product events")
+	}
+
 	router := gin.New()
 	router.Use(gin.Recovery())
 	handler.RegisterRoutes(router, searchHandler, adminHandler, jwtSecret, esClient, pgReady)
@@ -107,6 +134,14 @@ func main() {
 	<-quit
 
 	zl.Info("shutting down server")
+
+	cancelConsumer()
+	if indexConsumer != nil {
+		if err := indexConsumer.Close(); err != nil {
+			zl.Error("index consumer close", zap.Error(err))
+		}
+	}
+
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	if err := srv.Shutdown(shutdownCtx); err != nil {

@@ -17,6 +17,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/admin-service/config"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/cache"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/client"
+	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/service"
@@ -105,17 +106,42 @@ func main() {
 	userAdminSvc := service.NewUserAdminService(internalClient, auditRepo, zl)
 	userAdminHandler := handler.NewUserAdminHandler(userAdminSvc)
 
-	// TODO(M6 RabbitMQ): replace NoopVendorEventPublisher with real amqp publisher once
-	// RabbitMQ connection is established. The publisher must use durable exchange
-	// "vendor_events" with routing key == event_type (e.g. "vendor.approved").
-	vendorAdminSvc := service.NewVendorAdminService(internalClient, auditRepo, appCache, service.NoopVendorEventPublisher{}, zl)
+	// RabbitMQ publishers — use real broker when RABBITMQ_URL is set, Noop otherwise.
+	var vendorPublisher service.VendorEventPublisher
+	var productPublisher service.ProductEventPublisher
+	var vendorRMQPub *event.RabbitMQVendorPublisher
+	var productRMQPub *event.RabbitMQProductPublisher
+
+	if cfg.RabbitMQ.Enabled() {
+		var vpErr error
+		vendorRMQPub, vpErr = event.NewRabbitMQVendorPublisher(cfg.RabbitMQ.URL, zl)
+		if vpErr != nil {
+			zl.Warn("RabbitMQ vendor publisher unavailable — using noop", zap.Error(vpErr))
+			vendorPublisher = service.NoopVendorEventPublisher{}
+		} else {
+			zl.Info("RabbitMQ vendor publisher connected")
+			vendorPublisher = vendorRMQPub
+		}
+
+		var ppErr error
+		productRMQPub, ppErr = event.NewRabbitMQProductPublisher(cfg.RabbitMQ.URL, zl)
+		if ppErr != nil {
+			zl.Warn("RabbitMQ product publisher unavailable — using noop", zap.Error(ppErr))
+			productPublisher = service.NoopProductEventPublisher{}
+		} else {
+			zl.Info("RabbitMQ product publisher connected")
+			productPublisher = productRMQPub
+		}
+	} else {
+		zl.Warn("RABBITMQ_URL not set — using noop event publishers")
+		vendorPublisher = service.NoopVendorEventPublisher{}
+		productPublisher = service.NoopProductEventPublisher{}
+	}
+
+	vendorAdminSvc := service.NewVendorAdminService(internalClient, auditRepo, appCache, vendorPublisher, zl)
 	vendorAdminHandler := handler.NewVendorAdminHandler(vendorAdminSvc)
 
-	// TODO(M6 RabbitMQ): replace NoopProductEventPublisher with real amqp publisher once
-	// RabbitMQ connection is established. The publisher must use durable exchange
-	// "product_events" with routing key == event_type (e.g. "product.taken_down").
-	// search-service and notification-service are the primary consumers.
-	productAdminSvc := service.NewProductAdminService(internalClient, auditRepo, service.NoopProductEventPublisher{}, zl)
+	productAdminSvc := service.NewProductAdminService(internalClient, auditRepo, productPublisher, zl)
 	productAdminHandler := handler.NewProductAdminHandler(productAdminSvc)
 
 	orderAdminSvc := service.NewOrderAdminService(internalClient, auditRepo, zl)
@@ -167,6 +193,12 @@ func main() {
 	_ = sqlDB.Close()
 	if redisClient != nil {
 		_ = redisClient.Close()
+	}
+	if vendorRMQPub != nil {
+		vendorRMQPub.Close()
+	}
+	if productRMQPub != nil {
+		productRMQPub.Close()
 	}
 	zl.Info("admin-service stopped")
 }

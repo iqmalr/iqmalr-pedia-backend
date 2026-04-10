@@ -17,6 +17,7 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/config"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
@@ -102,6 +103,23 @@ func main() {
 	scheduler.RegisterJobs(db, checkoutRepo, stockResRepo, paymentRepo, orderRepo, orderHistRepo, couponUsageRepo, couponRepo, cartRepo)
 	scheduler.Start()
 
+	// --- RabbitMQ ---
+	var eventPub event.Publisher
+	if cfg.RabbitMQ.Enabled() {
+		rmqPub, err := event.NewRabbitMQPublisher(cfg.RabbitMQ.URL, zl)
+		if err != nil {
+			zl.Warn("rabbitmq unavailable, using noop publisher", zap.Error(err))
+			eventPub = &event.NoopPublisher{Logger: zl}
+		} else {
+			eventPub = rmqPub
+			zl.Info("rabbitmq connected")
+			defer func() { _ = rmqPub.Close() }()
+		}
+	} else {
+		eventPub = &event.NoopPublisher{Logger: zl}
+		zl.Warn("RABBITMQ_URL not set, using noop publisher")
+	}
+
 	cartHandler := handler.NewCartHandler(cartSvc)
 	orderHandler := handler.NewOrderHandler(orderSvc)
 	paymentHandler := handler.NewPaymentHandler(paymentSvc)
@@ -109,7 +127,7 @@ func main() {
 	txnHandler := handler.NewTransactionHandler(txnSvc)
 	withdrawalHandler := handler.NewWithdrawalHandler(withdrawalSvc)
 	internalHandler := handler.NewInternalHandler(orderRepo)
-	internalAdminHandler := handler.NewInternalAdminHandler(orderRepo, orderHistRepo, paymentRepo, disputeRepo, stripeClient, db)
+	internalAdminHandler := handler.NewInternalAdminHandler(orderRepo, orderHistRepo, paymentRepo, disputeRepo, stripeClient, db, eventPub)
 	internalReportHandler := handler.NewInternalReportHandler(reportRepo)
 	internalCohortHandler := handler.NewInternalCohortHandler(reportRepo)
 
