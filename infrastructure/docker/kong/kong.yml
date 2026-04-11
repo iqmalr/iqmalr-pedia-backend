@@ -15,7 +15,7 @@ consumers:
 
 services:
   - name: auth-service
-    url: http://host.docker.internal:8081
+    url: http://auth-service:8081
     routes:
       - name: auth-route
         paths:
@@ -27,7 +27,7 @@ services:
         strip_path: false
 
   - name: user-service
-    url: http://host.docker.internal:8082
+    url: http://user-service:8082
     routes:
       - name: user-route
         paths:
@@ -63,7 +63,7 @@ services:
 
   # Product service: products + categories (port 8084 per 00-architecture-overview.md)
   - name: product-service
-    url: http://host.docker.internal:8084
+    url: http://product-service:8084
     routes:
       - name: product-route
         paths:
@@ -73,7 +73,7 @@ services:
 
   # Search service (port 8085 per 00-architecture-overview.md). JWT untuk /recent diverifikasi di upstream (bukan plugin Kong), agar /search tetap optional-auth.
   - name: search-service
-    url: http://host.docker.internal:8085
+    url: http://search-service:8085
     routes:
       - name: search-route
         paths:
@@ -223,7 +223,7 @@ services:
   # Opsi C: Kong serve Swagger UI langsung via serverless plugin
   # Akses: http://localhost:8000/docs
   - name: swagger-portal
-    url: http://host.docker.internal:8081  # dummy upstream, tidak dipakai (diintersep plugin)
+    url: http://auth-service:8081  # dummy upstream, tidak dipakai (diintersep plugin)
     routes:
       - name: docs-route
         paths:
