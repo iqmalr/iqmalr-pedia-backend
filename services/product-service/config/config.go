@@ -15,6 +15,16 @@ type Config struct {
 	Cloudinary CloudinaryConfig
 	Storage    StorageConfig
 	Internal   InternalConfig
+	RabbitMQ   RabbitMQConfig
+}
+
+// RabbitMQConfig holds the AMQP connection URL.
+type RabbitMQConfig struct {
+	URL string
+}
+
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
 }
 
 // InternalConfig holds credentials for the internal service-to-service API.
@@ -110,6 +120,9 @@ func Load() (*Config, error) {
 		Internal: InternalConfig{
 			APIToken:         getEnv("INTERNAL_API_TOKEN", ""),
 			VendorServiceURL: getEnv("VENDOR_SERVICE_URL", "http://vendor-service:8083"),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

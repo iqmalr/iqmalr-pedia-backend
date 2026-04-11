@@ -21,6 +21,16 @@ type Config struct {
 	Stripe     StripeConfig
 	UserSvc    UserServiceConfig
 	Internal   InternalConfig
+	RabbitMQ   RabbitMQConfig
+}
+
+// RabbitMQConfig holds the AMQP connection URL.
+type RabbitMQConfig struct {
+	URL string
+}
+
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
 }
 
 // InternalConfig holds credentials for the internal service-to-service API.
@@ -172,6 +182,9 @@ func Load() (*Config, error) {
 		},
 		Internal: InternalConfig{
 			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

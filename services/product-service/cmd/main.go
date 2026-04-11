@@ -14,6 +14,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/product-service/config"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/client"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
@@ -90,8 +91,25 @@ func main() {
 		zl.Info("product media: local storage", zap.String("path", storageRoot))
 	}
 
+	// --- RabbitMQ ---
+	var eventPub event.Publisher
+	if cfg.RabbitMQ.Enabled() {
+		rmqPub, rmqErr := event.NewRabbitMQPublisher(cfg.RabbitMQ.URL, zl)
+		if rmqErr != nil {
+			zl.Warn("rabbitmq unavailable, using noop publisher", zap.Error(rmqErr))
+			eventPub = &event.NoopPublisher{Logger: zl}
+		} else {
+			eventPub = rmqPub
+			zl.Info("rabbitmq connected")
+			defer func() { _ = rmqPub.Close() }()
+		}
+	} else {
+		eventPub = &event.NoopPublisher{Logger: zl}
+		zl.Warn("RABBITMQ_URL not set, using noop publisher")
+	}
+
 	vendorClient := client.NewVendorServiceClient(cfg.Internal.VendorServiceURL, cfg.Internal.APIToken)
-	productSvc := service.NewProductService(productRepo, categoryRepo, cld, storageRoot, cfg.Storage.PublicBaseURL, vendorClient)
+	productSvc := service.NewProductService(productRepo, categoryRepo, cld, storageRoot, cfg.Storage.PublicBaseURL, vendorClient, eventPub)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)
 	productInternalHandler := handler.NewProductInternalHandler(productRepo)

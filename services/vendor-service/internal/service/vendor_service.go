@@ -13,6 +13,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/sanitizer"
@@ -34,15 +35,35 @@ type VendorService struct {
 	cloudinary   *media.Cloudinary
 	storageRoot  string
 	mediaBaseURL string
+	eventPub     event.Publisher
 }
 
-func NewVendorService(repo *repository.VendorRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string) *VendorService {
+func NewVendorService(repo *repository.VendorRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string, eventPub event.Publisher) *VendorService {
 	return &VendorService{
 		repo:         repo,
 		cloudinary:   cld,
 		storageRoot:  storageRoot,
 		mediaBaseURL: strings.TrimRight(mediaBaseURL, "/"),
+		eventPub:     eventPub,
 	}
+}
+
+// publishVendorEvent fires a best-effort event to RabbitMQ.
+// Failures are logged but never block the caller.
+func (s *VendorService) publishVendorEvent(ctx context.Context, routingKey string, v *domain.VendorStore) {
+	if s.eventPub == nil {
+		return
+	}
+	payload := map[string]any{
+		"vendor_id": v.ID.String(),
+		"name":      v.Name,
+		"slug":      v.Slug,
+		"status":    v.Status,
+	}
+	if v.OwnerID != uuid.Nil {
+		payload["user_id"] = v.OwnerID.String()
+	}
+	_ = s.eventPub.Publish(ctx, routingKey, payload)
 }
 
 var nonSlugChars = regexp.MustCompile(`[^a-z0-9]+`)
@@ -133,6 +154,7 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 	if err := s.repo.Create(ctx, store); err != nil {
 		return nil, mapVendorCreateErr(err)
 	}
+	s.publishVendorEvent(ctx, event.VendorCreated, store)
 
 	return &dto.CreateVendorData{
 		ID:        store.ID,
@@ -321,6 +343,7 @@ func (s *VendorService) Update(ctx context.Context, vendorID, actorID uuid.UUID,
 	if v == nil {
 		return nil, ErrNotFound
 	}
+	s.publishVendorEvent(ctx, event.VendorUpdated, v)
 	return &dto.UpdateVendorData{
 		ID:        v.ID,
 		Name:      v.Name,

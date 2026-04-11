@@ -35,6 +35,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/config"
 	_ "github.com/iqmalr/iqmalr-pedia/vendor-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
@@ -109,6 +110,23 @@ func main() {
 		zl.Info("vendor media: local storage", zap.String("path", storageRoot))
 	}
 
+	// --- RabbitMQ ---
+	var eventPub event.Publisher
+	if cfg.RabbitMQ.Enabled() {
+		rmqPub, rmqErr := event.NewRabbitMQPublisher(cfg.RabbitMQ.URL, zl)
+		if rmqErr != nil {
+			zl.Warn("rabbitmq unavailable, using noop publisher", zap.Error(rmqErr))
+			eventPub = &event.NoopPublisher{Logger: zl}
+		} else {
+			eventPub = rmqPub
+			zl.Info("rabbitmq connected")
+			defer func() { _ = rmqPub.Close() }()
+		}
+	} else {
+		eventPub = &event.NoopPublisher{Logger: zl}
+		zl.Warn("RABBITMQ_URL not set, using noop publisher")
+	}
+
 	vendorRepo := repository.NewVendorRepository(db)
 	teamRepo := repository.NewTeamRepository(db)
 	bankRepo := repository.NewBankRepository(db)
@@ -142,7 +160,7 @@ func main() {
 	zl.Info("user-service client configured", zap.String("base_url", cfg.UserSvc.BaseURL), zap.Duration("timeout", cfg.UserSvc.Timeout))
 
 	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier, userClient)
-	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL)
+	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL, eventPub)
 	vh := handler.NewVendorHandler(vendorSvc, teamSvc, supportSvc, cfg.JWT.AccessSecret)
 	vih := handler.NewVendorInternalHandler(vendorRepo)
 

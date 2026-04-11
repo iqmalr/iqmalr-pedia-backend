@@ -1,5 +1,6 @@
 # IqmalrPedia — Kong + Postgres + vendor-service + transaction-service + promotion-service (+ Redis + RabbitMQ) (+ Swagger UI)
 # Auth / user di host (8081, 8082); product :8084, search :8085 (sesuai 00-architecture-overview.md); vendor, transaction, DB, Redis di container.
+# Host services yang butuh RabbitMQ: set RABBITMQ_URL=amqp://guest:guest@localhost:5672/ di .env masing-masing.
 # Akses gateway: http://localhost:8000/api/v1/vendors  (JWT Bearer, iss=iqmalr-access)
 # Search: http://localhost:8000/api/v1/search?q=...
 # Cart: http://localhost:8000/api/v1/cart  (Bearer atau X-Session-ID; JWT secret sama dengan Kong consumer)
@@ -48,9 +49,8 @@ services:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
     ports:
+      - "5672:5672"
       - "15672:15672"
-    expose:
-      - "5672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -111,10 +111,13 @@ services:
       SMTP_PASS: ""
       SMTP_FROM: no-reply@iqmalrpedia.com
       STRIPE_SECRET_KEY: ""
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
       postgres:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
       kong:
         condition: service_healthy

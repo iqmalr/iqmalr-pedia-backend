@@ -13,6 +13,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/product-service/pkg/sanitizer"
@@ -44,9 +45,10 @@ type ProductService struct {
 	storageRoot   string
 	mediaBaseURL  string
 	vendorChecker VendorChecker
+	eventPub      event.Publisher
 }
 
-func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string, vendorChecker VendorChecker) *ProductService {
+func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string, vendorChecker VendorChecker, eventPub event.Publisher) *ProductService {
 	return &ProductService{
 		repo:          repo,
 		categoryRepo:  categoryRepo,
@@ -54,6 +56,7 @@ func NewProductService(repo *repository.ProductRepository, categoryRepo *reposit
 		storageRoot:   storageRoot,
 		mediaBaseURL:  mediaBaseURL,
 		vendorChecker: vendorChecker,
+		eventPub:      eventPub,
 	}
 }
 
@@ -296,6 +299,7 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 		attrRows := attributeInputsToRows(p.ID, req.Attributes)
 		_ = s.repo.ReplaceAttributesByProductID(ctx, p.ID, attrRows)
 	}
+	s.publishProductEvent(ctx, event.ProductCreated, p)
 	return p, nil
 }
 
@@ -430,19 +434,24 @@ func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.Updat
 	if err := s.repo.Update(ctx, p); err != nil {
 		return nil, err
 	}
+	s.publishProductEvent(ctx, event.ProductUpdated, p)
 	// Reload from DB for correct updated_at and any trigger values
 	return s.GetByID(ctx, id)
 }
 
 func (s *ProductService) Delete(ctx context.Context, id uuid.UUID) error {
-	_, err := s.repo.GetByID(ctx, id)
+	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrProductNotFound
 		}
 		return err
 	}
-	return s.repo.SoftDelete(ctx, id)
+	if err := s.repo.SoftDelete(ctx, id); err != nil {
+		return err
+	}
+	s.publishProductEvent(ctx, event.ProductDeleted, p)
+	return nil
 }
 
 var validProductStatuses = map[string]bool{
@@ -477,18 +486,23 @@ func (s *ProductService) Publish(ctx context.Context, id uuid.UUID) (*domain.Pro
 		return nil, err
 	}
 	p.PublishedAt = &now
+	s.publishProductEvent(ctx, event.ProductUpdated, p)
 	return p, nil
 }
 
 func (s *ProductService) Unpublish(ctx context.Context, id uuid.UUID) error {
-	_, err := s.repo.GetByID(ctx, id)
+	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrProductNotFound
 		}
 		return err
 	}
-	return s.repo.SetPublishedAt(ctx, id, nil)
+	if err := s.repo.SetPublishedAt(ctx, id, nil); err != nil {
+		return err
+	}
+	s.publishProductEvent(ctx, event.ProductUpdated, p)
+	return nil
 }
 
 func (s *ProductService) productToDetailResponse(ctx context.Context, p *domain.Product) (*dto.ProductDetailResponse, error) {
@@ -677,6 +691,26 @@ func (s *ProductService) requireProduct(ctx context.Context, id uuid.UUID) (*dom
 		return nil, err
 	}
 	return p, nil
+}
+
+// publishProductEvent fires a best-effort event to RabbitMQ.
+// Failures are logged but never block the caller.
+func (s *ProductService) publishProductEvent(ctx context.Context, routingKey string, p *domain.Product) {
+	if s.eventPub == nil {
+		return
+	}
+	payload := map[string]any{
+		"product_id": p.ID.String(),
+		"vendor_id":  p.VendorID.String(),
+		"name":       p.Name,
+		"slug":       p.Slug,
+		"status":     p.Status,
+		"price":      p.Price,
+	}
+	if p.CategoryID != nil {
+		payload["category_id"] = p.CategoryID.String()
+	}
+	_ = s.eventPub.Publish(ctx, routingKey, payload)
 }
 
 func variantStockStatus(qty int) string {
