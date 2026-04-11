@@ -7,7 +7,6 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
-	"strings"
 	"syscall"
 	"time"
 
@@ -16,7 +15,6 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/handler"
-	"github.com/iqmalr/iqmalr-pedia/product-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/service"
@@ -61,22 +59,15 @@ func main() {
 	productRepo := repository.NewProductRepository(db)
 	categorySvc := service.NewCategoryService(categoryRepo, productRepo)
 
-	var cld *media.Cloudinary
-	if cfg.Cloudinary.Enabled() {
-		var cldErr error
-		if strings.TrimSpace(cfg.Cloudinary.URL) != "" {
-			cld, cldErr = media.NewCloudinaryFromURL(cfg.Cloudinary.URL)
-		} else {
-			cld, cldErr = media.NewCloudinaryFromKeys(cfg.Cloudinary.CloudName, cfg.Cloudinary.APIKey, cfg.Cloudinary.APISecret)
-		}
-		if cldErr != nil {
-			zl.Fatal("cloudinary init", zap.Error(cldErr))
-		}
-		zl.Info("product media: Cloudinary enabled")
+	// --- Media Service Client ---
+	var mediaClient *client.MediaClient
+	if cfg.Internal.MediaServiceURL != "" {
+		mediaClient = client.NewMediaClient(cfg.Internal.MediaServiceURL, cfg.Internal.APIToken)
+		zl.Info("product media: media-service client", zap.String("url", cfg.Internal.MediaServiceURL))
 	}
 
 	var storageRoot string
-	if cld == nil {
+	if mediaClient == nil {
 		storageRoot = cfg.Storage.Root
 		if !filepath.IsAbs(storageRoot) {
 			wd, err := os.Getwd()
@@ -88,7 +79,7 @@ func main() {
 		if err := os.MkdirAll(storageRoot, 0755); err != nil {
 			zl.Fatal("storage dir", zap.Error(err))
 		}
-		zl.Info("product media: local storage", zap.String("path", storageRoot))
+		zl.Info("product media: local storage (media-service not configured)", zap.String("path", storageRoot))
 	}
 
 	// --- RabbitMQ ---
@@ -109,7 +100,7 @@ func main() {
 	}
 
 	vendorClient := client.NewVendorServiceClient(cfg.Internal.VendorServiceURL, cfg.Internal.APIToken)
-	productSvc := service.NewProductService(productRepo, categoryRepo, cld, storageRoot, cfg.Storage.PublicBaseURL, vendorClient, eventPub)
+	productSvc := service.NewProductService(productRepo, categoryRepo, mediaClient, storageRoot, cfg.Storage.PublicBaseURL, vendorClient, eventPub)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)
 	productInternalHandler := handler.NewProductInternalHandler(productRepo)

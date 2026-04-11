@@ -118,6 +118,7 @@ services:
       USER_SERVICE_URL: http://user-service:8082
       USER_SERVICE_TIMEOUT_SECONDS: "5"
       INTERNAL_SERVICE_SECRET: dev-internal-secret
+      MEDIA_SERVICE_URL: http://media-service:3010
       MEDIA_PUBLIC_BASE_URL: http://localhost:8000/uploads
       APP_URL: http://localhost:3000
       SMTP_HOST: sandbox.smtp.mailtrap.io
@@ -367,6 +368,7 @@ services:
       DB_SSLMODE: disable
       VENDOR_SERVICE_URL: http://vendor-service:8083
       INTERNAL_API_TOKEN: change-me-internal-api-token
+      MEDIA_SERVICE_URL: http://media-service:3010
       MEDIA_PUBLIC_BASE_URL: http://localhost:8000/uploads
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     depends_on:

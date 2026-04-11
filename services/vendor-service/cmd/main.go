@@ -26,7 +26,6 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
-	"strings"
 	"syscall"
 	"time"
 
@@ -37,7 +36,6 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"
-	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/server"
@@ -80,22 +78,15 @@ func main() {
 	}
 	defer func() { _ = database.Close(db) }()
 
-	var cld *media.Cloudinary
-	if cfg.Cloudinary.Enabled() {
-		var err error
-		if strings.TrimSpace(cfg.Cloudinary.URL) != "" {
-			cld, err = media.NewCloudinaryFromURL(cfg.Cloudinary.URL)
-		} else {
-			cld, err = media.NewCloudinaryFromKeys(cfg.Cloudinary.CloudName, cfg.Cloudinary.APIKey, cfg.Cloudinary.APISecret)
-		}
-		if err != nil {
-			zl.Fatal("cloudinary init", zap.Error(err))
-		}
-		zl.Info("vendor media: Cloudinary enabled")
+	// --- Media Service Client ---
+	var mediaClient *client.MediaClient
+	if cfg.Internal.MediaServiceURL != "" {
+		mediaClient = client.NewMediaClient(cfg.Internal.MediaServiceURL, cfg.Internal.APIToken)
+		zl.Info("vendor media: media-service client", zap.String("url", cfg.Internal.MediaServiceURL))
 	}
 
 	var storageRoot string
-	if cld == nil {
+	if mediaClient == nil {
 		storageRoot = cfg.Storage.Root
 		if !filepath.IsAbs(storageRoot) {
 			wd, err := os.Getwd()
@@ -107,7 +98,7 @@ func main() {
 		if err := os.MkdirAll(storageRoot, 0755); err != nil {
 			zl.Fatal("storage dir", zap.Error(err))
 		}
-		zl.Info("vendor media: local storage", zap.String("path", storageRoot))
+		zl.Info("vendor media: local storage (media-service not configured)", zap.String("path", storageRoot))
 	}
 
 	// --- RabbitMQ ---
@@ -160,7 +151,7 @@ func main() {
 	zl.Info("user-service client configured", zap.String("base_url", cfg.UserSvc.BaseURL), zap.Duration("timeout", cfg.UserSvc.Timeout))
 
 	teamSvc := service.NewTeamService(vendorRepo, teamRepo, notifier, userClient)
-	vendorSvc := service.NewVendorService(vendorRepo, cld, storageRoot, cfg.Storage.PublicBaseURL, eventPub)
+	vendorSvc := service.NewVendorService(vendorRepo, mediaClient, storageRoot, cfg.Storage.PublicBaseURL, eventPub)
 	vh := handler.NewVendorHandler(vendorSvc, teamSvc, supportSvc, cfg.JWT.AccessSecret)
 	vih := handler.NewVendorInternalHandler(vendorRepo)
 

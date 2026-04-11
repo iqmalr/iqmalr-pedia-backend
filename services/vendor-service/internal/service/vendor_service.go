@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/event"
@@ -32,16 +33,16 @@ var (
 
 type VendorService struct {
 	repo         *repository.VendorRepository
-	cloudinary   *media.Cloudinary
+	mediaClient  *client.MediaClient
 	storageRoot  string
 	mediaBaseURL string
 	eventPub     event.Publisher
 }
 
-func NewVendorService(repo *repository.VendorRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string, eventPub event.Publisher) *VendorService {
+func NewVendorService(repo *repository.VendorRepository, mediaClient *client.MediaClient, storageRoot, mediaBaseURL string, eventPub event.Publisher) *VendorService {
 	return &VendorService{
 		repo:         repo,
-		cloudinary:   cld,
+		mediaClient:  mediaClient,
 		storageRoot:  storageRoot,
 		mediaBaseURL: strings.TrimRight(mediaBaseURL, "/"),
 		eventPub:     eventPub,
@@ -452,7 +453,8 @@ func (s *VendorService) UploadLogo(ctx context.Context, vendorID, userID uuid.UU
 	if err != nil {
 		return "", err
 	}
-	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, media.VendorLogoPublicID(vendorID), "logo")
+	publicID := fmt.Sprintf("iqmalrpedia/vendors/%s/logo", vendorID.String())
+	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, publicID, "logo")
 	if err != nil {
 		return "", err
 	}
@@ -476,7 +478,8 @@ func (s *VendorService) UploadBanner(ctx context.Context, vendorID, userID uuid.
 	if err != nil {
 		return "", err
 	}
-	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, media.VendorBannerPublicID(vendorID), "banner")
+	publicID := fmt.Sprintf("iqmalrpedia/vendors/%s/banner", vendorID.String())
+	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, publicID, "banner")
 	if err != nil {
 		return "", err
 	}
@@ -493,8 +496,10 @@ func (s *VendorService) UploadBanner(ctx context.Context, vendorID, userID uuid.
 }
 
 func (s *VendorService) persistVendorImage(ctx context.Context, vendorID uuid.UUID, data []byte, ext, publicID, localBaseName string) (url string, localFullPath string, err error) {
-	if s.cloudinary != nil {
-		u, err := s.cloudinary.UploadImage(ctx, publicID, data)
+	_ = ctx // used by media client internally
+	if s.mediaClient != nil {
+		folder := fmt.Sprintf("vendors/%s", vendorID.String())
+		u, err := s.mediaClient.UploadImage(data, folder, publicID)
 		return u, "", err
 	}
 	if s.storageRoot == "" {

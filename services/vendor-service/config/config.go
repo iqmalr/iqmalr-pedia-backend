@@ -11,17 +11,16 @@ import (
 )
 
 type Config struct {
-	Server     ServerConfig
-	Database   DatabaseConfig
-	JWT        JWTConfig
-	Cloudinary CloudinaryConfig
-	Storage    StorageConfig
-	SMTP       SMTPConfig
-	App        AppConfig
-	Stripe     StripeConfig
-	UserSvc    UserServiceConfig
-	Internal   InternalConfig
-	RabbitMQ   RabbitMQConfig
+	Server   ServerConfig
+	Database DatabaseConfig
+	JWT      JWTConfig
+	Storage  StorageConfig
+	SMTP     SMTPConfig
+	App      AppConfig
+	Stripe   StripeConfig
+	UserSvc  UserServiceConfig
+	Internal InternalConfig
+	RabbitMQ RabbitMQConfig
 }
 
 // RabbitMQConfig holds the AMQP connection URL.
@@ -35,8 +34,8 @@ func (r RabbitMQConfig) Enabled() bool {
 
 // InternalConfig holds credentials for the internal service-to-service API.
 type InternalConfig struct {
-	// APIToken: shared secret for X-Internal-Token header (admin-service stats endpoints).
-	APIToken string
+	APIToken        string
+	MediaServiceURL string
 }
 
 // UserServiceConfig: HTTP integration for internal lookups (team invitations).
@@ -69,22 +68,6 @@ func (c SMTPConfig) Enabled() bool {
 
 type AppConfig struct {
 	PublicURL string
-}
-
-type CloudinaryConfig struct {
-	URL       string
-	CloudName string
-	APIKey    string
-	APISecret string
-}
-
-func (c CloudinaryConfig) Enabled() bool {
-	if strings.TrimSpace(c.URL) != "" {
-		return true
-	}
-	return strings.TrimSpace(c.CloudName) != "" &&
-		strings.TrimSpace(c.APIKey) != "" &&
-		strings.TrimSpace(c.APISecret) != ""
 }
 
 type StorageConfig struct {
@@ -152,12 +135,6 @@ func Load() (*Config, error) {
 		JWT: JWTConfig{
 			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
 		},
-		Cloudinary: CloudinaryConfig{
-			URL:       getEnv("CLOUDINARY_URL", ""),
-			CloudName: getEnv("CLOUDINARY_CLOUD_NAME", ""),
-			APIKey:    getEnv("CLOUDINARY_API_KEY", ""),
-			APISecret: getEnv("CLOUDINARY_API_SECRET", ""),
-		},
 		Storage: StorageConfig{
 			Root:          getEnv("STORAGE_ROOT", "./storage"),
 			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8083/uploads"), "/"),
@@ -181,7 +158,8 @@ func Load() (*Config, error) {
 			InternalSecret: getEnv("INTERNAL_SERVICE_SECRET", ""),
 		},
 		Internal: InternalConfig{
-			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
+			APIToken:        getEnv("INTERNAL_API_TOKEN", ""),
+			MediaServiceURL: getEnv("MEDIA_SERVICE_URL", ""),
 		},
 		RabbitMQ: RabbitMQConfig{
 			URL: getEnv("RABBITMQ_URL", ""),
