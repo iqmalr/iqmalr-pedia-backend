@@ -415,6 +415,56 @@ services:
     networks:
       - iqmalr
 
+  shipping-service:
+    build:
+      context: ./services/shipping-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8087"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: shipping_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "8087"
+    networks:
+      - iqmalr
+
+  media-service:
+    build:
+      context: ./services/media-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "3010"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: media_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      CLOUDINARY_URL: "${CLOUDINARY_URL:-}"
+      CLOUDINARY_CLOUD_NAME: "${CLOUDINARY_CLOUD_NAME:-}"
+      CLOUDINARY_API_KEY: "${CLOUDINARY_API_KEY:-}"
+      CLOUDINARY_API_SECRET: "${CLOUDINARY_API_SECRET:-}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "3010"
+    networks:
+      - iqmalr
+
   swagger-ui:
     image: swaggerapi/swagger-ui
     ports:

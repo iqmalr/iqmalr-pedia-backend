@@ -220,6 +220,38 @@ services:
         strip_path: false
         regex_priority: 50
 
+  # Shipping service :8087. Placeholder with hardcoded rates.
+  # JWT validation handled internally by shipping-service.
+  - name: shipping-service
+    url: http://shipping-service:8087
+    routes:
+      - name: shipping-route
+        paths:
+          - /api/v1/shipping
+        strip_path: false
+        regex_priority: 50
+      - name: couriers-route
+        paths:
+          - /api/v1/couriers
+        strip_path: false
+        regex_priority: 50
+      - name: shipments-route
+        paths:
+          - /api/v1/shipments
+        strip_path: false
+        regex_priority: 50
+
+  # Media service :3010. Centralized Cloudinary media management.
+  # JWT validation handled internally by media-service.
+  - name: media-service
+    url: http://media-service:3010
+    routes:
+      - name: media-route
+        paths:
+          - /api/v1/media
+        strip_path: false
+        regex_priority: 50
+
   # Opsi C: Kong serve Swagger UI langsung via serverless plugin
   # Akses: http://localhost:8000/docs
   - name: swagger-portal

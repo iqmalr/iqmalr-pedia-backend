@@ -8,7 +8,9 @@
       "mcp__claude_ai_Notion__notion-update-page",
       "Bash(go get:*)",
       "Bash(go build:*)",
-      "Bash(docker compose:*)"
+      "Bash(docker compose:*)",
+      "Bash(go mod:*)",
+      "Bash(go vet:*)"
     ]
   }
 }
