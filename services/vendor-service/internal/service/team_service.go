@@ -15,7 +15,6 @@ import (
 	userclient "github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
-	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 	"gorm.io/gorm"
 )
 
@@ -40,13 +39,13 @@ var (
 const defaultInvitationTTL = 7 * 24 * time.Hour
 
 type TeamService struct {
-	vendorRepo *repository.VendorRepository
-	teamRepo   *repository.TeamRepository
+	vendorRepo VendorRepository
+	teamRepo   TeamRepository
 	notify     NotificationService
 	users      *userclient.UserClient
 }
 
-func NewTeamService(vendorRepo *repository.VendorRepository, teamRepo *repository.TeamRepository, notify NotificationService, users *userclient.UserClient) *TeamService {
+func NewTeamService(vendorRepo VendorRepository, teamRepo TeamRepository, notify NotificationService, users *userclient.UserClient) *TeamService {
 	if notify == nil {
 		notify = MockNotificationService{}
 	}

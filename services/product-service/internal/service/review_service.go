@@ -20,11 +20,11 @@ var (
 
 // ReviewService handles business logic for product reviews.
 type ReviewService struct {
-	reviewRepo  *repository.ReviewRepository
-	productRepo *repository.ProductRepository
+	reviewRepo  ReviewRepository
+	productRepo ProductRepository
 }
 
-func NewReviewService(reviewRepo *repository.ReviewRepository, productRepo *repository.ProductRepository) *ReviewService {
+func NewReviewService(reviewRepo ReviewRepository, productRepo ProductRepository) *ReviewService {
 	return &ReviewService{
 		reviewRepo:  reviewRepo,
 		productRepo: productRepo,

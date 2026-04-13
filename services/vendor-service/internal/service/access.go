@@ -5,11 +5,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
-	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 )
 
-// EnsureVendorExists memastikan toko ada; mengembalikan ErrNotFound jika tidak.
-func EnsureVendorExists(ctx context.Context, vr *repository.VendorRepository, vendorID uuid.UUID) (*domain.VendorStore, error) {
+// EnsureVendorExists returns the store or ErrNotFound if the vendor does not exist.
+func EnsureVendorExists(ctx context.Context, vr VendorRepository, vendorID uuid.UUID) (*domain.VendorStore, error) {
 	v, err := vr.GetByID(ctx, vendorID)
 	if err != nil {
 		return nil, err
@@ -20,8 +19,8 @@ func EnsureVendorExists(ctx context.Context, vr *repository.VendorRepository, ve
 	return v, nil
 }
 
-// EnsureTeamMember: pemilik toko atau anggota aktif vendor_users.
-func EnsureTeamMember(ctx context.Context, vr *repository.VendorRepository, vendorID, actorID uuid.UUID) error {
+// EnsureTeamMember passes if the actor is the store owner or an active vendor_users member.
+func EnsureTeamMember(ctx context.Context, vr VendorRepository, vendorID, actorID uuid.UUID) error {
 	store, err := EnsureVendorExists(ctx, vr, vendorID)
 	if err != nil {
 		return err
@@ -39,8 +38,8 @@ func EnsureTeamMember(ctx context.Context, vr *repository.VendorRepository, vend
 	return ErrForbiddenTeam
 }
 
-// EnsureTeamAdmin: pemilik toko atau owner/admin di vendor_users.
-func EnsureTeamAdmin(ctx context.Context, vr *repository.VendorRepository, vendorID, actorID uuid.UUID) error {
+// EnsureTeamAdmin passes if the actor is the store owner or has the owner/admin role in vendor_users.
+func EnsureTeamAdmin(ctx context.Context, vr VendorRepository, vendorID, actorID uuid.UUID) error {
 	store, err := EnsureVendorExists(ctx, vr, vendorID)
 	if err != nil {
 		return err
