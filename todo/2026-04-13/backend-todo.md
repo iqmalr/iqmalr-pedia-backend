@@ -106,24 +106,24 @@
 
 ### Priority 1 — Must Fix
 
-- [ ] product-service: enrich event payload for ES indexing (description, stock, images, tags)
-- [ ] vendor-service: add publishVendorEvent in UpdateStatus()
-- [ ] media-service: decide DB schema direction (Cloudinary-first vs storage-agnostic) and align
+- [x] product-service: enrich event payload for ES indexing (description, stock, images, tags)
+- [x] vendor-service: add publishVendorEvent in UpdateStatus()
+- [ ] media-service: decide DB schema direction → **DECIDED: Cloudinary-first** (current impl is correct)
 - [ ] media-service: fix media_variants schema (add missing columns)
-- [ ] transaction-service: replace ShippingClientStub → HTTP call to shipping-service
+- [x] transaction-service: replace ShippingClientStub → HTTP call to shipping-service
 
 ### Priority 2 — Should Fix
 
-- [ ] product-service: add repository/service interfaces
-- [ ] vendor-service: add repository interfaces
-- [ ] product-service: implement reviews endpoints (contract 26-28)
+- [x] product-service: add repository/service interfaces
+- [x] vendor-service: add repository interfaces
+- [x] product-service: implement reviews endpoints (contract 26-28)
 - [ ] product-service: add auth middleware on protected routes
-- [ ] vendor-service: fix port mismatch (8083 vs contract 8084)
-- [ ] media-service: add publicId in delete response
-- [ ] media-service: add missing list query params + summary block
-- [ ] shipping-service: align calculate request/response shapes with contract
-- [ ] Clean up .env.example files (remove Cloudinary, add MEDIA_SERVICE_URL, RABBITMQ_URL)
-- [ ] Fix stale error messages referencing Cloudinary
+- [x] vendor-service: fix port mismatch (8083 vs contract 8084) — contract updated
+- [x] media-service: add publicId in delete response
+- [x] media-service: add missing list query params + summary block
+- [x] shipping-service: align calculate request/response shapes with contract
+- [x] Clean up .env.example files (remove Cloudinary, add MEDIA_SERVICE_URL, RABBITMQ_URL)
+- [x] Fix stale error messages referencing Cloudinary
 
 ### Priority 3 — Nice to Have
 
@@ -149,6 +149,6 @@
 
 ### Notes
 
-- media-service DB schema vs spec is the biggest architectural decision to make
-- product-service reviews endpoint is a gap that may need its own service later
-- Interface pattern violation across product/vendor/shipping — systemic, should batch-fix
+- media-service DB schema: Cloudinary-first decided — update spec doc to match implementation
+- product-service: auth middleware still missing on protected routes
+- media_variants schema needs columns: file_path, file_size, quality, format

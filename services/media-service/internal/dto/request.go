@@ -35,11 +35,15 @@ type DeleteBatchRequest struct {
 
 // ListRequest maps query params for GET /api/v1/media.
 type ListRequest struct {
-	Folder    string `form:"folder"`
-	Tags      string `form:"tags"`       // comma-separated filter
-	OwnerID   string `form:"ownerId"`
-	Page      int    `form:"page"`
-	Limit     int    `form:"limit"`
+	Folder       string `form:"folder"`
+	Tags         string `form:"tags"`         // comma-separated filter
+	OwnerID      string `form:"ownerId"`
+	ResourceType string `form:"type"`         // image | video | raw
+	StartDate    string `form:"startDate"`    // RFC3339 or YYYY-MM-DD
+	EndDate      string `form:"endDate"`      // RFC3339 or YYYY-MM-DD
+	Sort         string `form:"sort"`         // e.g. -createdAt, createdAt
+	Page         int    `form:"page"`
+	Limit        int    `form:"limit"`
 }
 
 // HealthResponse is the body returned by /health and /ready.

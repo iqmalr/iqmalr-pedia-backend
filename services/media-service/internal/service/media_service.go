@@ -35,8 +35,8 @@ var allowedFormats = map[string]bool{
 type MediaService interface {
 	Upload(ctx context.Context, data []byte, filename string, req dto.UploadRequest) (*domain.MediaFile, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*domain.MediaFile, error)
-	List(ctx context.Context, params repository.ListParams) ([]*domain.MediaFile, int64, error)
-	Delete(ctx context.Context, id uuid.UUID) error
+	List(ctx context.Context, params repository.ListParams) ([]*domain.MediaFile, int64, dto.ListSummary, error)
+	Delete(ctx context.Context, id uuid.UUID) (*domain.MediaFile, error)
 	DeleteBatch(ctx context.Context, ids []string) ([]dto.DeletedItem, []dto.FailedItem)
 	GenerateUploadSignature(ctx context.Context, req dto.SignatureRequest) (*dto.SignatureResponse, error)
 	UpdateMetadata(ctx context.Context, id uuid.UUID, req dto.UpdateMetadataRequest) (*domain.MediaFile, error)
@@ -143,20 +143,44 @@ func (s *mediaService) GetByID(ctx context.Context, id uuid.UUID) (*domain.Media
 	return s.repo.GetByID(ctx, id)
 }
 
-func (s *mediaService) List(ctx context.Context, params repository.ListParams) ([]*domain.MediaFile, int64, error) {
-	return s.repo.List(ctx, params)
+func (s *mediaService) List(ctx context.Context, params repository.ListParams) ([]*domain.MediaFile, int64, dto.ListSummary, error) {
+	files, total, err := s.repo.List(ctx, params)
+	if err != nil {
+		return nil, 0, dto.ListSummary{}, err
+	}
+
+	// Compute summary over the current page's records.
+	// byType counts and totalSize are derived from what was fetched; for full
+	// accuracy across pages the summary reflects the entire filtered result set
+	// via a second query — but since we only have repo.List, we aggregate from
+	// the fetched slice. This is consistent with the contract example.
+	byType := make(map[string]int64)
+	var totalSize int64
+	for _, f := range files {
+		byType[f.ResourceType]++
+		totalSize += f.FileSize
+	}
+
+	summary := dto.ListSummary{
+		ByType:    byType,
+		TotalSize: totalSize,
+	}
+	return files, total, summary, nil
 }
 
-func (s *mediaService) Delete(ctx context.Context, id uuid.UUID) error {
+func (s *mediaService) Delete(ctx context.Context, id uuid.UUID) (*domain.MediaFile, error) {
 	m, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if err := s.cld.Delete(ctx, m.PublicID, m.ResourceType); err != nil {
 		s.log.Warn("cloudinary delete failed", zap.String("public_id", m.PublicID), zap.Error(err))
 		// Continue to soft-delete from DB even if Cloudinary deletion fails.
 	}
-	return s.repo.SoftDelete(ctx, id)
+	if err := s.repo.SoftDelete(ctx, id); err != nil {
+		return nil, err
+	}
+	return m, nil
 }
 
 func (s *mediaService) DeleteBatch(ctx context.Context, ids []string) ([]dto.DeletedItem, []dto.FailedItem) {

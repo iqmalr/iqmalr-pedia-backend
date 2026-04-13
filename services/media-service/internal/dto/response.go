@@ -77,14 +77,21 @@ type FailedItem struct {
 type ListResponse struct {
 	Media      []MediaResponse `json:"media"`
 	Pagination PaginationMeta  `json:"pagination"`
+	Summary    ListSummary     `json:"summary"`
 }
 
 type PaginationMeta struct {
-	Page        int  `json:"page"`
-	Limit       int  `json:"limit"`
+	Page        int   `json:"page"`
+	Limit       int   `json:"limit"`
 	TotalItems  int64 `json:"totalItems"`
-	TotalPages  int  `json:"totalPages"`
-	HasNextPage bool `json:"hasNextPage"`
+	TotalPages  int   `json:"totalPages"`
+	HasNextPage bool  `json:"hasNextPage"`
+}
+
+// ListSummary aggregates counts by resource type and total storage size.
+type ListSummary struct {
+	ByType    map[string]int64 `json:"byType"`
+	TotalSize int64            `json:"totalSize"`
 }
 
 // UpdatedMetaResponse is the body returned by PUT /api/v1/media/:id.

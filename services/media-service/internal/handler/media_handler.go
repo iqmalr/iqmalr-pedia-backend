@@ -119,14 +119,18 @@ func (h *MediaHandler) ListMedia(c *gin.Context) {
 	}
 
 	params := repository.ListParams{
-		Folder:  req.Folder,
-		Tags:    req.Tags,
-		OwnerID: req.OwnerID,
-		Page:    req.Page,
-		Limit:   req.Limit,
+		Folder:       req.Folder,
+		Tags:         req.Tags,
+		OwnerID:      req.OwnerID,
+		ResourceType: req.ResourceType,
+		StartDate:    req.StartDate,
+		EndDate:      req.EndDate,
+		Sort:         req.Sort,
+		Page:         req.Page,
+		Limit:        req.Limit,
 	}
 
-	files, total, err := h.svc.List(c.Request.Context(), params)
+	files, total, summary, err := h.svc.List(c.Request.Context(), params)
 	if err != nil {
 		h.log.Error("list media failed", zap.Error(err))
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to list media")
@@ -157,6 +161,7 @@ func (h *MediaHandler) ListMedia(c *gin.Context) {
 			TotalPages:  totalPages,
 			HasNextPage: page < totalPages,
 		},
+		Summary: summary,
 	})
 }
 
@@ -201,7 +206,8 @@ func (h *MediaHandler) DeleteMedia(c *gin.Context) {
 		return
 	}
 
-	if err := h.svc.Delete(c.Request.Context(), id); err != nil {
+	media, err := h.svc.Delete(c.Request.Context(), id)
+	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			ErrorResponse(c, http.StatusNotFound, "MEDIA_005", "media not found")
 			return
@@ -212,7 +218,8 @@ func (h *MediaHandler) DeleteMedia(c *gin.Context) {
 	}
 
 	SuccessResponse(c, http.StatusOK, "Media deleted", dto.DeletedResponse{
-		MediaID:   id.String(),
+		MediaID:   media.ID.String(),
+		PublicID:  media.PublicID,
 		Deleted:   true,
 		DeletedAt: time.Now().UTC(),
 	})

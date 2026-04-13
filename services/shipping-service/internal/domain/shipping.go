@@ -43,10 +43,37 @@ type ShippingMethod struct {
 func (ShippingMethod) TableName() string { return "shipping_methods" }
 
 // ShippingOption is a calculated result returned to callers — not persisted.
+// Kept for backward compatibility with existing transaction-service callers.
 type ShippingOption struct {
 	ID            string  `json:"id"`
 	Name          string  `json:"name"`
 	Carrier       string  `json:"carrier"`
 	EstimatedDays string  `json:"estimated_days"`
 	Cost          float64 `json:"cost"`
+}
+
+// CourierService represents a single service tier within a courier (e.g. JNE REG).
+// Used in both the calculate response and the couriers list response.
+type CourierService struct {
+	Code              string   `json:"code"`
+	Name              string   `json:"name"`
+	Description       string   `json:"description"`
+	Cost              float64  `json:"cost,omitempty"`
+	ETD               string   `json:"etd,omitempty"`
+	ETDUnit           string   `json:"etdUnit,omitempty"`
+	Insurance         float64  `json:"insurance,omitempty"`
+	IsAvailable       bool     `json:"isAvailable"`
+	UnavailableReason string   `json:"unavailableReason,omitempty"`
+	Features          []string `json:"features,omitempty"`
+}
+
+// CourierWithServices groups a courier with its service tiers.
+// Used in the calculate response (couriers[]) and the couriers list response.
+type CourierWithServices struct {
+	Code     string           `json:"code"`
+	Name     string           `json:"name"`
+	Logo     string           `json:"logo,omitempty"`
+	Coverage string           `json:"coverage,omitempty"`
+	IsActive bool             `json:"isActive"`
+	Services []CourierService `json:"services"`
 }

@@ -13,11 +13,15 @@ import (
 
 // ListParams carries filter and pagination parameters for listing media files.
 type ListParams struct {
-	Folder  string
-	Tags    string // comma-separated tag filter
-	OwnerID string
-	Page    int
-	Limit   int
+	Folder       string
+	Tags         string // comma-separated tag filter
+	OwnerID      string
+	ResourceType string // image | video | raw
+	StartDate    string // RFC3339 or YYYY-MM-DD
+	EndDate      string // RFC3339 or YYYY-MM-DD
+	Sort         string // field name, prefix "-" for DESC
+	Page         int
+	Limit        int
 }
 
 // MediaRepository defines the persistence contract for media files.
@@ -82,6 +86,9 @@ func (r *mediaRepository) List(ctx context.Context, params ListParams) ([]*domai
 			q = q.Where("owner_id = ?", ownerUUID)
 		}
 	}
+	if params.ResourceType != "" {
+		q = q.Where("resource_type = ?", params.ResourceType)
+	}
 	// JSON tag filter: check if tags array contains the requested tags.
 	if params.Tags != "" {
 		for _, tag := range strings.Split(params.Tags, ",") {
@@ -91,17 +98,61 @@ func (r *mediaRepository) List(ctx context.Context, params ListParams) ([]*domai
 			}
 		}
 	}
+	if params.StartDate != "" {
+		if t, err := parseDate(params.StartDate); err == nil {
+			q = q.Where("created_at >= ?", t)
+		}
+	}
+	if params.EndDate != "" {
+		if t, err := parseDate(params.EndDate); err == nil {
+			// Include everything up to the end of the given day.
+			q = q.Where("created_at <= ?", t.Add(24*time.Hour-time.Nanosecond))
+		}
+	}
 
 	var total int64
 	if err := q.Count(&total).Error; err != nil {
 		return nil, 0, fmt.Errorf("media_repository.List count: %w", err)
 	}
 
+	order := buildOrder(params.Sort)
 	var files []*domain.MediaFile
-	if err := q.Order("created_at DESC").Limit(limit).Offset(offset).Find(&files).Error; err != nil {
+	if err := q.Order(order).Limit(limit).Offset(offset).Find(&files).Error; err != nil {
 		return nil, 0, fmt.Errorf("media_repository.List: %w", err)
 	}
 	return files, total, nil
+}
+
+// parseDate parses a date string that is either RFC3339 or YYYY-MM-DD.
+func parseDate(s string) (time.Time, error) {
+	if t, err := time.Parse(time.RFC3339, s); err == nil {
+		return t, nil
+	}
+	return time.Parse("2006-01-02", s)
+}
+
+// buildOrder translates a sort parameter (e.g. "-createdAt", "fileSize") to a
+// SQL ORDER BY clause. Unknown or empty values default to "created_at DESC".
+func buildOrder(sort string) string {
+	allowed := map[string]string{
+		"createdAt":  "created_at",
+		"fileSize":   "file_size",
+		"format":     "format",
+		"folder":     "folder",
+	}
+	if sort == "" {
+		return "created_at DESC"
+	}
+	desc := strings.HasPrefix(sort, "-")
+	field := strings.TrimPrefix(sort, "-")
+	col, ok := allowed[field]
+	if !ok {
+		return "created_at DESC"
+	}
+	if desc {
+		return col + " DESC"
+	}
+	return col + " ASC"
 }
 
 func (r *mediaRepository) Update(ctx context.Context, m *domain.MediaFile) error {
