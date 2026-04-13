@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/iqmalr/iqmalr-pedia/product-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/product-service/internal/event"
@@ -41,18 +42,18 @@ type VendorChecker interface {
 type ProductService struct {
 	repo          *repository.ProductRepository
 	categoryRepo  *repository.CategoryRepository
-	cloudinary    *media.Cloudinary
+	mediaClient   *client.MediaClient
 	storageRoot   string
 	mediaBaseURL  string
 	vendorChecker VendorChecker
 	eventPub      event.Publisher
 }
 
-func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string, vendorChecker VendorChecker, eventPub event.Publisher) *ProductService {
+func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, mediaClient *client.MediaClient, storageRoot, mediaBaseURL string, vendorChecker VendorChecker, eventPub event.Publisher) *ProductService {
 	return &ProductService{
 		repo:          repo,
 		categoryRepo:  categoryRepo,
-		cloudinary:    cld,
+		mediaClient:   mediaClient,
 		storageRoot:   storageRoot,
 		mediaBaseURL:  mediaBaseURL,
 		vendorChecker: vendorChecker,
@@ -700,15 +701,35 @@ func (s *ProductService) publishProductEvent(ctx context.Context, routingKey str
 		return
 	}
 	payload := map[string]any{
-		"product_id": p.ID.String(),
-		"vendor_id":  p.VendorID.String(),
-		"name":       p.Name,
-		"slug":       p.Slug,
-		"status":     p.Status,
-		"price":      p.Price,
+		"product_id":     p.ID.String(),
+		"vendor_id":      p.VendorID.String(),
+		"name":           p.Name,
+		"slug":           p.Slug,
+		"status":         p.Status,
+		"price":          p.Price,
+		"stock_quantity":  p.StockQuantity,
+		"stock_status":   p.StockStatus,
+		"is_featured":    p.IsFeatured,
+		"rating_avg":     p.RatingAvg,
+		"currency":       p.Currency,
 	}
 	if p.CategoryID != nil {
 		payload["category_id"] = p.CategoryID.String()
+	}
+	if p.Description != nil {
+		payload["description"] = *p.Description
+	}
+	if p.ShortDesc != nil {
+		payload["short_description"] = *p.ShortDesc
+	}
+	if p.Brand != nil {
+		payload["brand"] = *p.Brand
+	}
+	if p.SKU != nil {
+		payload["sku"] = *p.SKU
+	}
+	if len(p.Tags) > 0 {
+		payload["tags"] = json.RawMessage(p.Tags)
 	}
 	_ = s.eventPub.Publish(ctx, routingKey, payload)
 }
@@ -943,8 +964,11 @@ func (s *ProductService) ListImages(ctx context.Context, productID uuid.UUID) ([
 }
 
 func (s *ProductService) persistProductImage(ctx context.Context, productID, imageID uuid.UUID, data []byte, ext string) (url string, localFullPath string, err error) {
-	if s.cloudinary != nil {
-		u, err := s.cloudinary.UploadImage(ctx, media.ProductImagePublicID(productID, imageID), data)
+	_ = ctx // used by media client internally
+	if s.mediaClient != nil {
+		folder := fmt.Sprintf("products/%s", productID.String())
+		publicID := fmt.Sprintf("iqmalrpedia/products/%s/%s", productID.String(), imageID.String())
+		u, err := s.mediaClient.UploadImage(data, folder, publicID)
 		return u, "", err
 	}
 	if s.storageRoot == "" {

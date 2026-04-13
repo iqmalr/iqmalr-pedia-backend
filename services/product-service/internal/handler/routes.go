@@ -7,7 +7,7 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia/product-service/pkg/middleware"
 )
 
-func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken string) {
+func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken string, rh *ReviewHandler) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
 
@@ -61,6 +61,13 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uplo
 			products.PUT("/:id/unpublish", ph.Unpublish)
 			products.PUT("/:id", ph.Update)
 			products.DELETE("/:id", ph.Delete)
+
+			// Reviews — list is public; create and helpful require auth (X-User-ID set by API gateway)
+			if rh != nil {
+				products.GET("/:id/reviews", rh.ListReviews)
+				products.POST("/:id/reviews", rh.CreateReview)
+				products.POST("/:productId/reviews/:reviewId/helpful", rh.MarkHelpful)
+			}
 		}
 	}
 }
