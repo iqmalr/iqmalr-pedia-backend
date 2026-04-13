@@ -701,15 +701,35 @@ func (s *ProductService) publishProductEvent(ctx context.Context, routingKey str
 		return
 	}
 	payload := map[string]any{
-		"product_id": p.ID.String(),
-		"vendor_id":  p.VendorID.String(),
-		"name":       p.Name,
-		"slug":       p.Slug,
-		"status":     p.Status,
-		"price":      p.Price,
+		"product_id":     p.ID.String(),
+		"vendor_id":      p.VendorID.String(),
+		"name":           p.Name,
+		"slug":           p.Slug,
+		"status":         p.Status,
+		"price":          p.Price,
+		"stock_quantity":  p.StockQuantity,
+		"stock_status":   p.StockStatus,
+		"is_featured":    p.IsFeatured,
+		"rating_avg":     p.RatingAvg,
+		"currency":       p.Currency,
 	}
 	if p.CategoryID != nil {
 		payload["category_id"] = p.CategoryID.String()
+	}
+	if p.Description != nil {
+		payload["description"] = *p.Description
+	}
+	if p.ShortDesc != nil {
+		payload["short_description"] = *p.ShortDesc
+	}
+	if p.Brand != nil {
+		payload["brand"] = *p.Brand
+	}
+	if p.SKU != nil {
+		payload["sku"] = *p.SKU
+	}
+	if len(p.Tags) > 0 {
+		payload["tags"] = json.RawMessage(p.Tags)
 	}
 	_ = s.eventPub.Publish(ctx, routingKey, payload)
 }

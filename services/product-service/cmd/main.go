@@ -57,6 +57,7 @@ func main() {
 
 	categoryRepo := repository.NewCategoryRepository(db)
 	productRepo := repository.NewProductRepository(db)
+	reviewRepo := repository.NewReviewRepository(db)
 	categorySvc := service.NewCategoryService(categoryRepo, productRepo)
 
 	// --- Media Service Client ---
@@ -101,13 +102,15 @@ func main() {
 
 	vendorClient := client.NewVendorServiceClient(cfg.Internal.VendorServiceURL, cfg.Internal.APIToken)
 	productSvc := service.NewProductService(productRepo, categoryRepo, mediaClient, storageRoot, cfg.Storage.PublicBaseURL, vendorClient, eventPub)
+	reviewSvc := service.NewReviewService(reviewRepo, productRepo)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)
 	productInternalHandler := handler.NewProductInternalHandler(productRepo)
+	reviewHandler := handler.NewReviewHandler(reviewSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot, productInternalHandler, cfg.Internal.APIToken)
+	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot, productInternalHandler, cfg.Internal.APIToken, reviewHandler)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

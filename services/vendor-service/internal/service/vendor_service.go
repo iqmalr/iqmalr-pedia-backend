@@ -27,7 +27,7 @@ var (
 	ErrAlreadyVendor      = errors.New("user already has a store")
 	ErrSlugTaken          = errors.New("store slug already taken")
 	ErrForbiddenUpload    = errors.New("not authorized to upload media for this vendor")
-	ErrMediaNotConfigured = errors.New("media upload not configured (set CLOUDINARY_URL or local STORAGE_ROOT)")
+	ErrMediaNotConfigured = errors.New("media upload not configured (set MEDIA_SERVICE_URL or local STORAGE_ROOT)")
 	ErrNoUpdateFields     = errors.New("no fields to update")
 )
 
@@ -384,6 +384,10 @@ func (s *VendorService) UpdateStatus(ctx context.Context, vendorID, adminUserID 
 	if err := s.repo.Save(ctx, v); err != nil {
 		return nil, err
 	}
+
+	// Publish status change event for notification-service.
+	routingKey := "vendor." + v.Status // vendor.active, vendor.suspended, vendor.rejected, vendor.pending
+	s.publishVendorEvent(ctx, routingKey, v)
 
 	return &dto.UpdateVendorStatusData{
 		ID:         v.ID,
