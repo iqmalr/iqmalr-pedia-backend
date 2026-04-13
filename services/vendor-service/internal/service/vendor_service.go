@@ -22,6 +22,7 @@ import (
 	"gorm.io/gorm"
 )
 
+
 var (
 	ErrNotFound           = errors.New("vendor not found")
 	ErrAlreadyVendor      = errors.New("user already has a store")
@@ -32,14 +33,14 @@ var (
 )
 
 type VendorService struct {
-	repo         *repository.VendorRepository
+	repo         VendorRepository
 	mediaClient  *client.MediaClient
 	storageRoot  string
 	mediaBaseURL string
 	eventPub     event.Publisher
 }
 
-func NewVendorService(repo *repository.VendorRepository, mediaClient *client.MediaClient, storageRoot, mediaBaseURL string, eventPub event.Publisher) *VendorService {
+func NewVendorService(repo VendorRepository, mediaClient *client.MediaClient, storageRoot, mediaBaseURL string, eventPub event.Publisher) *VendorService {
 	return &VendorService{
 		repo:         repo,
 		mediaClient:  mediaClient,

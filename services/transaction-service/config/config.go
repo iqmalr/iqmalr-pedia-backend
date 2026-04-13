@@ -31,7 +31,8 @@ func (r RabbitMQConfig) Enabled() bool {
 
 // InternalConfig holds credentials for the internal service-to-service API.
 type InternalConfig struct {
-	APIToken string
+	APIToken          string
+	ShippingServiceURL string
 }
 
 // ServerConfig defines HTTP server settings.
@@ -130,7 +131,8 @@ func Load() (*Config, error) {
 			VAExpiryHours:  getEnvInt("STRIPE_VA_EXPIRY_HOURS", 24),
 		},
 		Internal: InternalConfig{
-			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
+			APIToken:           getEnv("INTERNAL_API_TOKEN", ""),
+			ShippingServiceURL: getEnv("SHIPPING_SERVICE_URL", ""),
 		},
 		RabbitMQ: RabbitMQConfig{
 			URL: getEnv("RABBITMQ_URL", ""),

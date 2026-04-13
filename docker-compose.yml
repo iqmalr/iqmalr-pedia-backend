@@ -159,6 +159,8 @@ services:
       REDIS_DB: "0"
       JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      SHIPPING_SERVICE_URL: http://shipping-service:8087
     depends_on:
       postgres:
         condition: service_healthy

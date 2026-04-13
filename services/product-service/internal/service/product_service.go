@@ -40,8 +40,8 @@ type VendorChecker interface {
 }
 
 type ProductService struct {
-	repo          *repository.ProductRepository
-	categoryRepo  *repository.CategoryRepository
+	repo          ProductRepository
+	categoryRepo  CategoryRepository
 	mediaClient   *client.MediaClient
 	storageRoot   string
 	mediaBaseURL  string
@@ -49,7 +49,7 @@ type ProductService struct {
 	eventPub      event.Publisher
 }
 
-func NewProductService(repo *repository.ProductRepository, categoryRepo *repository.CategoryRepository, mediaClient *client.MediaClient, storageRoot, mediaBaseURL string, vendorChecker VendorChecker, eventPub event.Publisher) *ProductService {
+func NewProductService(repo ProductRepository, categoryRepo CategoryRepository, mediaClient *client.MediaClient, storageRoot, mediaBaseURL string, vendorChecker VendorChecker, eventPub event.Publisher) *ProductService {
 	return &ProductService{
 		repo:          repo,
 		categoryRepo:  categoryRepo,

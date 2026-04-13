@@ -96,7 +96,14 @@ func main() {
 	orderSvc := service.NewOrderService(db, orderRepo, orderItemRepo, orderHistRepo, cartRepo, couponUsageRepo, couponRepo, zl)
 	checkoutRepo := repository.NewCheckoutRepository(db)
 	stockResRepo := repository.NewStockReservationRepository(db)
-	shippingClient := client.NewShippingClientStub()
+	var shippingClient client.ShippingClient
+	if cfg.Internal.ShippingServiceURL != "" {
+		shippingClient = client.NewShippingHTTPClient(cfg.Internal.ShippingServiceURL, cfg.Internal.APIToken)
+		zl.Info("shipping: HTTP client", zap.String("url", cfg.Internal.ShippingServiceURL))
+	} else {
+		shippingClient = client.NewShippingClientStub()
+		zl.Warn("SHIPPING_SERVICE_URL not set, using stub")
+	}
 	promotionClient := client.NewPromotionClientStub()
 	checkoutSvc := service.NewCheckoutService(db, checkoutRepo, stockResRepo, cartRepo, orderSvc, paymentSvc, shippingClient, promotionClient, zl)
 	scheduler := worker.NewScheduler(zl)
