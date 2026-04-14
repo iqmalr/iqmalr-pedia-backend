@@ -14,8 +14,6 @@ Before any transaction-service task, read:
 ## Service Status
 auth(Done) | user(Done) | vendor(Done) | product(Done) | search(Done) | transaction(Active/M4) | shipping(Pending/M5) | promotion(Pending/M5) | notification(Pending/M5) | media(Pending)
 
-Full registry with ports/DBs: `.claude/shared/infrastructure-stack.md`
-
 ## Go Conventions
 - **Structure**: `cmd/main.go`, `config/config.go`, `internal/{domain,dto,handler,repository,service,server}`, `migrations/`, `pkg/`
 - **Naming**: files=`snake_case.go`, exported=`PascalCase`, internal=`camelCase`, tables=`snake_case` plural
@@ -37,16 +35,11 @@ Format: `<type>(<scope>): <subject>` — scope=service name, subject max 72 char
 Types: `feat:` `fix:` `chore:` `refactor:` `docs:` `test:`
 Body: explain *what* and *why*, no task file references.
 
-## Key Documents
+## Reference Files
+Read on demand — skip if not relevant to the current task:
 | Doc | Path |
 |---|---|
 | Architecture | `iqmalr-pedia-docs/00-architecture-overview.md` |
 | ADRs | `iqmalr-pedia-docs/01-architecture-decision-records.md` |
-| Active PRD | `iqmalr-pedia-docs/prd-milestones/M4-transaction-core.md` |
-| Infra + Stack | `.claude/shared/infrastructure-stack.md` |
-
-## Shared Reference Files
-Read these on demand — skip if not relevant to the current task:
-- **Infrastructure details** (ports, stack, events): `.claude/shared/infrastructure-stack.md`
-- **Memory protocol** (saving/reading agent memory): `.claude/shared/agent-memory-protocol.md`
-- **New service setup**: read both files above
+| Infra, ports, stack, events | `.claude/shared/infrastructure-stack.md` |
+| Memory protocol | `.claude/shared/agent-memory-protocol.md` |

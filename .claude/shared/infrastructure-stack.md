@@ -12,6 +12,7 @@
 | shipping-service | 8087 | shipping_db | Pending (M5) |
 | promotion-service | 8088 | promotion_db | Pending (M5) |
 | notification-service | 8089 | notification_db | Pending (M5) |
+| media-service | 8090 | media_db | Pending |
 
 ## Milestones
 M1: auth, user | M2: vendor, product, media | M3: search | M4: transaction | M5: shipping, promotion, notification | M6: admin/reporting | M7: external integrations | M8: polish & deploy
