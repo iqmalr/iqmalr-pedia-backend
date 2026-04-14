@@ -1,0 +1,93 @@
+# Backend TODO — 2026-04-15
+
+**Carried from:** 2026-04-14
+
+---
+
+## Selesai Kemarin (2026-04-14)
+
+- [x] product-service: JWT auth middleware on protected routes (POST/PUT/DELETE)
+- [x] Docker compose full integration test — 17/17 services running
+- [x] Fix: All Dockerfiles aligned to golang:1.26
+- [x] Fix: auth/product/search tolerate missing .env in Docker
+- [x] Fix: shipping-service uuid_generate_v7 → gen_random_uuid
+- [x] Fix: transaction-service missing migrations COPY in Dockerfile
+- [x] Fix: product-service migration backfill is_active → status
+- [x] Fix: transaction-service migration indexes vendor_id on order_items
+- [x] Fix: Gin route conflicts (:productId/:orderId → :id)
+- [x] All .env files created for 11 services
+- [x] media-service DB spec doc updated to Cloudinary-first
+- [x] env-list.md added to .gitignore
+
+---
+
+## Remaining Work
+
+### Priority 2 — Should Fix
+
+- [ ] media-service: fix media_variants schema (add file_size, quality, format columns)
+- [ ] shipping-service: add missing migration columns (api_endpoint, api_key, config JSONB, cutoff_time, cod_fee_percent, max dimensions)
+- [ ] shipping-service: add service/repository layers (handler queries DB directly)
+
+### Priority 3 — Nice to Have
+
+- [ ] media-service: add role-based access control on endpoints
+- [ ] media-service: fix `contains` helper → strings.Contains
+
+### Deferred Endpoints
+
+- [ ] media-service: video upload, search, statistics, optimized URLs, webhook, gRPC, events
+- [ ] shipping-service: full shipment lifecycle — blocked on courier API account
+- [ ] promotion-service: /internal/coupons/usage-aggregate — unblocks admin reporting
+
+### Phase 5 — Infra & Quality
+
+- [ ] Prometheus + Grafana (ADR-014) — metrics collection + dashboards
+- [ ] Loki log aggregation — centralized logging
+- [ ] golangci-lint CI/CD (ADR-016) — automated code quality checks
+- [ ] k6 load tests (ADR-015) — performance benchmarks
+- [ ] Kubernetes manifests (ADR-005) — production deployment
+
+---
+
+## Suggested Focus
+
+**Option A — Quality & CI:**
+1. golangci-lint setup + fix lint warnings across all services
+2. Prometheus + Grafana for metrics
+3. k6 load test baseline
+
+**Option B — Feature Completion:**
+1. promotion-service /internal/coupons/usage-aggregate
+2. media-service video upload + events
+3. shipping-service service/repository layers
+
+**Option C — Production Readiness:**
+1. Kubernetes manifests for all services
+2. Health check standardization
+3. Loki log aggregation
+4. Rate limiting + security hardening
+
+---
+
+## Service Health Summary (post-integration test)
+
+| Service | Docker | Health | Auth | Events | Notes |
+|---|---|---|---|---|---|
+| postgres | ✅ Up | ✅ healthy | - | - | 8 databases initialized |
+| redis | ✅ Up | ✅ healthy | - | - | |
+| rabbitmq | ✅ Up | ✅ healthy | - | - | 5672 + 15672 exposed |
+| elasticsearch | ✅ Up | ✅ healthy | - | - | Single-node, 256MB heap |
+| kong | ✅ Up | ✅ healthy | - | - | All routes → container names |
+| auth-service | ✅ Up | ✅ | ✅ | ✅ publisher | |
+| user-service | ✅ Up | ✅ | ✅ | - | |
+| vendor-service | ✅ Up | ✅ | ✅ | ✅ publisher | Media → media-service |
+| product-service | ✅ Up | ✅ | ✅ NEW | ✅ publisher | Reviews + auth MW added |
+| search-service | ✅ Up | ✅ | ✅ | ✅ consumer | ES index auto-created |
+| transaction-service | ✅ Up | ✅ | ✅ | ✅ publisher | Shipping → shipping-service |
+| admin-service | ✅ Up | ✅ healthy | ✅ | ✅ publisher | |
+| promotion-service | ✅ Up | ✅ healthy | ✅ | ✅ publisher | |
+| notification-service | ✅ Up | ✅ healthy | ✅ | ✅ consumer | SMTP wired (Mailtrap) |
+| shipping-service | ✅ Up | ✅ | ✅ | - | Placeholder, hardcoded rates |
+| media-service | ✅ Up | ✅ | ✅ | - | Cloudinary wired |
+| swagger-ui | ✅ Up | ✅ | - | - | Port 8080 |
