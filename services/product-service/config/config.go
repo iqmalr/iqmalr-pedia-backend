@@ -12,9 +12,14 @@ import (
 type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
+	JWT      JWTConfig
 	Storage  StorageConfig
 	Internal InternalConfig
 	RabbitMQ RabbitMQConfig
+}
+
+type JWTConfig struct {
+	AccessSecret string
 }
 
 // RabbitMQConfig holds the AMQP connection URL.
@@ -88,6 +93,9 @@ func Load() (*Config, error) {
 			Password: getEnv("DB_PASSWORD", ""),
 			DBName:   getEnv("DB_NAME", "product_db"),
 			SSLMode:  getEnv("DB_SSLMODE", "disable"),
+		},
+		JWT: JWTConfig{
+			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
 		},
 		Storage: StorageConfig{
 			Root:          getEnv("STORAGE_ROOT", "./storage"),

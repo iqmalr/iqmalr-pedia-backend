@@ -368,6 +368,7 @@ services:
       DB_PASSWORD: iqmalr
       DB_NAME: product_db
       DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
       VENDOR_SERVICE_URL: http://vendor-service:8083
       INTERNAL_API_TOKEN: change-me-internal-api-token
       MEDIA_SERVICE_URL: http://media-service:3010

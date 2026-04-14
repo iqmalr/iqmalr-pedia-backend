@@ -7,7 +7,7 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia/product-service/pkg/middleware"
 )
 
-func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken string, rh *ReviewHandler) {
+func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken, jwtSecret string, rh *ReviewHandler) {
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
 
@@ -28,45 +28,59 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uplo
 		}
 	}
 
+	auth := appmw.RequireAuth(jwtSecret)
+
 	api := r.Group("/api/v1")
 	{
+		// --- Categories ---
 		categories := api.Group("/categories")
 		{
+			// Public
 			categories.GET("", ch.List)
 			categories.GET("/tree", ch.GetTree)
 			categories.GET("/slug/:slug", ch.GetBySlug)
 			categories.GET("/:id", ch.GetByID)
-			categories.POST("", ch.Create)
-			categories.PUT("/:id", ch.Update)
-			categories.DELETE("/:id", ch.Delete)
+			// Admin only
+			categories.POST("", auth, appmw.RequireRole("admin"), ch.Create)
+			categories.PUT("/:id", auth, appmw.RequireRole("admin"), ch.Update)
+			categories.DELETE("/:id", auth, appmw.RequireRole("admin"), ch.Delete)
 		}
+
+		// --- Products ---
 		products := api.Group("/products")
 		{
+			// Public reads
 			products.GET("", ph.List)
 			products.GET("/vendor/:vendorId", ph.ListByVendor)
-			products.POST("", ph.Create)
 			products.GET("/slug/:slug", ph.GetBySlug)
-			products.GET("/:id/variants", ph.ListVariants)
-			products.POST("/:id/variants", ph.CreateVariant)
-			products.PUT("/:id/variants/:variantId", ph.UpdateVariant)
-			products.DELETE("/:id/variants/:variantId", ph.DeleteVariant)
-			products.GET("/:id/images", ph.ListImages)
-			products.POST("/:id/images", ph.UploadImage)
-			products.PUT("/:id/images/:imageId/primary", ph.SetPrimaryImage)
-			products.PUT("/:id/images/:imageId", ph.UpdateImage)
-			products.DELETE("/:id/images/:imageId", ph.DeleteImage)
 			products.GET("/:id", ph.GetByID)
-			products.PUT("/:id/status", ph.UpdateStatus)
-			products.PUT("/:id/publish", ph.Publish)
-			products.PUT("/:id/unpublish", ph.Unpublish)
-			products.PUT("/:id", ph.Update)
-			products.DELETE("/:id", ph.Delete)
+			products.GET("/:id/variants", ph.ListVariants)
+			products.GET("/:id/images", ph.ListImages)
 
-			// Reviews — list is public; create and helpful require auth (X-User-ID set by API gateway)
+			// Vendor auth required — product CRUD
+			products.POST("", auth, ph.Create)
+			products.PUT("/:id", auth, ph.Update)
+			products.DELETE("/:id", auth, ph.Delete)
+			products.PUT("/:id/status", auth, ph.UpdateStatus)
+			products.PUT("/:id/publish", auth, ph.Publish)
+			products.PUT("/:id/unpublish", auth, ph.Unpublish)
+
+			// Vendor auth required — variants
+			products.POST("/:id/variants", auth, ph.CreateVariant)
+			products.PUT("/:id/variants/:variantId", auth, ph.UpdateVariant)
+			products.DELETE("/:id/variants/:variantId", auth, ph.DeleteVariant)
+
+			// Vendor auth required — images
+			products.POST("/:id/images", auth, ph.UploadImage)
+			products.PUT("/:id/images/:imageId", auth, ph.UpdateImage)
+			products.PUT("/:id/images/:imageId/primary", auth, ph.SetPrimaryImage)
+			products.DELETE("/:id/images/:imageId", auth, ph.DeleteImage)
+
+			// Reviews
 			if rh != nil {
-				products.GET("/:id/reviews", rh.ListReviews)
-				products.POST("/:id/reviews", rh.CreateReview)
-				products.POST("/:productId/reviews/:reviewId/helpful", rh.MarkHelpful)
+				products.GET("/:id/reviews", rh.ListReviews)                                 // public
+				products.POST("/:id/reviews", auth, rh.CreateReview)                         // auth required
+				products.POST("/:productId/reviews/:reviewId/helpful", auth, rh.MarkHelpful) // auth required
 			}
 		}
 	}

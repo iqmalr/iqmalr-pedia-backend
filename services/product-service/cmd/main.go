@@ -110,7 +110,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
-	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot, productInternalHandler, cfg.Internal.APIToken, reviewHandler)
+	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot, productInternalHandler, cfg.Internal.APIToken, cfg.JWT.AccessSecret, reviewHandler)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 
