@@ -13,17 +13,19 @@ import (
 	cldclient "github.com/iqmalr/iqmalr-pedia/media-service/internal/cloudinary"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/media-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/repository"
 	"go.uber.org/zap"
 	"gorm.io/datatypes"
 )
 
 const (
-	maxImageBytes    = 10 * 1024 * 1024 // 10 MB
+	maxImageBytes    = 10 * 1024 * 1024  // 10 MB
+	maxVideoBytes    = 100 * 1024 * 1024 // 100 MB
 	cloudinaryFolder = "iqmalrpedia"
 )
 
-var allowedFormats = map[string]bool{
+var allowedImageFormats = map[string]bool{
 	"jpg":  true,
 	"jpeg": true,
 	"png":  true,
@@ -31,9 +33,17 @@ var allowedFormats = map[string]bool{
 	"gif":  true,
 }
 
+var allowedVideoFormats = map[string]bool{
+	"mp4":  true,
+	"webm": true,
+	"mov":  true,
+	"avi":  true,
+}
+
 // MediaService defines the business logic contract for media management.
 type MediaService interface {
 	Upload(ctx context.Context, data []byte, filename string, req dto.UploadRequest) (*domain.MediaFile, error)
+	UploadVideo(ctx context.Context, data []byte, filename string, req dto.UploadRequest) (*domain.MediaFile, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*domain.MediaFile, error)
 	List(ctx context.Context, params repository.ListParams) ([]*domain.MediaFile, int64, dto.ListSummary, error)
 	Delete(ctx context.Context, id uuid.UUID) (*domain.MediaFile, error)
@@ -43,14 +53,15 @@ type MediaService interface {
 }
 
 type mediaService struct {
-	repo repository.MediaRepository
-	cld  *cldclient.Client
-	log  *zap.Logger
+	repo      repository.MediaRepository
+	cld       *cldclient.Client
+	publisher event.Publisher
+	log       *zap.Logger
 }
 
 // NewMediaService constructs a MediaService.
-func NewMediaService(repo repository.MediaRepository, cld *cldclient.Client, log *zap.Logger) MediaService {
-	return &mediaService{repo: repo, cld: cld, log: log}
+func NewMediaService(repo repository.MediaRepository, cld *cldclient.Client, publisher event.Publisher, log *zap.Logger) MediaService {
+	return &mediaService{repo: repo, cld: cld, publisher: publisher, log: log}
 }
 
 // validateImage checks size and format constraints on a raw image payload.
@@ -59,8 +70,20 @@ func validateImage(data []byte, filename string) error {
 		return fmt.Errorf("file exceeds 10 MB limit")
 	}
 	ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(filename), "."))
-	if ext == "" || !allowedFormats[ext] {
+	if ext == "" || !allowedImageFormats[ext] {
 		return fmt.Errorf("unsupported format %q; allowed: jpg, jpeg, png, webp, gif", ext)
+	}
+	return nil
+}
+
+// validateVideo checks size and format constraints on a raw video payload.
+func validateVideo(data []byte, filename string) error {
+	if int64(len(data)) > maxVideoBytes {
+		return fmt.Errorf("file exceeds 100 MB limit")
+	}
+	ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(filename), "."))
+	if ext == "" || !allowedVideoFormats[ext] {
+		return fmt.Errorf("unsupported format %q; allowed: mp4, webm, mov, avi", ext)
 	}
 	return nil
 }
@@ -136,6 +159,62 @@ func (s *mediaService) Upload(ctx context.Context, data []byte, filename string,
 	if err := s.repo.Create(ctx, m); err != nil {
 		return nil, err
 	}
+
+	s.publishMediaEvent(ctx, event.MediaUploaded, m)
+	return m, nil
+}
+
+// UploadVideo validates, uploads a video to Cloudinary, persists metadata, and publishes an event.
+func (s *mediaService) UploadVideo(ctx context.Context, data []byte, filename string, req dto.UploadRequest) (*domain.MediaFile, error) {
+	if err := validateVideo(data, filename); err != nil {
+		return nil, err
+	}
+
+	folder := cloudFolder(req.Folder)
+	publicID := req.PublicID
+	if publicID == "" {
+		publicID = uuid.New().String()
+	}
+
+	result, err := s.cld.UploadVideo(ctx, data, publicID, folder, filename, req.Overwrite)
+	if err != nil {
+		s.log.Error("cloudinary video upload failed", zap.String("filename", filename), zap.Error(err))
+		return nil, fmt.Errorf("upload failed: %w", err)
+	}
+
+	tags := buildTagsJSON(req.Tags)
+	ctxJSON := buildContextJSON(req.Context)
+
+	m := &domain.MediaFile{
+		PublicID:         result.PublicID,
+		ResourceType:     result.ResourceType,
+		Format:           result.Format,
+		OriginalFilename: filename,
+		URL:              result.URL,
+		SecureURL:        result.SecureURL,
+		Width:            result.Width,
+		Height:           result.Height,
+		FileSize:         result.Bytes,
+		Folder:           folder,
+		Tags:             tags,
+		Context:          ctxJSON,
+		OwnerType:        req.OwnerType,
+		Access:           "public",
+	}
+	if req.Access == "private" {
+		m.Access = "private"
+	}
+	if req.OwnerID != "" {
+		if ownerUUID, err := uuid.Parse(req.OwnerID); err == nil {
+			m.OwnerID = &ownerUUID
+		}
+	}
+
+	if err := s.repo.Create(ctx, m); err != nil {
+		return nil, err
+	}
+
+	s.publishMediaEvent(ctx, event.MediaUploaded, m)
 	return m, nil
 }
 
@@ -180,6 +259,8 @@ func (s *mediaService) Delete(ctx context.Context, id uuid.UUID) (*domain.MediaF
 	if err := s.repo.SoftDelete(ctx, id); err != nil {
 		return nil, err
 	}
+
+	s.publishMediaEvent(ctx, event.MediaDeleted, m)
 	return m, nil
 }
 
@@ -279,6 +360,25 @@ func (s *mediaService) UpdateMetadata(ctx context.Context, id uuid.UUID, req dto
 		return nil, err
 	}
 	return m, nil
+}
+
+// publishMediaEvent fires a non-blocking best-effort event; errors are only logged.
+func (s *mediaService) publishMediaEvent(ctx context.Context, eventType string, m *domain.MediaFile) {
+	payload := event.MediaEvent{
+		MediaID:      m.ID.String(),
+		PublicID:     m.PublicID,
+		ResourceType: m.ResourceType,
+		URL:          m.SecureURL,
+		Folder:       m.Folder,
+		EventType:    eventType,
+	}
+	if err := s.publisher.Publish(ctx, eventType, payload); err != nil {
+		s.log.Warn("media event publish failed",
+			zap.String("event_type", eventType),
+			zap.String("media_id", m.ID.String()),
+			zap.Error(err),
+		)
+	}
 }
 
 // --- helpers ---

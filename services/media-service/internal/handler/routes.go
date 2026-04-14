@@ -27,6 +27,7 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	internal := r.Group("/internal", middleware.RequireInternalToken(cfg.InternalToken))
 	{
 		internal.POST("/media/upload", cfg.MediaHandler.Upload)
+		internal.POST("/media/video/upload", cfg.MediaHandler.UploadVideo)
 		internal.GET("/media/:id", cfg.MediaHandler.GetMedia)
 		internal.DELETE("/media/:id", cfg.MediaHandler.DeleteMedia)
 	}
@@ -39,6 +40,7 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 		media := api.Group("/media")
 		{
 			media.POST("/upload", cfg.MediaHandler.Upload)
+			media.POST("/video/upload", cfg.MediaHandler.UploadVideo)
 			media.GET("/upload-signature", cfg.MediaHandler.GetUploadSignature)
 			media.GET("", cfg.MediaHandler.ListMedia)
 			media.POST("/delete-batch", cfg.MediaHandler.DeleteBatch)

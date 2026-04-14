@@ -13,6 +13,7 @@ import (
 	"github.com/gin-gonic/gin"
 	cldclient "github.com/iqmalr/iqmalr-pedia/media-service/internal/cloudinary"
 	"github.com/iqmalr/iqmalr-pedia/media-service/config"
+	"github.com/iqmalr/iqmalr-pedia/media-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/server"
@@ -69,9 +70,26 @@ func main() {
 		zl.Fatal("cloudinary init", zap.Error(err))
 	}
 
+	// --- RabbitMQ ---
+	var eventPub event.Publisher
+	if cfg.RabbitMQ.Enabled() {
+		rmqPub, rmqErr := event.NewRabbitMQPublisher(cfg.RabbitMQ.URL, zl)
+		if rmqErr != nil {
+			zl.Warn("rabbitmq unavailable, using noop publisher", zap.Error(rmqErr))
+			eventPub = &event.NoopPublisher{Logger: zl}
+		} else {
+			eventPub = rmqPub
+			zl.Info("rabbitmq connected")
+			defer func() { _ = rmqPub.Close() }()
+		}
+	} else {
+		eventPub = &event.NoopPublisher{Logger: zl}
+		zl.Warn("RABBITMQ_URL not set, using noop publisher")
+	}
+
 	// --- Wire dependencies ---
 	mediaRepo := repository.NewMediaRepository(db)
-	mediaSvc := service.NewMediaService(mediaRepo, cld, zl)
+	mediaSvc := service.NewMediaService(mediaRepo, cld, eventPub, zl)
 	mediaH := handler.NewMediaHandler(mediaSvc, zl)
 
 	// --- Router ---

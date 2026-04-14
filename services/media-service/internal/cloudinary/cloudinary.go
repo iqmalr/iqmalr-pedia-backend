@@ -98,6 +98,47 @@ func (c *Client) Upload(ctx context.Context, data []byte, publicID, folder, orig
 	}, nil
 }
 
+// UploadVideo uploads raw video bytes to Cloudinary with resource_type "video".
+func (c *Client) UploadVideo(ctx context.Context, data []byte, publicID, folder, originalFilename string, overwrite bool) (*UploadResult, error) {
+	if c == nil || c.cld == nil {
+		return nil, fmt.Errorf("cloudinary: not initialized")
+	}
+
+	params := uploader.UploadParams{
+		PublicID:       publicID,
+		Folder:         folder,
+		Overwrite:      api.Bool(overwrite),
+		UniqueFilename: api.Bool(!overwrite),
+		UseFilename:    api.Bool(false),
+		ResourceType:   "video",
+		AllowedFormats: api.CldAPIArray{"mp4", "webm", "mov", "avi"},
+		Invalidate:     api.Bool(true),
+	}
+
+	resp, err := c.cld.Upload.Upload(ctx, bytes.NewReader(data), params)
+	if err != nil {
+		return nil, fmt.Errorf("cloudinary upload: %w", err)
+	}
+	if resp != nil && resp.Error.Message != "" {
+		return nil, fmt.Errorf("cloudinary: %s", resp.Error.Message)
+	}
+	if resp == nil || resp.SecureURL == "" {
+		return nil, fmt.Errorf("cloudinary: empty response")
+	}
+
+	return &UploadResult{
+		PublicID:         resp.PublicID,
+		ResourceType:     resp.ResourceType,
+		Format:           resp.Format,
+		OriginalFilename: originalFilename,
+		URL:              resp.URL,
+		SecureURL:        resp.SecureURL,
+		Width:            resp.Width,
+		Height:           resp.Height,
+		Bytes:            int64(resp.Bytes),
+	}, nil
+}
+
 // Delete destroys a resource on Cloudinary by public ID.
 func (c *Client) Delete(ctx context.Context, publicID, resourceType string) error {
 	if c == nil || c.cld == nil {

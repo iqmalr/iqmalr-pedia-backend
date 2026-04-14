@@ -15,6 +15,17 @@ type Config struct {
 	JWT        JWTConfig
 	Internal   InternalConfig
 	Cloudinary CloudinaryConfig
+	RabbitMQ   RabbitMQConfig
+}
+
+// RabbitMQConfig holds the AMQP connection URL.
+type RabbitMQConfig struct {
+	URL string
+}
+
+// Enabled reports whether a RabbitMQ URL has been configured.
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
 }
 
 type ServerConfig struct {
@@ -96,6 +107,9 @@ func Load() (*Config, error) {
 			CloudName: getEnv("CLOUDINARY_CLOUD_NAME", ""),
 			APIKey:    getEnv("CLOUDINARY_API_KEY", ""),
 			APISecret: getEnv("CLOUDINARY_API_SECRET", ""),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

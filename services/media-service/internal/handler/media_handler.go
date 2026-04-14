@@ -71,6 +71,50 @@ func (h *MediaHandler) Upload(c *gin.Context) {
 	SuccessResponse(c, http.StatusCreated, "Media uploaded successfully", toMediaResponse(media))
 }
 
+// UploadVideo handles POST /api/v1/media/video/upload and POST /internal/media/video/upload.
+func (h *MediaHandler) UploadVideo(c *gin.Context) {
+	var req dto.UploadRequest
+	if err := c.ShouldBind(&req); err != nil {
+		h.log.Warn("video upload: bind error", zap.Error(err))
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_REQUEST", err.Error())
+		return
+	}
+
+	fileHeader, err := c.FormFile("file")
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "MEDIA_001", "file not provided")
+		return
+	}
+
+	f, err := fileHeader.Open()
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "MEDIA_004", "failed to read file")
+		return
+	}
+	defer f.Close()
+
+	// Limit read to 100 MB + 1 byte so the service validator catches over-limit files cleanly.
+	data, err := io.ReadAll(io.LimitReader(f, 100*1024*1024+1))
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "MEDIA_004", "failed to read file data")
+		return
+	}
+
+	media, err := h.svc.UploadVideo(c.Request.Context(), data, fileHeader.Filename, req)
+	if err != nil {
+		h.log.Error("video upload failed", zap.Error(err))
+		switch {
+		case isValidationError(err):
+			ErrorResponse(c, http.StatusBadRequest, "MEDIA_002", err.Error())
+		default:
+			ErrorResponse(c, http.StatusInternalServerError, "MEDIA_004", "upload failed")
+		}
+		return
+	}
+
+	SuccessResponse(c, http.StatusCreated, "Video uploaded successfully", toMediaResponse(media))
+}
+
 // GetUploadSignature handles GET /api/v1/media/upload-signature.
 func (h *MediaHandler) GetUploadSignature(c *gin.Context) {
 	var req dto.SignatureRequest
@@ -265,7 +309,7 @@ func parseUUID(c *gin.Context, param string) (uuid.UUID, error) {
 
 func isValidationError(err error) bool {
 	msg := err.Error()
-	return contains(msg, "10 MB") || contains(msg, "unsupported format")
+	return contains(msg, "MB limit") || contains(msg, "unsupported format")
 }
 
 func contains(s, substr string) bool {
