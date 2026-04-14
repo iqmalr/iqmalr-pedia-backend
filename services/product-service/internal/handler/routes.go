@@ -80,7 +80,7 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uplo
 			if rh != nil {
 				products.GET("/:id/reviews", rh.ListReviews)                                 // public
 				products.POST("/:id/reviews", auth, rh.CreateReview)                         // auth required
-				products.POST("/:productId/reviews/:reviewId/helpful", auth, rh.MarkHelpful) // auth required
+				products.POST("/:id/reviews/:reviewId/helpful", auth, rh.MarkHelpful) // auth required
 			}
 		}
 	}
