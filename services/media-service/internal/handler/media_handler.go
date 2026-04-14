@@ -6,6 +6,7 @@ import (
 	"io"
 	"math"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -309,11 +310,7 @@ func parseUUID(c *gin.Context, param string) (uuid.UUID, error) {
 
 func isValidationError(err error) bool {
 	msg := err.Error()
-	return contains(msg, "MB limit") || contains(msg, "unsupported format")
-}
-
-func contains(s, substr string) bool {
-	return len(s) >= len(substr) && (s == substr || len(s) > 0 && (s[:len(substr)] == substr || contains(s[1:], substr)))
+	return strings.Contains(msg, "MB limit") || strings.Contains(msg, "unsupported format")
 }
 
 func jsonRaw(raw interface{ MarshalJSON() ([]byte, error) }) interface{} {

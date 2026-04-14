@@ -42,6 +42,9 @@ type MediaVariant struct {
 	URL         string    `gorm:"type:text;not null"`
 	Width       int       `gorm:"type:int"`
 	Height      int       `gorm:"type:int"`
+	FileSize    *int64    `gorm:"type:bigint"`
+	Quality     *int      `gorm:"type:int"`
+	Format      *string   `gorm:"type:varchar(20)"`
 	CreatedAt   time.Time `gorm:"not null;autoCreateTime"`
 }
 
