@@ -12,7 +12,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/config"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/handler"
+	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/server"
+	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/migrate"
 	"go.uber.org/zap"
@@ -52,8 +54,10 @@ func main() {
 	}
 	defer func() { _ = database.Close(db) }()
 
-	// --- Handlers ---
-	shippingH := handler.NewShippingHandler(db, zl)
+	// --- Dependency chain: repository → service → handler ---
+	shippingRepo := repository.NewShippingRepository(db)
+	shippingSvc := service.NewShippingService(shippingRepo, zl)
+	shippingH := handler.NewShippingHandler(shippingSvc, zl)
 
 	// --- Router ---
 	router := gin.New()
