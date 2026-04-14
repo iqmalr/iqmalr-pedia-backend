@@ -11,5 +11,3 @@ DROP TABLE IF EXISTS shipping_providers;
 -- Drop enum types.
 DROP TYPE IF EXISTS shipping_service_type;
 DROP TYPE IF EXISTS provider_integration_type;
-
-DROP FUNCTION IF EXISTS uuid_generate_v7();

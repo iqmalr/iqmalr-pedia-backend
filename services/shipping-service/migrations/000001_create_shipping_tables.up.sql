@@ -1,31 +1,3 @@
--- Enable uuid-ossp extension (needed for uuid_generate_v7 polyfill).
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
--- ============================================================
--- uuid_generate_v7 polyfill (time-ordered UUIDs)
--- ============================================================
-CREATE OR REPLACE FUNCTION uuid_generate_v7()
-RETURNS UUID AS $$
-DECLARE
-    unix_ts_ms BIGINT;
-    uuid_bytes BYTEA;
-BEGIN
-    unix_ts_ms = (EXTRACT(EPOCH FROM clock_timestamp()) * 1000)::BIGINT;
-    uuid_bytes = SET_BYTE(
-        SET_BYTE(
-            overlay(
-                gen_random_uuid()::TEXT::BYTEA
-                PLACING substring(int8send(unix_ts_ms) FROM 3)
-                FROM 1 FOR 6
-            ),
-            6, (GET_BYTE(gen_random_uuid()::TEXT::BYTEA, 6) & 15) | 112
-        ),
-        8, (GET_BYTE(gen_random_uuid()::TEXT::BYTEA, 8) & 63) | 128
-    );
-    RETURN encode(uuid_bytes, 'hex')::UUID;
-END;
-$$ LANGUAGE plpgsql VOLATILE;
-
 -- ============================================================
 -- Enum types
 -- ============================================================
@@ -36,7 +8,7 @@ CREATE TYPE shipping_service_type    AS ENUM ('regular', 'express', 'same_day', 
 -- 1. shipping_providers
 -- ============================================================
 CREATE TABLE shipping_providers (
-    id               UUID         PRIMARY KEY DEFAULT uuid_generate_v7(),
+    id               UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
     code             VARCHAR(50)  NOT NULL UNIQUE,
     name             VARCHAR(255) NOT NULL,
     logo_url         VARCHAR(500),
@@ -63,7 +35,7 @@ CREATE INDEX idx_shipping_providers_active   ON shipping_providers(is_active) WH
 -- 2. shipping_methods
 -- ============================================================
 CREATE TABLE shipping_methods (
-    id                 UUID        PRIMARY KEY DEFAULT uuid_generate_v7(),
+    id                 UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
     provider_id        UUID        NOT NULL REFERENCES shipping_providers(id) ON DELETE CASCADE,
     code               VARCHAR(50) NOT NULL UNIQUE,
     name               VARCHAR(255) NOT NULL,

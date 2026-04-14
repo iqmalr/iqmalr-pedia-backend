@@ -23,7 +23,7 @@ ALTER TABLE products
 -- Active products are considered already approved (they were live before M6).
 UPDATE products
 SET moderation_status = 'approved'
-WHERE is_active = true
+WHERE status = 'active'
   AND deleted_at IS NULL;
 
 -- Inactive products that have never been through the new moderation flow stay

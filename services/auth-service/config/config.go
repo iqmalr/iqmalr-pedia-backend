@@ -79,7 +79,9 @@ func Load() (*Config, error) {
 	viper.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
 
 	if err := viper.ReadInConfig(); err != nil {
-		return nil, fmt.Errorf("config: gagal membaca .env dari %s: %w", serviceRoot(), err)
+		if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
+			return nil, fmt.Errorf("config: gagal membaca .env: %w", err)
+		}
 	}
 
 	cfg := &Config{

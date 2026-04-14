@@ -11,6 +11,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/transac
 FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /app
 COPY --from=build /out/transaction-service /app/transaction-service
+COPY --from=build /src/migrations /app/migrations
 
 ENV SERVER_PORT=8086
 EXPOSE 8086

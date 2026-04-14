@@ -1,14 +1,14 @@
 -- Seed 3 courier providers.
 INSERT INTO shipping_providers (id, code, name, description, supports_cod, supports_same_day, supports_next_day, supports_regular, tracking_url_template, is_active)
 VALUES
-    (uuid_generate_v7(), 'jne',     'JNE Express',   'Jalur Nugraha Ekakurir — layanan pengiriman nasional',      FALSE, FALSE, TRUE,  TRUE, 'https://www.jne.co.id/id/tracking/trace/{tracking_number}', TRUE),
-    (uuid_generate_v7(), 'sicepat', 'SiCepat Express','SiCepat Ekspres — layanan pengiriman cepat dan terjangkau', FALSE, TRUE,  FALSE, TRUE, 'https://www.sicepat.com/checkAwb/{tracking_number}',       TRUE),
-    (uuid_generate_v7(), 'jnt',     'J&T Express',   'J&T Express — layanan pengiriman door-to-door',             FALSE, FALSE, FALSE, TRUE, 'https://www.jet.co.id/track/{tracking_number}',            TRUE);
+    (gen_random_uuid(), 'jne',     'JNE Express',   'Jalur Nugraha Ekakurir — layanan pengiriman nasional',      FALSE, FALSE, TRUE,  TRUE, 'https://www.jne.co.id/id/tracking/trace/{tracking_number}', TRUE),
+    (gen_random_uuid(), 'sicepat', 'SiCepat Express','SiCepat Ekspres — layanan pengiriman cepat dan terjangkau', FALSE, TRUE,  FALSE, TRUE, 'https://www.sicepat.com/checkAwb/{tracking_number}',       TRUE),
+    (gen_random_uuid(), 'jnt',     'J&T Express',   'J&T Express — layanan pengiriman door-to-door',             FALSE, FALSE, FALSE, TRUE, 'https://www.jet.co.id/track/{tracking_number}',            TRUE);
 
 -- Seed shipping methods for JNE.
 INSERT INTO shipping_methods (id, provider_id, code, name, description, service_type, estimated_min_days, estimated_max_days, base_weight_kg, max_weight_kg, sort_order)
 SELECT
-    uuid_generate_v7(),
+    gen_random_uuid(),
     p.id,
     m.code,
     m.name,
@@ -31,7 +31,7 @@ WHERE p.code = 'jne';
 -- Seed shipping methods for SiCepat.
 INSERT INTO shipping_methods (id, provider_id, code, name, description, service_type, estimated_min_days, estimated_max_days, base_weight_kg, max_weight_kg, sort_order)
 SELECT
-    uuid_generate_v7(),
+    gen_random_uuid(),
     p.id,
     m.code,
     m.name,
@@ -54,7 +54,7 @@ WHERE p.code = 'sicepat';
 -- Seed shipping methods for J&T.
 INSERT INTO shipping_methods (id, provider_id, code, name, description, service_type, estimated_min_days, estimated_max_days, base_weight_kg, max_weight_kg, sort_order)
 SELECT
-    uuid_generate_v7(),
+    gen_random_uuid(),
     p.id,
     m.code,
     m.name,

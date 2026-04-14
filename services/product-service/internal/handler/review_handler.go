@@ -108,10 +108,10 @@ func (h *ReviewHandler) CreateReview(c *gin.Context) {
 	SuccessResponse(c, http.StatusCreated, "Review submitted successfully", resp)
 }
 
-// MarkHelpful handles POST /api/v1/products/:productId/reviews/:reviewId/helpful
-// Requires X-User-ID header.
+// MarkHelpful handles POST /api/v1/products/:id/reviews/:reviewId/helpful
+// Requires auth.
 func (h *ReviewHandler) MarkHelpful(c *gin.Context) {
-	productID, err := uuid.Parse(c.Param("productId"))
+	productID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "invalid product id")
 		return

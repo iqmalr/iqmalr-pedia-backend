@@ -51,7 +51,7 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		orders.GET("/:id", order.GetOrderByID)
 		orders.PUT("/:id/cancel", order.CancelOrder)
 		orders.PUT("/:id/status", order.UpdateOrderStatus)
-		orders.PUT("/:orderId/items/:itemId/fulfillment", order.UpdateFulfillment)
+		orders.PUT("/:id/items/:itemId/fulfillment", order.UpdateFulfillment)
 	}
 
 	vendors := api.Group("/vendors")

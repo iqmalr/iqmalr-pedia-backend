@@ -181,7 +181,7 @@ func (h *OrderHandler) UpdateFulfillment(c *gin.Context) {
 		appresp.Error(c, http.StatusUnauthorized, "UNAUTHORIZED", "authentication required", nil)
 		return
 	}
-	orderID := c.Param("orderId")
+	orderID := c.Param("id")
 	itemID := c.Param("itemId")
 	var req dto.UpdateFulfillmentRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
