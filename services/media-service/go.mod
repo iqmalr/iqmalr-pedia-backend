@@ -1,6 +1,6 @@
 module github.com/iqmalr/iqmalr-pedia/media-service
 
-go 1.25.0
+go 1.26
 
 require (
 	github.com/cloudinary/cloudinary-go/v2 v2.9.0
