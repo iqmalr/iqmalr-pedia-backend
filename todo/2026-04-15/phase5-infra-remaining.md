@@ -30,15 +30,16 @@
 **Effort:** Medium
 
 ### Tasks
-- [ ] Install k6 or add k6 Docker image to infra
-- [ ] Create load test scripts for critical paths:
-  - [ ] `tests/k6/auth-login.js` — POST /auth/login (token generation)
-  - [ ] `tests/k6/product-list.js` — GET /products (pagination)
-  - [ ] `tests/k6/search.js` — GET /search?q=... (Elasticsearch)
-  - [ ] `tests/k6/checkout-flow.js` — full checkout: cart → address → shipping → pay
-  - [ ] `tests/k6/shipping-calculate.js` — POST /shipping/calculate (RajaOngkir + cache)
-- [ ] Document baseline metrics (p50, p95, p99 latency, RPS)
-- [ ] Add k6 results export to Prometheus (optional, via k6 Prometheus remote write)
+- [x] Create k6 load test scripts for critical paths:
+  - [x] `tests/k6/auth-login.js` — POST /auth/login (p95 < 200ms)
+  - [x] `tests/k6/product-list.js` — GET /products (p95 < 300ms)
+  - [x] `tests/k6/search.js` — GET /search?q=... (p95 < 500ms)
+  - [x] `tests/k6/shipping-calculate.js` — POST /shipping/calculate (p95 < 500ms)
+  - [x] `tests/k6/checkout-flow.js` — multi-step smoke test (p95 < 1000ms)
+  - [x] `tests/k6/config.js` — shared config (smoke/load/stress presets)
+  - [x] `tests/k6/run.sh` — runner script
+- [ ] Document baseline metrics after first run
+- [ ] Add k6 Prometheus remote write (optional)
 
 ### Target Metrics
 - Auth login: < 200ms p95

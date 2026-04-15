@@ -47,7 +47,7 @@
 - [x] Prometheus + Grafana (ADR-014) — docker-compose + prometheus.yml + /metrics on shipping-service
 - [x] Loki log aggregation — Loki + Promtail in docker-compose, Grafana auto-provisioned datasources
 - [x] golangci-lint config (ADR-016) — .golangci.yml created, runs per-service
-- [ ] k6 load tests (ADR-015) — performance benchmarks
+- [x] k6 load tests (ADR-015) — 5 test scripts: auth, products, search, shipping, checkout
 - [ ] Kubernetes manifests (ADR-005) — production deployment
 
 ---
