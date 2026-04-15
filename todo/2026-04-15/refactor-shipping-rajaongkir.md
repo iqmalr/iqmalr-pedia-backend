@@ -48,7 +48,7 @@ Replace shipping-service placeholder (hardcoded JNE/SiCepat/J&T rates) with real
 ### 6. Config & Environment
 - [x] Add to `config/config.go`: `RajaOngkirConfig { APIKey, BaseURL }` + `RedisConfig`
 - [x] Add to `.env` and `.env.example`
-- [ ] Add to `docker-compose.yml`: `RAJAONGKIR_API_KEY` env var for shipping-service
+- [x] Add to `docker-compose.yml`: `RAJAONGKIR_API_KEY` + `REDIS_ADDR` env vars for shipping-service
 - [x] Add `rajaongkir.md` to `.gitignore` ✅ (done previously)
 
 ### 7. Update Transaction-Service Client

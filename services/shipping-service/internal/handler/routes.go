@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/middleware"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 // RouteConfig holds all handler and config dependencies needed to register routes.
@@ -21,6 +22,7 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	// Infrastructure endpoints — no auth required.
 	r.GET("/health", healthCheck)
 	r.GET("/ready", readyCheck)
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 
 	// -------------------------------------------------------------------------
 	// Internal service-to-service routes (X-Internal-Token only, no JWT).

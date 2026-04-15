@@ -19,6 +19,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/migrate"
+	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/metrics"
 	pkgredis "github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/redis"
 	"go.uber.org/zap"
 )
@@ -86,6 +87,7 @@ func main() {
 	// --- Router ---
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 
 	handler.RegisterRoutes(router, handler.RouteConfig{
 		ShippingHandler: shippingH,

@@ -435,8 +435,15 @@ services:
       DB_SSLMODE: disable
       JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
       INTERNAL_API_TOKEN: change-me-internal-api-token
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      RAJAONGKIR_API_KEY: ${RAJAONGKIR_API_KEY:-}
+      RAJAONGKIR_BASE_URL: https://api.rajaongkir.com/starter
     depends_on:
       postgres:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     expose:
       - "8087"
@@ -470,6 +477,34 @@ services:
     networks:
       - iqmalr
 
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=15d"
+    ports:
+      - "9090:9090"
+    networks:
+      - iqmalr
+
+  grafana:
+    image: grafana/grafana:10.4.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - iqmalr
+
   swagger-ui:
     image: swaggerapi/swagger-ui
     ports:
@@ -497,3 +532,5 @@ volumes:
   vendor_pgdata:
   rabbitmq_data:
   es_data:
+  prometheus_data:
+  grafana_data:
