@@ -48,7 +48,7 @@
 - [x] Loki log aggregation — Loki + Promtail in docker-compose, Grafana auto-provisioned datasources
 - [x] golangci-lint config (ADR-016) — .golangci.yml created, runs per-service
 - [x] k6 load tests (ADR-015) — 5 test scripts: auth, products, search, shipping, checkout
-- [ ] Kubernetes manifests (ADR-005) — production deployment
+- [x] Kubernetes manifests (ADR-005) — Kustomize base + dev/prod overlays, 4core/8GB VPS target
 
 ---
 
