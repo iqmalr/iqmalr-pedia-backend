@@ -18,6 +18,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/media-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/media-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/media-service/pkg/migrate"
 	"go.uber.org/zap"
@@ -95,6 +96,7 @@ func main() {
 	// --- Router ---
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 
 	handler.RegisterRoutes(router, handler.RouteConfig{
 		MediaHandler:  mediaH,

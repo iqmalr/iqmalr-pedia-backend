@@ -17,6 +17,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/promotion-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/promotion-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/promotion-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/promotion-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/promotion-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/promotion-service/pkg/migrate"
 	pkgredis "github.com/iqmalr/iqmalr-pedia/promotion-service/pkg/redis"
@@ -112,6 +113,7 @@ func main() {
 	// --- Router ---
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 
 	handler.RegisterRoutes(router, handler.RouteConfig{
 		CouponHandler:    couponH,

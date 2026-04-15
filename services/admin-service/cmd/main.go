@@ -21,6 +21,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/migrate"
 	pkgredis "github.com/iqmalr/iqmalr-pedia/admin-service/pkg/redis"
@@ -161,6 +162,7 @@ func main() {
 	// 10. Build gin engine and register routes
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 
 	dbPing := func() bool {
 		return sqlDB.PingContext(ctx) == nil

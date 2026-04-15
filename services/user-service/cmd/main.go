@@ -35,6 +35,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/user-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/user-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/user-service/pkg/migrate"
 	"go.uber.org/zap"
@@ -81,6 +82,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 	handler.RegisterRoutes(router, uh, cfg.Internal.ServiceSecret, cfg.Internal.APIToken, uih)
 
 	srv := server.New(router, ":"+cfg.Server.Port)

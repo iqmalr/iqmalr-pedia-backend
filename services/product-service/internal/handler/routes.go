@@ -4,11 +4,13 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	appmw "github.com/iqmalr/iqmalr-pedia/product-service/pkg/middleware"
 )
 
 func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken, jwtSecret string, rh *ReviewHandler) {
 	r.GET("/health", healthCheck)
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readyCheck)
 
 	if uploadsDir != "" {

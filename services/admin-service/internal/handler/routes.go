@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/iqmalr/iqmalr-pedia/admin-service/pkg/middleware"
 )
 
@@ -31,6 +32,7 @@ func RegisterRoutes(
 	dbPing func() bool,
 ) {
 	r.GET("/health", healthCheck)
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readinessCheck(dbPing))
 
 	v1 := r.Group("/api/v1/admin")

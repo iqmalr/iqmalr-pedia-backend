@@ -19,6 +19,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/worker"
+	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/search-service/pkg/migrate"
 	pkgredis "github.com/iqmalr/iqmalr-pedia/search-service/pkg/redis"
@@ -118,6 +119,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 	handler.RegisterRoutes(router, searchHandler, adminHandler, jwtSecret, esClient, pgReady)
 
 	srv := server.New(router, ":"+cfg.Server.Port)

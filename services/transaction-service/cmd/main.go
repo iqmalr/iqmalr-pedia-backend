@@ -23,6 +23,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/internal/worker"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/client"
+	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/migrate"
 	stripegw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/stripe"
 )
@@ -140,6 +141,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 	handler.RegisterRoutes(router, cartHandler, orderHandler, paymentHandler, checkoutHandler, txnHandler, withdrawalHandler, internalHandler, internalAdminHandler, internalReportHandler, internalCohortHandler, []byte(cfg.JWT.AccessSecret), cfg.Internal.APIToken, rdb, func() bool {
 		return sqlDB.Ping() == nil
 	})

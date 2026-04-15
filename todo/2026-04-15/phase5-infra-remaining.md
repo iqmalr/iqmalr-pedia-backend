@@ -85,11 +85,11 @@
 **Effort:** Small (copy pattern to other services)
 
 ### Tasks
-- [ ] Copy `pkg/metrics/prometheus.go` to each service
-- [ ] Add `promhttp.Handler()` to routes.go in each service
-- [ ] Add `metrics.GinMiddleware()` to main.go in each service
-- [ ] Add `github.com/prometheus/client_golang` to each go.mod
-- [ ] Services to update: auth, user, vendor, product, search, transaction, promotion, notification, media, admin
+- [x] Copy `pkg/metrics/prometheus.go` to all 11 services
+- [x] Add `promhttp.Handler()` /metrics endpoint to all routes.go
+- [x] Add `metrics.GinMiddleware()` to all main.go
+- [x] Add `github.com/prometheus/client_golang` to all go.mod
+- [x] All 11 services build successfully
 
 ### Notes
 - Shipping-service is the reference implementation

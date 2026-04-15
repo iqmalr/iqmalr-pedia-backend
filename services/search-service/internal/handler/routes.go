@@ -4,11 +4,13 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/iqmalr/iqmalr-pedia/search-service/internal/repository/elasticsearch"
 )
 
 func RegisterRoutes(r *gin.Engine, h *SearchHandler, admin *AdminSearchHandler, jwtSecret []byte, esClient *elasticsearch.Client, pgReady func() bool) {
 	r.GET("/health", healthCheck)
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", func(c *gin.Context) {
 		if esClient != nil {
 			if err := esClient.Ping(c.Request.Context()); err != nil {

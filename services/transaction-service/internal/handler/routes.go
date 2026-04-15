@@ -4,12 +4,14 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
 	appmw "github.com/iqmalr/iqmalr-pedia-backend/services/transaction-service/pkg/middleware"
 )
 
 // RegisterRoutes registers cart, order, payment, checkout, vendor financials, health, internal stats, admin order/dispute, report aggregate, and cohort routes.
 func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payment *PaymentHandler, checkout *CheckoutHandler, txn *TransactionHandler, wdr *WithdrawalHandler, internal *InternalHandler, internalAdmin *InternalAdminHandler, internalReport *InternalReportHandler, internalCohort *InternalCohortHandler, jwtSecret []byte, internalToken string, rdb *redis.Client, dbReady func() bool) {
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})

@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/iqmalr/iqmalr-pedia/media-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/media-service/pkg/middleware"
 )
@@ -19,6 +20,7 @@ type RouteConfig struct {
 func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	// Infrastructure endpoints — no auth required.
 	r.GET("/health", healthCheck)
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readyCheck)
 
 	// -------------------------------------------------------------------------

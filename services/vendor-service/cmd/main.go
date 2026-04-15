@@ -40,6 +40,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/email"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/migrate"
@@ -157,6 +158,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 	handler.RegisterRoutes(router, vh, storageRoot, vih, cfg.Internal.APIToken)
 
 	srv := server.New(router, ":"+cfg.Server.Port)

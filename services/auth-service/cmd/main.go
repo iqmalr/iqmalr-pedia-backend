@@ -37,6 +37,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/service"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/migrate"
@@ -108,6 +109,7 @@ func main() {
 
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 	handler.RegisterRoutes(router, authHandler)
 
 	srv := server.New(router, ":"+cfg.Server.Port)

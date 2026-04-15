@@ -16,6 +16,7 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/notification-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/notification-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/notification-service/internal/worker"
+	"github.com/iqmalr/iqmalr-pedia/notification-service/pkg/metrics"
 	"github.com/iqmalr/iqmalr-pedia/notification-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/notification-service/pkg/migrate"
 	"go.uber.org/zap"
@@ -79,6 +80,7 @@ func main() {
 	// --- Router ---
 	router := gin.New()
 	router.Use(gin.Recovery())
+	router.Use(metrics.GinMiddleware())
 
 	// Readiness check (liveness is registered inside RegisterRoutes).
 	router.GET("/ready", func(c *gin.Context) {

@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/iqmalr/iqmalr-pedia/notification-service/pkg/middleware"
 )
 
@@ -22,6 +23,7 @@ type RouteConfig struct {
 func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	// Liveness / readiness are registered in main.go; duplicate-safe health stub.
 	r.GET("/health", func(c *gin.Context) {
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": "notification-service"})
 	})
 
