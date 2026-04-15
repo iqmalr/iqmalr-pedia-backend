@@ -10,10 +10,12 @@ import (
 )
 
 type Config struct {
-	Server   ServerConfig
-	Database DatabaseConfig
-	JWT      JWTConfig
-	Internal InternalConfig
+	Server     ServerConfig
+	Database   DatabaseConfig
+	JWT        JWTConfig
+	Internal   InternalConfig
+	Redis      RedisConfig
+	RajaOngkir RajaOngkirConfig
 }
 
 type ServerConfig struct {
@@ -43,6 +45,17 @@ type JWTConfig struct {
 
 type InternalConfig struct {
 	APIToken string
+}
+
+type RedisConfig struct {
+	Addr     string
+	Password string
+	DB       int
+}
+
+type RajaOngkirConfig struct {
+	APIKey  string
+	BaseURL string
 }
 
 func Load() (*Config, error) {
@@ -82,6 +95,15 @@ func Load() (*Config, error) {
 		},
 		Internal: InternalConfig{
 			APIToken: getEnv("INTERNAL_API_TOKEN", ""),
+		},
+		Redis: RedisConfig{
+			Addr:     getEnv("REDIS_ADDR", "localhost:6379"),
+			Password: getEnv("REDIS_PASSWORD", ""),
+			DB:       getEnvInt("REDIS_DB", 0),
+		},
+		RajaOngkir: RajaOngkirConfig{
+			APIKey:  getEnv("RAJAONGKIR_API_KEY", ""),
+			BaseURL: getEnv("RAJAONGKIR_BASE_URL", "https://api.rajaongkir.com/starter"),
 		},
 	}
 	return cfg, nil

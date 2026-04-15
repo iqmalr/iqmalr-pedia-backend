@@ -24,6 +24,7 @@ This document records the significant architectural decisions made during the de
 | [ADR-014](#adr-014-observability-stack-prometheus-grafana-loki) | Observability Stack (Prometheus, Grafana, Loki) | Accepted |
 | [ADR-015](#adr-015-testing-strategy-test-pyramid--testcontainers) | Testing Strategy (Test Pyramid & Testcontainers) | Accepted |
 | [ADR-016](#adr-016-code-quality--static-analysis-golangci-lint) | Code Quality & Static Analysis (golangci-lint) | Accepted |
+| [ADR-017](#adr-017-dashboard-data-source--elasticsearch-feature-scope) | Dashboard Data Source & Elasticsearch Feature Scope | Accepted |
 
 ---
 
@@ -367,3 +368,67 @@ Automates reviews for small things (formatting, unhandled errors) to focus revie
 
 ### Consequences
 Developers must fix warnings before pushing.
+
+---
+
+## ADR-017: Dashboard Data Source & Elasticsearch Feature Scope
+
+### Status
+Accepted
+
+### Context
+Milestone M6 (Admin & Reporting) membutuhkan dashboard dengan KPIs, charts, dan report generation. Perlu diputuskan apakah data source untuk dashboard menggunakan PostgreSQL atau Elasticsearch. Selain itu, perlu dievaluasi fitur Elasticsearch mana yang sudah diimplementasi, mana yang belum, dan apakah fitur tambahan diperlukan.
+
+### Decision
+
+#### A. Dashboard Data Source: PostgreSQL
+
+Dashboard admin (M6) akan menggunakan **PostgreSQL** sebagai data source utama, bukan Elasticsearch.
+
+**Rationale:**
+1.  **Data sudah tersedia.** Analytics data (`search_queries`, `search_clicks`, `search_field_boost`) sudah di PostgreSQL. Data order, user, vendor, product juga di PostgreSQL masing-masing service.
+2.  **Query pattern cocok.** Dashboard membutuhkan aggregasi terstruktur (`COUNT`, `GROUP BY`, `SUM`, window functions) — ini kekuatan SQL dengan query yang predictable.
+3.  **Volume terjangkau.** Untuk skala saat ini, PostgreSQL mampu handle reporting queries tanpa bottleneck.
+4.  **Operational simplicity.** Tidak perlu maintain pipeline indexing tambahan ke Elasticsearch hanya untuk dashboard.
+5.  **Separation of concerns.** Elasticsearch tetap fokus untuk search & discovery (customer-facing), PostgreSQL untuk reporting & analytics (admin-facing).
+
+**Kapan re-evaluate:**
+- Volume analytics > 100 juta row/hari
+- Butuh real-time aggregation langsung dari product/vendor index di Elasticsearch
+- Butuh text analysis/clustering pada search terms (ML-level analytics, deferred ke M8)
+
+#### B. Elasticsearch Feature Audit
+
+Evaluasi fitur Elasticsearch berdasarkan kebutuhan e-commerce platform:
+
+| Fitur | Status | Keterangan |
+|-------|--------|------------|
+| **Full-Text Search** | ✅ Sudah | Multi-match query dengan field boosts (`name^3`, `description`, `sku`), fuzziness AUTO, n-gram analysis |
+| **Inverted Index** | ✅ Built-in | Bukan fitur yang perlu diimplementasi — ini adalah mekanisme internal Elasticsearch. Semua field text otomatis menggunakan inverted index |
+| **Fuzzy Search** | ✅ Sudah | Fuzziness `AUTO` pada multi-match query dan fuzziness `1` pada completion suggester untuk typo tolerance |
+| **Aggregations** | ✅ Sudah | 7+ tipe: categories (terms), brands (nested), price ranges, locations, rating distribution, price stats, attribute facets |
+| **Autocomplete** | ✅ Sudah | Completion suggester dengan fuzzy matching, skip duplicates, product & category suggestions |
+| **ELK Stack** | ⏳ Tidak perlu sekarang | Lihat detail di bawah |
+
+##### Detail: ELK Stack (Elasticsearch, Logstash, Kibana)
+
+**Status saat ini:** Hanya menggunakan **E** (Elasticsearch) untuk search. Belum menggunakan Logstash atau Kibana.
+
+**Apakah perlu?**
+
+| Komponen | Kebutuhan | Keputusan |
+|----------|-----------|-----------|
+| **Logstash** | Pipeline untuk ingest log/data ke Elasticsearch | **Tidak perlu.** Data sync sudah pakai RabbitMQ consumer. Log collection sudah ada di ADR-014 (Loki). Menambah Logstash = duplikasi fungsi |
+| **Kibana** | Visualisasi & dashboard Elasticsearch | **Tidak perlu sekarang.** Dashboard admin dibangun custom (Next.js) dengan data dari PostgreSQL. Kibana hanya berguna jika tim ops butuh ad-hoc query langsung ke ES index — pertimbangkan di M8 untuk internal tooling |
+| **Full ELK** | Centralized logging & analytics | **Tidak perlu.** Stack observability sudah diputuskan di ADR-014: Prometheus + Grafana + Loki. Menambah ELK = overhead operasional ganda tanpa benefit tambahan yang jelas |
+
+**Kapan re-evaluate ELK:**
+- Jika Loki tidak memenuhi kebutuhan log query yang kompleks
+- Jika butuh Kibana untuk tim non-engineer (business analyst) explore data search secara ad-hoc
+- Jika volume log > kapasitas Loki
+
+### Consequences
+
+*   **PostgreSQL untuk dashboard** berarti report queries bisa membebani database service yang sama dengan production read/write. Mitigasi: gunakan read replica atau materialized views untuk heavy reports.
+*   **Tidak menambah ELK** berarti tim ops tidak punya GUI untuk ad-hoc explore Elasticsearch. Mitigasi: admin search config endpoints sudah tersedia via API.
+*   **Semua fitur ES inti sudah terimplementasi** — tidak ada gap kritikal yang menghalangi M6. Fitur search saat ini sudah production-grade untuk kebutuhan e-commerce.

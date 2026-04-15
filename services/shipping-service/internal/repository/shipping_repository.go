@@ -20,6 +20,21 @@ type ShippingRepository interface {
 
 	// GetProviderByCode returns a single active provider by its short code (e.g. "jne").
 	GetProviderByCode(ctx context.Context, code string) (*domain.ShippingProvider, error)
+
+	// UpsertProvinces bulk-inserts or updates provinces.
+	UpsertProvinces(ctx context.Context, provinces []domain.Province) error
+
+	// UpsertCities bulk-inserts or updates cities.
+	UpsertCities(ctx context.Context, cities []domain.City) error
+
+	// GetCityByID returns a city by its RajaOngkir ID.
+	GetCityByID(ctx context.Context, id int) (*domain.City, error)
+
+	// FindCityByName searches for a city by name (case-insensitive).
+	FindCityByName(ctx context.Context, name string) (*domain.City, error)
+
+	// CountCities returns the number of cities stored.
+	CountCities(ctx context.Context) (int64, error)
 }
 
 type shippingRepository struct {
@@ -64,4 +79,56 @@ func (r *shippingRepository) GetProviderByCode(ctx context.Context, code string)
 		return nil, fmt.Errorf("shipping_repository.GetProviderByCode: %w", err)
 	}
 	return &provider, nil
+}
+
+func (r *shippingRepository) UpsertProvinces(ctx context.Context, provinces []domain.Province) error {
+	if len(provinces) == 0 {
+		return nil
+	}
+	return r.db.WithContext(ctx).
+		Save(&provinces).Error
+}
+
+func (r *shippingRepository) UpsertCities(ctx context.Context, cities []domain.City) error {
+	if len(cities) == 0 {
+		return nil
+	}
+	// Batch in chunks of 100 to avoid overly large queries.
+	const batchSize = 100
+	for i := 0; i < len(cities); i += batchSize {
+		end := i + batchSize
+		if end > len(cities) {
+			end = len(cities)
+		}
+		if err := r.db.WithContext(ctx).Save(cities[i:end]).Error; err != nil {
+			return fmt.Errorf("shipping_repository.UpsertCities batch %d: %w", i/batchSize, err)
+		}
+	}
+	return nil
+}
+
+func (r *shippingRepository) GetCityByID(ctx context.Context, id int) (*domain.City, error) {
+	var city domain.City
+	if err := r.db.WithContext(ctx).First(&city, id).Error; err != nil {
+		return nil, fmt.Errorf("shipping_repository.GetCityByID: %w", err)
+	}
+	return &city, nil
+}
+
+func (r *shippingRepository) FindCityByName(ctx context.Context, name string) (*domain.City, error) {
+	var city domain.City
+	if err := r.db.WithContext(ctx).
+		Where("LOWER(name) = LOWER(?)", name).
+		First(&city).Error; err != nil {
+		return nil, fmt.Errorf("shipping_repository.FindCityByName: %w", err)
+	}
+	return &city, nil
+}
+
+func (r *shippingRepository) CountCities(ctx context.Context) (int64, error) {
+	var count int64
+	if err := r.db.WithContext(ctx).Model(&domain.City{}).Count(&count).Error; err != nil {
+		return 0, fmt.Errorf("shipping_repository.CountCities: %w", err)
+	}
+	return count, nil
 }

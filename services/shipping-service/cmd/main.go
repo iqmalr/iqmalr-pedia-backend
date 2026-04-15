@@ -11,12 +11,15 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/config"
+	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/cache"
+	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/server"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/database"
 	"github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/migrate"
+	pkgredis "github.com/iqmalr/iqmalr-pedia/shipping-service/pkg/redis"
 	"go.uber.org/zap"
 )
 
@@ -54,10 +57,31 @@ func main() {
 	}
 	defer func() { _ = database.Close(db) }()
 
+	// --- Redis (graceful degradation) ---
+	var appCache cache.Cache
+	redisClient, redisErr := pkgredis.New(cfg.Redis.Addr, cfg.Redis.Password, cfg.Redis.DB)
+	if redisErr != nil {
+		zl.Warn("redis unavailable, using noop cache", zap.Error(redisErr))
+		appCache = cache.NewNoopCache()
+	} else {
+		zl.Info("redis connected", zap.String("addr", cfg.Redis.Addr))
+		appCache = cache.NewRedisCache(redisClient)
+	}
+
+	// --- RajaOngkir client ---
+	roClient := client.NewRajaOngkirClient(cfg.RajaOngkir.BaseURL, cfg.RajaOngkir.APIKey)
+
 	// --- Dependency chain: repository → service → handler ---
 	shippingRepo := repository.NewShippingRepository(db)
-	shippingSvc := service.NewShippingService(shippingRepo, zl)
+	shippingSvc := service.NewShippingService(shippingRepo, roClient, appCache, zl)
 	shippingH := handler.NewShippingHandler(shippingSvc, zl)
+
+	// --- Sync province/city data from RajaOngkir (first run only) ---
+	if cfg.RajaOngkir.APIKey != "" {
+		if err := shippingSvc.SyncLocations(ctx); err != nil {
+			zl.Warn("location sync failed — address validation will be limited", zap.Error(err))
+		}
+	}
 
 	// --- Router ---
 	router := gin.New()
@@ -89,6 +113,9 @@ func main() {
 	defer cancel()
 	if err := srv.Shutdown(shutdownCtx); err != nil {
 		zl.Error("server shutdown", zap.Error(err))
+	}
+	if redisClient != nil {
+		_ = redisClient.Close()
 	}
 	zl.Info("server stopped")
 }

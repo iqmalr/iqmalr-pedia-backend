@@ -1,6 +1,6 @@
 # Refactor Shipping-Service → RajaOngkir Integration
 
-**Status:** Planned
+**Status:** In Progress
 **Priority:** P1 — replaces hardcoded rates with real courier data
 **Blocked by:** Nothing (API key available)
 
@@ -18,41 +18,43 @@ Replace shipping-service placeholder (hardcoded JNE/SiCepat/J&T rates) with real
 ## Tasks
 
 ### 1. RajaOngkir HTTP Client
-- [ ] Create `internal/client/rajaongkir_client.go`
-- [ ] Implement: `GetProvinces()`, `GetCities(provinceId)`, `GetCost(origin, destination, weight, courier)`
-- [ ] Config: `RAJAONGKIR_API_KEY`, `RAJAONGKIR_BASE_URL`
-- [ ] Rate limiting / retry logic
-- [ ] Response mapping to internal domain structs
+- [x] Create `internal/client/rajaongkir.go`
+- [x] Implement: `GetProvinces()`, `GetCities(provinceId)`, `GetAllCities()`, `GetCost(origin, destination, weight, courier)`
+- [x] Config: `RAJAONGKIR_API_KEY`, `RAJAONGKIR_BASE_URL`
+- [ ] Rate limiting / retry logic (deferred — cache mitigates for now)
+- [x] Response mapping to internal domain structs
 
 ### 2. Refactor CalculateShipping
-- [ ] Replace mock calculation in `internal/service/shipping_service.go`
-- [ ] Call RajaOngkir `/cost` endpoint with origin city, destination city, weight, courier
-- [ ] Support multiple couriers: jne, sicepat, jnt, pos, tiki
-- [ ] Map RajaOngkir response → `dto.CalculateShippingResponse` (both flat + nested format)
-- [ ] Cache results in Redis (same origin+dest+weight+courier = same result for ~1h)
+- [x] Replace mock calculation in `internal/service/shipping_service.go`
+- [x] Call RajaOngkir `/cost` endpoint with origin city, destination city, weight, courier
+- [x] Support multiple couriers: jne, pos, tiki (starter tier — sicepat/jnt require pro tier)
+- [x] Map RajaOngkir response → `dto.CalculateShippingResponse` (both flat + nested format)
+- [x] Cache results in Redis (same origin+dest+weight = same result for 1h)
+- [x] Graceful fallback to mock data when RajaOngkir is down
 
 ### 3. Seed Province/City Data
-- [ ] Migration: create `shipping_provinces` and `shipping_cities` tables
-- [ ] Fetch all provinces + cities from RajaOngkir at startup or via admin endpoint
-- [ ] Cache locally to avoid hitting API for every address lookup
+- [x] Migration 000004: create `shipping_provinces` and `shipping_cities` tables
+- [x] Fetch all provinces + cities from RajaOngkir at startup (`SyncLocations`)
+- [x] Skip sync if data already exists (idempotent)
 
 ### 4. Refactor ValidateAddress
-- [ ] Replace echo-back stub with actual city/province lookup from local DB
-- [ ] Return matched `city_id`, `province_id` for use in cost calculation
+- [x] Replace echo-back stub with actual city/province lookup from local DB
+- [x] Return matched `city_id`, `province_id` for use in cost calculation
 
 ### 5. Update ListCouriers
-- [ ] Keep DB-seeded providers but enrich with RajaOngkir service availability
-- [ ] Add supported service types per courier from RajaOngkir response
+- [x] Keep DB-seeded providers (unchanged — already DB-backed)
+- [ ] Enrich with RajaOngkir service availability (deferred — DB methods sufficient)
 
 ### 6. Config & Environment
-- [ ] Add to `config/config.go`: `RajaOngkirConfig { APIKey, BaseURL }`
-- [ ] Add to `.env`: `RAJAONGKIR_API_KEY=NIFs5jCC9c8dfb6f19460346Nc4wvf35`
+- [x] Add to `config/config.go`: `RajaOngkirConfig { APIKey, BaseURL }` + `RedisConfig`
+- [x] Add to `.env` and `.env.example`
 - [ ] Add to `docker-compose.yml`: `RAJAONGKIR_API_KEY` env var for shipping-service
-- [ ] Add `rajaongkir.md` to `.gitignore` ✅ (done)
+- [x] Add `rajaongkir.md` to `.gitignore` ✅ (done previously)
 
 ### 7. Update Transaction-Service Client
 - [ ] Update `ShippingHTTPClient` request format if calculate endpoint shape changes
 - [ ] Pass origin city_id from vendor address, destination from checkout address
+- Note: **not needed yet** — shipping-service handles flat format with auto city lookup + fallback to Jakarta origin
 
 ---
 
