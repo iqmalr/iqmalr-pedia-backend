@@ -25,9 +25,11 @@
 
 ### Priority 2 — Should Fix
 
-- [ ] media-service: fix media_variants schema (add file_size, quality, format columns)
-- [ ] shipping-service: add missing migration columns (api_endpoint, api_key, config JSONB, cutoff_time, cod_fee_percent, max dimensions)
-- [ ] shipping-service: add service/repository layers (handler queries DB directly)
+- [x] media-service: fix media_variants schema (add file_size, quality, format columns) — done in `d646ed1`, spec doc synced
+- [x] shipping-service: add missing migration columns — done in `d646ed1`
+- [x] shipping-service: add service/repository layers — done in `5054efb`
+- [x] shipping-service: RajaOngkir integration — done in `d11572c`
+- [x] transaction-service: pass city_id to shipping-service — done in `ff5625e`
 
 ### Priority 3 — Nice to Have
 

@@ -105,6 +105,9 @@ CREATE TABLE media_variants (
     url           TEXT        NOT NULL,
     width         INTEGER,
     height        INTEGER,
+    file_size     BIGINT,
+    quality       INTEGER,
+    format        VARCHAR(20),
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     CONSTRAINT uq_media_variants_file_name UNIQUE (media_file_id, name)
@@ -121,6 +124,9 @@ CREATE TABLE media_variants (
 | `url` | TEXT | Full Cloudinary transformation URL |
 | `width` | INTEGER | Variant width in pixels |
 | `height` | INTEGER | Variant height in pixels |
+| `file_size` | BIGINT | Variant file size in bytes |
+| `quality` | INTEGER | Compression quality (1-100) |
+| `format` | VARCHAR(20) | Variant format (webp, jpg, png) |
 
 ### Indexes
 
@@ -197,3 +203,5 @@ WHERE f.id = $1 AND f.deleted_at IS NULL;
 |------|-------------|
 | `000001_create_media_tables.up.sql` | Creates media_files, media_variants, indexes, trigger |
 | `000001_create_media_tables.down.sql` | Drops all tables and functions |
+| `000002_add_variant_columns.up.sql` | Adds file_size, quality, format to media_variants |
+| `000002_add_variant_columns.down.sql` | Drops file_size, quality, format columns |
