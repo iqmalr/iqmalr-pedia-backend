@@ -19,6 +19,7 @@ type CouponService interface {
 	Apply(ctx context.Context, req *dto.ApplyCouponRequest) (*dto.ApplyCouponResponse, error)
 	Revert(ctx context.Context, req *dto.RevertCouponRequest) (*dto.RevertCouponResponse, error)
 	GetStatistics(ctx context.Context, id uuid.UUID, q *dto.PromotionStatisticsQuery) (*dto.PromotionStatisticsResponse, error)
+	GetUsageAggregate(ctx context.Context, q *dto.UsageAggregateQuery) (*dto.UsageAggregateResponse, error)
 }
 
 // FlashSaleService defines all business operations for flash sale management.

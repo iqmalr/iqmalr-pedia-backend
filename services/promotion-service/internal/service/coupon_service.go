@@ -654,6 +654,50 @@ func (s *couponService) GetStatistics(ctx context.Context, id uuid.UUID, q *dto.
 	}, nil
 }
 
+func (s *couponService) GetUsageAggregate(ctx context.Context, q *dto.UsageAggregateQuery) (*dto.UsageAggregateResponse, error) {
+	now := time.Now().UTC()
+	start := now.AddDate(0, -1, 0) // default: last 30 days
+	end := now
+
+	if q.From != "" {
+		if t, err := time.Parse("2006-01-02", q.From); err == nil {
+			start = t
+		}
+	}
+	if q.To != "" {
+		if t, err := time.Parse("2006-01-02", q.To); err == nil {
+			end = t.Add(24 * time.Hour) // inclusive end date
+		}
+	}
+
+	aggs, err := s.couponUsageRepo.GetUsageAggregate(ctx, start, end)
+	if err != nil {
+		s.logger.Error("get usage aggregate failed", zap.Error(err))
+		return nil, err
+	}
+
+	items := make([]dto.UsageAggregateItem, 0, len(aggs))
+	for _, a := range aggs {
+		items = append(items, dto.UsageAggregateItem{
+			CouponID:      a.CouponID.String(),
+			Code:          a.Code,
+			Name:          a.Name,
+			Redemptions:   a.Redemptions,
+			UniqueUsers:   a.UniqueUsers,
+			DiscountTotal: a.DiscountTotal,
+			OrderRevenue:  a.OrderRevenue,
+		})
+	}
+
+	return &dto.UsageAggregateResponse{
+		Coupons: items,
+		Period: dto.PeriodInfo{
+			Start: start.Format("2006-01-02"),
+			End:   end.Format("2006-01-02"),
+		},
+	}, nil
+}
+
 // --- Helpers ---
 
 func (s *couponService) mapCouponToResponse(c *domain.Coupon, isActive bool) *dto.CouponResponse {

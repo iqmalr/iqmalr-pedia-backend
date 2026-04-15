@@ -40,7 +40,7 @@
 
 - [ ] media-service: video upload, search, statistics, optimized URLs, webhook, gRPC, events
 - [ ] shipping-service: full shipment lifecycle — blocked on courier API account
-- [ ] promotion-service: /internal/coupons/usage-aggregate — unblocks admin reporting
+- [x] promotion-service: /internal/coupons/usage-aggregate — unblocks admin reporting
 
 ### Phase 5 — Infra & Quality
 

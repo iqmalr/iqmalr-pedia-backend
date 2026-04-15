@@ -39,3 +39,26 @@ type UserSegmentStat struct {
 	NewCustomers      int `json:"newCustomers"`
 	ExistingCustomers int `json:"existingCustomers"`
 }
+
+// UsageAggregateQuery binds GET /internal/coupons/usage-aggregate query params.
+type UsageAggregateQuery struct {
+	From string `form:"from"` // YYYY-MM-DD
+	To   string `form:"to"`   // YYYY-MM-DD
+}
+
+// UsageAggregateItem is one coupon's aggregated usage within the queried period.
+type UsageAggregateItem struct {
+	CouponID      string  `json:"couponId"`
+	Code          string  `json:"code"`
+	Name          string  `json:"name"`
+	Redemptions   int     `json:"redemptions"`
+	UniqueUsers   int     `json:"uniqueUsers"`
+	DiscountTotal float64 `json:"discountTotal"`
+	OrderRevenue  float64 `json:"orderRevenue"`
+}
+
+// UsageAggregateResponse is the response for /internal/coupons/usage-aggregate.
+type UsageAggregateResponse struct {
+	Coupons []UsageAggregateItem `json:"coupons"`
+	Period  PeriodInfo           `json:"period"`
+}

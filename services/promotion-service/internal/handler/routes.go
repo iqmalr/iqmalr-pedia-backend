@@ -33,6 +33,7 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	{
 		internal.POST("/promotions/apply", cfg.CouponHandler.ApplyCoupon)
 		internal.POST("/promotions/revert", cfg.CouponHandler.RevertCoupon)
+		internal.GET("/coupons/usage-aggregate", cfg.CouponHandler.UsageAggregate)
 		internal.POST("/loyalty/earn", cfg.LoyaltyHandler.EarnPoints)
 	}
 

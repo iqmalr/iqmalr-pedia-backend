@@ -207,6 +207,23 @@ func (h *CouponHandler) GetStatistics(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Statistics retrieved successfully", resp)
 }
 
+// UsageAggregate handles GET /internal/coupons/usage-aggregate (internal token required).
+func (h *CouponHandler) UsageAggregate(c *gin.Context) {
+	var q dto.UsageAggregateQuery
+	if err := c.ShouldBindQuery(&q); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+
+	resp, err := h.svc.GetUsageAggregate(c.Request.Context(), &q)
+	if err != nil {
+		h.handleError(c, err)
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "Usage aggregate retrieved successfully", resp)
+}
+
 // handleError translates service errors to HTTP responses.
 func (h *CouponHandler) handleError(c *gin.Context, err error) {
 	var promoErr *service.PromoError
