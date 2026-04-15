@@ -46,7 +46,7 @@
 
 - [ ] Prometheus + Grafana (ADR-014) — metrics collection + dashboards
 - [ ] Loki log aggregation — centralized logging
-- [ ] golangci-lint CI/CD (ADR-016) — automated code quality checks
+- [x] golangci-lint config (ADR-016) — .golangci.yml created, runs per-service
 - [ ] k6 load tests (ADR-015) — performance benchmarks
 - [ ] Kubernetes manifests (ADR-005) — production deployment
 
