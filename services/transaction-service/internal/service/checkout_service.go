@@ -220,6 +220,7 @@ func addressSnapshotToShippingReq(a dto.AddressSnapshot) dto.SetShippingAddressR
 		AddressLine1:  a.AddressLine1,
 		AddressLine2:  a.AddressLine2,
 		City:          a.City,
+		CityID:        a.CityID,
 		State:         a.State,
 		PostalCode:    a.PostalCode,
 		Country:       a.Country,

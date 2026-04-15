@@ -52,9 +52,9 @@ Replace shipping-service placeholder (hardcoded JNE/SiCepat/J&T rates) with real
 - [x] Add `rajaongkir.md` to `.gitignore` ✅ (done previously)
 
 ### 7. Update Transaction-Service Client
-- [ ] Update `ShippingHTTPClient` request format if calculate endpoint shape changes
-- [ ] Pass origin city_id from vendor address, destination from checkout address
-- Note: **not needed yet** — shipping-service handles flat format with auto city lookup + fallback to Jakarta origin
+- [x] Add `city_id` field to `SetShippingAddressRequest` and `AddressSnapshot` DTOs
+- [x] Update `ShippingHTTPClient` to send nested format when `city_id` available, flat fallback otherwise
+- [x] Update `addressSnapshotToShippingReq` to pass `city_id` through
 
 ---
 

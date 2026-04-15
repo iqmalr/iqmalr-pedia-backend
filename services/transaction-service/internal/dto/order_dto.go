@@ -20,6 +20,7 @@ type AddressSnapshot struct {
 	AddressLine1  string   `json:"address_line1" binding:"required"`
 	AddressLine2  *string  `json:"address_line2"`
 	City          string   `json:"city" binding:"required"`
+	CityID        string   `json:"city_id"`
 	State         string   `json:"state" binding:"required"`
 	PostalCode    string   `json:"postal_code" binding:"required"`
 	Country       string   `json:"country" binding:"required"`

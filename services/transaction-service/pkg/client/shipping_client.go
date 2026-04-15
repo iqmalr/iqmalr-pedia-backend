@@ -33,9 +33,30 @@ func NewShippingHTTPClient(baseURL, internalToken string) ShippingClient {
 	}
 }
 
+// addressDetail mirrors shipping-service dto.AddressDetail.
+type addressDetail struct {
+	CityID     string `json:"cityId"`
+	District   string `json:"district"`
+	PostalCode string `json:"postalCode"`
+}
+
+// packageItem mirrors shipping-service dto.PackageItem.
+type packageItem struct {
+	Weight int `json:"weight"`
+}
+
+// calculateRequest sends the nested format when city_id is available,
+// falls back to flat format otherwise.
 type calculateRequest struct {
-	Address     string  `json:"address"`
-	WeightGrams float64 `json:"weight_grams"`
+	// Nested (preferred when city_id available)
+	Origin      *addressDetail `json:"origin,omitempty"`
+	Destination *addressDetail `json:"destination,omitempty"`
+	Items       []packageItem  `json:"items,omitempty"`
+	ItemValue   int64          `json:"itemValue,omitempty"`
+
+	// Flat (legacy fallback)
+	Address     string  `json:"address,omitempty"`
+	WeightGrams float64 `json:"weight_grams,omitempty"`
 }
 
 type calculateResponse struct {
@@ -49,10 +70,29 @@ type calculateResponse struct {
 }
 
 func (c *shippingHTTPClient) CalculateShipping(ctx context.Context, address dto.SetShippingAddressRequest, cartWeightGrams float64) ([]dto.ShippingOption, error) {
-	body, _ := json.Marshal(calculateRequest{
-		Address:     fmt.Sprintf("%s, %s, %s %s", address.AddressLine1, address.City, address.State, address.PostalCode),
-		WeightGrams: cartWeightGrams,
-	})
+	var reqBody calculateRequest
+
+	if address.CityID != "" {
+		// Nested format — shipping-service will call RajaOngkir with city IDs.
+		reqBody = calculateRequest{
+			Destination: &addressDetail{
+				CityID:     address.CityID,
+				District:   address.State,
+				PostalCode: address.PostalCode,
+			},
+			Items: []packageItem{
+				{Weight: int(cartWeightGrams)},
+			},
+		}
+	} else {
+		// Flat fallback — shipping-service will try city name lookup.
+		reqBody = calculateRequest{
+			Address:     fmt.Sprintf("%s, %s, %s %s", address.AddressLine1, address.City, address.State, address.PostalCode),
+			WeightGrams: cartWeightGrams,
+		}
+	}
+
+	body, _ := json.Marshal(reqBody)
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+"/internal/shipping/calculate", bytes.NewReader(body))
 	if err != nil {
