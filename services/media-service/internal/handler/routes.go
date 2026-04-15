@@ -37,16 +37,18 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	// -------------------------------------------------------------------------
 	api := r.Group("/api/v1", middleware.RequireAuth(cfg.JWTSecret))
 	{
+		writable := middleware.RequireRole("vendor", "admin")
+
 		media := api.Group("/media")
 		{
-			media.POST("/upload", cfg.MediaHandler.Upload)
-			media.POST("/video/upload", cfg.MediaHandler.UploadVideo)
-			media.GET("/upload-signature", cfg.MediaHandler.GetUploadSignature)
+			media.POST("/upload", writable, cfg.MediaHandler.Upload)
+			media.POST("/video/upload", writable, cfg.MediaHandler.UploadVideo)
+			media.GET("/upload-signature", writable, cfg.MediaHandler.GetUploadSignature)
 			media.GET("", cfg.MediaHandler.ListMedia)
-			media.POST("/delete-batch", cfg.MediaHandler.DeleteBatch)
+			media.POST("/delete-batch", writable, cfg.MediaHandler.DeleteBatch)
 			media.GET("/:id", cfg.MediaHandler.GetMedia)
-			media.PUT("/:id", cfg.MediaHandler.UpdateMedia)
-			media.DELETE("/:id", cfg.MediaHandler.DeleteMedia)
+			media.PUT("/:id", writable, cfg.MediaHandler.UpdateMedia)
+			media.DELETE("/:id", writable, cfg.MediaHandler.DeleteMedia)
 		}
 	}
 }

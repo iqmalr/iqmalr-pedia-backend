@@ -33,8 +33,8 @@
 
 ### Priority 3 — Nice to Have
 
-- [ ] media-service: add role-based access control on endpoints
-- [ ] media-service: fix `contains` helper → strings.Contains
+- [x] media-service: add role-based access control on endpoints — write endpoints require vendor/admin role
+- [x] media-service: fix `contains` helper → strings.Contains — already compliant, no change needed
 
 ### Deferred Endpoints
 
