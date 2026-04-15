@@ -23,9 +23,9 @@ type RouteConfig struct {
 func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	// Liveness / readiness are registered in main.go; duplicate-safe health stub.
 	r.GET("/health", func(c *gin.Context) {
-	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": "notification-service"})
 	})
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 
 	// --- Internal routes (service-to-service) ---
 	internal := r.Group("/internal")
