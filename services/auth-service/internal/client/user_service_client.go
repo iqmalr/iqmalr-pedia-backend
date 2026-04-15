@@ -39,9 +39,12 @@ func NewUserServiceClient(baseURL, internalAPIToken string) UserStatusChecker {
 }
 
 type checkActiveResponse struct {
-	UserID   string `json:"user_id"`
-	IsActive bool   `json:"is_active"`
-	Status   string `json:"status"`
+	Success bool `json:"success"`
+	Data    struct {
+		UserID   string `json:"user_id"`
+		IsActive bool   `json:"is_active"`
+		Status   string `json:"status"`
+	} `json:"data"`
 }
 
 func (c *userServiceClient) CheckActive(ctx context.Context, userID string) (bool, string, error) {
@@ -72,5 +75,5 @@ func (c *userServiceClient) CheckActive(ctx context.Context, userID string) (boo
 		return false, "", fmt.Errorf("user_service_client: decode response: %w", err)
 	}
 
-	return body.IsActive, body.Status, nil
+	return body.Data.IsActive, body.Data.Status, nil
 }

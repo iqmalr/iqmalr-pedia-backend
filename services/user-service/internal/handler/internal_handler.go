@@ -105,7 +105,14 @@ func (h *UserInternalHandler) CheckActiveUser(c *gin.Context) {
 		return
 	}
 	if !found {
-		ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "user not found")
+		// Profile not yet created (new registration, event not yet consumed).
+		// Auth-service already verified the user exists in auth_db, so treat
+		// as active to avoid blocking login for newly registered users.
+		SuccessResponse(c, http.StatusOK, "ok", gin.H{
+			"user_id":   id,
+			"is_active": true,
+			"status":    "active",
+		})
 		return
 	}
 

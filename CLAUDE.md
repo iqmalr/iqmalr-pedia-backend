@@ -12,7 +12,7 @@ Before any transaction-service task, read:
 4. `iqmalr-pedia-docs/sequence-diagrams/03-transaction-flow-sequence.md`
 
 ## Service Status
-auth(Done) | user(Done) | vendor(Done) | product(Done) | search(Done) | transaction(Active/M4) | shipping(Pending/M5) | promotion(Pending/M5) | notification(Pending/M5) | media(Pending)
+auth(Done) | user(Done) | vendor(Done) | product(Done) | search(Done) | transaction(Done/M4) | shipping(Done/M5) | promotion(Done/M5) | notification(Done/M5) | media(Done) | admin(Done/M6)
 
 ## Go Conventions
 - **Structure**: `cmd/main.go`, `config/config.go`, `internal/{domain,dto,handler,repository,service,server}`, `migrations/`, `pkg/`
