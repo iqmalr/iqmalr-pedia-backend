@@ -490,6 +490,28 @@ services:
     networks:
       - iqmalr
 
+  loki:
+    image: grafana/loki:2.9.4
+    volumes:
+      - ./infrastructure/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+    networks:
+      - iqmalr
+
+  promtail:
+    image: grafana/promtail:2.9.4
+    volumes:
+      - ./infrastructure/promtail/promtail-config.yml:/etc/promtail/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+    networks:
+      - iqmalr
+
   grafana:
     image: grafana/grafana:10.4.1
     environment:
@@ -498,10 +520,12 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
     ports:
       - "3000:3000"
     depends_on:
       - prometheus
+      - loki
     networks:
       - iqmalr
 
@@ -534,3 +558,4 @@ volumes:
   es_data:
   prometheus_data:
   grafana_data:
+  loki_data:

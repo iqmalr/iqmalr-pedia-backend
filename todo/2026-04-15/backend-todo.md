@@ -45,7 +45,7 @@
 ### Phase 5 — Infra & Quality
 
 - [x] Prometheus + Grafana (ADR-014) — docker-compose + prometheus.yml + /metrics on shipping-service
-- [ ] Loki log aggregation — centralized logging
+- [x] Loki log aggregation — Loki + Promtail in docker-compose, Grafana auto-provisioned datasources
 - [x] golangci-lint config (ADR-016) — .golangci.yml created, runs per-service
 - [ ] k6 load tests (ADR-015) — performance benchmarks
 - [ ] Kubernetes manifests (ADR-005) — production deployment
