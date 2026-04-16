@@ -6,9 +6,8 @@ info:
     Covers dashboard, user/vendor/product moderation, order management,
     disputes, reporting, and admin-user RBAC.
 
-    **This is a partial spec covering 37 endpoints (Auth, Dashboard, Users,
-    Vendors, Products, Orders, Disputes, Reports). Admin-Users endpoints
-    will be added in subsequent spec updates.**
+    **Complete spec — 47/47 endpoints (Auth, Dashboard, Users, Vendors,
+    Products, Orders, Disputes, Reports, AdminUsers, Roles).**
 
     All protected endpoints require an admin-issued JWT (separate from the
     customer/vendor JWT issued by auth-service). Two middleware layers apply
@@ -46,7 +45,11 @@ tags:
   - name: Disputes
     description: Dispute listing and resolution (permission varies per endpoint)
   - name: Reports
-    description: Sales, order, financial, vendor, and customer reports (permission varies per endpoint)
+    description: Sales, order, financial, vendor, customer, and promotion reports; CSV/XLSX export (permission varies per endpoint)
+  - name: AdminUsers
+    description: Admin user CRUD, password reset, and deactivation — super_admin role required (permission varies per endpoint)
+  - name: Roles
+    description: Role listing — super_admin role required (permission: admin_users.view)
   - name: System
     description: Liveness and readiness probes — no authentication required
 
@@ -2348,6 +2351,573 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /api/v1/admin/reports/promotions:
+    get:
+      tags: [Reports]
+      summary: Get promotion report
+      description: |
+        Returns per-coupon metrics for all coupons active during the given date
+        range: redemption count, total discount amount, attributed revenue, and
+        computed ROI percentage (`(attributed_revenue - discount_total) /
+        discount_total * 100`). ROI returns `0.0` when `discount_total` is zero
+        to guard against divide-by-zero. The `from` and `to` parameters are
+        required (RFC 3339).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+      responses:
+        '200':
+          description: Promotion report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromotionReportSuccessResponse'
+              example:
+                success: true
+                message: promotion report retrieved
+                data:
+                  coupons:
+                    - coupon_id: coupon-uuid
+                      code: SAVE20
+                      name: 20% Off Electronics
+                      redemptions: 142
+                      discount_total: 4260000.00
+                      attributed_revenue: 21300000.00
+                      roi_pct: 400.0
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000037
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/export:
+    get:
+      tags: [Reports]
+      summary: Export report as CSV or XLSX
+      description: |
+        Streams a CSV or XLSX file for the requested report type. The response
+        body is the raw file content (not a JSON envelope). The
+        `Content-Disposition` header carries the suggested filename and
+        `Content-Type` is set to `text/csv` or
+        `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+        accordingly.
+
+        `type` and `format` are required. `from` and `to` are required. All
+        other filter parameters are optional and mirror those of the
+        corresponding JSON report endpoint.
+
+        Financial report exports (`type=financial`) additionally require the
+        `reports.financial` permission even for callers who already hold
+        `reports.view`.
+
+        Requires permission: `reports.view` (plus `reports.financial` when
+        `type=financial`).
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: Report type to export
+          schema:
+            type: string
+            enum: [sales, orders, financial, vendors, customers, promotions]
+        - name: format
+          in: query
+          required: true
+          description: Output file format
+          schema:
+            type: string
+            enum: [csv, xlsx]
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: vendor_id
+          in: query
+          description: Restrict to a single vendor UUID (applicable to relevant report types)
+          schema:
+            type: string
+            format: uuid
+        - name: product_ids
+          in: query
+          description: Comma-separated product UUIDs (applicable to sales report type)
+          schema:
+            type: string
+            example: uuid1,uuid2
+      responses:
+        '200':
+          description: File streamed successfully
+          headers:
+            Content-Disposition:
+              description: Attachment filename (e.g. `attachment; filename="sales_2026-04-01_2026-04-30.csv"`)
+              schema:
+                type: string
+            Content-Type:
+              description: MIME type of the exported file
+              schema:
+                type: string
+                enum:
+                  - text/csv
+                  - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          description: Upstream service temporarily unavailable while building export data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: UPSTREAM_ERROR
+                  message: failed to generate export
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000038
+                  timestamp: "2026-04-16T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # AdminUsers  (super_admin role required on all routes)
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/admin-users:
+    get:
+      tags: [AdminUsers]
+      summary: List admin users
+      description: |
+        Returns a paginated list of admin users. Supports filtering by role,
+        active status, and a free-text search against name and email.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      parameters:
+        - name: role_id
+          in: query
+          description: Filter by role UUID
+          schema:
+            type: string
+            format: uuid
+        - name: is_active
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+        - name: search
+          in: query
+          description: Free-text search against name and email
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Admin users retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserListSuccessResponse'
+              example:
+                success: true
+                message: admin users retrieved
+                data:
+                  data:
+                    - id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      email: manager@iqmalrpedia.com
+                      name: Content Manager
+                      is_active: true
+                      role_id: role-uuid
+                      role_name: content_manager
+                      last_login_at: "2026-04-15T09:00:00Z"
+                      created_at: "2026-01-10T08:00:00Z"
+                  total: 5
+                  page: 1
+                  limit: 20
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000039
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    post:
+      tags: [AdminUsers]
+      summary: Create admin user
+      description: |
+        Creates a new admin user with the specified role. The password must be
+        at least 8 characters and include at least one letter, one digit, and
+        one symbol. Returns 400 if the password fails validation or if the
+        specified role does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.create`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAdminUserRequest'
+            example:
+              email: newmanager@iqmalrpedia.com
+              password: "Secure@789"
+              name: New Manager
+              role_id: role-uuid
+      responses:
+        '201':
+          description: Admin user created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserSuccessResponse'
+              example:
+                success: true
+                message: admin user created
+                data:
+                  id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2b
+                  email: newmanager@iqmalrpedia.com
+                  name: New Manager
+                  is_active: true
+                  role_id: role-uuid
+                  role_name: content_manager
+                  last_login_at: null
+                  created_at: "2026-04-16T10:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000040
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}:
+    get:
+      tags: [AdminUsers]
+      summary: Get admin user
+      description: |
+        Returns the full profile of a single admin user. Returns 404 if the
+        admin user does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Admin user retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserSuccessResponse'
+              example:
+                success: true
+                message: admin user retrieved
+                data:
+                  id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  email: manager@iqmalrpedia.com
+                  name: Content Manager
+                  is_active: true
+                  role_id: role-uuid
+                  role_name: content_manager
+                  last_login_at: "2026-04-15T09:00:00Z"
+                  created_at: "2026-01-10T08:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000041
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    put:
+      tags: [AdminUsers]
+      summary: Update admin user
+      description: |
+        Updates `name` and/or `role_id` for an admin user. At least one field
+        must be provided; omitted fields are left unchanged. Returns 404 if the
+        admin user does not exist. Returns 400 if neither field is provided or
+        if the specified role does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAdminUserRequest'
+            example:
+              name: Senior Content Manager
+              role_id: new-role-uuid
+      responses:
+        '200':
+          description: Admin user updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserSuccessResponse'
+              example:
+                success: true
+                message: admin user updated
+                data:
+                  id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  email: manager@iqmalrpedia.com
+                  name: Senior Content Manager
+                  is_active: true
+                  role_id: new-role-uuid
+                  role_name: senior_manager
+                  last_login_at: "2026-04-15T09:00:00Z"
+                  created_at: "2026-01-10T08:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000042
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}/reset-password:
+    post:
+      tags: [AdminUsers]
+      summary: Reset admin user password
+      description: |
+        Initiates a password reset for the target admin user. A temporary
+        password is generated server-side and will be delivered via the
+        notification-service (the temporary password is NOT returned in the
+        response body). Returns 404 if the admin user does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Password reset initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResetPasswordSuccessResponse'
+              example:
+                success: true
+                message: password reset initiated; temporary password will be delivered via notification-service
+                data:
+                  message: password reset initiated; temporary password will be delivered via notification-service
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000043
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}/deactivate:
+    post:
+      tags: [AdminUsers]
+      summary: Deactivate admin user
+      description: |
+        Sets `is_active = false` on the target admin user, preventing future
+        logins. This action is recorded in the audit log. Returns 404 if the
+        admin user does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Admin user deactivated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: admin user deactivated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000044
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}/audit-log:
+    get:
+      tags: [AdminUsers]
+      summary: Get admin user audit log
+      description: |
+        Returns a paginated list of audit log entries written by or about the
+        specified admin user. Supports filtering by a date range (`from`/`to`)
+        and by `action` string. Results are ordered by `created_at` descending.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+        - name: from
+          in: query
+          description: Earliest entry timestamp (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+            example: "2026-04-01T00:00:00Z"
+        - name: to
+          in: query
+          description: Latest entry timestamp (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+            example: "2026-04-30T23:59:59Z"
+        - name: action
+          in: query
+          description: Filter by audit action string (e.g. admin_user.create)
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Audit log retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogSuccessResponse'
+              example:
+                success: true
+                message: audit log retrieved
+                data:
+                  data:
+                    - id: audit-uuid
+                      admin_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      action: admin_user.create
+                      resource_type: admin_user
+                      resource_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2b
+                      payload:
+                        email: newmanager@iqmalrpedia.com
+                      ip: 203.0.113.42
+                      created_at: "2026-04-16T10:00:00Z"
+                  total: 1
+                  page: 1
+                  limit: 20
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000045
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Roles  (super_admin role required)
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/roles:
+    get:
+      tags: [Roles]
+      summary: List roles
+      description: |
+        Returns the complete (un-paginated) list of admin roles with their
+        associated permissions. This endpoint is intentionally small — the
+        number of roles is bounded and does not warrant pagination.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      responses:
+        '200':
+          description: Roles retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleListSuccessResponse'
+              example:
+                success: true
+                message: roles retrieved
+                data:
+                  - id: role-uuid-1
+                    name: super_admin
+                    permissions:
+                      - "*"
+                    description: Full platform access
+                    created_at: "2026-01-01T00:00:00Z"
+                    updated_at: "2026-01-01T00:00:00Z"
+                  - id: role-uuid-2
+                    name: content_manager
+                    permissions:
+                      - products.view
+                      - products.moderate
+                    description: Can moderate product listings
+                    created_at: "2026-01-01T00:00:00Z"
+                    updated_at: "2026-01-01T00:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000046
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
 # =============================================================================
 # Components
 # =============================================================================
@@ -4237,6 +4807,334 @@ components:
           example: customer report retrieved
         data:
           $ref: '#/components/schemas/CustomerReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Promotion report ----------------------------------------------------
+
+    PromotionCouponRowDTO:
+      type: object
+      description: Per-coupon aggregate metrics row
+      properties:
+        coupon_id:
+          type: string
+          format: uuid
+          example: coupon-uuid
+        code:
+          type: string
+          example: SAVE20
+        name:
+          type: string
+          example: 20% Off Electronics
+        redemptions:
+          type: integer
+          format: int64
+          example: 142
+        discount_total:
+          type: number
+          format: double
+          description: Total discount amount applied across all redemptions
+          example: 4260000.00
+        attributed_revenue:
+          type: number
+          format: double
+          description: Revenue from orders that used this coupon
+          example: 21300000.00
+        roi_pct:
+          type: number
+          format: double
+          description: "(attributed_revenue - discount_total) / discount_total * 100. Returns 0.0 when discount_total is zero."
+          example: 400.0
+      required: [coupon_id, code, name, redemptions, discount_total, attributed_revenue, roi_pct]
+
+    PromotionReportDTO:
+      type: object
+      properties:
+        coupons:
+          type: array
+          items:
+            $ref: '#/components/schemas/PromotionCouponRowDTO'
+      required: [coupons]
+
+    PromotionReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: promotion report retrieved
+        data:
+          $ref: '#/components/schemas/PromotionReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- AdminUsers ----------------------------------------------------------
+
+    AdminUserDTO:
+      type: object
+      description: Flattened admin user with inlined role name
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        email:
+          type: string
+          format: email
+          example: manager@iqmalrpedia.com
+        name:
+          type: string
+          example: Content Manager
+        is_active:
+          type: boolean
+          example: true
+        role_id:
+          type: string
+          format: uuid
+          example: role-uuid
+        role_name:
+          type: string
+          example: content_manager
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-04-15T09:00:00Z"
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-01-10T08:00:00Z"
+      required: [id, email, name, is_active, role_id, role_name, created_at]
+
+    AdminUserListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUserDTO'
+        total:
+          type: integer
+          format: int64
+          example: 5
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+      required: [data, total, page, limit]
+
+    AdminUserListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: admin users retrieved
+        data:
+          $ref: '#/components/schemas/AdminUserListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    AdminUserSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: admin user retrieved
+        data:
+          $ref: '#/components/schemas/AdminUserDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    CreateAdminUserRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/admin-users
+      properties:
+        email:
+          type: string
+          format: email
+          example: newmanager@iqmalrpedia.com
+        password:
+          type: string
+          minLength: 8
+          description: Must contain at least one letter, one digit, and one symbol
+          example: "Secure@789"
+        name:
+          type: string
+          example: New Manager
+        role_id:
+          type: string
+          format: uuid
+          example: role-uuid
+      required: [email, password, name, role_id]
+
+    UpdateAdminUserRequest:
+      type: object
+      description: |
+        Request body for PUT /api/v1/admin/admin-users/:id.
+        At least one of `name` or `role_id` must be present.
+      properties:
+        name:
+          type: string
+          nullable: true
+          example: Senior Content Manager
+        role_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: new-role-uuid
+
+    ResetPasswordResponseDTO:
+      type: object
+      properties:
+        message:
+          type: string
+          example: password reset initiated; temporary password will be delivered via notification-service
+      required: [message]
+
+    ResetPasswordSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: password reset initiated; temporary password will be delivered via notification-service
+        data:
+          $ref: '#/components/schemas/ResetPasswordResponseDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    AuditLogEntryDTO:
+      type: object
+      description: Single row from admin_audit_logs
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: audit-uuid
+        admin_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        action:
+          type: string
+          example: admin_user.create
+        resource_type:
+          type: string
+          example: admin_user
+        resource_id:
+          type: string
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2b
+        payload:
+          type: object
+          description: Sanitised request payload captured at the time of the action
+          additionalProperties: true
+          example:
+            email: newmanager@iqmalrpedia.com
+        ip:
+          type: string
+          example: 203.0.113.42
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-04-16T10:00:00Z"
+      required: [id, action, resource_type, resource_id, payload, ip, created_at]
+
+    AuditLogListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLogEntryDTO'
+        total:
+          type: integer
+          format: int64
+          example: 1
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+      required: [data, total, page, limit]
+
+    AuditLogSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: audit log retrieved
+        data:
+          $ref: '#/components/schemas/AuditLogListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Roles ---------------------------------------------------------------
+
+    RoleDTO:
+      type: object
+      description: Admin role with its permissions
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: role-uuid-1
+        name:
+          type: string
+          example: super_admin
+        permissions:
+          type: array
+          items:
+            type: string
+          example: ["*"]
+        description:
+          type: string
+          example: Full platform access
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-01-01T00:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-01-01T00:00:00Z"
+      required: [id, name, permissions, description, created_at, updated_at]
+
+    RoleListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: roles retrieved
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleDTO'
         meta:
           $ref: '#/components/schemas/MetaDTO'
       required: [success, message, data, meta]
