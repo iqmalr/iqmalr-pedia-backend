@@ -24,6 +24,13 @@ type ListParams struct {
 	Limit        int
 }
 
+// StatsByType groups file_size and count by resource_type.
+type StatsByType struct {
+	ResourceType string
+	TotalBytes   int64
+	Count        int64
+}
+
 // MediaRepository defines the persistence contract for media files.
 type MediaRepository interface {
 	Create(ctx context.Context, m *domain.MediaFile) error
@@ -31,6 +38,8 @@ type MediaRepository interface {
 	List(ctx context.Context, params ListParams) ([]*domain.MediaFile, int64, error)
 	Update(ctx context.Context, m *domain.MediaFile) error
 	SoftDelete(ctx context.Context, id uuid.UUID) error
+	StatsByType(ctx context.Context, startDate, endDate string) ([]StatsByType, error)
+	CountDeleted(ctx context.Context, startDate, endDate string) (count int64, freedBytes int64, err error)
 }
 
 type mediaRepository struct {
@@ -171,4 +180,60 @@ func (r *mediaRepository) SoftDelete(ctx context.Context, id uuid.UUID) error {
 		return fmt.Errorf("media_repository.SoftDelete: %w", err)
 	}
 	return nil
+}
+
+// StatsByType returns per-resource-type byte totals and counts for live (non-deleted) records.
+// Optional startDate/endDate (YYYY-MM-DD or RFC3339) narrow the window to created_at.
+func (r *mediaRepository) StatsByType(ctx context.Context, startDate, endDate string) ([]StatsByType, error) {
+	q := r.db.WithContext(ctx).
+		Model(&domain.MediaFile{}).
+		Select("resource_type, SUM(file_size) as total_bytes, COUNT(*) as count").
+		Where("deleted_at IS NULL").
+		Group("resource_type")
+
+	if startDate != "" {
+		if t, err := parseDate(startDate); err == nil {
+			q = q.Where("created_at >= ?", t)
+		}
+	}
+	if endDate != "" {
+		if t, err := parseDate(endDate); err == nil {
+			q = q.Where("created_at <= ?", t.Add(24*time.Hour-time.Nanosecond))
+		}
+	}
+
+	var rows []StatsByType
+	if err := q.Scan(&rows).Error; err != nil {
+		return nil, fmt.Errorf("media_repository.StatsByType: %w", err)
+	}
+	return rows, nil
+}
+
+// CountDeleted returns the number of soft-deleted records and total bytes freed
+// (from file_size at deletion time) within the optional date window.
+func (r *mediaRepository) CountDeleted(ctx context.Context, startDate, endDate string) (int64, int64, error) {
+	q := r.db.WithContext(ctx).
+		Model(&domain.MediaFile{}).
+		Where("deleted_at IS NOT NULL")
+
+	if startDate != "" {
+		if t, err := parseDate(startDate); err == nil {
+			q = q.Where("deleted_at >= ?", t)
+		}
+	}
+	if endDate != "" {
+		if t, err := parseDate(endDate); err == nil {
+			q = q.Where("deleted_at <= ?", t.Add(24*time.Hour-time.Nanosecond))
+		}
+	}
+
+	type result struct {
+		Count      int64
+		FreedBytes int64
+	}
+	var res result
+	if err := q.Select("COUNT(*) as count, COALESCE(SUM(file_size),0) as freed_bytes").Scan(&res).Error; err != nil {
+		return 0, 0, fmt.Errorf("media_repository.CountDeleted: %w", err)
+	}
+	return res.Count, res.FreedBytes, nil
 }

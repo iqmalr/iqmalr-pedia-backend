@@ -296,6 +296,174 @@ func (h *MediaHandler) DeleteBatch(c *gin.Context) {
 	})
 }
 
+// UploadBatch handles POST /api/v1/media/upload-batch.
+// It accepts a multipart form with one or more "files" fields and loops each
+// through the single-upload pipeline, collecting results.
+func (h *MediaHandler) UploadBatch(c *gin.Context) {
+	form, err := c.MultipartForm()
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_REQUEST", "multipart form required")
+		return
+	}
+
+	fileHeaders := form.File["files"]
+	if len(fileHeaders) == 0 {
+		ErrorResponse(c, http.StatusBadRequest, "MEDIA_001", "no files provided")
+		return
+	}
+
+	var req dto.UploadRequest
+	// Bind the metadata fields that share names with single upload.
+	_ = c.ShouldBind(&req)
+
+	files := make([]service.BatchFile, 0, len(fileHeaders))
+	for _, fh := range fileHeaders {
+		f, err := fh.Open()
+		if err != nil {
+			h.log.Warn("batch upload: cannot open file", zap.String("filename", fh.Filename), zap.Error(err))
+			continue
+		}
+		data, err := io.ReadAll(io.LimitReader(f, 10*1024*1024+1))
+		f.Close()
+		if err != nil {
+			h.log.Warn("batch upload: cannot read file", zap.String("filename", fh.Filename), zap.Error(err))
+			continue
+		}
+		files = append(files, service.BatchFile{Data: data, Filename: fh.Filename})
+	}
+
+	if len(files) == 0 {
+		ErrorResponse(c, http.StatusBadRequest, "MEDIA_001", "no readable files in request")
+		return
+	}
+
+	result := h.svc.UploadBatch(c.Request.Context(), files, req)
+	SuccessResponse(c, http.StatusCreated, "Batch upload completed", result)
+}
+
+// Transform handles POST /api/v1/media/:id/transform.
+func (h *MediaHandler) Transform(c *gin.Context) {
+	id, err := parseUUID(c, "id")
+	if err != nil {
+		return
+	}
+
+	var req dto.TransformRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_REQUEST", err.Error())
+		return
+	}
+
+	resp, err := h.svc.TransformURL(c.Request.Context(), id, req)
+	if err != nil {
+		if isNotFoundError(err) {
+			ErrorResponse(c, http.StatusNotFound, "MEDIA_005", "media not found")
+			return
+		}
+		h.log.Error("transform failed", zap.String("id", id.String()), zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "MEDIA_007", "failed to generate transform URL")
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "Transform URL generated", resp)
+}
+
+// Search handles POST /api/v1/media/search.
+func (h *MediaHandler) Search(c *gin.Context) {
+	var req dto.SearchRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_REQUEST", err.Error())
+		return
+	}
+
+	resp, err := h.svc.Search(c.Request.Context(), req)
+	if err != nil {
+		h.log.Error("media search failed", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "search failed")
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "Search completed", resp)
+}
+
+// OptimizedURLs handles POST /api/v1/media/optimized-urls.
+func (h *MediaHandler) OptimizedURLs(c *gin.Context) {
+	var req dto.OptimizedURLsRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_REQUEST", err.Error())
+		return
+	}
+
+	resp, err := h.svc.OptimizedURLs(c.Request.Context(), req)
+	if err != nil {
+		h.log.Error("optimized-urls failed", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to generate optimized URLs")
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "Optimized URLs generated", resp)
+}
+
+// VideoThumbnail handles POST /api/v1/media/video/:id/thumbnail.
+func (h *MediaHandler) VideoThumbnail(c *gin.Context) {
+	id, err := parseUUID(c, "id")
+	if err != nil {
+		return
+	}
+
+	var req dto.VideoThumbnailRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_REQUEST", err.Error())
+		return
+	}
+
+	resp, err := h.svc.VideoThumbnail(c.Request.Context(), id, req)
+	if err != nil {
+		if isNotFoundError(err) {
+			ErrorResponse(c, http.StatusNotFound, "MEDIA_005", "media not found")
+			return
+		}
+		h.log.Error("video thumbnail failed", zap.String("id", id.String()), zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "MEDIA_015", "video processing failed")
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "Thumbnail URL generated", resp)
+}
+
+// Statistics handles GET /api/v1/media/statistics.
+func (h *MediaHandler) Statistics(c *gin.Context) {
+	startDate := c.Query("startDate")
+	endDate := c.Query("endDate")
+
+	resp, err := h.svc.Statistics(c.Request.Context(), startDate, endDate)
+	if err != nil {
+		h.log.Error("statistics failed", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to retrieve statistics")
+		return
+	}
+
+	SuccessResponse(c, http.StatusOK, "Statistics retrieved", resp)
+}
+
+// CloudinaryWebhook handles POST /media/webhook/cloudinary.
+// No JWT is required — Cloudinary sends this server-to-server.
+func (h *MediaHandler) CloudinaryWebhook(c *gin.Context) {
+	var payload dto.CloudinaryWebhookPayload
+	if err := c.ShouldBindJSON(&payload); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "INVALID_REQUEST", err.Error())
+		return
+	}
+
+	if err := h.svc.ProcessWebhook(c.Request.Context(), payload); err != nil {
+		h.log.Error("webhook processing failed", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "webhook processing failed")
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Webhook processed"})
+}
+
 // --- helpers ---
 
 func parseUUID(c *gin.Context, param string) (uuid.UUID, error) {
@@ -311,6 +479,10 @@ func parseUUID(c *gin.Context, param string) (uuid.UUID, error) {
 func isValidationError(err error) bool {
 	msg := err.Error()
 	return strings.Contains(msg, "MB limit") || strings.Contains(msg, "unsupported format")
+}
+
+func isNotFoundError(err error) bool {
+	return errors.Is(err, gorm.ErrRecordNotFound)
 }
 
 func jsonRaw(raw interface{ MarshalJSON() ([]byte, error) }) interface{} {

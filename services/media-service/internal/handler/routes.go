@@ -34,23 +34,43 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 		internal.DELETE("/media/:id", cfg.MediaHandler.DeleteMedia)
 	}
 
+	// Cloudinary webhook — no JWT, server-to-server call from Cloudinary.
+	r.POST("/media/webhook/cloudinary", cfg.MediaHandler.CloudinaryWebhook)
+
 	// -------------------------------------------------------------------------
 	// Public API — JWT required for all /api/v1 routes.
 	// -------------------------------------------------------------------------
 	api := r.Group("/api/v1", middleware.RequireAuth(cfg.JWTSecret))
 	{
 		writable := middleware.RequireRole("vendor", "admin")
+		adminOnly := middleware.RequireRole("admin")
 
 		media := api.Group("/media")
 		{
+			// Existing endpoints.
 			media.POST("/upload", writable, cfg.MediaHandler.Upload)
-			media.POST("/video/upload", writable, cfg.MediaHandler.UploadVideo)
 			media.GET("/upload-signature", writable, cfg.MediaHandler.GetUploadSignature)
 			media.GET("", cfg.MediaHandler.ListMedia)
 			media.POST("/delete-batch", writable, cfg.MediaHandler.DeleteBatch)
+
+			// New endpoints — must be registered before /:id to avoid routing conflicts.
+			media.POST("/upload-batch", writable, cfg.MediaHandler.UploadBatch)
+			media.POST("/search", cfg.MediaHandler.Search)
+			media.POST("/optimized-urls", cfg.MediaHandler.OptimizedURLs)
+			media.GET("/statistics", adminOnly, cfg.MediaHandler.Statistics)
+
+			// Video sub-group — consolidates video/upload and video/:id/thumbnail.
+			video := media.Group("/video")
+			{
+				video.POST("/upload", writable, cfg.MediaHandler.UploadVideo)
+				video.POST("/:id/thumbnail", writable, cfg.MediaHandler.VideoThumbnail)
+			}
+
+			// Parameterised routes last to avoid shadowing fixed paths above.
 			media.GET("/:id", cfg.MediaHandler.GetMedia)
 			media.PUT("/:id", writable, cfg.MediaHandler.UpdateMedia)
 			media.DELETE("/:id", writable, cfg.MediaHandler.DeleteMedia)
+			media.POST("/:id/transform", writable, cfg.MediaHandler.Transform)
 		}
 	}
 }

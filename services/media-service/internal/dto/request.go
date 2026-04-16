@@ -50,3 +50,79 @@ type ListRequest struct {
 type HealthResponse struct {
 	Status string `json:"status"`
 }
+
+// SearchRequest is the body for POST /api/v1/media/search.
+type SearchRequest struct {
+	Query        string                 `json:"query"`
+	Folder       string                 `json:"folder"`
+	Tags         []string               `json:"tags"`
+	ResourceType string                 `json:"resourceType"`
+	Context      map[string]string      `json:"context"`
+	DateRange    *DateRangeFilter       `json:"dateRange"`
+	Page         int                    `json:"page"`
+	Limit        int                    `json:"limit"`
+}
+
+// DateRangeFilter is used in SearchRequest to filter by date.
+type DateRangeFilter struct {
+	Start string `json:"start"` // YYYY-MM-DD
+	End   string `json:"end"`   // YYYY-MM-DD
+}
+
+// TransformRequest is the body for POST /api/v1/media/:id/transform.
+type TransformRequest struct {
+	Transformations []TransformationStep `json:"transformations" binding:"required,min=1"`
+	Signed          bool                 `json:"signed"`
+	ExpiresIn       int                  `json:"expiresIn"` // seconds
+}
+
+// TransformationStep holds one Cloudinary transformation operation.
+type TransformationStep struct {
+	Width   *int    `json:"width,omitempty"`
+	Height  *int    `json:"height,omitempty"`
+	Crop    string  `json:"crop,omitempty"`
+	Gravity string  `json:"gravity,omitempty"`
+	Quality string  `json:"quality,omitempty"`
+	Format  string  `json:"format,omitempty"`
+	Effect  string  `json:"effect,omitempty"`
+}
+
+// OptimizedURLsRequest is the body for POST /api/v1/media/optimized-urls.
+type OptimizedURLsRequest struct {
+	MediaIDs []string     `json:"mediaIds" binding:"required,min=1"`
+	Sizes    []SizeSpec   `json:"sizes" binding:"required,min=1"`
+	Format   string       `json:"format"`
+	Quality  string       `json:"quality"`
+}
+
+// SizeSpec describes one named size variant in an optimized-urls request.
+type SizeSpec struct {
+	Name   string `json:"name" binding:"required"`
+	Width  *int   `json:"width"`
+	Height *int   `json:"height"`
+	Crop   string `json:"crop"`
+}
+
+// VideoThumbnailRequest is the body for POST /api/v1/media/video/:id/thumbnail.
+type VideoThumbnailRequest struct {
+	Timestamp float64 `json:"timestamp"` // seconds into the video
+	Width     int     `json:"width"`
+	Height    int     `json:"height"`
+	Format    string  `json:"format"` // jpg | png | webp
+	Save      bool    `json:"save"`
+}
+
+// CloudinaryWebhookPayload is the body sent by Cloudinary to POST /media/webhook/cloudinary.
+type CloudinaryWebhookPayload struct {
+	NotificationType string `json:"notification_type"`
+	Timestamp        int64  `json:"timestamp"`
+	PublicID         string `json:"public_id"`
+	ResourceType     string `json:"resource_type"`
+	Type             string `json:"type"`
+	URL              string `json:"url"`
+	SecureURL        string `json:"secure_url"`
+	Width            int    `json:"width"`
+	Height           int    `json:"height"`
+	Bytes            int64  `json:"bytes"`
+	Format           string `json:"format"`
+}
