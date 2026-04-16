@@ -14,14 +14,23 @@ import (
 
 var ErrNotFound = errors.New("profile not found")
 var ErrAddressNotFound = errors.New("address not found")
+var ErrWishlistNotFound = errors.New("wishlist item not found")
+var ErrWishlistDuplicate = errors.New("product already in wishlist")
 
 type UserService struct {
 	repo        *repository.ProfileRepository
 	addressRepo *repository.AddressRepository
+	wishRepo    *repository.WishlistRepository
+	prefRepo    *repository.PreferenceRepository
 }
 
-func NewUserService(repo *repository.ProfileRepository, addressRepo *repository.AddressRepository) *UserService {
-	return &UserService{repo: repo, addressRepo: addressRepo}
+func NewUserService(
+	repo *repository.ProfileRepository,
+	addressRepo *repository.AddressRepository,
+	wishRepo *repository.WishlistRepository,
+	prefRepo *repository.PreferenceRepository,
+) *UserService {
+	return &UserService{repo: repo, addressRepo: addressRepo, wishRepo: wishRepo, prefRepo: prefRepo}
 }
 
 func (s *UserService) GetByID(ctx context.Context, id uuid.UUID) (*domain.Profile, error) {
@@ -186,4 +195,122 @@ func (s *UserService) DeleteAddress(ctx context.Context, id, userID uuid.UUID) e
 		return ErrAddressNotFound
 	}
 	return err
+}
+
+// SetDefaultAddress marks an address as default and unsets others.
+func (s *UserService) SetDefaultAddress(ctx context.Context, id, userID uuid.UUID) error {
+	existing, err := s.addressRepo.GetByIDAndUserID(ctx, id, userID)
+	if err != nil || existing == nil {
+		return ErrAddressNotFound
+	}
+	_ = s.addressRepo.UnsetDefaultForUser(ctx, userID, &id)
+	existing.IsDefault = true
+	return s.addressRepo.Update(ctx, existing)
+}
+
+// Wishlist methods
+
+func (s *UserService) ListWishlist(ctx context.Context, userID uuid.UUID, page, limit int) ([]domain.WishlistItem, int64, error) {
+	if page < 1 {
+		page = 1
+	}
+	if limit < 1 || limit > 50 {
+		limit = 20
+	}
+	return s.wishRepo.ListByUserID(ctx, userID, page, limit)
+}
+
+func (s *UserService) AddToWishlist(ctx context.Context, userID uuid.UUID, productID uuid.UUID, variantID *uuid.UUID, notes *string) (*domain.WishlistItem, error) {
+	exists, err := s.wishRepo.ExistsByUserAndProduct(ctx, userID, productID, variantID)
+	if err != nil {
+		return nil, err
+	}
+	if exists {
+		return nil, ErrWishlistDuplicate
+	}
+
+	item := &domain.WishlistItem{
+		ID:        uuid.Must(uuid.NewV7()),
+		UserID:    userID,
+		ProductID: productID,
+		VariantID: variantID,
+		Notes:     notes,
+	}
+	if err := s.wishRepo.Create(ctx, item); err != nil {
+		return nil, err
+	}
+	return item, nil
+}
+
+func (s *UserService) RemoveFromWishlist(ctx context.Context, id, userID uuid.UUID) error {
+	err := s.wishRepo.DeleteByIDAndUser(ctx, id, userID)
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return ErrWishlistNotFound
+	}
+	return err
+}
+
+// Preference methods
+
+func (s *UserService) GetPreferences(ctx context.Context, userID uuid.UUID) (*domain.UserPreference, error) {
+	pref, err := s.prefRepo.GetByUserID(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+	if pref == nil {
+		// Return defaults for users who haven't set preferences yet.
+		return &domain.UserPreference{
+			UserID:             userID,
+			NotificationOrder:  true,
+			NotificationPromo:  true,
+			NotificationReview: true,
+			NotificationPrice:  false,
+			Language:           "id",
+			Currency:           "IDR",
+			Theme:              "light",
+		}, nil
+	}
+	return pref, nil
+}
+
+func (s *UserService) UpdatePreferences(ctx context.Context, userID uuid.UUID, req *dto.UpdatePreferencesRequest) (*domain.UserPreference, error) {
+	pref, _ := s.prefRepo.GetByUserID(ctx, userID)
+	if pref == nil {
+		pref = &domain.UserPreference{
+			UserID:             userID,
+			NotificationOrder:  true,
+			NotificationPromo:  true,
+			NotificationReview: true,
+			Language:           "id",
+			Currency:           "IDR",
+			Theme:              "light",
+		}
+	}
+
+	if req.NotificationOrder != nil {
+		pref.NotificationOrder = *req.NotificationOrder
+	}
+	if req.NotificationPromo != nil {
+		pref.NotificationPromo = *req.NotificationPromo
+	}
+	if req.NotificationReview != nil {
+		pref.NotificationReview = *req.NotificationReview
+	}
+	if req.NotificationPrice != nil {
+		pref.NotificationPrice = *req.NotificationPrice
+	}
+	if req.Language != nil {
+		pref.Language = *req.Language
+	}
+	if req.Currency != nil {
+		pref.Currency = *req.Currency
+	}
+	if req.Theme != nil {
+		pref.Theme = *req.Theme
+	}
+
+	if err := s.prefRepo.Upsert(ctx, pref); err != nil {
+		return nil, err
+	}
+	return pref, nil
 }

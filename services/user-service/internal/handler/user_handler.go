@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -426,4 +427,173 @@ func (h *UserHandler) DeleteAddress(c *gin.Context) {
 		return
 	}
 	c.Status(http.StatusNoContent)
+}
+
+// ChangePassword handles PUT /users/me/password.
+// User-service does not store passwords — returns 501 (auth-service handles this).
+func (h *UserHandler) ChangePassword(c *gin.Context) {
+	var req dto.ChangePasswordRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	// Password is managed by auth-service (PUT /auth/reset-password or similar).
+	// This endpoint exists for API contract compliance; clients should call auth-service directly.
+	ErrorResponse(c, http.StatusNotImplemented, "NOT_IMPLEMENTED",
+		"Password changes are handled by auth-service. Use POST /api/v1/auth/forgot-password.")
+}
+
+// SetDefaultAddress handles PUT /users/me/addresses/:id/default.
+func (h *UserHandler) SetDefaultAddress(c *gin.Context) {
+	userID, ok := h.userIDFromBearer(c)
+	if !ok {
+		return
+	}
+	addrID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid address ID")
+		return
+	}
+
+	if err := h.svc.SetDefaultAddress(c.Request.Context(), addrID, userID); err != nil {
+		if errors.Is(err, service.ErrAddressNotFound) {
+			ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "Address not found")
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Default address updated", nil)
+}
+
+// ListWishlist handles GET /users/me/wishlists.
+func (h *UserHandler) ListWishlist(c *gin.Context) {
+	userID, ok := h.userIDFromBearer(c)
+	if !ok {
+		return
+	}
+
+	page := 1
+	limit := 20
+	if p := c.Query("page"); p != "" {
+		if v, err := strconv.Atoi(p); err == nil {
+			page = v
+		}
+	}
+	if l := c.Query("limit"); l != "" {
+		if v, err := strconv.Atoi(l); err == nil {
+			limit = v
+		}
+	}
+
+	items, total, err := h.svc.ListWishlist(c.Request.Context(), userID, page, limit)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	totalPages := int(total) / limit
+	if int(total)%limit > 0 {
+		totalPages++
+	}
+
+	SuccessResponse(c, http.StatusOK, "Wishlist retrieved", gin.H{
+		"items": items,
+		"pagination": gin.H{
+			"total":       total,
+			"page":        page,
+			"limit":       limit,
+			"total_pages": totalPages,
+		},
+	})
+}
+
+// AddToWishlist handles POST /users/me/wishlists.
+func (h *UserHandler) AddToWishlist(c *gin.Context) {
+	userID, ok := h.userIDFromBearer(c)
+	if !ok {
+		return
+	}
+	var req dto.AddWishlistRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+
+	productID, _ := uuid.Parse(req.ProductID)
+	var variantID *uuid.UUID
+	if req.VariantID != nil {
+		v, err := uuid.Parse(*req.VariantID)
+		if err == nil {
+			variantID = &v
+		}
+	}
+
+	item, err := h.svc.AddToWishlist(c.Request.Context(), userID, productID, variantID, req.Notes)
+	if err != nil {
+		if errors.Is(err, service.ErrWishlistDuplicate) {
+			ErrorResponse(c, http.StatusConflict, "DUPLICATE", "Product already in wishlist")
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusCreated, "Added to wishlist", item)
+}
+
+// RemoveFromWishlist handles DELETE /users/me/wishlists/:id.
+func (h *UserHandler) RemoveFromWishlist(c *gin.Context) {
+	userID, ok := h.userIDFromBearer(c)
+	if !ok {
+		return
+	}
+	id, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid wishlist item ID")
+		return
+	}
+
+	if err := h.svc.RemoveFromWishlist(c.Request.Context(), id, userID); err != nil {
+		if errors.Is(err, service.ErrWishlistNotFound) {
+			ErrorResponse(c, http.StatusNotFound, "NOT_FOUND", "Wishlist item not found")
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
+// GetPreferences handles GET /users/me/preferences.
+func (h *UserHandler) GetPreferences(c *gin.Context) {
+	userID, ok := h.userIDFromBearer(c)
+	if !ok {
+		return
+	}
+
+	pref, err := h.svc.GetPreferences(c.Request.Context(), userID)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Preferences retrieved", pref)
+}
+
+// UpdatePreferences handles PUT /users/me/preferences.
+func (h *UserHandler) UpdatePreferences(c *gin.Context) {
+	userID, ok := h.userIDFromBearer(c)
+	if !ok {
+		return
+	}
+	var req dto.UpdatePreferencesRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+
+	pref, err := h.svc.UpdatePreferences(c.Request.Context(), userID, &req)
+	if err != nil {
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Preferences updated", pref)
 }

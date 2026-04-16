@@ -76,7 +76,9 @@ func main() {
 
 	profileRepo := repository.NewProfileRepository(db)
 	addressRepo := repository.NewAddressRepository(db)
-	svc := service.NewUserService(profileRepo, addressRepo)
+	wishRepo := repository.NewWishlistRepository(db)
+	prefRepo := repository.NewPreferenceRepository(db)
+	svc := service.NewUserService(profileRepo, addressRepo, wishRepo, prefRepo)
 	uh := handler.NewUserHandler(svc, cfg.JWT.AccessSecret)
 	uih := handler.NewUserInternalHandler(profileRepo)
 

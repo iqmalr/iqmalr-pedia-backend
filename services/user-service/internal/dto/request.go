@@ -24,6 +24,31 @@ type CreateAddressRequest struct {
 	AddressType   string   `json:"address_type" example:"shipping"`
 }
 
+// ChangePasswordRequest for PUT /users/me/password
+type ChangePasswordRequest struct {
+	CurrentPassword string `json:"current_password" binding:"required"`
+	NewPassword     string `json:"new_password" binding:"required,min=8"`
+	ConfirmPassword string `json:"confirm_password" binding:"required,eqfield=NewPassword"`
+}
+
+// AddWishlistRequest for POST /users/me/wishlists
+type AddWishlistRequest struct {
+	ProductID string  `json:"product_id" binding:"required,uuid"`
+	VariantID *string `json:"variant_id"`
+	Notes     *string `json:"notes"`
+}
+
+// UpdatePreferencesRequest for PUT /users/me/preferences
+type UpdatePreferencesRequest struct {
+	NotificationOrder  *bool   `json:"notification_order"`
+	NotificationPromo  *bool   `json:"notification_promo"`
+	NotificationReview *bool   `json:"notification_review"`
+	NotificationPrice  *bool   `json:"notification_price"`
+	Language           *string `json:"language"`
+	Currency           *string `json:"currency"`
+	Theme              *string `json:"theme"`
+}
+
 // UpdateAddressRequest for PUT /users/me/addresses/:id
 type UpdateAddressRequest struct {
 	Label         *string  `json:"label" example:"Kantor"`

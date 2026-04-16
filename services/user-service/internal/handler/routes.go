@@ -43,14 +43,23 @@ func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string
 		{
 			v1.GET("/me", uh.GetMe)
 			v1.PUT("/me", uh.PutMe)
+			v1.PUT("/me/password", uh.ChangePassword)
 			v1.GET("/:id", uh.GetByID)
 			v1.PUT("/:id", uh.PutByID)
-			// Addresses (must be before /:id to avoid "me" being captured)
+			// Addresses
 			v1.GET("/me/addresses", uh.ListAddresses)
 			v1.POST("/me/addresses", uh.CreateAddress)
 			v1.GET("/me/addresses/:id", uh.GetAddress)
 			v1.PUT("/me/addresses/:id", uh.UpdateAddress)
 			v1.DELETE("/me/addresses/:id", uh.DeleteAddress)
+			v1.PUT("/me/addresses/:id/default", uh.SetDefaultAddress)
+			// Wishlists
+			v1.GET("/me/wishlists", uh.ListWishlist)
+			v1.POST("/me/wishlists", uh.AddToWishlist)
+			v1.DELETE("/me/wishlists/:id", uh.RemoveFromWishlist)
+			// Preferences
+			v1.GET("/me/preferences", uh.GetPreferences)
+			v1.PUT("/me/preferences", uh.UpdatePreferences)
 		}
 	}
 }
