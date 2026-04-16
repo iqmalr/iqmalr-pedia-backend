@@ -539,6 +539,8 @@ services:
       URLS: >-
         [
           {"url": "/specs/auth-service.yml", "name": "Auth Service"},
+          {"url": "/specs/user-service.yml", "name": "User Service"},
+          {"url": "/specs/vendor-service.yml", "name": "Vendor Service"},
           {"url": "/specs/product-service.yml", "name": "Product Service"},
           {"url": "/specs/transaction-service.yml", "name": "Transaction Service"}
         ]

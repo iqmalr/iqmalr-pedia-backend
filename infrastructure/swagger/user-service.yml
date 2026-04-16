@@ -1,0 +1,1162 @@
+openapi: 3.0.3
+info:
+  title: User Service API
+  description: >
+    Manages user profiles, shipping/billing addresses, wishlists, and
+    notification preferences for the IqmalrPedia platform.
+  version: 1.0.0
+  contact:
+    name: IqmalrPedia Engineering
+
+servers:
+  - url: http://localhost:8083
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong gateway)
+
+tags:
+  - name: Profile
+    description: Current-user profile and password management
+  - name: Addresses
+    description: Shipping and billing address CRUD
+  - name: Wishlists
+    description: Product wishlist management
+  - name: Preferences
+    description: Notification and display preferences
+
+security:
+  - BearerAuth: []
+
+paths:
+
+  # ---------------------------------------------------------------------------
+  # Profile
+  # ---------------------------------------------------------------------------
+  /api/v1/users/me:
+    get:
+      tags: [Profile]
+      summary: Get current user profile
+      description: Returns the profile of the authenticated user.
+      operationId: getMe
+      responses:
+        "200":
+          description: Profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetProfileSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    put:
+      tags: [Profile]
+      summary: Update current user profile
+      description: >
+        Partially updates the authenticated user's profile. All fields are
+        optional; only supplied fields are modified.
+      operationId: putMe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileRequest"
+      responses:
+        "200":
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetProfileSuccessResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/users/me/password:
+    put:
+      tags: [Profile]
+      summary: Change password
+      description: >
+        Changes the authenticated user's password. Requires the current
+        password for verification. new_password and confirm_password must
+        match, and new_password must be at least 8 characters.
+      operationId: changePassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangePasswordRequest"
+      responses:
+        "200":
+          description: Password changed successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyDataSuccessResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/users/{id}:
+    get:
+      tags: [Profile]
+      summary: Get user profile by ID
+      description: Returns the public profile of any user by their UUID.
+      operationId: getUserByID
+      parameters:
+        - $ref: "#/components/parameters/UserID"
+      responses:
+        "200":
+          description: Profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetProfileSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    put:
+      tags: [Profile]
+      summary: Update user profile by ID
+      description: >
+        Updates a specific user's profile by UUID. Typically used by
+        admin-level callers; standard users should use PUT /api/v1/users/me.
+      operationId: putUserByID
+      parameters:
+        - $ref: "#/components/parameters/UserID"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileRequest"
+      responses:
+        "200":
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetProfileSuccessResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ---------------------------------------------------------------------------
+  # Addresses
+  # ---------------------------------------------------------------------------
+  /api/v1/users/me/addresses:
+    get:
+      tags: [Addresses]
+      summary: List addresses
+      description: Returns all shipping/billing addresses for the authenticated user.
+      operationId: listAddresses
+      responses:
+        "200":
+          description: Addresses retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListAddressSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    post:
+      tags: [Addresses]
+      summary: Create address
+      description: >
+        Adds a new address for the authenticated user.
+        recipient_name, phone, address_line1, city, state, and postal_code
+        are required.
+      operationId: createAddress
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAddressRequest"
+      responses:
+        "201":
+          description: Address created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateAddressSuccessResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/users/me/addresses/{id}:
+    get:
+      tags: [Addresses]
+      summary: Get address by ID
+      description: Returns a single address belonging to the authenticated user.
+      operationId: getAddress
+      parameters:
+        - $ref: "#/components/parameters/AddressID"
+      responses:
+        "200":
+          description: Address retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetAddressSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    put:
+      tags: [Addresses]
+      summary: Update address
+      description: >
+        Partially updates an existing address. All fields are optional
+        (pointer types in the DTO); only supplied fields are modified.
+      operationId: updateAddress
+      parameters:
+        - $ref: "#/components/parameters/AddressID"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAddressRequest"
+      responses:
+        "200":
+          description: Address updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetAddressSuccessResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    delete:
+      tags: [Addresses]
+      summary: Delete address
+      description: Permanently removes an address belonging to the authenticated user.
+      operationId: deleteAddress
+      parameters:
+        - $ref: "#/components/parameters/AddressID"
+      responses:
+        "200":
+          description: Address deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyDataSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/users/me/addresses/{id}/default:
+    put:
+      tags: [Addresses]
+      summary: Set default address
+      description: >
+        Marks the specified address as the user's default. Any previously
+        default address is unset automatically. No request body required.
+      operationId: setDefaultAddress
+      parameters:
+        - $ref: "#/components/parameters/AddressID"
+      responses:
+        "200":
+          description: Default address updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyDataSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ---------------------------------------------------------------------------
+  # Wishlists
+  # ---------------------------------------------------------------------------
+  /api/v1/users/me/wishlists:
+    get:
+      tags: [Wishlists]
+      summary: List wishlist
+      description: Returns the authenticated user's wishlist with pagination.
+      operationId: listWishlist
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: Wishlist retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListWishlistSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    post:
+      tags: [Wishlists]
+      summary: Add to wishlist
+      description: >
+        Adds a product (and optionally a specific variant) to the authenticated
+        user's wishlist. Returns 409 if the product is already in the wishlist.
+      operationId: addToWishlist
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddWishlistRequest"
+      responses:
+        "201":
+          description: Product added to wishlist
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddWishlistSuccessResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /api/v1/users/me/wishlists/{id}:
+    delete:
+      tags: [Wishlists]
+      summary: Remove from wishlist
+      description: Removes a wishlist item by its UUID.
+      operationId: removeFromWishlist
+      parameters:
+        - name: id
+          in: path
+          description: Wishlist item UUID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "550e8400-e29b-41d4-a716-446655440010"
+      responses:
+        "200":
+          description: Product removed from wishlist
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyDataSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ---------------------------------------------------------------------------
+  # Preferences
+  # ---------------------------------------------------------------------------
+  /api/v1/users/me/preferences:
+    get:
+      tags: [Preferences]
+      summary: Get preferences
+      description: Returns notification and display preferences for the authenticated user.
+      operationId: getPreferences
+      responses:
+        "200":
+          description: Preferences retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetPreferencesSuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    put:
+      tags: [Preferences]
+      summary: Update preferences
+      description: >
+        Updates notification and display preferences. All fields are optional
+        (pointer types in the DTO); only supplied fields are modified.
+      operationId: updatePreferences
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePreferencesRequest"
+      responses:
+        "200":
+          description: Preferences updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetPreferencesSuccessResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+# =============================================================================
+# Components
+# =============================================================================
+components:
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT access token issued by the auth-service.
+        Pass as: Authorization: Bearer <token>
+
+  parameters:
+    UserID:
+      name: id
+      in: path
+      description: User UUID
+      required: true
+      schema:
+        type: string
+        format: uuid
+        example: "550e8400-e29b-41d4-a716-446655440000"
+
+    AddressID:
+      name: id
+      in: path
+      description: Address UUID
+      required: true
+      schema:
+        type: string
+        format: uuid
+        example: "550e8400-e29b-41d4-a716-446655440001"
+
+  # ---------------------------------------------------------------------------
+  # Shared response envelope building blocks
+  # ---------------------------------------------------------------------------
+  schemas:
+
+    Meta:
+      type: object
+      description: Request metadata attached to every response
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          example: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+      required: [request_id, timestamp]
+
+    ErrorDetail:
+      type: object
+      properties:
+        code:
+          type: string
+          example: "VALIDATION_ERROR"
+        message:
+          type: string
+          example: "Validation failed"
+      required: [code, message]
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          $ref: "#/components/schemas/ErrorDetail"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, error, meta]
+
+    EmptyDataSuccessResponse:
+      type: object
+      description: Success envelope with a null data payload
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Operation successful"
+        data:
+          nullable: true
+          example: null
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+    # -------------------------------------------------------------------------
+    # Profile schemas (from dto/response.go: ProfileResponse)
+    # -------------------------------------------------------------------------
+    ProfileResponse:
+      type: object
+      description: User profile data
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+        email:
+          type: string
+          format: email
+          nullable: true
+          example: "user@example.com"
+        full_name:
+          type: string
+          nullable: true
+          example: "Budi Santoso"
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+          example: "https://example.com/avatar.jpg"
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T12:00:00Z"
+      required: [id, created_at, updated_at]
+
+    GetProfileSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Profile retrieved successfully"
+        data:
+          $ref: "#/components/schemas/ProfileResponse"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+    # -------------------------------------------------------------------------
+    # Profile request schemas (from dto/request.go: UpdateProfileRequest)
+    # -------------------------------------------------------------------------
+    UpdateProfileRequest:
+      type: object
+      description: >
+        All fields are optional (pointer types). Only supplied fields are
+        written.
+      properties:
+        full_name:
+          type: string
+          nullable: true
+          minLength: 3
+          maxLength: 255
+          example: "Budi Santoso"
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+          example: "https://example.com/avatar.jpg"
+        email:
+          type: string
+          format: email
+          nullable: true
+          example: "user@example.com"
+
+    ChangePasswordRequest:
+      type: object
+      properties:
+        current_password:
+          type: string
+          example: "OldPassword123!"
+        new_password:
+          type: string
+          minLength: 8
+          example: "NewPassword456!"
+        confirm_password:
+          type: string
+          description: Must equal new_password
+          example: "NewPassword456!"
+      required: [current_password, new_password, confirm_password]
+
+    # -------------------------------------------------------------------------
+    # Address schemas (from dto/response.go: AddressResponse)
+    # -------------------------------------------------------------------------
+    AddressResponse:
+      type: object
+      description: Full address record
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+        user_id:
+          type: string
+          format: uuid
+          example: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+        label:
+          type: string
+          nullable: true
+          example: "Rumah"
+        recipient_name:
+          type: string
+          example: "Budi Santoso"
+        phone:
+          type: string
+          example: "081234567890"
+        address_line1:
+          type: string
+          example: "Jl. Sudirman No. 1"
+        address_line2:
+          type: string
+          nullable: true
+          example: "Lantai 5"
+        city:
+          type: string
+          example: "Jakarta"
+        state:
+          type: string
+          example: "DKI Jakarta"
+        postal_code:
+          type: string
+          example: "10110"
+        country:
+          type: string
+          example: "Indonesia"
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          example: -6.2088
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          example: 106.8456
+        is_default:
+          type: boolean
+          example: true
+        address_type:
+          type: string
+          enum: [shipping, billing, both]
+          example: "shipping"
+        full_address:
+          type: string
+          example: "Jl. Sudirman No. 1, Jakarta, DKI Jakarta, 10110, Indonesia"
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+      required:
+        - id
+        - user_id
+        - recipient_name
+        - phone
+        - address_line1
+        - city
+        - state
+        - postal_code
+        - country
+        - is_default
+        - address_type
+        - created_at
+        - updated_at
+
+    AddressList:
+      type: object
+      description: Paginated address list (from dto/response.go: SwaggerAddressList)
+      properties:
+        addresses:
+          type: array
+          items:
+            $ref: "#/components/schemas/AddressResponse"
+        total:
+          type: integer
+          example: 2
+      required: [addresses, total]
+
+    GetAddressSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Address retrieved successfully"
+        data:
+          $ref: "#/components/schemas/AddressResponse"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+    ListAddressSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Addresses retrieved successfully"
+        data:
+          $ref: "#/components/schemas/AddressList"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+    CreateAddressSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Address created successfully"
+        data:
+          $ref: "#/components/schemas/AddressResponse"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+    # Address request schemas (from dto/request.go)
+    CreateAddressRequest:
+      type: object
+      properties:
+        label:
+          type: string
+          nullable: true
+          example: "Rumah"
+        recipient_name:
+          type: string
+          minLength: 3
+          maxLength: 255
+          example: "Budi Santoso"
+        phone:
+          type: string
+          example: "081234567890"
+        address_line1:
+          type: string
+          minLength: 5
+          maxLength: 500
+          example: "Jl. Sudirman No. 1"
+        address_line2:
+          type: string
+          nullable: true
+          example: "Lantai 5"
+        city:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: "Jakarta"
+        state:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: "DKI Jakarta"
+        postal_code:
+          type: string
+          minLength: 3
+          maxLength: 10
+          example: "10110"
+        country:
+          type: string
+          default: "Indonesia"
+          example: "Indonesia"
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -90
+          maximum: 90
+          example: -6.2088
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -180
+          maximum: 180
+          example: 106.8456
+        is_default:
+          type: boolean
+          default: false
+          example: false
+        address_type:
+          type: string
+          enum: [shipping, billing, both]
+          example: "shipping"
+      required:
+        - recipient_name
+        - phone
+        - address_line1
+        - city
+        - state
+        - postal_code
+
+    UpdateAddressRequest:
+      type: object
+      description: >
+        All fields are optional (pointer types in the DTO). Only supplied
+        fields are modified.
+      properties:
+        label:
+          type: string
+          nullable: true
+          example: "Kantor"
+        recipient_name:
+          type: string
+          nullable: true
+          example: "Budi Santoso"
+        phone:
+          type: string
+          nullable: true
+          example: "081234567890"
+        address_line1:
+          type: string
+          nullable: true
+          example: "Jl. Thamrin No. 5"
+        address_line2:
+          type: string
+          nullable: true
+          example: "Lantai 3"
+        city:
+          type: string
+          nullable: true
+          example: "Jakarta"
+        state:
+          type: string
+          nullable: true
+          example: "DKI Jakarta"
+        postal_code:
+          type: string
+          nullable: true
+          example: "10350"
+        country:
+          type: string
+          nullable: true
+          example: "Indonesia"
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          example: -6.1944
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          example: 106.8229
+        is_default:
+          type: boolean
+          nullable: true
+          example: true
+        address_type:
+          type: string
+          nullable: true
+          enum: [shipping, billing, both]
+          example: "billing"
+
+    # -------------------------------------------------------------------------
+    # Wishlist schemas (from dto/request.go: AddWishlistRequest)
+    # -------------------------------------------------------------------------
+    AddWishlistRequest:
+      type: object
+      properties:
+        product_id:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440020"
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: "550e8400-e29b-41d4-a716-446655440021"
+        notes:
+          type: string
+          nullable: true
+          example: "Birthday gift wishlist"
+      required: [product_id]
+
+    WishlistItem:
+      type: object
+      description: A single item in the wishlist
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440010"
+        product_id:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440020"
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: null
+        notes:
+          type: string
+          nullable: true
+          example: "Birthday gift wishlist"
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+      required: [id, product_id, created_at]
+
+    Pagination:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 5
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        total_pages:
+          type: integer
+          example: 1
+      required: [total, page, limit, total_pages]
+
+    WishlistData:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/WishlistItem"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+      required: [items, pagination]
+
+    ListWishlistSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Wishlist retrieved successfully"
+        data:
+          $ref: "#/components/schemas/WishlistData"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+    AddWishlistSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Product added to wishlist"
+        data:
+          $ref: "#/components/schemas/WishlistItem"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+    # -------------------------------------------------------------------------
+    # Preferences schemas (from dto/request.go: UpdatePreferencesRequest)
+    # -------------------------------------------------------------------------
+    UpdatePreferencesRequest:
+      type: object
+      description: >
+        All fields are optional (pointer types in the DTO). Only supplied
+        fields are modified.
+      properties:
+        notification_order:
+          type: boolean
+          nullable: true
+          example: true
+        notification_promo:
+          type: boolean
+          nullable: true
+          example: false
+        notification_review:
+          type: boolean
+          nullable: true
+          example: true
+        notification_price:
+          type: boolean
+          nullable: true
+          example: true
+        language:
+          type: string
+          nullable: true
+          example: "id"
+        currency:
+          type: string
+          nullable: true
+          example: "IDR"
+        theme:
+          type: string
+          nullable: true
+          enum: [light, dark, system]
+          example: "dark"
+
+    PreferencesResponse:
+      type: object
+      description: >
+        User notification and display preferences. Field names match the Go
+        DTO (UpdatePreferencesRequest). Additional contract-level fields
+        (language, currency, theme) are also included in the GET response.
+      properties:
+        notification_order:
+          type: boolean
+          example: true
+        notification_promo:
+          type: boolean
+          example: false
+        notification_review:
+          type: boolean
+          example: true
+        notification_price:
+          type: boolean
+          example: true
+        language:
+          type: string
+          example: "id"
+        currency:
+          type: string
+          example: "IDR"
+        theme:
+          type: string
+          enum: [light, dark, system]
+          example: "system"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+
+    GetPreferencesSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Preferences retrieved successfully"
+        data:
+          $ref: "#/components/schemas/PreferencesResponse"
+        meta:
+          $ref: "#/components/schemas/Meta"
+      required: [success, message, data, meta]
+
+  # ---------------------------------------------------------------------------
+  # Reusable error responses
+  # ---------------------------------------------------------------------------
+  responses:
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            success: false
+            error:
+              code: "VALIDATION_ERROR"
+              message: "Validation failed"
+            meta:
+              request_id: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+              timestamp: "2025-01-18T10:00:00Z"
+
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            success: false
+            error:
+              code: "UNAUTHORIZED"
+              message: "Authentication required"
+            meta:
+              request_id: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+              timestamp: "2025-01-18T10:00:00Z"
+
+    Forbidden:
+      description: Access denied
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            success: false
+            error:
+              code: "FORBIDDEN"
+              message: "Access denied"
+            meta:
+              request_id: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+              timestamp: "2025-01-18T10:00:00Z"
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            success: false
+            error:
+              code: "NOT_FOUND"
+              message: "Resource not found"
+            meta:
+              request_id: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+              timestamp: "2025-01-18T10:00:00Z"
+
+    Conflict:
+      description: Resource conflict (e.g. product already in wishlist)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            success: false
+            error:
+              code: "WISHLIST_ITEM_EXISTS"
+              message: "Product already in wishlist"
+            meta:
+              request_id: "01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a"
+              timestamp: "2025-01-18T10:00:00Z"
