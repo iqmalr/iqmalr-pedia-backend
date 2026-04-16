@@ -6,8 +6,8 @@ info:
     Covers dashboard, user/vendor/product moderation, order management,
     disputes, reporting, and admin-user RBAC.
 
-    **This is a partial spec covering 27 endpoints (Auth, Dashboard, Users,
-    Vendors, Products, Orders). Disputes, Reports, and Admin-Users endpoints
+    **This is a partial spec covering 37 endpoints (Auth, Dashboard, Users,
+    Vendors, Products, Orders, Disputes, Reports). Admin-Users endpoints
     will be added in subsequent spec updates.**
 
     All protected endpoints require an admin-issued JWT (separate from the
@@ -42,7 +42,11 @@ tags:
   - name: Products
     description: Product listing, moderation queue, and moderation actions (permission varies per endpoint)
   - name: Orders
-    description: Order listing and detail — read-only admin view (permission: orders.view)
+    description: Order listing, detail, status updates, and refunds (permission varies per endpoint)
+  - name: Disputes
+    description: Dispute listing and resolution (permission varies per endpoint)
+  - name: Reports
+    description: Sales, order, financial, vendor, and customer reports (permission varies per endpoint)
   - name: System
     description: Liveness and readiness probes — no authentication required
 
@@ -1676,6 +1680,674 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /api/v1/admin/orders/{id}/status:
+    put:
+      tags: [Orders]
+      summary: Update order status
+      description: |
+        Transitions an order's `status` to the provided value. A mandatory
+        `reason` is recorded in the audit log. An optional `tracking_number`
+        is required when setting status to `shipped`.
+        Requires permission: `orders.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrderStatusRequest'
+            example:
+              status: shipped
+              reason: Package handed to courier
+              tracking_number: JNE-20260416-001
+      responses:
+        '200':
+          description: Order status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: order status updated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000027
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/orders/{id}/refund:
+    post:
+      tags: [Orders]
+      summary: Refund order
+      description: |
+        Initiates a Stripe refund for the specified order. Both `amount`
+        (decimal string, e.g. `"50000.00"`) and `reason` are required.
+        The endpoint is idempotent when the same `Idempotency-Key` header is
+        provided. Returns the Stripe refund ID and status.
+        Requires permission: `orders.refund`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundOrderRequest'
+            example:
+              amount: "250000.00"
+              reason: Customer returned defective item
+      responses:
+        '200':
+          description: Refund initiated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundOrderSuccessResponse'
+              example:
+                success: true
+                message: refund initiated
+                data:
+                  message: refund initiated
+                  refund_id: re_3Pq1234567890
+                  status: succeeded
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000028
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Disputes
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/disputes:
+    get:
+      tags: [Disputes]
+      summary: List disputes
+      description: |
+        Returns a paginated list of disputes proxied from transaction-service.
+        Supports filtering by order, user, status, and date range.
+        Requires permission: `disputes.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: order_id
+          in: query
+          description: Filter by order UUID
+          schema:
+            type: string
+            format: uuid
+        - name: user_id
+          in: query
+          description: Filter by customer user UUID
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          description: Filter by dispute status
+          schema:
+            type: string
+            enum: [open, resolved]
+        - name: from
+          in: query
+          description: Start of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          description: End of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Disputes retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisputeListSuccessResponse'
+              example:
+                success: true
+                message: disputes retrieved
+                data:
+                  data:
+                    - id: dispute-uuid
+                      order_id: order-uuid
+                      opened_by_user_id: user-uuid
+                      reason: Item not as described
+                      status: open
+                      resolution_notes: null
+                      resolved_by_admin_id: null
+                      resolved_at: null
+                      created_at: "2026-04-10T09:00:00Z"
+                      updated_at: "2026-04-10T09:00:00Z"
+                  pagination:
+                    total: 7
+                    page: 1
+                    limit: 20
+                    total_pages: 1
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000029
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/disputes/{id}:
+    get:
+      tags: [Disputes]
+      summary: Get dispute details
+      description: |
+        Returns the full dispute record proxied from transaction-service.
+        Requires permission: `disputes.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Dispute retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisputeDetailSuccessResponse'
+              example:
+                success: true
+                message: dispute retrieved
+                data:
+                  id: dispute-uuid
+                  order_id: order-uuid
+                  opened_by_user_id: user-uuid
+                  reason: Item not as described
+                  status: open
+                  resolution_notes: null
+                  resolved_by_admin_id: null
+                  resolved_at: null
+                  created_at: "2026-04-10T09:00:00Z"
+                  updated_at: "2026-04-10T09:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000030
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/disputes/{id}/resolve:
+    post:
+      tags: [Disputes]
+      summary: Resolve dispute
+      description: |
+        Marks a dispute as resolved and optionally initiates a Stripe refund.
+        `resolution_notes` is required. The optional `refund` block triggers a
+        partial or full refund — `refund.amount` (decimal string) is required
+        when `refund` is provided; `refund.reason` is optional.
+        Requires permission: `disputes.resolve`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveDisputeRequest'
+            example:
+              resolution_notes: Vendor confirmed item was faulty. Partial refund approved.
+              refund:
+                amount: "150000.00"
+                reason: Faulty item confirmed by vendor
+      responses:
+        '200':
+          description: Dispute resolved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: dispute resolved
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000031
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Dispute is already resolved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: DISPUTE_ALREADY_RESOLVED
+                  message: Dispute is already resolved
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000031
+                  timestamp: "2026-04-16T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Reports
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/reports/sales:
+    get:
+      tags: [Reports]
+      summary: Get sales report
+      description: |
+        Returns an aggregate sales report for the given date range. Includes
+        summary KPIs, time-series revenue, category breakdown, vendor-tier
+        breakdown, top products, and top vendors. The `from` and `to` query
+        parameters are required (RFC 3339). Optional `compare_previous=true`
+        attaches delta figures against the prior equivalent window.
+        Response is cached in Redis; pass `nocache=true` to bypass (only
+        honoured for admins with `reports.financial` permission).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: vendor_id
+          in: query
+          description: Restrict to a single vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: category_id
+          in: query
+          description: Restrict to a category UUID (resolved to product IDs internally)
+          schema:
+            type: string
+            format: uuid
+        - name: product_ids
+          in: query
+          description: Comma-separated product UUIDs to restrict the report
+          schema:
+            type: string
+            example: uuid1,uuid2
+        - name: compare_previous
+          in: query
+          description: Attach delta figures against the prior equivalent window
+          schema:
+            type: boolean
+            default: false
+        - name: nocache
+          in: query
+          description: Bypass Redis cache (only honoured for reports.financial admins)
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Sales report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesReportSuccessResponse'
+              example:
+                success: true
+                message: sales report retrieved
+                data:
+                  summary:
+                    total_revenue: 45000000.00
+                    total_orders: 420
+                    average_order_value: 107142.86
+                    unique_customers: 310
+                  comparison: null
+                  by_category:
+                    - category_id: cat-uuid
+                      name: Electronics
+                      revenue: 28000000.00
+                      orders: 210
+                  by_vendor_tier: []
+                  top_products:
+                    - product_id: product-uuid
+                      name: Laptop Pro 15
+                      units_sold: 18
+                      revenue: 233982000.00
+                  top_vendors:
+                    - vendor_id: vendor-uuid
+                      name: Toko Elektronik Jaya
+                      revenue: 28000000.00
+                      orders: 120
+                  time_series:
+                    - date: "2026-04-01"
+                      revenue: 3200000.00
+                      orders: 30
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000032
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/orders:
+    get:
+      tags: [Reports]
+      summary: Get orders report
+      description: |
+        Returns an aggregate orders report for the given date range. Includes
+        status breakdown (with percentages), fulfillment average, cancellation
+        rate, return rate, and a time-series of created/completed/cancelled
+        orders per granularity bucket. The `from` and `to` query parameters
+        are required (RFC 3339).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: vendor_id
+          in: query
+          description: Restrict to a single vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: compare_previous
+          in: query
+          schema:
+            type: boolean
+            default: false
+        - name: nocache
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Orders report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrdersReportSuccessResponse'
+              example:
+                success: true
+                message: orders report retrieved
+                data:
+                  by_status:
+                    - status: completed
+                      count: 380
+                      percentage: 90.48
+                    - status: cancelled
+                      count: 40
+                      percentage: 9.52
+                  fulfillment_avg_hours: 18.4
+                  cancellation_rate: 0.0952
+                  return_rate: 0.02
+                  time_series:
+                    - date: "2026-04-01"
+                      created: 42
+                      completed: 38
+                      cancelled: 4
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000033
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/financial:
+    get:
+      tags: [Reports]
+      summary: Get financial report
+      description: |
+        Returns platform-level financial metrics for the given date range:
+        GMV, platform revenue breakdown (commission fees, payment fees,
+        promotion costs), payout summaries (pending and completed), refund
+        totals, and net revenue.
+        This endpoint is gated behind `reports.financial` permission and
+        honours the `nocache=true` query parameter unconditionally.
+        Requires permission: `reports.financial`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: nocache
+          in: query
+          description: Bypass Redis cache (always honoured for this endpoint)
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Financial report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialReportSuccessResponse'
+              example:
+                success: true
+                message: financial report retrieved
+                data:
+                  gmv: 45000000.00
+                  platform_revenue:
+                    commission_fees: 2250000.00
+                    payment_fees: 450000.00
+                    promotion_costs: 200000.00
+                  payouts:
+                    pending:
+                      count: 12
+                      amount: 1500000.00
+                    completed:
+                      count: 95
+                      amount: 38000000.00
+                  refunds:
+                    total_amount: 800000.00
+                    count: 8
+                  net_revenue: 1600000.00
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000034
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/vendors:
+    get:
+      tags: [Reports]
+      summary: Get vendor performance report
+      description: |
+        Returns per-vendor aggregate metrics (sales, order count, cancellation
+        rate, return rate, average rating, fulfillment time, commission earned,
+        payouts, and balance stub) for the given date range. Results are
+        paginated and sortable. The `from` and `to` parameters are required.
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: sort
+          in: query
+          description: Sort field (e.g. total_sales, order_count)
+          schema:
+            type: string
+        - name: order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Vendor report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorReportSuccessResponse'
+              example:
+                success: true
+                message: vendor report retrieved
+                data:
+                  data:
+                    - vendor_id: vendor-uuid
+                      name: Toko Elektronik Jaya
+                      total_sales: 28000000.00
+                      order_count: 120
+                      cancellation_rate: 0.05
+                      return_rate: 0.01
+                      avg_rating: 4.8
+                      avg_response_time_hours: 0.0
+                      avg_fulfillment_time_hours: 14.2
+                      commission_earned: 1400000.00
+                      total_payouts: 1200000.00
+                      current_balance: 200000.00
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 80
+                    total_pages: 4
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000035
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/customers:
+    get:
+      tags: [Reports]
+      summary: Get customer report
+      description: |
+        Returns customer-level metrics for the given date range: new
+        registration time-series, active user counts (DAU/WAU/MAU), customer
+        segments (new/returning/vip), repeat purchase rate, average CLV,
+        cohort retention matrix (signup_month → retention percentages per
+        month offset), and acquisition channel breakdown.
+        The `from` and `to` parameters are required (RFC 3339).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+      responses:
+        '200':
+          description: Customer report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerReportSuccessResponse'
+              example:
+                success: true
+                message: customer report retrieved
+                data:
+                  new_registrations_series:
+                    - date: "2026-04-01"
+                      count: 15
+                  active_users:
+                    dau: 320
+                    wau: 320
+                    mau: 1100
+                  segments:
+                    - name: new
+                      count: 210
+                      revenue_share: 0.28
+                    - name: returning
+                      count: 850
+                      revenue_share: 0.62
+                    - name: vip
+                      count: 40
+                      revenue_share: 0.10
+                  repeat_purchase_rate: 0.42
+                  clv_avg: 320000.00
+                  cohort_retention:
+                    "2026-03": [1.0, 0.42, 0.31]
+                  acquisition_channels:
+                    - channel: organic
+                      count: 620
+                    - channel: referral
+                      count: 280
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000036
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
 # =============================================================================
 # Components
 # =============================================================================
@@ -1702,6 +2374,35 @@ components:
         type: string
         format: uuid
         example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+
+    ReportFrom:
+      name: from
+      in: query
+      required: true
+      description: Start of the report date range (RFC 3339)
+      schema:
+        type: string
+        format: date-time
+        example: "2026-04-01T00:00:00Z"
+
+    ReportTo:
+      name: to
+      in: query
+      required: true
+      description: End of the report date range (RFC 3339)
+      schema:
+        type: string
+        format: date-time
+        example: "2026-04-30T23:59:59Z"
+
+    ReportGranularity:
+      name: granularity
+      in: query
+      description: Time bucket granularity for time-series fields (default day)
+      schema:
+        type: string
+        enum: [day, week, month]
+        default: day
 
   # ---------------------------------------------------------------------------
   # Shared response wrappers
@@ -2800,6 +3501,742 @@ components:
           type: object
           description: Full order object proxied from transaction-service (shape mirrors domain.Order)
           additionalProperties: true
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    UpdateOrderStatusRequest:
+      type: object
+      description: Request body for PUT /api/v1/admin/orders/:id/status
+      properties:
+        status:
+          type: string
+          description: Target order status value
+          example: shipped
+        reason:
+          type: string
+          description: Human-readable reason recorded in the audit log
+          example: Package handed to courier
+        tracking_number:
+          type: string
+          nullable: true
+          description: Required when setting status to shipped
+          example: JNE-20260416-001
+      required: [status, reason]
+
+    RefundOrderRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/orders/:id/refund
+      properties:
+        amount:
+          type: string
+          description: Refund amount as decimal string (e.g. "250000.00")
+          example: "250000.00"
+        reason:
+          type: string
+          description: Human-readable refund reason
+          example: Customer returned defective item
+      required: [amount, reason]
+
+    RefundOrderResultDTO:
+      type: object
+      description: Stripe refund outcome returned by the refund endpoint
+      properties:
+        message:
+          type: string
+          example: refund initiated
+        refund_id:
+          type: string
+          description: Stripe refund ID
+          example: re_3Pq1234567890
+        status:
+          type: string
+          description: Stripe refund status
+          example: succeeded
+      required: [message, refund_id, status]
+
+    RefundOrderSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: refund initiated
+        data:
+          $ref: '#/components/schemas/RefundOrderResultDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Disputes ------------------------------------------------------------
+
+    DisputeAdminListItemDTO:
+      type: object
+      description: Single row in the admin disputes list, mirroring domain.Dispute JSON from transaction-service
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: dispute-uuid
+        order_id:
+          type: string
+          format: uuid
+          example: order-uuid
+        opened_by_user_id:
+          type: string
+          format: uuid
+          example: user-uuid
+        reason:
+          type: string
+          example: Item not as described
+        status:
+          type: string
+          enum: [open, resolved]
+          example: open
+        resolution_notes:
+          type: string
+          nullable: true
+          example: null
+        resolved_by_admin_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: null
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: null
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-04-10T09:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-04-10T09:00:00Z"
+      required: [id, order_id, opened_by_user_id, reason, status, created_at, updated_at]
+
+    DisputeAdminListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DisputeAdminListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    DisputeListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: disputes retrieved
+        data:
+          $ref: '#/components/schemas/DisputeAdminListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    DisputeDetailSuccessResponse:
+      type: object
+      description: |
+        Success envelope for GET /admin/disputes/:id. The `data` field is a
+        pass-through of the upstream transaction-service dispute record.
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: dispute retrieved
+        data:
+          $ref: '#/components/schemas/DisputeAdminListItemDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    DisputeRefundInputDTO:
+      type: object
+      description: Optional refund block inside ResolveDisputeRequest
+      properties:
+        amount:
+          type: string
+          description: Refund amount as decimal string
+          example: "150000.00"
+        reason:
+          type: string
+          description: Optional refund reason
+          example: Faulty item confirmed by vendor
+      required: [amount]
+
+    ResolveDisputeRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/disputes/:id/resolve
+      properties:
+        resolution_notes:
+          type: string
+          description: Human-readable resolution notes (required)
+          example: Vendor confirmed item was faulty. Partial refund approved.
+        refund:
+          $ref: '#/components/schemas/DisputeRefundInputDTO'
+          description: Optional — triggers a Stripe refund when provided
+      required: [resolution_notes]
+
+    # ---- Reports -------------------------------------------------------------
+
+    SalesReportSummaryDTO:
+      type: object
+      properties:
+        total_revenue:
+          type: number
+          format: double
+          example: 45000000.00
+        total_orders:
+          type: integer
+          format: int64
+          example: 420
+        average_order_value:
+          type: number
+          format: double
+          example: 107142.86
+        unique_customers:
+          type: integer
+          format: int64
+          example: 310
+      required: [total_revenue, total_orders, average_order_value, unique_customers]
+
+    SalesComparisonDTO:
+      type: object
+      description: Delta figures against the prior equivalent window; present only when compare_previous=true
+      properties:
+        previous_revenue:
+          type: number
+          format: double
+          example: 38000000.00
+        revenue_delta_pct:
+          type: number
+          format: double
+          example: 18.42
+        previous_orders:
+          type: integer
+          format: int64
+          example: 360
+        orders_delta_pct:
+          type: number
+          format: double
+          example: 16.67
+      required: [previous_revenue, revenue_delta_pct, previous_orders, orders_delta_pct]
+
+    CategoryRevenueDTO:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+          example: cat-uuid
+        name:
+          type: string
+          example: Electronics
+        revenue:
+          type: number
+          format: double
+          example: 28000000.00
+        orders:
+          type: integer
+          format: int64
+          example: 210
+      required: [category_id, name, revenue, orders]
+
+    VendorTierRevenueDTO:
+      type: object
+      properties:
+        tier:
+          type: string
+          example: gold
+        revenue:
+          type: number
+          format: double
+          example: 20000000.00
+        orders:
+          type: integer
+          format: int64
+          example: 180
+      required: [tier, revenue, orders]
+
+    TopProductDTO:
+      type: object
+      properties:
+        product_id:
+          type: string
+          format: uuid
+          example: product-uuid
+        name:
+          type: string
+          example: Laptop Pro 15
+        units_sold:
+          type: integer
+          format: int64
+          example: 18
+        revenue:
+          type: number
+          format: double
+          example: 233982000.00
+      required: [product_id, name, units_sold, revenue]
+
+    TopVendorDTO:
+      type: object
+      properties:
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        revenue:
+          type: number
+          format: double
+          example: 28000000.00
+        orders:
+          type: integer
+          format: int64
+          example: 120
+      required: [vendor_id, name, revenue, orders]
+
+    SalesTimePointDTO:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-04-01"
+        revenue:
+          type: number
+          format: double
+          example: 3200000.00
+        orders:
+          type: integer
+          format: int64
+          example: 30
+      required: [date, revenue, orders]
+
+    SalesReportDTO:
+      type: object
+      properties:
+        summary:
+          $ref: '#/components/schemas/SalesReportSummaryDTO'
+        comparison:
+          $ref: '#/components/schemas/SalesComparisonDTO'
+          nullable: true
+          description: Present only when compare_previous=true
+        by_category:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryRevenueDTO'
+        by_vendor_tier:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorTierRevenueDTO'
+        top_products:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopProductDTO'
+        top_vendors:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopVendorDTO'
+        time_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/SalesTimePointDTO'
+      required: [summary, by_category, by_vendor_tier, top_products, top_vendors, time_series]
+
+    SalesReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: sales report retrieved
+        data:
+          $ref: '#/components/schemas/SalesReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    OrderStatusBucketDTO:
+      type: object
+      properties:
+        status:
+          type: string
+          example: completed
+        count:
+          type: integer
+          format: int64
+          example: 380
+        percentage:
+          type: number
+          format: double
+          example: 90.48
+      required: [status, count, percentage]
+
+    OrderTimePointDTO:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-04-01"
+        created:
+          type: integer
+          format: int64
+          example: 42
+        completed:
+          type: integer
+          format: int64
+          example: 38
+        cancelled:
+          type: integer
+          format: int64
+          example: 4
+      required: [date, created, completed, cancelled]
+
+    OrdersReportDTO:
+      type: object
+      properties:
+        by_status:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderStatusBucketDTO'
+        fulfillment_avg_hours:
+          type: number
+          format: double
+          example: 18.4
+        cancellation_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.0952
+        return_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.02
+        time_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderTimePointDTO'
+      required: [by_status, fulfillment_avg_hours, cancellation_rate, return_rate, time_series]
+
+    OrdersReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: orders report retrieved
+        data:
+          $ref: '#/components/schemas/OrdersReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    PlatformRevenueDTO:
+      type: object
+      properties:
+        commission_fees:
+          type: number
+          format: double
+          example: 2250000.00
+        payment_fees:
+          type: number
+          format: double
+          example: 450000.00
+        promotion_costs:
+          type: number
+          format: double
+          example: 200000.00
+      required: [commission_fees, payment_fees, promotion_costs]
+
+    PayoutSummaryDTO:
+      type: object
+      properties:
+        count:
+          type: integer
+          format: int64
+          example: 12
+        amount:
+          type: number
+          format: double
+          example: 1500000.00
+      required: [count, amount]
+
+    PayoutsDTO:
+      type: object
+      properties:
+        pending:
+          $ref: '#/components/schemas/PayoutSummaryDTO'
+        completed:
+          $ref: '#/components/schemas/PayoutSummaryDTO'
+      required: [pending, completed]
+
+    RefundSummaryDTO:
+      type: object
+      properties:
+        total_amount:
+          type: number
+          format: double
+          example: 800000.00
+        count:
+          type: integer
+          format: int64
+          example: 8
+      required: [total_amount, count]
+
+    FinancialReportDTO:
+      type: object
+      properties:
+        gmv:
+          type: number
+          format: double
+          example: 45000000.00
+        platform_revenue:
+          $ref: '#/components/schemas/PlatformRevenueDTO'
+        payouts:
+          $ref: '#/components/schemas/PayoutsDTO'
+        refunds:
+          $ref: '#/components/schemas/RefundSummaryDTO'
+        net_revenue:
+          type: number
+          format: double
+          example: 1600000.00
+      required: [gmv, platform_revenue, payouts, refunds, net_revenue]
+
+    FinancialReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: financial report retrieved
+        data:
+          $ref: '#/components/schemas/FinancialReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    VendorReportRowDTO:
+      type: object
+      description: Per-vendor aggregate metrics row
+      properties:
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        total_sales:
+          type: number
+          format: double
+          example: 28000000.00
+        order_count:
+          type: integer
+          format: int64
+          example: 120
+        cancellation_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.05
+        return_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.01
+        avg_rating:
+          type: number
+          format: double
+          example: 4.8
+        avg_response_time_hours:
+          type: number
+          format: double
+          description: Always 0.0 — no backing column yet
+          example: 0.0
+        avg_fulfillment_time_hours:
+          type: number
+          format: double
+          example: 14.2
+        commission_earned:
+          type: number
+          format: double
+          example: 1400000.00
+        total_payouts:
+          type: number
+          format: double
+          example: 1200000.00
+        current_balance:
+          type: number
+          format: double
+          description: Stub (commission_earned - total_payouts)
+          example: 200000.00
+      required: [vendor_id, name, total_sales, order_count, cancellation_rate, return_rate, avg_rating, avg_response_time_hours, avg_fulfillment_time_hours, commission_earned, total_payouts, current_balance]
+
+    VendorReportListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorReportRowDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    VendorReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: vendor report retrieved
+        data:
+          $ref: '#/components/schemas/VendorReportListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    CustomerRegPointDTO:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-04-01"
+        count:
+          type: integer
+          format: int64
+          example: 15
+      required: [date, count]
+
+    CustomerActiveUsersDTO:
+      type: object
+      description: |
+        DAU/WAU/MAU active user counts. DAU and WAU both use a 7-day last-login
+        window as a proxy (platforms rarely log every individual daily login).
+      properties:
+        dau:
+          type: integer
+          format: int64
+          example: 320
+        wau:
+          type: integer
+          format: int64
+          example: 320
+        mau:
+          type: integer
+          format: int64
+          example: 1100
+      required: [dau, wau, mau]
+
+    CustomerSegmentDTO:
+      type: object
+      properties:
+        name:
+          type: string
+          enum: [new, returning, vip]
+          example: returning
+        count:
+          type: integer
+          format: int64
+          example: 850
+        revenue_share:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0 of total revenue for this segment
+          example: 0.62
+      required: [name, count, revenue_share]
+
+    CustomerChannelDTO:
+      type: object
+      properties:
+        channel:
+          type: string
+          example: organic
+        count:
+          type: integer
+          format: int64
+          example: 620
+      required: [channel, count]
+
+    CustomerReportDTO:
+      type: object
+      properties:
+        new_registrations_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerRegPointDTO'
+        active_users:
+          $ref: '#/components/schemas/CustomerActiveUsersDTO'
+        segments:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerSegmentDTO'
+        repeat_purchase_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.42
+        clv_avg:
+          type: number
+          format: double
+          description: Average customer lifetime value
+          example: 320000.00
+        cohort_retention:
+          type: object
+          description: |
+            Retention matrix keyed by YYYY-MM signup month. Each value is an
+            array where index = month offset (0 = signup month, 1 = M+1, ...).
+          additionalProperties:
+            type: array
+            items:
+              type: number
+              format: double
+          example:
+            "2026-03": [1.0, 0.42, 0.31]
+        acquisition_channels:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerChannelDTO'
+      required: [new_registrations_series, active_users, segments, repeat_purchase_rate, clv_avg, cohort_retention, acquisition_channels]
+
+    CustomerReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: customer report retrieved
+        data:
+          $ref: '#/components/schemas/CustomerReportDTO'
         meta:
           $ref: '#/components/schemas/MetaDTO'
       required: [success, message, data, meta]
