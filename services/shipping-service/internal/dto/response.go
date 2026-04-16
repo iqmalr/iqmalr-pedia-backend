@@ -39,6 +39,54 @@ type CourierListResponse struct {
 	Couriers []domain.CourierWithServices `json:"couriers"`
 }
 
+// ShippingZone is one zone in the zones list response.
+type ShippingZone struct {
+	ID                string   `json:"id"`
+	Name              string   `json:"name"`
+	Description       string   `json:"description"`
+	Provinces         []string `json:"provinces"`
+	Couriers          []string `json:"couriers"`
+	EstimatedDelivery struct {
+		Min  int    `json:"min"`
+		Max  int    `json:"max"`
+		Unit string `json:"unit"`
+	} `json:"estimatedDelivery"`
+	IsActive bool `json:"isActive"`
+}
+
+// ShippingZonesResponse is the envelope for GET /shipping/zones.
+type ShippingZonesResponse struct {
+	Zones      []ShippingZone `json:"zones"`
+	TotalZones int            `json:"totalZones"`
+}
+
+// CourierStat is one courier's stats in the statistics response.
+type CourierStat struct {
+	Courier         string  `json:"courier"`
+	Count           int     `json:"count"`
+	Percentage      float64 `json:"percentage"`
+	AvgCost         float64 `json:"avgCost"`
+	AvgDeliveryTime float64 `json:"avgDeliveryTime"`
+}
+
+// ShippingStatisticsResponse is the envelope for GET /shipping/statistics.
+type ShippingStatisticsResponse struct {
+	Period  string `json:"period"`
+	Overview struct {
+		TotalShipments     int     `json:"totalShipments"`
+		TotalCost          float64 `json:"totalCost"`
+		AverageCost        float64 `json:"averageCost"`
+		AverageDeliveryTime float64 `json:"averageDeliveryTime"`
+	} `json:"overview"`
+	ByStatus map[string]int `json:"byStatus"`
+	ByCourier []CourierStat `json:"byCourier"`
+	DeliveryPerformance struct {
+		OnTime     int     `json:"onTime"`
+		Late       int     `json:"late"`
+		OnTimeRate float64 `json:"onTimeRate"`
+	} `json:"deliveryPerformance"`
+}
+
 // ValidateAddressResponse echoes the address back with a validity flag.
 type ValidateAddressResponse struct {
 	Valid      bool   `json:"valid"`

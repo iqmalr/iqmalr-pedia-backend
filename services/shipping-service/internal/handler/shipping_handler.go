@@ -127,6 +127,29 @@ func (h *ShippingHandler) ValidateAddress(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Address validated", resp)
 }
 
+// GetZones handles GET /api/v1/shipping/zones.
+func (h *ShippingHandler) GetZones(c *gin.Context) {
+	resp, err := h.svc.GetZones(c.Request.Context())
+	if err != nil {
+		h.log.Error("get zones: service error", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to get shipping zones")
+		return
+	}
+	SuccessResponse(c, http.StatusOK, fmt.Sprintf("%d zones available", resp.TotalZones), resp)
+}
+
+// GetStatistics handles GET /api/v1/shipping/statistics.
+func (h *ShippingHandler) GetStatistics(c *gin.Context) {
+	period := c.Query("period")
+	resp, err := h.svc.GetStatistics(c.Request.Context(), period)
+	if err != nil {
+		h.log.Error("get statistics: service error", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to get shipping statistics")
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Shipping statistics retrieved", resp)
+}
+
 // InternalCalculateShipping handles POST /internal/shipping/calculate.
 // Identical logic to the public endpoint — separated so auth middleware differs.
 func (h *ShippingHandler) InternalCalculateShipping(c *gin.Context) {

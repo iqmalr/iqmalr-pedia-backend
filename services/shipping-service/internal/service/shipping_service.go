@@ -30,6 +30,8 @@ type ShippingService interface {
 	CalculateShipping(ctx context.Context, req dto.CalculateShippingRequest) (*dto.CalculateShippingResponse, error)
 	ListCouriers(ctx context.Context) (*dto.CourierListResponse, error)
 	ValidateAddress(ctx context.Context, req dto.ValidateAddressRequest) (*dto.ValidateAddressResponse, error)
+	GetZones(ctx context.Context) (*dto.ShippingZonesResponse, error)
+	GetStatistics(ctx context.Context, period string) (*dto.ShippingStatisticsResponse, error)
 	SyncLocations(ctx context.Context) error
 }
 
@@ -335,6 +337,79 @@ func (s *shippingService) ValidateAddress(ctx context.Context, req dto.ValidateA
 	resp.Message = fmt.Sprintf("Address validated — city_id=%d", city.ID)
 
 	return resp, nil
+}
+
+// --------------------------------------------------------------------------
+// GetZones — returns predefined shipping zones based on province groupings
+// --------------------------------------------------------------------------
+
+func (s *shippingService) GetZones(_ context.Context) (*dto.ShippingZonesResponse, error) {
+	zones := []dto.ShippingZone{
+		{ID: "zone-1", Name: "Jabodetabek", Description: "Jakarta, Bogor, Depok, Tangerang, Bekasi",
+			Provinces: []string{"DKI Jakarta", "Jawa Barat", "Banten"}, Couriers: []string{"jne", "pos", "tiki"}, IsActive: true,
+			EstimatedDelivery: struct {
+				Min  int    `json:"min"`
+				Max  int    `json:"max"`
+				Unit string `json:"unit"`
+			}{Min: 1, Max: 2, Unit: "days"}},
+		{ID: "zone-2", Name: "Jawa", Description: "Jawa Barat, Jawa Tengah, Jawa Timur, DIY",
+			Provinces: []string{"Jawa Barat", "Jawa Tengah", "Jawa Timur", "DI Yogyakarta"}, Couriers: []string{"jne", "pos", "tiki"}, IsActive: true,
+			EstimatedDelivery: struct {
+				Min  int    `json:"min"`
+				Max  int    `json:"max"`
+				Unit string `json:"unit"`
+			}{Min: 2, Max: 4, Unit: "days"}},
+		{ID: "zone-3", Name: "Sumatera", Description: "Seluruh provinsi Sumatera",
+			Provinces: []string{"Sumatera Utara", "Sumatera Barat", "Sumatera Selatan", "Riau", "Lampung"}, Couriers: []string{"jne", "pos"}, IsActive: true,
+			EstimatedDelivery: struct {
+				Min  int    `json:"min"`
+				Max  int    `json:"max"`
+				Unit string `json:"unit"`
+			}{Min: 3, Max: 7, Unit: "days"}},
+		{ID: "zone-4", Name: "Kalimantan", Description: "Seluruh provinsi Kalimantan",
+			Provinces: []string{"Kalimantan Barat", "Kalimantan Timur", "Kalimantan Selatan"}, Couriers: []string{"jne", "pos"}, IsActive: true,
+			EstimatedDelivery: struct {
+				Min  int    `json:"min"`
+				Max  int    `json:"max"`
+				Unit string `json:"unit"`
+			}{Min: 4, Max: 8, Unit: "days"}},
+		{ID: "zone-5", Name: "Indonesia Timur", Description: "Sulawesi, Bali, NTT, NTB, Papua, Maluku",
+			Provinces: []string{"Sulawesi Selatan", "Bali", "Nusa Tenggara Barat", "Papua"}, Couriers: []string{"jne", "pos"}, IsActive: true,
+			EstimatedDelivery: struct {
+				Min  int    `json:"min"`
+				Max  int    `json:"max"`
+				Unit string `json:"unit"`
+			}{Min: 5, Max: 10, Unit: "days"}},
+	}
+	return &dto.ShippingZonesResponse{Zones: zones, TotalZones: len(zones)}, nil
+}
+
+// --------------------------------------------------------------------------
+// GetStatistics — shipping statistics (placeholder until shipment lifecycle)
+// --------------------------------------------------------------------------
+
+func (s *shippingService) GetStatistics(_ context.Context, period string) (*dto.ShippingStatisticsResponse, error) {
+	if period == "" {
+		period = time.Now().UTC().Format("2006-01")
+	}
+	// No real shipment data yet — return zero/empty structure.
+	// This will populate automatically once shipment CRUD is implemented.
+	return &dto.ShippingStatisticsResponse{
+		Period: period,
+		Overview: struct {
+			TotalShipments      int     `json:"totalShipments"`
+			TotalCost           float64 `json:"totalCost"`
+			AverageCost         float64 `json:"averageCost"`
+			AverageDeliveryTime float64 `json:"averageDeliveryTime"`
+		}{},
+		ByStatus:  map[string]int{"pending": 0, "inTransit": 0, "delivered": 0, "returned": 0, "cancelled": 0},
+		ByCourier: []dto.CourierStat{},
+		DeliveryPerformance: struct {
+			OnTime     int     `json:"onTime"`
+			Late       int     `json:"late"`
+			OnTimeRate float64 `json:"onTimeRate"`
+		}{},
+	}, nil
 }
 
 // --------------------------------------------------------------------------

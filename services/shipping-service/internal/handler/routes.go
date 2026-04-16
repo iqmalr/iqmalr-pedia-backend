@@ -42,6 +42,8 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 		{
 			shipping.POST("/calculate", cfg.ShippingHandler.CalculateShipping)
 			shipping.POST("/validate-address", cfg.ShippingHandler.ValidateAddress)
+			shipping.GET("/zones", cfg.ShippingHandler.GetZones)
+			shipping.GET("/statistics", cfg.ShippingHandler.GetStatistics)
 		}
 
 		api.GET("/couriers", cfg.ShippingHandler.ListCouriers)
