@@ -1,0 +1,922 @@
+openapi: 3.0.3
+
+info:
+  title: Shipping Service API
+  version: 1.0.0
+  description: >
+    Manages shipping cost calculations, address validation, courier listings,
+    shipping zone coverage, and vendor shipping statistics for IqmalrPedia.
+    Base URL: `/api/v1`. Port: 3007.
+
+servers:
+  - url: http://localhost:3007
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong gateway)
+
+tags:
+  - name: Shipping
+    description: Cost calculation, address validation, zones, and statistics
+  - name: Couriers
+    description: Available courier listings and their service tiers
+  - name: System
+    description: Health and readiness probes
+
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT access token obtained from the auth-service.
+        Include as: `Authorization: Bearer <access_token>`
+
+  # -------------------------------------------------------------------------
+  # Reusable schemas
+  # -------------------------------------------------------------------------
+  schemas:
+
+    # ---- Shared sub-objects ------------------------------------------------
+
+    AddressDetail:
+      type: object
+      description: Nested address object for origin / destination in a calculate request.
+      required:
+        - cityId
+      properties:
+        cityId:
+          type: string
+          description: City ID from RajaOngkir.
+          example: "154"
+        district:
+          type: string
+          description: District name.
+          example: Tanah Abang
+        postalCode:
+          type: string
+          description: Postal code.
+          example: "10260"
+
+    PackageItem:
+      type: object
+      description: One physical item in the shipment (weight and dimensions).
+      required:
+        - weight
+      properties:
+        weight:
+          type: integer
+          description: Weight in grams.
+          example: 1500
+        length:
+          type: integer
+          description: Length in cm.
+          example: 30
+        width:
+          type: integer
+          description: Width in cm.
+          example: 20
+        height:
+          type: integer
+          description: Height in cm.
+          example: 15
+
+    CourierService:
+      type: object
+      description: A single service tier offered by a courier (e.g. JNE REG).
+      properties:
+        code:
+          type: string
+          example: REG
+        name:
+          type: string
+          example: JNE Regular
+        description:
+          type: string
+          example: Pengiriman reguler 3-5 hari
+        cost:
+          type: number
+          format: double
+          description: Calculated shipping cost in IDR. Present in calculate response only.
+          example: 12000
+        etd:
+          type: string
+          description: Estimated time of delivery range. Present in calculate response only.
+          example: "3-5"
+        etdUnit:
+          type: string
+          description: Unit for ETD (days). Present in calculate response only.
+          example: days
+        insurance:
+          type: number
+          format: double
+          description: Insurance fee in IDR. Present in calculate response only.
+          example: 7500
+        isAvailable:
+          type: boolean
+          example: true
+        unavailableReason:
+          type: string
+          description: Reason the service is unavailable for this route. Omitted when available.
+          example: Service not available for this route
+        features:
+          type: array
+          description: Feature flags. Present in courier list response only.
+          items:
+            type: string
+          example: ["tracking", "insurance"]
+
+    CourierWithServices:
+      type: object
+      description: A courier grouped with its available service tiers.
+      properties:
+        code:
+          type: string
+          example: jne
+        name:
+          type: string
+          example: JNE
+        logo:
+          type: string
+          description: URL to courier logo image. Omitted when empty.
+          example: https://storage.example.com/couriers/jne.png
+        coverage:
+          type: string
+          description: Coverage scope. Omitted when empty.
+          example: nationwide
+        isActive:
+          type: boolean
+          example: true
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourierService'
+
+    ShippingOption:
+      type: object
+      description: >
+        Flat shipping option — kept for backward compatibility with
+        transaction-service callers.
+      properties:
+        id:
+          type: string
+          example: jne-reg
+        name:
+          type: string
+          example: JNE Regular
+        carrier:
+          type: string
+          example: jne
+        estimated_days:
+          type: string
+          example: "3-5"
+        cost:
+          type: number
+          format: double
+          example: 12000
+
+    CalculateAddressInfo:
+      type: object
+      description: Resolved city/province info in the calculate response.
+      properties:
+        cityId:
+          type: string
+          example: "154"
+        cityName:
+          type: string
+          example: Jakarta Pusat
+        province:
+          type: string
+          example: DKI Jakarta
+
+    ShippingZoneDelivery:
+      type: object
+      properties:
+        min:
+          type: integer
+          example: 1
+        max:
+          type: integer
+          example: 2
+        unit:
+          type: string
+          example: days
+
+    ShippingZone:
+      type: object
+      description: One shipping zone entry.
+      properties:
+        id:
+          type: string
+          example: zone_1
+        name:
+          type: string
+          example: Jabodetabek
+        description:
+          type: string
+          example: "Jakarta, Bogor, Depok, Tangerang, Bekasi"
+        provinces:
+          type: array
+          items:
+            type: string
+          example: ["DKI Jakarta", "Jawa Barat"]
+        couriers:
+          type: array
+          items:
+            type: string
+          example: ["jne", "sicepat", "pos", "jnt", "anteraja"]
+        estimatedDelivery:
+          $ref: '#/components/schemas/ShippingZoneDelivery'
+        isActive:
+          type: boolean
+          example: true
+
+    CourierStat:
+      type: object
+      description: One courier's aggregated statistics for the requested period.
+      properties:
+        courier:
+          type: string
+          example: JNE
+        count:
+          type: integer
+          example: 65
+        percentage:
+          type: number
+          format: double
+          example: 41.67
+        avgCost:
+          type: number
+          format: double
+          example: 14500
+        avgDeliveryTime:
+          type: number
+          format: double
+          example: 3.5
+
+    # ---- Request bodies ----------------------------------------------------
+
+    CalculateShippingRequest:
+      type: object
+      description: >
+        Accepts two shapes. Nested (contract-aligned): provide `origin`,
+        `destination`, and `items`. Flat (legacy): provide `address`,
+        `weight_grams`, and `vendor_id`. The handler selects the nested shape
+        when `origin.cityId` is non-empty.
+      properties:
+        origin:
+          $ref: '#/components/schemas/AddressDetail'
+        destination:
+          $ref: '#/components/schemas/AddressDetail'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PackageItem'
+        itemValue:
+          type: integer
+          format: int64
+          description: Total item value in IDR, used for insurance calculation.
+          example: 1500000
+        address:
+          type: string
+          description: Full address string (flat/legacy shape only).
+          example: "Jl. Merdeka No. 45, Bandung, Jawa Barat"
+        weight_grams:
+          type: number
+          format: double
+          description: Package weight in grams (flat/legacy shape only).
+          example: 1500
+        vendor_id:
+          type: string
+          description: Vendor identifier (flat/legacy shape only).
+          example: vnd_987654321
+
+    ValidateAddressRequest:
+      type: object
+      required:
+        - address
+      properties:
+        address:
+          type: string
+          description: Full address string to validate.
+          example: "Jl. Merdeka No. 45, Bandung Kulon, Bandung, Jawa Barat"
+        city:
+          type: string
+          example: Bandung
+        province:
+          type: string
+          example: Jawa Barat
+        postal_code:
+          type: string
+          example: "40122"
+
+    # ---- Response bodies ---------------------------------------------------
+
+    CalculateShippingResponse:
+      type: object
+      description: >
+        Calculate response envelope. Contains both `options` (legacy flat list)
+        and `couriers` (contract-aligned nested structure).
+      properties:
+        options:
+          type: array
+          description: >
+            Legacy flat list — preserved for backward compatibility with
+            transaction-service callers.
+          items:
+            $ref: '#/components/schemas/ShippingOption'
+        origin:
+          $ref: '#/components/schemas/CalculateAddressInfo'
+        destination:
+          $ref: '#/components/schemas/CalculateAddressInfo'
+        couriers:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourierWithServices'
+        calculatedAt:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00Z"
+        expiresAt:
+          type: string
+          format: date-time
+          description: Timestamp after which this quote should be re-fetched.
+          example: "2024-01-15T11:30:00Z"
+
+    ValidateAddressResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+          example: true
+        address:
+          type: string
+          example: "Jl. Merdeka No. 45, Bandung Kulon, Bandung, Jawa Barat"
+        city:
+          type: string
+          example: Bandung
+        province:
+          type: string
+          example: Jawa Barat
+        postal_code:
+          type: string
+          example: "40122"
+        message:
+          type: string
+          example: Address is valid
+
+    CourierListResponse:
+      type: object
+      properties:
+        couriers:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourierWithServices'
+
+    ShippingZonesResponse:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShippingZone'
+        totalZones:
+          type: integer
+          example: 8
+
+    StatisticsOverview:
+      type: object
+      properties:
+        totalShipments:
+          type: integer
+          example: 156
+        totalCost:
+          type: number
+          format: double
+          example: 2450000
+        averageCost:
+          type: number
+          format: double
+          example: 15705
+        averageDeliveryTime:
+          type: number
+          format: double
+          example: 3.2
+
+    StatisticsDeliveryPerformance:
+      type: object
+      properties:
+        onTime:
+          type: integer
+          example: 92
+        late:
+          type: integer
+          example: 18
+        onTimeRate:
+          type: number
+          format: double
+          example: 83.64
+
+    ShippingStatisticsResponse:
+      type: object
+      properties:
+        period:
+          type: string
+          example: "2024-01"
+        overview:
+          $ref: '#/components/schemas/StatisticsOverview'
+        byStatus:
+          type: object
+          description: >
+            Shipment count keyed by status string (e.g. "pending", "inTransit",
+            "delivered", "returned", "cancelled").
+          additionalProperties:
+            type: integer
+          example:
+            pending: 12
+            inTransit: 28
+            delivered: 110
+            returned: 4
+            cancelled: 2
+        byCourier:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourierStat'
+        deliveryPerformance:
+          $ref: '#/components/schemas/StatisticsDeliveryPerformance'
+
+    # ---- Standard API envelope ---------------------------------------------
+
+    SuccessEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          description: Payload varies by endpoint. See individual responses.
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: SHIPPING_001
+            message:
+              type: string
+              example: Invalid origin address
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/shipping/calculate
+  # --------------------------------------------------------------------------
+  /api/v1/shipping/calculate:
+    post:
+      summary: Calculate shipping costs
+      description: >
+        Calculate shipping costs for all available couriers based on origin,
+        destination, and package details. Returns both a legacy flat `options`
+        array and a contract-aligned `couriers` array in the same response so
+        existing callers are not broken.
+      operationId: calculateShipping
+      tags:
+        - Shipping
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculateShippingRequest'
+            examples:
+              nested:
+                summary: Contract-aligned (nested) shape
+                value:
+                  origin:
+                    cityId: "154"
+                    district: Tanah Abang
+                    postalCode: "10260"
+                  destination:
+                    cityId: "444"
+                    district: Bandung Kulon
+                    postalCode: "40122"
+                  items:
+                    - weight: 1500
+                      length: 30
+                      width: 20
+                      height: 15
+                  itemValue: 1500000
+              flat:
+                summary: Legacy (flat) shape
+                value:
+                  address: "Jl. Merdeka No. 45, Bandung, Jawa Barat"
+                  weight_grams: 1500
+                  vendor_id: vnd_987654321
+      responses:
+        "200":
+          description: Shipping costs calculated successfully.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CalculateShippingResponse'
+              example:
+                success: true
+                data:
+                  options:
+                    - id: jne-reg
+                      name: JNE Regular
+                      carrier: jne
+                      estimated_days: "3-5"
+                      cost: 12000
+                  origin:
+                    cityId: "154"
+                    cityName: Jakarta Pusat
+                    province: DKI Jakarta
+                  destination:
+                    cityId: "444"
+                    cityName: Bandung
+                    province: Jawa Barat
+                  couriers:
+                    - code: jne
+                      name: JNE
+                      isActive: true
+                      services:
+                        - code: REG
+                          name: JNE Regular
+                          description: Pengiriman reguler 3-5 hari
+                          cost: 12000
+                          etd: "3-5"
+                          etdUnit: days
+                          insurance: 7500
+                          isAvailable: true
+                  calculatedAt: "2024-01-15T10:30:00Z"
+                  expiresAt: "2024-01-15T11:30:00Z"
+        "400":
+          description: Request body is missing required fields for both flat and nested shapes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: SHIPPING_001
+                  message: Invalid origin address
+        "401":
+          description: Missing or invalid JWT token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        "500":
+          description: Internal server error or upstream RajaOngkir API failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: SHIPPING_011
+                  message: External API error
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/shipping/validate-address
+  # --------------------------------------------------------------------------
+  /api/v1/shipping/validate-address:
+    post:
+      summary: Validate a shipping address
+      description: >
+        Validate a shipping address string and resolve the city/province details.
+        Returns a validity flag and the normalised address fields.
+      operationId: validateAddress
+      tags:
+        - Shipping
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidateAddressRequest'
+            example:
+              address: "Jl. Merdeka No. 45, Bandung Kulon, Bandung, Jawa Barat"
+              city: Bandung
+              province: Jawa Barat
+              postal_code: "40122"
+      responses:
+        "200":
+          description: Address validation result (valid or invalid — both return 200).
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ValidateAddressResponse'
+              example:
+                success: true
+                data:
+                  valid: true
+                  address: "Jl. Merdeka No. 45, Bandung Kulon, Bandung, Jawa Barat"
+                  city: Bandung
+                  province: Jawa Barat
+                  postal_code: "40122"
+                  message: Address is valid
+        "400":
+          description: Request body failed validation (missing required `address` field).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: SHIPPING_009
+                  message: Address validation failed
+        "401":
+          description: Missing or invalid JWT token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # --------------------------------------------------------------------------
+  # GET /api/v1/shipping/zones
+  # --------------------------------------------------------------------------
+  /api/v1/shipping/zones:
+    get:
+      summary: Get available shipping zones
+      description: >
+        Returns all configured shipping zones with their province coverage,
+        supported couriers, and estimated delivery time ranges.
+      operationId: getZones
+      tags:
+        - Shipping
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: vendorId
+          in: query
+          required: false
+          description: Filter zones relevant to a specific vendor.
+          schema:
+            type: string
+          example: vnd_987654321
+      responses:
+        "200":
+          description: Shipping zones returned successfully.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ShippingZonesResponse'
+              example:
+                success: true
+                data:
+                  zones:
+                    - id: zone_1
+                      name: Jabodetabek
+                      description: "Jakarta, Bogor, Depok, Tangerang, Bekasi"
+                      provinces: ["DKI Jakarta", "Jawa Barat"]
+                      couriers: ["jne", "sicepat", "pos", "jnt", "anteraja"]
+                      estimatedDelivery:
+                        min: 1
+                        max: 2
+                        unit: days
+                      isActive: true
+                  totalZones: 8
+        "401":
+          description: Missing or invalid JWT token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # --------------------------------------------------------------------------
+  # GET /api/v1/shipping/statistics
+  # --------------------------------------------------------------------------
+  /api/v1/shipping/statistics:
+    get:
+      summary: Get shipping statistics
+      description: >
+        Returns aggregated shipping statistics for the authenticated vendor,
+        including overview totals, breakdown by status and courier, and
+        delivery performance metrics for the requested period.
+      operationId: getStatistics
+      tags:
+        - Shipping
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          required: false
+          description: Aggregation period label (e.g. `month`, `week`, `year`).
+          schema:
+            type: string
+          example: month
+        - name: startDate
+          in: query
+          required: false
+          description: Start of the date range (ISO 8601 date).
+          schema:
+            type: string
+            format: date
+          example: "2024-01-01"
+        - name: endDate
+          in: query
+          required: false
+          description: End of the date range (ISO 8601 date).
+          schema:
+            type: string
+            format: date
+          example: "2024-01-31"
+      responses:
+        "200":
+          description: Shipping statistics returned successfully.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ShippingStatisticsResponse'
+              example:
+                success: true
+                data:
+                  period: "2024-01"
+                  overview:
+                    totalShipments: 156
+                    totalCost: 2450000
+                    averageCost: 15705
+                    averageDeliveryTime: 3.2
+                  byStatus:
+                    pending: 12
+                    inTransit: 28
+                    delivered: 110
+                    returned: 4
+                    cancelled: 2
+                  byCourier:
+                    - courier: JNE
+                      count: 65
+                      percentage: 41.67
+                      avgCost: 14500
+                      avgDeliveryTime: 3.5
+                  deliveryPerformance:
+                    onTime: 92
+                    late: 18
+                    onTimeRate: 83.64
+        "401":
+          description: Missing or invalid JWT token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # --------------------------------------------------------------------------
+  # GET /api/v1/couriers
+  # --------------------------------------------------------------------------
+  /api/v1/couriers:
+    get:
+      summary: List available couriers
+      description: >
+        Returns all active couriers and their service tiers. The `features`
+        field on each service is populated in this response (unlike the
+        calculate response which populates `cost`, `etd`, and `insurance`
+        instead).
+      operationId: listCouriers
+      tags:
+        - Couriers
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Courier list returned successfully.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CourierListResponse'
+              example:
+                success: true
+                data:
+                  couriers:
+                    - code: jne
+                      name: JNE
+                      logo: https://storage.example.com/couriers/jne.png
+                      coverage: nationwide
+                      isActive: true
+                      services:
+                        - code: REG
+                          name: JNE Regular
+                          description: Pengiriman reguler 3-5 hari
+                          isAvailable: true
+                          features: ["tracking", "insurance"]
+                        - code: YES
+                          name: JNE YES
+                          description: Yakin Esok Sampai
+                          isAvailable: true
+                          features: ["tracking", "insurance", "guaranteed"]
+                    - code: sicepat
+                      name: SiCepat
+                      logo: https://storage.example.com/couriers/sicepat.png
+                      coverage: nationwide
+                      isActive: true
+                      services:
+                        - code: REG
+                          name: SiCepat Regular
+                          description: Pengiriman reguler 2-3 hari
+                          isAvailable: true
+                          features: ["tracking", "insurance"]
+        "401":
+          description: Missing or invalid JWT token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # --------------------------------------------------------------------------
+  # Infrastructure probes (no auth)
+  # --------------------------------------------------------------------------
+  /health:
+    get:
+      summary: Liveness probe
+      description: Returns 200 whenever the process is alive.
+      operationId: healthCheck
+      tags:
+        - System
+      responses:
+        "200":
+          description: Service is alive.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: ok
+
+  /ready:
+    get:
+      summary: Readiness probe
+      description: Returns 200 when the service is ready to accept traffic (DB and dependencies reachable).
+      operationId: readyCheck
+      tags:
+        - System
+      responses:
+        "200":
+          description: Service is ready.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: ready
+        "503":
+          description: Service is not ready (dependency check failed).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: not ready

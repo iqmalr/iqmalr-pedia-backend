@@ -1,0 +1,1912 @@
+openapi: 3.0.3
+
+info:
+  title: Search Service API
+  version: 1.0.0
+  description: >
+    Full-text search, autocomplete, aggregations, and search analytics for IqmalrPedia.
+    Base URL: `/api/v1/search`. Port: 8085.
+
+servers:
+  - url: http://localhost:8085
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong gateway)
+
+tags:
+  - name: Search
+    description: Product, vendor, and category search with filters and aggregations
+  - name: Suggestions
+    description: Autocomplete, popular, recent, and trending queries
+  - name: Admin
+    description: Admin-only search configuration — synonyms, stop-words, boost weights, analytics
+  - name: System
+    description: Health and readiness probes
+
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT access token. Obtain via POST /api/v1/auth/login.
+        Include as: `Authorization: Bearer <access_token>`.
+        Admin endpoints require a token with role `admin` or `super_admin`.
+
+  # -------------------------------------------------------------------------
+  # Reusable schemas
+  # -------------------------------------------------------------------------
+  schemas:
+
+    # --- Envelope ---
+
+    SuccessEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+        data:
+          type: object
+
+    ErrorEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+        error_code:
+          type: string
+
+    # --- Shared sub-objects ---
+
+    ProductVendorRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        city:
+          type: string
+        is_verified:
+          type: boolean
+
+    ProductCategoryRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+
+    ProductImage:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+        thumbnail:
+          type: string
+          format: uri
+
+    CursorPagination:
+      type: object
+      properties:
+        total:
+          type: integer
+        cursor:
+          type: string
+          nullable: true
+        has_more:
+          type: boolean
+        limit:
+          type: integer
+
+    PagePagination:
+      type: object
+      properties:
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+
+    # --- Search products ---
+
+    ProductHit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        price:
+          type: number
+          format: float
+        compare_price:
+          type: number
+          format: float
+          nullable: true
+        discount_percentage:
+          type: number
+          format: float
+          nullable: true
+        stock:
+          type: integer
+        is_available:
+          type: boolean
+        primary_image:
+          $ref: '#/components/schemas/ProductImage'
+        vendor:
+          $ref: '#/components/schemas/ProductVendorRef'
+        category:
+          $ref: '#/components/schemas/ProductCategoryRef'
+        rating_avg:
+          type: number
+          format: float
+        review_count:
+          type: integer
+        sold_count:
+          type: integer
+        _score:
+          type: number
+          format: float
+
+    CategoryAggregation:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        slug:
+          type: string
+        count:
+          type: integer
+        is_selected:
+          type: boolean
+
+    BrandAggregation:
+      type: object
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+
+    PriceRangeAggregation:
+      type: object
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        from:
+          type: number
+          format: float
+        to:
+          type: number
+          format: float
+          nullable: true
+        count:
+          type: integer
+
+    LocationAggregation:
+      type: object
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+
+    RatingDistribution:
+      type: object
+      properties:
+        rating:
+          type: integer
+        label:
+          type: string
+        count:
+          type: integer
+
+    PriceStats:
+      type: object
+      properties:
+        min:
+          type: number
+          format: float
+        max:
+          type: number
+          format: float
+        avg:
+          type: number
+          format: float
+
+    SearchAggregations:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryAggregation'
+        brands:
+          type: array
+          items:
+            $ref: '#/components/schemas/BrandAggregation'
+        price_ranges:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriceRangeAggregation'
+        locations:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocationAggregation'
+        rating_distribution:
+          type: array
+          items:
+            $ref: '#/components/schemas/RatingDistribution'
+        price_stats:
+          $ref: '#/components/schemas/PriceStats'
+
+    SearchProductsData:
+      type: object
+      properties:
+        query:
+          type: string
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductHit'
+        aggregations:
+          $ref: '#/components/schemas/SearchAggregations'
+        pagination:
+          $ref: '#/components/schemas/CursorPagination'
+        took_ms:
+          type: integer
+
+    # --- Suggest ---
+
+    QuerySuggestion:
+      type: object
+      properties:
+        text:
+          type: string
+        type:
+          type: string
+          example: query
+        highlight:
+          type: string
+        count:
+          type: integer
+
+    ProductSuggestion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        price:
+          type: number
+          format: float
+        thumbnail:
+          type: string
+          format: uri
+        highlight:
+          type: string
+
+    CategorySuggestion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        highlight:
+          type: string
+
+    SuggestData:
+      type: object
+      properties:
+        query:
+          type: string
+        suggestions:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuerySuggestion'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductSuggestion'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategorySuggestion'
+
+    # --- Vendor search ---
+
+    VendorHit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        logo_url:
+          type: string
+          format: uri
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        city:
+          type: string
+        state:
+          type: string
+        rating_avg:
+          type: number
+          format: float
+        total_reviews:
+          type: integer
+        total_products:
+          type: integer
+        total_sales:
+          type: integer
+        is_verified:
+          type: boolean
+        categories:
+          type: array
+          items:
+            type: string
+        _score:
+          type: number
+          format: float
+
+    SearchVendorsData:
+      type: object
+      properties:
+        query:
+          type: string
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorHit'
+        pagination:
+          $ref: '#/components/schemas/PagePagination'
+
+    # --- Category search ---
+
+    CategoryHit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        level:
+          type: integer
+        product_count:
+          type: integer
+        path:
+          type: string
+
+    SearchCategoriesData:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryHit'
+
+    # --- Popular ---
+
+    PopularKeyword:
+      type: object
+      properties:
+        keyword:
+          type: string
+        count:
+          type: integer
+
+    PopularData:
+      type: object
+      properties:
+        keywords:
+          type: array
+          items:
+            $ref: '#/components/schemas/PopularKeyword'
+        period:
+          type: string
+          example: week
+
+    # --- Recent ---
+
+    RecentSearch:
+      type: object
+      properties:
+        id:
+          type: string
+        query:
+          type: string
+        searched_at:
+          type: string
+          format: date-time
+
+    RecentData:
+      type: object
+      properties:
+        searches:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecentSearch'
+
+    # --- Trending ---
+
+    TrendingVendorRef:
+      type: object
+      properties:
+        name:
+          type: string
+
+    TrendingProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        price:
+          type: number
+          format: float
+        thumbnail:
+          type: string
+          format: uri
+        vendor:
+          $ref: '#/components/schemas/TrendingVendorRef'
+        trend_score:
+          type: number
+          format: float
+        sold_last_period:
+          type: integer
+        growth_percentage:
+          type: number
+          format: float
+
+    TrendingData:
+      type: object
+      properties:
+        period:
+          type: string
+          example: week
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendingProduct'
+
+    # --- Facets request (from dto/request.go) ---
+
+    PriceRangeFilter:
+      type: object
+      properties:
+        min:
+          type: number
+          format: float
+          nullable: true
+        max:
+          type: number
+          format: float
+          nullable: true
+
+    AttributeFilter:
+      type: object
+      required:
+        - key
+        - values
+      properties:
+        key:
+          type: string
+          example: RAM
+        values:
+          type: array
+          items:
+            type: string
+          example: ["16GB", "32GB"]
+
+    FacetsFilters:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            type: string
+        brands:
+          type: array
+          items:
+            type: string
+        price_range:
+          $ref: '#/components/schemas/PriceRangeFilter'
+        rating_min:
+          type: number
+          format: float
+          nullable: true
+        locations:
+          type: array
+          items:
+            type: string
+        attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttributeFilter'
+
+    FacetsSort:
+      type: object
+      properties:
+        field:
+          type: string
+          example: price
+        order:
+          type: string
+          enum: [asc, desc]
+          example: asc
+
+    FacetsSearchRequest:
+      type: object
+      properties:
+        query:
+          type: string
+          example: laptop
+        filters:
+          $ref: '#/components/schemas/FacetsFilters'
+        sort:
+          $ref: '#/components/schemas/FacetsSort'
+        cursor:
+          type: string
+          nullable: true
+        limit:
+          type: integer
+          default: 20
+
+    # --- Facets response ---
+
+    AppliedFilters:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            type: string
+        brands:
+          type: array
+          items:
+            type: string
+        price_range:
+          $ref: '#/components/schemas/PriceRangeFilter'
+
+    FacetValue:
+      type: object
+      properties:
+        value:
+          type: string
+        count:
+          type: integer
+        is_applied:
+          type: boolean
+
+    AttributeFacet:
+      type: object
+      properties:
+        key:
+          type: string
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacetValue'
+
+    AvailableFacets:
+      type: object
+      properties:
+        attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttributeFacet'
+
+    FacetsData:
+      type: object
+      properties:
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductHit'
+        applied_filters:
+          $ref: '#/components/schemas/AppliedFilters'
+        available_facets:
+          $ref: '#/components/schemas/AvailableFacets'
+        pagination:
+          $ref: '#/components/schemas/CursorPagination'
+
+    # --- Analytics click (from dto/admin.go) ---
+
+    SearchClickRequest:
+      type: object
+      required:
+        - query
+        - product_id
+      properties:
+        query:
+          type: string
+          example: laptop gaming
+        product_id:
+          type: string
+          format: uuid
+        position:
+          type: integer
+          example: 1
+        session_id:
+          type: string
+          example: optional-session
+
+    # --- Admin analytics response ---
+
+    DailyTrend:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        searches:
+          type: integer
+        clicks:
+          type: integer
+
+    ClickByPosition:
+      type: object
+      properties:
+        position:
+          type: integer
+        clicks:
+          type: integer
+
+    TopQuery:
+      type: object
+      properties:
+        query:
+          type: string
+        count:
+          type: integer
+
+    AdminAnalyticsData:
+      type: object
+      properties:
+        total_searches:
+          type: integer
+        total_clicks:
+          type: integer
+        estimated_ctr:
+          type: number
+          format: float
+        zero_result_rate:
+          type: number
+          format: float
+        top_queries:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopQuery'
+        zero_result_queries:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopQuery'
+        clicks_by_position:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClickByPosition'
+        daily_trends:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailyTrend'
+
+    # --- Admin synonyms (from dto/admin.go) ---
+
+    SynonymsAddRequest:
+      type: object
+      required:
+        - terms
+      properties:
+        terms:
+          type: array
+          items:
+            type: string
+          minItems: 2
+          example: ["laptop", "notebook"]
+
+    SynonymSet:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        terms:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+
+    SynonymsListData:
+      type: object
+      properties:
+        synonyms:
+          type: array
+          items:
+            $ref: '#/components/schemas/SynonymSet'
+
+    # --- Admin stop-words (from dto/admin.go) ---
+
+    StopWordsAddRequest:
+      type: object
+      required:
+        - words
+      properties:
+        words:
+          type: array
+          items:
+            type: string
+          minItems: 1
+          example: ["yang", "dan"]
+
+    StopWord:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        word:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    StopWordsListData:
+      type: object
+      properties:
+        stop_words:
+          type: array
+          items:
+            $ref: '#/components/schemas/StopWord'
+
+    # --- Admin boost (from dto/admin.go) ---
+
+    FieldBoostUpdateRequest:
+      type: object
+      required:
+        - fields
+      properties:
+        fields:
+          type: object
+          additionalProperties:
+            type: number
+            format: float
+          example:
+            name: 3.5
+            description: 1.2
+
+    BoostEntry:
+      type: object
+      properties:
+        field_key:
+          type: string
+          example: name
+        weight:
+          type: number
+          format: float
+          example: 3.5
+
+    BoostListData:
+      type: object
+      properties:
+        boost_config:
+          type: array
+          items:
+            $ref: '#/components/schemas/BoostEntry'
+
+  # -------------------------------------------------------------------------
+  # Reusable responses
+  # -------------------------------------------------------------------------
+  responses:
+    Unauthorized:
+      description: Missing or invalid authentication token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            message: Unauthorized
+            error_code: UNAUTHORIZED
+
+    Forbidden:
+      description: Admin role required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            message: Forbidden
+            error_code: FORBIDDEN
+
+    BadRequest:
+      description: Invalid query or filter parameter
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            message: Invalid request
+            error_code: INVALID_QUERY
+
+    ServiceUnavailable:
+      description: Search index temporarily unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            message: Search index temporarily unavailable
+            error_code: INDEX_UNAVAILABLE
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+
+  # --- System ---
+
+  /health:
+    get:
+      tags: [System]
+      summary: Liveness probe
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /ready:
+    get:
+      tags: [System]
+      summary: Readiness probe — checks Elasticsearch and PostgreSQL
+      operationId: readyCheck
+      responses:
+        '200':
+          description: All dependencies healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+        '503':
+          description: One or more dependencies unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not_ready
+                  elasticsearch:
+                    type: string
+                  database:
+                    type: string
+
+  # --- Search ---
+
+  /api/v1/search:
+    get:
+      tags: [Search]
+      summary: Search products
+      description: >
+        Full-text product search with filters, sorting, cursor pagination, and
+        Elasticsearch aggregations. Authentication is optional — providing a
+        valid Bearer token records the query in the user's recent search history.
+      operationId: searchProducts
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          description: Search query string
+          schema:
+            type: string
+          example: laptop gaming
+        - name: category_id
+          in: query
+          description: Filter by category UUID
+          schema:
+            type: string
+            format: uuid
+        - name: vendor_id
+          in: query
+          description: Filter by vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: min_price
+          in: query
+          description: Minimum price filter
+          schema:
+            type: number
+            format: float
+        - name: max_price
+          in: query
+          description: Maximum price filter
+          schema:
+            type: number
+            format: float
+        - name: rating_min
+          in: query
+          description: Minimum product rating (1–5)
+          schema:
+            type: number
+            format: float
+            minimum: 1
+            maximum: 5
+        - name: is_free_shipping
+          in: query
+          description: Filter to free-shipping products only
+          schema:
+            type: boolean
+        - name: is_discounted
+          in: query
+          description: Filter to discounted products only
+          schema:
+            type: boolean
+        - name: condition
+          in: query
+          description: Product condition
+          schema:
+            type: string
+            enum: [new, used, refurbished]
+        - name: location
+          in: query
+          description: City or province filter
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: Sort order
+          schema:
+            type: string
+            enum: [relevance, newest, price_asc, price_desc, best_selling, rating]
+            default: relevance
+        - name: cursor
+          in: query
+          description: Opaque cursor for next-page navigation (base64-encoded)
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Number of results per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: Search completed successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/SearchProductsData'
+              example:
+                success: true
+                message: Search completed successfully
+                data:
+                  query: laptop gaming
+                  hits:
+                    - id: product-id-001
+                      name: Laptop ASUS ROG Strix G15 Gaming
+                      slug: laptop-asus-rog-strix-g15
+                      price: 15000000
+                      compare_price: 17000000
+                      discount_percentage: 12
+                      stock: 25
+                      is_available: true
+                      primary_image:
+                        url: https://cdn.iqmalrpedia.com/products/laptop-1.jpg
+                        thumbnail: https://cdn.iqmalrpedia.com/products/thumb/laptop-1.jpg
+                      vendor:
+                        id: vendor-id
+                        name: Toko Elektronik Jaya
+                        slug: toko-elektronik-jaya
+                        city: Jakarta Utara
+                        is_verified: true
+                      category:
+                        id: cat-id
+                        name: Laptop Gaming
+                        slug: laptop-gaming
+                      rating_avg: 4.8
+                      review_count: 45
+                      sold_count: 120
+                      _score: 15.5
+                  aggregations:
+                    categories:
+                      - id: cat-001
+                        name: Laptop Gaming
+                        slug: laptop-gaming
+                        count: 150
+                        is_selected: false
+                    brands:
+                      - name: ASUS
+                        count: 85
+                    price_ranges:
+                      - key: under_10m
+                        label: Di bawah Rp10.000.000
+                        from: 0
+                        to: 10000000
+                        count: 45
+                    locations:
+                      - name: Jakarta
+                        count: 150
+                    rating_distribution:
+                      - rating: 4
+                        label: 4★ & above
+                        count: 85
+                    price_stats:
+                      min: 5000000
+                      max: 50000000
+                      avg: 18500000
+                  pagination:
+                    total: 200
+                    cursor: eyJpZCI6InByb2R1Y3QtaWQtMTAwIn0=
+                    has_more: true
+                    limit: 20
+                  took_ms: 45
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/search/suggest:
+    get:
+      tags: [Suggestions]
+      summary: Autocomplete suggestions
+      description: >
+        Returns query suggestions, matching products, and matching categories
+        for a partial search string. Minimum query length is 2 characters.
+        Results are cached in Redis for 5 minutes.
+      operationId: suggest
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Partial search query (min 2 characters)
+          schema:
+            type: string
+            minLength: 2
+          example: lap
+        - name: limit
+          in: query
+          description: Maximum number of suggestions (default 10)
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Suggestions retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/SuggestData'
+              example:
+                success: true
+                message: Suggestions retrieved successfully
+                data:
+                  query: lap
+                  suggestions:
+                    - text: laptop gaming
+                      type: query
+                      highlight: <b>lap</b>top gaming
+                      count: 150
+                  products:
+                    - id: product-id
+                      name: Laptop ASUS ROG Strix G15
+                      slug: laptop-asus-rog-strix-g15
+                      price: 15000000
+                      thumbnail: https://cdn.iqmalrpedia.com/products/thumb/laptop-1.jpg
+                      highlight: <b>Lap</b>top ASUS ROG Strix G15
+                  categories:
+                    - id: cat-id
+                      name: Laptop Gaming
+                      slug: laptop-gaming
+                      highlight: <b>Lap</b>top Gaming
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/v1/search/vendors:
+    get:
+      tags: [Search]
+      summary: Search vendors
+      description: Full-text search across vendor profiles with location, category, and rating filters.
+      operationId: searchVendors
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          description: Search query
+          schema:
+            type: string
+          example: elektronik
+        - name: category
+          in: query
+          description: Filter by vendor category
+          schema:
+            type: string
+        - name: location
+          in: query
+          description: Filter by city or province
+          schema:
+            type: string
+        - name: rating_min
+          in: query
+          description: Minimum vendor rating
+          schema:
+            type: number
+            format: float
+        - name: is_verified
+          in: query
+          description: Return only verified vendors
+          schema:
+            type: boolean
+        - name: sort
+          in: query
+          description: Sort order
+          schema:
+            type: string
+            enum: [relevance, rating, total_sales, newest]
+            default: relevance
+        - name: page
+          in: query
+          description: Page number (1-based)
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Results per page
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Vendor search completed successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/SearchVendorsData'
+              example:
+                success: true
+                message: Vendor search completed successfully
+                data:
+                  query: elektronik
+                  hits:
+                    - id: vendor-id-001
+                      name: Toko Elektronik Jaya
+                      slug: toko-elektronik-jaya
+                      logo_url: https://cdn.iqmalrpedia.com/vendors/logo.jpg
+                      description: Menyediakan berbagai produk elektronik berkualitas
+                      city: Jakarta Utara
+                      state: DKI Jakarta
+                      rating_avg: 4.5
+                      total_reviews: 89
+                      total_products: 150
+                      total_sales: 5000
+                      is_verified: true
+                      categories: [Elektronik, Laptop, Gadget]
+                      _score: 12.3
+                  pagination:
+                    total: 50
+                    page: 1
+                    limit: 20
+                    total_pages: 3
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/v1/search/categories:
+    get:
+      tags: [Search]
+      summary: Search categories
+      description: Search across the category tree. Returns matching categories with level, path, and product count.
+      operationId: searchCategories
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          description: Search query
+          schema:
+            type: string
+          example: laptop
+        - name: limit
+          in: query
+          description: Maximum number of results
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Category search completed successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/SearchCategoriesData'
+              example:
+                success: true
+                message: Category search completed successfully
+                data:
+                  categories:
+                    - id: cat-001
+                      name: Elektronik
+                      slug: elektronik
+                      level: 1
+                      product_count: 500
+                      path: /elektronik
+                    - id: cat-002
+                      name: Elektronik > Laptop
+                      slug: laptop
+                      level: 2
+                      product_count: 200
+                      path: /elektronik/laptop
+
+  /api/v1/search/popular:
+    get:
+      tags: [Suggestions]
+      summary: Popular search keywords
+      description: >
+        Returns the most-searched keywords for a given period.
+        Results are cached in Redis for 1 hour.
+      operationId: popular
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of keywords (default 10)
+          schema:
+            type: integer
+            default: 10
+        - name: period
+          in: query
+          description: Aggregation period
+          schema:
+            type: string
+            enum: [day, week, month]
+            default: week
+      responses:
+        '200':
+          description: Popular searches retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/PopularData'
+              example:
+                success: true
+                message: Popular searches retrieved successfully
+                data:
+                  keywords:
+                    - keyword: laptop gaming
+                      count: 15000
+                    - keyword: iphone 15
+                      count: 12500
+                  period: week
+
+  /api/v1/search/trending:
+    get:
+      tags: [Suggestions]
+      summary: Trending products
+      description: Products with the highest sales velocity and growth in the selected period.
+      operationId: trending
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - name: category_id
+          in: query
+          description: Filter trending products by category UUID
+          schema:
+            type: string
+            format: uuid
+        - name: period
+          in: query
+          description: Aggregation period
+          schema:
+            type: string
+            enum: [day, week, month]
+            default: week
+        - name: limit
+          in: query
+          description: Maximum number of products
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Trending products retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/TrendingData'
+              example:
+                success: true
+                message: Trending products retrieved successfully
+                data:
+                  period: week
+                  products:
+                    - id: product-id
+                      name: iPhone 15 Pro Max
+                      slug: iphone-15-pro-max
+                      price: 22000000
+                      thumbnail: https://cdn.iqmalrpedia.com/products/thumb/iphone.jpg
+                      vendor:
+                        name: Apple Store Indonesia
+                      trend_score: 95
+                      sold_last_period: 500
+                      growth_percentage: 25.5
+
+  /api/v1/search/facets:
+    post:
+      tags: [Search]
+      summary: Faceted search
+      description: >
+        Advanced search with structured filter facets (categories, brands, price range,
+        attributes). Returns hits, applied filter summary, and available facet values
+        with selection state and counts.
+      operationId: facets
+      security:
+        - {}
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FacetsSearchRequest'
+            example:
+              query: laptop
+              filters:
+                categories: [laptop-gaming, laptop-bisnis]
+                brands: [ASUS, MSI]
+                price_range:
+                  min: 10000000
+                  max: 30000000
+                rating_min: 4
+                locations: [Jakarta, Surabaya]
+                attributes:
+                  - key: RAM
+                    values: [16GB, 32GB]
+                  - key: Storage
+                    values: [512GB SSD, 1TB SSD]
+              sort:
+                field: price
+                order: asc
+              cursor: null
+              limit: 20
+      responses:
+        '200':
+          description: Faceted search completed successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/FacetsData'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/search/analytics/click:
+    post:
+      tags: [Search]
+      summary: Track search result click (US-013)
+      description: >
+        Records that a user clicked a product at a given position for a given query.
+        Authentication is optional — if a valid Bearer token is provided the user ID
+        is associated with the event.
+      operationId: trackSearchClick
+      security:
+        - {}
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchClickRequest'
+            example:
+              query: laptop gaming
+              product_id: 550e8400-e29b-41d4-a716-446655440000
+              position: 1
+              session_id: optional-session
+      responses:
+        '200':
+          description: Click event recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+              example:
+                success: true
+                message: Click tracked successfully
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/v1/search/recent:
+    get:
+      tags: [Suggestions]
+      summary: Get recent searches (authenticated)
+      description: Returns the authenticated user's recent search history, newest first.
+      operationId: getRecentSearches
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of recent searches (default 10)
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Recent searches retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/RecentData'
+              example:
+                success: true
+                message: Recent searches retrieved successfully
+                data:
+                  searches:
+                    - id: search-001
+                      query: laptop gaming
+                      searched_at: '2025-01-18T10:00:00Z'
+                    - id: search-002
+                      query: iphone 15
+                      searched_at: '2025-01-17T14:00:00Z'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    delete:
+      tags: [Suggestions]
+      summary: Clear recent searches (authenticated)
+      description: Deletes all recent search history for the authenticated user.
+      operationId: clearRecentSearches
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Recent searches cleared successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+              example:
+                success: true
+                message: Recent searches cleared successfully
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # --- Admin ---
+
+  /api/v1/admin/search/synonyms:
+    get:
+      tags: [Admin]
+      summary: List synonym sets (US-012)
+      description: >
+        Returns all synonym sets stored in PostgreSQL. Each set is a group of
+        terms treated as equivalent during search (ES synonym filter format).
+      operationId: listSynonyms
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Synonym sets retrieved
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/SynonymsListData'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    post:
+      tags: [Admin]
+      summary: Add a synonym set (US-012)
+      description: >
+        Creates a new synonym set. Requires at least two terms.
+        Sync to the Elasticsearch analyzer is handled by the DevOps index-reload pipeline.
+      operationId: addSynonyms
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SynonymsAddRequest'
+            example:
+              terms: [laptop, notebook]
+      responses:
+        '200':
+          description: Synonym set added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/admin/search/synonyms/{id}:
+    delete:
+      tags: [Admin]
+      summary: Delete a synonym set (US-012)
+      description: Removes a single synonym set by UUID.
+      operationId: deleteSynonym
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Synonym set UUID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Synonym set deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Synonym set not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /api/v1/admin/search/stop-words:
+    get:
+      tags: [Admin]
+      summary: List stop words (US-012)
+      description: Returns all stop words stored in PostgreSQL.
+      operationId: listStopWords
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Stop words retrieved
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/StopWordsListData'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    post:
+      tags: [Admin]
+      summary: Add stop words (US-012)
+      description: >
+        Adds one or more stop words. Sync to the Elasticsearch analyzer is handled
+        by the DevOps index-reload pipeline.
+      operationId: addStopWords
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StopWordsAddRequest'
+            example:
+              words: [yang, dan, di]
+      responses:
+        '200':
+          description: Stop words added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/admin/search/stop-words/{id}:
+    delete:
+      tags: [Admin]
+      summary: Delete a stop word (US-012)
+      description: Removes a single stop word by UUID.
+      operationId: deleteStopWord
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Stop word UUID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Stop word deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Stop word not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /api/v1/admin/search/boost:
+    get:
+      tags: [Admin]
+      summary: List field boost weights (US-012)
+      description: >
+        Returns the current per-field boost weights applied to the Elasticsearch
+        multi_match query. Default fields: name, description, short_description, sku.
+      operationId: listBoost
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Boost configuration retrieved
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/BoostListData'
+              example:
+                success: true
+                message: Boost configuration retrieved
+                data:
+                  boost_config:
+                    - field_key: name
+                      weight: 3.0
+                    - field_key: description
+                      weight: 1.0
+                    - field_key: short_description
+                      weight: 1.5
+                    - field_key: sku
+                      weight: 2.0
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    put:
+      tags: [Admin]
+      summary: Update field boost weights (US-012)
+      description: >
+        Replaces the boost weight for one or more fields. The map key is the field
+        name; the value is the boost multiplier. Changes take effect on the next
+        search query build — no index reload required.
+      operationId: updateBoost
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FieldBoostUpdateRequest'
+            example:
+              fields:
+                name: 3.5
+                description: 1.2
+      responses:
+        '200':
+          description: Boost configuration updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/admin/search/analytics:
+    get:
+      tags: [Admin]
+      summary: Search analytics dashboard (US-013)
+      description: >
+        Aggregated search analytics over a rolling window. Includes total searches,
+        clicks, estimated CTR, zero-result rate, top queries, zero-result queries,
+        click distribution by position, and daily trend data.
+      operationId: adminAnalytics
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: days
+          in: query
+          description: Lookback window in days (default 7)
+          schema:
+            type: integer
+            default: 7
+            minimum: 1
+      responses:
+        '200':
+          description: Analytics retrieved
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/AdminAnalyticsData'
+              example:
+                success: true
+                message: Analytics retrieved
+                data:
+                  total_searches: 125000
+                  total_clicks: 45000
+                  estimated_ctr: 0.36
+                  zero_result_rate: 0.04
+                  top_queries:
+                    - query: laptop gaming
+                      count: 15000
+                    - query: iphone 15
+                      count: 12500
+                  zero_result_queries:
+                    - query: produk xyz
+                      count: 200
+                  clicks_by_position:
+                    - position: 1
+                      clicks: 20000
+                    - position: 2
+                      clicks: 12000
+                  daily_trends:
+                    - date: '2025-01-18'
+                      searches: 18000
+                      clicks: 6500
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
