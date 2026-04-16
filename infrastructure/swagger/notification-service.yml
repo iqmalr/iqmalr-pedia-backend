@@ -1,0 +1,1329 @@
+openapi: 3.0.3
+
+info:
+  title: Notification Service API
+  version: 1.0.0
+  description: >
+    Manages notifications via email, push, SMS, and in-app channels for IqmalrPedia.
+    Base URL: `/api/v1`. Port: 3009.
+
+servers:
+  - url: http://localhost:3009
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong gateway)
+
+tags:
+  - name: Notifications
+    description: List, read, delete, and manage in-app notifications
+  - name: Preferences
+    description: Get and update per-channel notification preferences
+  - name: Devices
+    description: Register and unregister devices for push notifications
+  - name: Templates
+    description: Manage notification templates (admin only)
+  - name: System
+    description: Health and readiness probes
+
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT access token issued by auth-service.
+        Include as: `Authorization: Bearer <access_token>`
+
+  # -------------------------------------------------------------------------
+  # Reusable schemas
+  # -------------------------------------------------------------------------
+  schemas:
+
+    # --- Common ---
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        totalItems:
+          type: integer
+          format: int64
+          example: 45
+        totalPages:
+          type: integer
+          example: 3
+        hasNextPage:
+          type: boolean
+          example: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: NOTIF_011
+            message:
+              type: string
+              example: Notification not found
+
+    # --- Notifications ---
+
+    NotificationItem:
+      type: object
+      properties:
+        notificationId:
+          type: string
+          example: notif_abc123
+        type:
+          type: string
+          example: ORDER_CONFIRMED
+        title:
+          type: string
+          example: Pesanan Dikonfirmasi
+        message:
+          type: string
+          example: "Pesanan #ORD-20240115123456 telah dikonfirmasi"
+        data:
+          type: object
+          additionalProperties: true
+          example:
+            orderId: ord_123456789
+            orderNumber: ORD-20240115123456
+        actionUrl:
+          type: string
+          nullable: true
+          example: /orders/ord_123456789
+        imageUrl:
+          type: string
+          nullable: true
+          example: null
+        isRead:
+          type: boolean
+          example: false
+        readAt:
+          type: string
+          format: date-time
+          nullable: true
+          example: null
+        createdAt:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00Z"
+
+    ListNotificationsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            notifications:
+              type: array
+              items:
+                $ref: '#/components/schemas/NotificationItem'
+            pagination:
+              $ref: '#/components/schemas/Pagination'
+            unreadCount:
+              type: integer
+              format: int64
+              example: 12
+
+    MarkReadResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            notificationId:
+              type: string
+              example: notif_abc123
+            isRead:
+              type: boolean
+              example: true
+            readAt:
+              type: string
+              format: date-time
+              nullable: true
+              example: "2024-01-15T11:00:00Z"
+            unreadCount:
+              type: integer
+              format: int64
+              example: 11
+
+    MarkAllReadResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            updatedCount:
+              type: integer
+              format: int64
+              example: 12
+            unreadCount:
+              type: integer
+              format: int64
+              example: 0
+
+    DeleteNotificationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            notificationId:
+              type: string
+              example: notif_abc123
+            deleted:
+              type: boolean
+              example: true
+
+    LastNotificationSummary:
+      type: object
+      properties:
+        type:
+          type: string
+          example: ORDER_CONFIRMED
+        title:
+          type: string
+          example: Pesanan Dikonfirmasi
+        createdAt:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00Z"
+
+    UnreadCountResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            unreadCount:
+              type: integer
+              format: int64
+              example: 12
+            lastNotification:
+              allOf:
+                - $ref: '#/components/schemas/LastNotificationSummary'
+              nullable: true
+
+    SendBulkRequest:
+      type: object
+      required:
+        - type
+        - channels
+        - template
+        - data
+      properties:
+        userIds:
+          type: array
+          items:
+            type: string
+          example: ["usr_123", "usr_456", "usr_789"]
+        userSegment:
+          type: string
+          nullable: true
+          example: null
+        type:
+          type: string
+          example: PROMOTION
+        channels:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            enum: [email, push, sms, in_app]
+          example: ["email", "push"]
+        template:
+          type: string
+          example: promo-announcement
+        data:
+          type: object
+          additionalProperties: true
+          example:
+            promoCode: WEEKEND20
+            discount: "20%"
+            validUntil: "2024-01-20"
+        priority:
+          type: string
+          enum: [low, normal, high]
+          example: normal
+
+    BulkSummary:
+      type: object
+      properties:
+        queued:
+          type: integer
+          example: 3
+        sent:
+          type: integer
+          example: 0
+        failed:
+          type: integer
+          example: 0
+
+    SendBulkResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            bulkId:
+              type: string
+              example: bulk_abcdefgh123456
+            totalRecipients:
+              type: integer
+              example: 3
+            status:
+              type: string
+              example: PROCESSING
+            summary:
+              $ref: '#/components/schemas/BulkSummary'
+            createdAt:
+              type: string
+              format: date-time
+              example: "2024-01-15T10:30:00Z"
+
+    TestNotificationRequest:
+      type: object
+      required:
+        - template
+        - channel
+        - recipient
+      properties:
+        template:
+          type: string
+          example: order-confirmed
+        channel:
+          type: string
+          example: email
+        recipient:
+          type: string
+          example: test@example.com
+        data:
+          type: object
+          additionalProperties: true
+          example:
+            orderNumber: TEST-123
+            customerName: Test User
+
+    TestNotificationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            testId:
+              type: string
+              example: test_abcdefgh123456
+            template:
+              type: string
+              example: order-confirmed
+            channel:
+              type: string
+              example: email
+            recipient:
+              type: string
+              example: test@example.com
+            status:
+              type: string
+              example: SENT
+            sentAt:
+              type: string
+              format: date-time
+              nullable: true
+              example: "2024-01-15T10:30:00Z"
+
+    NotificationStatisticsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            totalCount:
+              type: integer
+              format: int64
+              example: 125000
+            readCount:
+              type: integer
+              format: int64
+              example: 118750
+            unreadCount:
+              type: integer
+              format: int64
+              example: 6250
+            byType:
+              type: object
+              additionalProperties:
+                type: integer
+                format: int64
+              example:
+                ORDER_CONFIRMED: 30000
+                PROMOTION: 45000
+            byChannel:
+              type: object
+              additionalProperties:
+                type: integer
+                format: int64
+              example:
+                email: 50000
+                push: 60000
+                sms: 10000
+                in_app: 5000
+            byStatus:
+              type: object
+              additionalProperties:
+                type: integer
+                format: int64
+              example:
+                SENT: 110000
+                FAILED: 6250
+                PENDING: 8750
+            lastNotified:
+              type: string
+              format: date-time
+              nullable: true
+              example: "2024-01-15T10:30:00Z"
+            statisticsAt:
+              type: string
+              format: date-time
+              example: "2024-01-15T11:00:00Z"
+
+    # --- Preferences ---
+
+    ChannelPreference:
+      type: object
+      properties:
+        in_app:
+          type: boolean
+          nullable: true
+          example: true
+        email:
+          type: boolean
+          nullable: true
+          example: true
+        push:
+          type: boolean
+          nullable: true
+          example: true
+        sms:
+          type: boolean
+          nullable: true
+          example: false
+
+    QuietHoursRequest:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+          nullable: true
+          example: true
+        start:
+          type: string
+          nullable: true
+          example: "22:00"
+        end:
+          type: string
+          nullable: true
+          example: "07:00"
+        timezone:
+          type: string
+          nullable: true
+          example: Asia/Jakarta
+
+    UpdatePreferencesRequest:
+      type: object
+      properties:
+        order_updates:
+          $ref: '#/components/schemas/ChannelPreference'
+        payment_updates:
+          $ref: '#/components/schemas/ChannelPreference'
+        shipping_updates:
+          $ref: '#/components/schemas/ChannelPreference'
+        promotions:
+          $ref: '#/components/schemas/ChannelPreference'
+        reviews:
+          $ref: '#/components/schemas/ChannelPreference'
+        system:
+          $ref: '#/components/schemas/ChannelPreference'
+        account:
+          $ref: '#/components/schemas/ChannelPreference'
+        vendor:
+          $ref: '#/components/schemas/ChannelPreference'
+        quietHours:
+          $ref: '#/components/schemas/QuietHoursRequest'
+
+    QuietHoursResponse:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+          example: true
+        start:
+          type: string
+          example: "22:00"
+        end:
+          type: string
+          example: "07:00"
+        timezone:
+          type: string
+          example: Asia/Jakarta
+
+    PreferencesDetail:
+      type: object
+      properties:
+        order_updates:
+          type: object
+          additionalProperties:
+            type: boolean
+          example:
+            in_app: true
+            email: true
+            push: true
+            sms: false
+        payment_updates:
+          type: object
+          additionalProperties:
+            type: boolean
+        shipping_updates:
+          type: object
+          additionalProperties:
+            type: boolean
+        promotions:
+          type: object
+          additionalProperties:
+            type: boolean
+        reviews:
+          type: object
+          additionalProperties:
+            type: boolean
+        system:
+          type: object
+          additionalProperties:
+            type: boolean
+        account:
+          type: object
+          additionalProperties:
+            type: boolean
+        vendor:
+          type: object
+          additionalProperties:
+            type: boolean
+        quietHours:
+          $ref: '#/components/schemas/QuietHoursResponse'
+
+    GetPreferencesResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            userId:
+              type: string
+              example: usr_123456
+            preferences:
+              $ref: '#/components/schemas/PreferencesDetail'
+
+    UpdatePreferencesResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            userId:
+              type: string
+              example: usr_123456
+            quietHours:
+              $ref: '#/components/schemas/QuietHoursResponse'
+            updatedAt:
+              type: string
+              format: date-time
+              example: "2024-01-15T11:00:00Z"
+
+    # --- Devices ---
+
+    DeviceInfoRequest:
+      type: object
+      properties:
+        model:
+          type: string
+          example: Samsung Galaxy S23
+        osVersion:
+          type: string
+          example: Android 13
+        appVersion:
+          type: string
+          example: 1.5.0
+
+    RegisterDeviceRequest:
+      type: object
+      required:
+        - token
+        - platform
+      properties:
+        token:
+          type: string
+          example: fcm_token_abcdefgh123456
+        platform:
+          type: string
+          enum: [ANDROID, IOS, WEB, android, ios, web]
+          example: ANDROID
+        deviceId:
+          type: string
+          example: device_unique_id
+        deviceInfo:
+          $ref: '#/components/schemas/DeviceInfoRequest'
+
+    RegisterDeviceResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            deviceId:
+              type: string
+              example: device_unique_id
+            platform:
+              type: string
+              example: ANDROID
+            registered:
+              type: boolean
+              example: true
+            registeredAt:
+              type: string
+              format: date-time
+              example: "2024-01-15T10:30:00Z"
+
+    UnregisterDeviceResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            deviceId:
+              type: string
+              example: device_unique_id
+            unregistered:
+              type: boolean
+              example: true
+
+    # --- Templates ---
+
+    TemplateItem:
+      type: object
+      properties:
+        templateId:
+          type: string
+          example: tpl_abc123
+        name:
+          type: string
+          example: order-confirmed
+        type:
+          type: string
+          example: ORDER_CONFIRMED
+        channel:
+          type: string
+          example: EMAIL
+        subject:
+          type: string
+          nullable: true
+          example: "Pesanan Anda #{{orderNumber}} Dikonfirmasi"
+        body:
+          type: string
+          nullable: true
+          example: "<html>...</html>"
+        variables:
+          type: array
+          items:
+            type: string
+          example: ["orderNumber", "customerName", "totalAmount"]
+        isActive:
+          type: boolean
+          example: true
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2024-01-10T10:00:00Z"
+
+    ListTemplatesResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            templates:
+              type: array
+              items:
+                $ref: '#/components/schemas/TemplateItem'
+            pagination:
+              $ref: '#/components/schemas/Pagination'
+
+    UpsertTemplateRequest:
+      type: object
+      required:
+        - name
+        - type
+        - channel
+        - body
+      properties:
+        name:
+          type: string
+          example: order-shipped
+        type:
+          type: string
+          example: ORDER_SHIPPED
+        channel:
+          type: string
+          example: EMAIL
+        subject:
+          type: string
+          nullable: true
+          example: "Pesanan #{{orderNumber}} Sedang Dikirim"
+        body:
+          type: string
+          example: "<!DOCTYPE html><html>...</html>"
+        variables:
+          type: array
+          items:
+            type: string
+          example: ["orderNumber", "customerName", "courierName", "trackingNumber"]
+        isActive:
+          type: boolean
+          nullable: true
+          example: true
+
+    UpsertTemplateResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            templateId:
+              type: string
+              example: tpl_xyz789
+            name:
+              type: string
+              example: order-shipped
+            type:
+              type: string
+              example: ORDER_SHIPPED
+            channel:
+              type: string
+              example: EMAIL
+            subject:
+              type: string
+              nullable: true
+              example: "Pesanan #{{orderNumber}} Sedang Dikirim"
+            isActive:
+              type: boolean
+              example: true
+            createdAt:
+              type: string
+              format: date-time
+              example: "2024-01-15T10:30:00Z"
+
+    # --- System ---
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: notification-service
+
+    ReadyResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        checks:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            postgres: ok
+            redis: ok
+
+  # -------------------------------------------------------------------------
+  # Reusable parameters
+  # -------------------------------------------------------------------------
+  parameters:
+    NotificationId:
+      name: id
+      in: path
+      required: true
+      description: UUID of the notification
+      schema:
+        type: string
+        format: uuid
+        example: 550e8400-e29b-41d4-a716-446655440000
+
+    DeviceId:
+      name: deviceId
+      in: path
+      required: true
+      description: Unique device identifier
+      schema:
+        type: string
+        example: device_unique_id
+
+  # -------------------------------------------------------------------------
+  # Reusable responses
+  # -------------------------------------------------------------------------
+  responses:
+    Unauthorized:
+      description: Missing or invalid JWT token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Insufficient role
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    UnprocessableEntity:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+
+  # --- System ---
+
+  /health:
+    get:
+      tags: [System]
+      summary: Liveness probe
+      description: Returns 200 when the service process is running.
+      security: []
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /ready:
+    get:
+      tags: [System]
+      summary: Readiness probe
+      description: Returns 200 when all dependencies (postgres, redis) are reachable.
+      security: []
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadyResponse'
+        '503':
+          description: One or more dependencies unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadyResponse'
+
+  # --- Notifications ---
+
+  /api/v1/notifications:
+    get:
+      tags: [Notifications]
+      summary: List notifications
+      description: >
+        Returns paginated in-app notifications for the authenticated user.
+        Supports filtering by type, read status, and date range.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Items per page
+        - name: type
+          in: query
+          schema:
+            type: string
+          description: Filter by notification type (e.g. ORDER_CONFIRMED)
+        - name: unreadOnly
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: When true, only unread notifications are returned
+        - name: startDate
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Return notifications created on or after this date (YYYY-MM-DD)
+        - name: endDate
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Return notifications created on or before this date (YYYY-MM-DD)
+      responses:
+        '200':
+          description: Paginated list of notifications
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListNotificationsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/notifications/unread-count:
+    get:
+      tags: [Notifications]
+      summary: Get unread notification count
+      description: >
+        Returns the current unread notification count and a summary of the latest
+        unread notification. Used for badge rendering.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Unread count with optional last notification summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCountResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/notifications/read-all:
+    put:
+      tags: [Notifications]
+      summary: Mark all notifications as read
+      description: >
+        Marks every unread notification for the authenticated user as read.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Number of notifications updated and new unread count
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkAllReadResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/notifications/send-bulk:
+    post:
+      tags: [Notifications]
+      summary: Send bulk notifications
+      description: >
+        Enqueues a notification to multiple users identified by explicit user IDs
+        or a user segment. The operation is asynchronous; the response contains a
+        bulk job ID and initial status.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendBulkRequest'
+      responses:
+        '202':
+          description: Bulk notification job accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendBulkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /api/v1/notifications/test:
+    post:
+      tags: [Notifications]
+      summary: Send a test notification
+      description: >
+        Sends a one-off test notification to verify a template renders correctly.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestNotificationRequest'
+      responses:
+        '200':
+          description: Test notification dispatched
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestNotificationResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /api/v1/notifications/statistics:
+    get:
+      tags: [Notifications]
+      summary: Get notification statistics
+      description: >
+        Returns aggregate delivery statistics broken down by type, channel, and status
+        for the authenticated user.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Notification statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationStatisticsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/notifications/{id}/read:
+    put:
+      tags: [Notifications]
+      summary: Mark a notification as read
+      description: >
+        Marks the specified notification as read and returns the updated unread count.
+        Only the owning user may mark their own notifications.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+      responses:
+        '200':
+          description: Notification marked as read
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkReadResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/v1/notifications/{id}:
+    delete:
+      tags: [Notifications]
+      summary: Delete a notification
+      description: >
+        Permanently removes the specified notification for the authenticated user.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+      responses:
+        '200':
+          description: Notification deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteNotificationResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --- Preferences ---
+
+  /api/v1/notifications/preferences:
+    get:
+      tags: [Preferences]
+      summary: Get notification preferences
+      description: >
+        Returns the authenticated user's per-category, per-channel notification
+        preferences and quiet-hours configuration.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: User notification preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPreferencesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    put:
+      tags: [Preferences]
+      summary: Update notification preferences
+      description: >
+        Updates the authenticated user's notification preferences. Only fields
+        present in the request body are modified (partial update).
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePreferencesRequest'
+      responses:
+        '200':
+          description: Preferences updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdatePreferencesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --- Devices ---
+
+  /api/v1/devices/register:
+    post:
+      tags: [Devices]
+      summary: Register a device for push notifications
+      description: >
+        Registers or refreshes a device push token (FCM/APNs/Web Push).
+        If the device ID already exists, the token is updated in place.
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDeviceRequest'
+      responses:
+        '200':
+          description: Device registered or refreshed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterDeviceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  /api/v1/devices/{deviceId}:
+    delete:
+      tags: [Devices]
+      summary: Unregister a device
+      description: >
+        Removes the push token for the specified device, preventing further push
+        deliveries to it (e.g. on logout).
+        Roles: customer, vendor.
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceId'
+      responses:
+        '200':
+          description: Device unregistered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnregisterDeviceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --- Templates ---
+
+  /api/v1/templates:
+    get:
+      tags: [Templates]
+      summary: List notification templates
+      description: >
+        Returns a paginated list of notification templates, optionally filtered
+        by channel and type.
+        Roles: admin.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: channel
+          in: query
+          schema:
+            type: string
+          description: Filter by channel (e.g. EMAIL, PUSH, SMS)
+        - name: type
+          in: query
+          schema:
+            type: string
+          description: Filter by notification type (e.g. ORDER_CONFIRMED)
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Items per page
+      responses:
+        '200':
+          description: Paginated list of templates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTemplatesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    post:
+      tags: [Templates]
+      summary: Create or update a notification template
+      description: >
+        Creates a new template or updates an existing one identified by name + channel.
+        Roles: admin.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertTemplateRequest'
+      responses:
+        '200':
+          description: Template created or updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpsertTemplateResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'

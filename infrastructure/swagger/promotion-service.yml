@@ -1,0 +1,2436 @@
+openapi: 3.0.3
+
+info:
+  title: Promotion Service API
+  version: 1.0.0
+  description: >
+    Manages promotions, coupons, discounts, flash sales, vouchers, loyalty programs,
+    and banners for IqmalrPedia.
+    Base URL: `/api/v1`. Port: 3008.
+
+servers:
+  - url: http://localhost:3008
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong gateway)
+
+tags:
+  - name: Promotions
+    description: Coupon and promotion management (admin + customer)
+  - name: FlashSales
+    description: Flash sale events and reservations
+  - name: Vouchers
+    description: Voucher batch generation and assignment
+  - name: Loyalty
+    description: Loyalty points earn, redeem, and balance
+  - name: Banners
+    description: Promotional banner management
+  - name: System
+    description: Health and readiness probes
+
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT access token issued by auth-service.
+        Include as: `Authorization: Bearer <access_token>`
+
+  # -------------------------------------------------------------------------
+  # Reusable schemas
+  # -------------------------------------------------------------------------
+  schemas:
+
+    # --- Shared ---
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        totalItems:
+          type: integer
+          example: 45
+        totalPages:
+          type: integer
+          example: 3
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: PROMO_003
+            message:
+              type: string
+              example: Promo code expired
+            details:
+              type: object
+              additionalProperties: true
+
+    # --- Coupon sub-objects ---
+
+    ApplicableToRequest:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum: [ALL, PRODUCTS, CATEGORIES, VENDORS]
+          example: ALL
+        productIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        categoryIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        vendorIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        brandIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+
+    CustomerSegment:
+      type: object
+      properties:
+        type:
+          type: string
+          example: ALL
+        customerIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        minOrders:
+          type: integer
+          nullable: true
+          example: 0
+        isNewCustomer:
+          type: boolean
+          nullable: true
+
+    CouponStats:
+      type: object
+      properties:
+        totalRedemptions:
+          type: integer
+          example: 450
+        totalDiscount:
+          type: number
+          example: 22500000
+        averageDiscount:
+          type: number
+          example: 50000
+        uniqueUsers:
+          type: integer
+          example: 380
+
+    # --- Coupon requests ---
+
+    CreateCouponRequest:
+      type: object
+      required:
+        - name
+        - code
+        - type
+        - value
+        - startDate
+        - endDate
+        - applicableTo
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          example: Tahun Baru 2024
+        code:
+          type: string
+          maxLength: 20
+          example: TAHUNBARU24
+        description:
+          type: string
+          nullable: true
+          example: Diskon spesial menyambut tahun baru 2024
+        type:
+          type: string
+          enum: [PERCENTAGE, FIXED_AMOUNT, FREE_SHIPPING, BUY_X_GET_Y]
+          example: PERCENTAGE
+        value:
+          type: number
+          example: 15
+        maxDiscount:
+          type: number
+          nullable: true
+          example: 500000
+        minPurchase:
+          type: number
+          nullable: true
+          example: 200000
+        usageLimit:
+          type: integer
+          nullable: true
+          example: 1000
+        usagePerUser:
+          type: integer
+          nullable: true
+          example: 2
+        startDate:
+          type: string
+          format: date-time
+          example: "2024-01-01T00:00:00Z"
+        endDate:
+          type: string
+          format: date-time
+          example: "2024-01-07T23:59:59Z"
+        applicableTo:
+          $ref: '#/components/schemas/ApplicableToRequest'
+        customerSegment:
+          $ref: '#/components/schemas/CustomerSegment'
+        firstPurchaseOnly:
+          type: boolean
+          default: false
+        stackable:
+          type: boolean
+          default: false
+        paymentMethods:
+          type: array
+          items:
+            type: string
+          example: []
+        isActive:
+          type: boolean
+          nullable: true
+          example: true
+
+    UpdateCouponRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+          example: Tahun Baru 2024 Extended
+        description:
+          type: string
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2024-01-10T23:59:59Z"
+        usageLimit:
+          type: integer
+          nullable: true
+          example: 1500
+        isActive:
+          type: boolean
+          nullable: true
+          example: true
+
+    CartItem:
+      type: object
+      required:
+        - productId
+        - quantity
+        - price
+      properties:
+        productId:
+          type: string
+          format: uuid
+          example: prod_abc123
+        variantId:
+          type: string
+          format: uuid
+          nullable: true
+        quantity:
+          type: integer
+          minimum: 1
+          example: 2
+        price:
+          type: number
+          example: 1500000
+        categoryId:
+          type: string
+          example: cat_electronics
+        vendorId:
+          type: string
+          example: vnd_789
+        brandId:
+          type: string
+          example: brand_asus
+
+    ValidateCouponRequest:
+      type: object
+      required:
+        - code
+        - userId
+        - cartItems
+        - subtotal
+      properties:
+        code:
+          type: string
+          example: TAHUNBARU24
+        userId:
+          type: string
+          example: usr_123456
+        cartItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        subtotal:
+          type: number
+          example: 3000000
+        shippingCost:
+          type: number
+          example: 15000
+        isNewCustomer:
+          type: boolean
+          example: false
+        paymentMethod:
+          type: string
+          example: bank_transfer
+
+    # --- Coupon responses ---
+
+    CouponResponse:
+      type: object
+      properties:
+        promotionId:
+          type: string
+          example: promo_abcdefgh123456
+        name:
+          type: string
+          example: Tahun Baru 2024
+        code:
+          type: string
+          example: TAHUNBARU24
+        description:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [PERCENTAGE, FIXED_AMOUNT, FREE_SHIPPING, BUY_X_GET_Y]
+          example: PERCENTAGE
+        value:
+          type: number
+          example: 15
+        maxDiscount:
+          type: number
+          nullable: true
+          example: 500000
+        minPurchase:
+          type: number
+          example: 200000
+        usageLimit:
+          type: integer
+          nullable: true
+          example: 1000
+        usedCount:
+          type: integer
+          example: 0
+        usagePerUser:
+          type: integer
+          example: 2
+        startDate:
+          type: string
+          format: date-time
+        endDate:
+          type: string
+          format: date-time
+        applicableTo:
+          $ref: '#/components/schemas/ApplicableToRequest'
+        customerSegment:
+          $ref: '#/components/schemas/CustomerSegment'
+        firstPurchaseOnly:
+          type: boolean
+          example: false
+        stackable:
+          type: boolean
+          example: false
+        isActive:
+          type: boolean
+          example: true
+        status:
+          type: string
+          enum: [SCHEDULED, ACTIVE, PAUSED, EXPIRED, DEPLETED, INACTIVE]
+          example: ACTIVE
+        statistics:
+          $ref: '#/components/schemas/CouponStats'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    CouponListItem:
+      type: object
+      properties:
+        promotionId:
+          type: string
+          example: promo_abcdefgh123456
+        name:
+          type: string
+          example: Tahun Baru 2024
+        code:
+          type: string
+          example: TAHUNBARU24
+        type:
+          type: string
+          enum: [PERCENTAGE, FIXED_AMOUNT, FREE_SHIPPING, BUY_X_GET_Y]
+          example: PERCENTAGE
+        value:
+          type: number
+          example: 15
+        usageLimit:
+          type: integer
+          nullable: true
+          example: 1000
+        usedCount:
+          type: integer
+          example: 450
+        startDate:
+          type: string
+          format: date-time
+        endDate:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+          example: true
+        status:
+          type: string
+          enum: [SCHEDULED, ACTIVE, PAUSED, EXPIRED, DEPLETED, INACTIVE]
+          example: ACTIVE
+
+    CouponStatusSummary:
+      type: object
+      properties:
+        active:
+          type: integer
+          example: 12
+        scheduled:
+          type: integer
+          example: 5
+        expired:
+          type: integer
+          example: 20
+        inactive:
+          type: integer
+          example: 8
+
+    ListCouponsResponse:
+      type: object
+      properties:
+        promotions:
+          type: array
+          items:
+            $ref: '#/components/schemas/CouponListItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        summary:
+          $ref: '#/components/schemas/CouponStatusSummary'
+
+    ValidatePromoInfo:
+      type: object
+      properties:
+        promotionId:
+          type: string
+          example: promo_abcdefgh123456
+        name:
+          type: string
+          example: Tahun Baru 2024
+        code:
+          type: string
+          example: TAHUNBARU24
+        type:
+          type: string
+          example: PERCENTAGE
+        value:
+          type: number
+          example: 15
+
+    DiscountInfo:
+      type: object
+      properties:
+        type:
+          type: string
+          example: PERCENTAGE
+        value:
+          type: number
+          example: 15
+        calculatedAmount:
+          type: number
+          example: 450000
+        maxDiscount:
+          type: number
+          nullable: true
+          example: 500000
+        appliedAmount:
+          type: number
+          example: 450000
+        appliedTo:
+          type: string
+          example: SUBTOTAL
+
+    ApplicableItemInfo:
+      type: object
+      properties:
+        productId:
+          type: string
+          format: uuid
+          example: prod_abc123
+        originalPrice:
+          type: number
+          example: 1500000
+        discountAmount:
+          type: number
+          example: 225000
+        finalPrice:
+          type: number
+          example: 1275000
+
+    OrderSummary:
+      type: object
+      properties:
+        subtotal:
+          type: number
+          example: 3000000
+        discount:
+          type: number
+          example: 450000
+        shippingCost:
+          type: number
+          example: 15000
+        total:
+          type: number
+          example: 2565000
+
+    ValidateCouponResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+          example: true
+        promotion:
+          $ref: '#/components/schemas/ValidatePromoInfo'
+        discount:
+          $ref: '#/components/schemas/DiscountInfo'
+        applicableItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicableItemInfo'
+        summary:
+          $ref: '#/components/schemas/OrderSummary'
+        remainingUsage:
+          type: integer
+          example: 2
+        message:
+          type: string
+          example: "Promo berhasil diterapkan! Anda hemat Rp 450.000"
+
+    # --- Statistics responses ---
+
+    PeriodInfo:
+      type: object
+      properties:
+        start:
+          type: string
+          example: "2024-01-01"
+        end:
+          type: string
+          example: "2024-01-07"
+
+    StatOverview:
+      type: object
+      properties:
+        totalRedemptions:
+          type: integer
+          example: 450
+        totalDiscount:
+          type: number
+          example: 22500000
+        totalOrders:
+          type: integer
+          example: 450
+        totalOrderValue:
+          type: number
+          example: 157500000
+        averageOrderValue:
+          type: number
+          example: 350000
+        averageDiscount:
+          type: number
+          example: 50000
+
+    DayRedemption:
+      type: object
+      properties:
+        date:
+          type: string
+          example: "2024-01-01"
+        redemptions:
+          type: integer
+          example: 85
+        discount:
+          type: number
+          example: 4250000
+
+    UserSegmentStat:
+      type: object
+      properties:
+        newCustomers:
+          type: integer
+          example: 120
+        existingCustomers:
+          type: integer
+          example: 330
+
+    PromotionStatisticsResponse:
+      type: object
+      properties:
+        promotionId:
+          type: string
+          example: promo_abcdefgh123456
+        name:
+          type: string
+          example: Tahun Baru 2024
+        period:
+          $ref: '#/components/schemas/PeriodInfo'
+        overview:
+          $ref: '#/components/schemas/StatOverview'
+        redemptionByDay:
+          type: array
+          items:
+            $ref: '#/components/schemas/DayRedemption'
+        userSegments:
+          $ref: '#/components/schemas/UserSegmentStat'
+        conversionRate:
+          type: number
+          example: 68.5
+
+    # --- Flash sale requests ---
+
+    FlashSaleProductRequest:
+      type: object
+      required:
+        - productId
+        - originalPrice
+        - flashSalePrice
+        - stock
+        - maxPerUser
+      properties:
+        productId:
+          type: string
+          format: uuid
+          example: prod_abc123
+        variantId:
+          type: string
+          format: uuid
+          nullable: true
+        originalPrice:
+          type: number
+          minimum: 0.01
+          example: 1500000
+        flashSalePrice:
+          type: number
+          minimum: 0.01
+          example: 750000
+        stock:
+          type: integer
+          minimum: 1
+          example: 50
+        maxPerUser:
+          type: integer
+          minimum: 1
+          example: 2
+
+    CreateFlashSaleRequest:
+      type: object
+      required:
+        - name
+        - startDate
+        - endDate
+        - products
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          example: Flash Sale Weekend
+        description:
+          type: string
+          nullable: true
+          example: Diskon hingga 70% untuk produk pilihan
+        startDate:
+          type: string
+          format: date-time
+          example: "2024-01-13T00:00:00Z"
+        endDate:
+          type: string
+          format: date-time
+          example: "2024-01-14T23:59:59Z"
+        products:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/FlashSaleProductRequest'
+        bannerImage:
+          type: string
+          nullable: true
+          example: https://storage.example.com/flash-sale-banner.jpg
+        isActive:
+          type: boolean
+          nullable: true
+          example: true
+
+    ReserveFlashSaleRequest:
+      type: object
+      required:
+        - productId
+        - quantity
+      properties:
+        productId:
+          type: string
+          format: uuid
+          example: prod_abc123
+        variantId:
+          type: string
+          format: uuid
+          nullable: true
+        quantity:
+          type: integer
+          minimum: 1
+          example: 1
+
+    # --- Flash sale responses ---
+
+    FlashSaleProductResponse:
+      type: object
+      properties:
+        productId:
+          type: string
+          format: uuid
+          example: prod_abc123
+        variantId:
+          type: string
+          format: uuid
+          nullable: true
+        originalPrice:
+          type: number
+          example: 1500000
+        flashSalePrice:
+          type: number
+          example: 750000
+        discount:
+          type: number
+          description: Discount percentage
+          example: 50
+        stock:
+          type: integer
+          example: 50
+        availableStock:
+          type: integer
+          example: 50
+        soldCount:
+          type: integer
+          example: 0
+        maxPerUser:
+          type: integer
+          example: 2
+
+    FlashSaleResponse:
+      type: object
+      properties:
+        flashSaleId:
+          type: string
+          example: fs_abcdefgh123456
+        name:
+          type: string
+          example: Flash Sale Weekend
+        description:
+          type: string
+          nullable: true
+        startDate:
+          type: string
+          format: date-time
+        endDate:
+          type: string
+          format: date-time
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/FlashSaleProductResponse'
+        status:
+          type: string
+          enum: [SCHEDULED, ACTIVE, ENDED]
+          example: SCHEDULED
+        bannerImage:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    ActiveFlashSaleProductResp:
+      type: object
+      properties:
+        productId:
+          type: string
+          format: uuid
+          example: prod_abc123
+        originalPrice:
+          type: number
+          example: 1500000
+        flashSalePrice:
+          type: number
+          example: 750000
+        discount:
+          type: number
+          example: 50
+        availableStock:
+          type: integer
+          example: 35
+        soldPercentage:
+          type: number
+          example: 30
+        maxPerUser:
+          type: integer
+          example: 2
+
+    ActiveFlashSaleResponse:
+      type: object
+      properties:
+        flashSaleId:
+          type: string
+          example: fs_abcdefgh123456
+        name:
+          type: string
+          example: Flash Sale Weekend
+        description:
+          type: string
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+        remainingTime:
+          type: integer
+          description: Seconds remaining until flash sale ends
+          example: 86400
+        bannerImage:
+          type: string
+          nullable: true
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActiveFlashSaleProductResp'
+
+    ReservationResponse:
+      type: object
+      properties:
+        reservationId:
+          type: string
+          example: resv_xyz789
+        flashSaleId:
+          type: string
+          example: fs_abcdefgh123456
+        productId:
+          type: string
+          format: uuid
+          example: prod_abc123
+        quantity:
+          type: integer
+          example: 1
+        price:
+          type: number
+          example: 750000
+        expiresAt:
+          type: string
+          format: date-time
+        reservedAt:
+          type: string
+          format: date-time
+
+    # --- Voucher requests ---
+
+    CreateVoucherBatchRequest:
+      type: object
+      required:
+        - prefix
+        - quantity
+        - type
+        - value
+        - expiryDays
+      properties:
+        prefix:
+          type: string
+          maxLength: 20
+          example: NEWYEAR
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 10000
+          example: 100
+        type:
+          type: string
+          enum: [PERCENTAGE, FIXED_AMOUNT, FREE_SHIPPING, CASHBACK]
+          example: FIXED_AMOUNT
+        value:
+          type: number
+          minimum: 0.01
+          example: 50000
+        minPurchase:
+          type: number
+          example: 100000
+        expiryDays:
+          type: integer
+          minimum: 1
+          example: 30
+        maxUsagePerCode:
+          type: integer
+          example: 1
+        notes:
+          type: string
+          nullable: true
+          example: Voucher untuk customer baru
+
+    AssignVoucherRequest:
+      type: object
+      required:
+        - voucherCode
+        - userIds
+      properties:
+        voucherCode:
+          type: string
+          example: NEWYEAR-ABC123
+        userIds:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            format: uuid
+          example: ["usr_123", "usr_456", "usr_789"]
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2024-02-28T23:59:59Z"
+
+    # --- Voucher responses ---
+
+    VoucherBatchResponse:
+      type: object
+      properties:
+        batchId:
+          type: string
+          example: batch_abcdefgh123456
+        prefix:
+          type: string
+          example: NEWYEAR
+        quantity:
+          type: integer
+          example: 100
+        type:
+          type: string
+          example: FIXED_AMOUNT
+        value:
+          type: number
+          example: 50000
+        minPurchase:
+          type: number
+          example: 100000
+        expiresAt:
+          type: string
+          format: date-time
+        codes:
+          type: array
+          items:
+            type: string
+          example: ["NEWYEAR-ABC123", "NEWYEAR-DEF456", "NEWYEAR-GHI789"]
+        createdAt:
+          type: string
+          format: date-time
+
+    AvailableVoucher:
+      type: object
+      properties:
+        voucherId:
+          type: string
+          example: vch_abc123
+        code:
+          type: string
+          example: NEWYEAR-ABC123
+        name:
+          type: string
+          example: New Year Voucher
+        type:
+          type: string
+          example: FIXED_AMOUNT
+        value:
+          type: number
+          example: 50000
+        minPurchase:
+          type: number
+          example: 100000
+        maxDiscount:
+          type: number
+          nullable: true
+        expiresAt:
+          type: string
+          format: date-time
+        source:
+          type: string
+          example: CAMPAIGN
+
+    UsedVoucher:
+      type: object
+      properties:
+        voucherId:
+          type: string
+          example: vch_xyz789
+        code:
+          type: string
+          example: WELCOME123
+        usedAt:
+          type: string
+          format: date-time
+        orderId:
+          type: string
+          example: ord_123456789
+        discountAmount:
+          type: number
+          example: 50000
+
+    ExpiredVoucher:
+      type: object
+      properties:
+        voucherId:
+          type: string
+          example: vch_def456
+        code:
+          type: string
+          example: OLDPROMO
+        expiredAt:
+          type: string
+          format: date-time
+
+    UserVouchersResponse:
+      type: object
+      properties:
+        available:
+          type: array
+          items:
+            $ref: '#/components/schemas/AvailableVoucher'
+        used:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsedVoucher'
+        expired:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpiredVoucher'
+
+    AssignmentResult:
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+          example: usr_123
+        voucherCode:
+          type: string
+          example: NEWYEAR-ABC123
+        status:
+          type: string
+          example: assigned
+
+    AssignVoucherResponse:
+      type: object
+      properties:
+        assigned:
+          type: integer
+          example: 3
+        failed:
+          type: integer
+          example: 0
+        assignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssignmentResult'
+
+    # --- Loyalty requests ---
+
+    RedeemPointsRequest:
+      type: object
+      required:
+        - points
+        - orderId
+      properties:
+        points:
+          type: integer
+          minimum: 1
+          example: 1000
+        orderId:
+          type: string
+          example: ord_123456789
+
+    # --- Loyalty responses ---
+
+    RedeemPointsResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+          example: usr_123456
+        orderId:
+          type: string
+          example: ord_123456789
+        pointsRedeemed:
+          type: integer
+          example: 1000
+        discountValue:
+          type: number
+          example: 10000
+        remainingPoints:
+          type: integer
+          example: 4750
+        redeemedAt:
+          type: string
+          format: date-time
+
+    PointsInfo:
+      type: object
+      properties:
+        available:
+          type: integer
+          example: 4750
+        pending:
+          type: integer
+          example: 500
+        total:
+          type: integer
+          example: 5250
+
+    TierBenefits:
+      type: object
+      properties:
+        pointsMultiplier:
+          type: number
+          example: 1.5
+        freeShippingThreshold:
+          type: number
+          example: 100000
+        exclusivePromos:
+          type: boolean
+          example: true
+        birthdayBonus:
+          type: integer
+          example: 500
+
+    TierInfo:
+      type: object
+      properties:
+        current:
+          type: string
+          enum: [BRONZE, SILVER, GOLD, PLATINUM]
+          example: GOLD
+        benefits:
+          $ref: '#/components/schemas/TierBenefits'
+
+    NextTierInfo:
+      type: object
+      properties:
+        name:
+          type: string
+          example: PLATINUM
+        requiredPoints:
+          type: integer
+          example: 10000
+        pointsNeeded:
+          type: integer
+          example: 4750
+        progress:
+          type: number
+          example: 52.5
+
+    HistoryItem:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [EARN, REDEEM]
+          example: EARN
+        points:
+          type: integer
+          example: 500
+        description:
+          type: string
+          example: "Purchase order #ORD123"
+        date:
+          type: string
+          format: date-time
+
+    LoyaltyBalanceResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+          example: usr_123456
+        points:
+          $ref: '#/components/schemas/PointsInfo'
+        tier:
+          $ref: '#/components/schemas/TierInfo'
+        nextTier:
+          $ref: '#/components/schemas/NextTierInfo'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/HistoryItem'
+
+    # --- Banner requests ---
+
+    CreateBannerRequest:
+      type: object
+      required:
+        - title
+        - imageUrl
+        - position
+      properties:
+        title:
+          type: string
+          maxLength: 255
+          example: Flash Sale Banner
+        subtitle:
+          type: string
+          nullable: true
+          example: Diskon hingga 70%
+        description:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          example: https://storage.example.com/banner.jpg
+        imageMobileUrl:
+          type: string
+          nullable: true
+        linkUrl:
+          type: string
+          nullable: true
+          example: /flash-sales/active
+        linkType:
+          type: string
+          nullable: true
+          example: internal
+        position:
+          type: string
+          enum: [hero, carousel, sidebar, footer, popup, category, product]
+          example: hero
+        sortOrder:
+          type: integer
+          nullable: true
+          example: 1
+        startDate:
+          type: string
+          format: date-time
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+        targetType:
+          type: string
+          nullable: true
+          example: ALL
+        isActive:
+          type: boolean
+          nullable: true
+          example: true
+
+    UpdateBannerRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+        subtitle:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+        imageMobileUrl:
+          type: string
+          nullable: true
+        linkUrl:
+          type: string
+          nullable: true
+        position:
+          type: string
+          enum: [hero, carousel, sidebar, footer, popup, category, product]
+          nullable: true
+        sortOrder:
+          type: integer
+          nullable: true
+        startDate:
+          type: string
+          format: date-time
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+        isActive:
+          type: boolean
+          nullable: true
+
+    # --- Banner responses ---
+
+    BannerResponse:
+      type: object
+      properties:
+        bannerId:
+          type: string
+          example: bnr_abc123
+        title:
+          type: string
+          example: Flash Sale Banner
+        subtitle:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          example: https://storage.example.com/banner.jpg
+        imageMobileUrl:
+          type: string
+          nullable: true
+        linkUrl:
+          type: string
+          nullable: true
+        linkType:
+          type: string
+          nullable: true
+        position:
+          type: string
+          enum: [hero, carousel, sidebar, footer, popup, category, product]
+          example: hero
+        sortOrder:
+          type: integer
+          example: 1
+        startDate:
+          type: string
+          format: date-time
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          type: string
+          example: ACTIVE
+        impressionCount:
+          type: integer
+          example: 0
+        clickCount:
+          type: integer
+          example: 0
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ListBannersResponse:
+      type: object
+      properties:
+        banners:
+          type: array
+          items:
+            $ref: '#/components/schemas/BannerResponse'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+
+  # =========================================================================
+  # System
+  # =========================================================================
+
+  /health:
+    get:
+      summary: Liveness probe
+      description: Returns 200 when the process is running.
+      operationId: healthCheck
+      tags: [System]
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /ready:
+    get:
+      summary: Readiness probe
+      description: Returns 200 when the service is ready to serve traffic.
+      operationId: readyCheck
+      tags: [System]
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+
+  # =========================================================================
+  # Promotions / Coupons
+  # =========================================================================
+
+  /api/v1/promotions:
+    post:
+      summary: Create promotion
+      description: Create a new promotion or discount campaign. Requires admin role.
+      operationId: createCoupon
+      tags: [Promotions]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCouponRequest'
+      responses:
+        '201':
+          description: Promotion created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/CouponResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      summary: List promotions
+      description: List all promotions with filtering and pagination. Requires admin role.
+      operationId: listCoupons
+      tags: [Promotions]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+          description: Items per page
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [active, inactive, expired, scheduled]
+          description: Filter by status
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [PERCENTAGE, FIXED_AMOUNT, FREE_SHIPPING, BUY_X_GET_Y]
+          description: Filter by promotion type
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search by name or code
+        - in: query
+          name: startDate
+          schema:
+            type: string
+            format: date
+          description: Filter from start date (YYYY-MM-DD)
+        - in: query
+          name: endDate
+          schema:
+            type: string
+            format: date
+          description: Filter to end date (YYYY-MM-DD)
+        - in: query
+          name: sort
+          schema:
+            type: string
+            default: -createdAt
+          description: Sort field (prefix - for descending)
+      responses:
+        '200':
+          description: Promotions listed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/ListCouponsResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/promotions/validate:
+    post:
+      summary: Validate promo code
+      description: Validate a promo code against a customer's cart. Requires customer role.
+      operationId: validateCoupon
+      tags: [Promotions]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidateCouponRequest'
+      responses:
+        '200':
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/ValidateCouponResponse'
+        '400':
+          description: Validation error or promo rule violation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                expired:
+                  summary: Promo expired
+                  value:
+                    success: false
+                    error:
+                      code: PROMO_003
+                      message: Promo code expired
+                      details:
+                        reason: EXPIRED
+                        expiredAt: "2024-01-07T23:59:59Z"
+                usageLimitReached:
+                  summary: Usage limit reached
+                  value:
+                    success: false
+                    error:
+                      code: PROMO_004
+                      message: Usage limit reached
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — customer role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/promotions/{promotionId}:
+    get:
+      summary: Get promotion details
+      description: Get detailed information about a promotion. Accessible by admin and customer roles.
+      operationId: getCoupon
+      tags: [Promotions]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: promotionId
+          required: true
+          schema:
+            type: string
+          example: promo_abcdefgh123456
+      responses:
+        '200':
+          description: Promotion details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/CouponResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Promotion not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      summary: Update promotion
+      description: Update promotion details. Requires admin role.
+      operationId: updateCoupon
+      tags: [Promotions]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: promotionId
+          required: true
+          schema:
+            type: string
+          example: promo_abcdefgh123456
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCouponRequest'
+      responses:
+        '200':
+          description: Promotion updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/CouponResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Promotion not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/promotions/{promotionId}/statistics:
+    get:
+      summary: Get promotion statistics
+      description: Get detailed usage statistics for a promotion. Requires admin role.
+      operationId: getStatistics
+      tags: [Promotions]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: promotionId
+          required: true
+          schema:
+            type: string
+          example: promo_abcdefgh123456
+        - in: query
+          name: startDate
+          schema:
+            type: string
+            format: date
+          description: Period start date (YYYY-MM-DD)
+          example: "2024-01-01"
+        - in: query
+          name: endDate
+          schema:
+            type: string
+            format: date
+          description: Period end date (YYYY-MM-DD)
+          example: "2024-01-07"
+      responses:
+        '200':
+          description: Promotion statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/PromotionStatisticsResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Promotion not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # =========================================================================
+  # Flash Sales
+  # =========================================================================
+
+  /api/v1/flash-sales:
+    post:
+      summary: Create flash sale
+      description: Create a flash sale event with products and pricing. Requires admin role.
+      operationId: createFlashSale
+      tags: [FlashSales]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFlashSaleRequest'
+      responses:
+        '201':
+          description: Flash sale created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/FlashSaleResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/flash-sales/active:
+    get:
+      summary: Get active flash sales
+      description: >
+        Get all currently active flash sales with product details.
+        Accessible by admin and customer roles.
+      operationId: getActiveFlashSales
+      tags: [FlashSales]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Active flash sales
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      flashSales:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ActiveFlashSaleResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/flash-sales/{flashSaleId}/reserve:
+    post:
+      summary: Reserve flash sale item
+      description: Reserve a flash sale item during checkout. Reservation expires in 15 minutes. Requires customer role.
+      operationId: reserveFlashSale
+      tags: [FlashSales]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: flashSaleId
+          required: true
+          schema:
+            type: string
+          example: fs_abcdefgh123456
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReserveFlashSaleRequest'
+      responses:
+        '201':
+          description: Item reserved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/ReservationResponse'
+        '400':
+          description: Validation error or business rule violation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                outOfStock:
+                  summary: Item out of stock
+                  value:
+                    success: false
+                    error:
+                      code: PROMO_013
+                      message: Flash sale item out of stock
+                limitReached:
+                  summary: Per-user limit reached
+                  value:
+                    success: false
+                    error:
+                      code: PROMO_014
+                      message: Flash sale item limit reached
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — customer role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Flash sale not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # =========================================================================
+  # Vouchers
+  # =========================================================================
+
+  /api/v1/vouchers/batch:
+    post:
+      summary: Create voucher batch
+      description: Generate a batch of unique voucher codes. Requires admin role.
+      operationId: createVoucherBatch
+      tags: [Vouchers]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVoucherBatchRequest'
+      responses:
+        '201':
+          description: Voucher batch created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/VoucherBatchResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/vouchers/my:
+    get:
+      summary: Get my vouchers
+      description: Get vouchers available, used, and expired for the authenticated customer.
+      operationId: getMyVouchers
+      tags: [Vouchers]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: User vouchers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/UserVouchersResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — customer role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/vouchers/assign:
+    post:
+      summary: Assign voucher to users
+      description: Assign a voucher code to one or more specific users. Requires admin role.
+      operationId: assignVoucher
+      tags: [Vouchers]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignVoucherRequest'
+      responses:
+        '200':
+          description: Voucher assignment result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/AssignVoucherResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # =========================================================================
+  # Loyalty
+  # =========================================================================
+
+  /api/v1/loyalty/redeem:
+    post:
+      summary: Redeem loyalty points
+      description: >
+        Redeem loyalty points for a discount on an order.
+        Minimum 100 points required. Redeemed points cannot be reversed.
+        Requires customer role.
+      operationId: redeemPoints
+      tags: [Loyalty]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemPointsRequest'
+      responses:
+        '200':
+          description: Points redeemed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/RedeemPointsResponse'
+        '400':
+          description: Insufficient points or validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                insufficientPoints:
+                  summary: Insufficient loyalty points
+                  value:
+                    success: false
+                    error:
+                      code: PROMO_015
+                      message: Insufficient loyalty points
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — customer role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/loyalty/balance:
+    get:
+      summary: Get loyalty balance
+      description: Get the authenticated customer's loyalty points balance, tier info, and history.
+      operationId: getLoyaltyBalance
+      tags: [Loyalty]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Loyalty balance and tier details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/LoyaltyBalanceResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — customer role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # =========================================================================
+  # Banners
+  # =========================================================================
+
+  /api/v1/banners:
+    post:
+      summary: Create banner
+      description: Create a new promotional banner. Requires admin role.
+      operationId: createBanner
+      tags: [Banners]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBannerRequest'
+      responses:
+        '201':
+          description: Banner created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/BannerResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      summary: List all banners
+      description: List banners with optional position/status filtering. Requires admin role.
+      operationId: listBanners
+      tags: [Banners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+        - in: query
+          name: position
+          schema:
+            type: string
+            enum: [hero, carousel, sidebar, footer, popup, category, product]
+          description: Filter by banner position
+        - in: query
+          name: status
+          schema:
+            type: string
+          description: Filter by banner status
+      responses:
+        '200':
+          description: Banner list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/ListBannersResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/banners/active:
+    get:
+      summary: Get active banners
+      description: Get currently active banners for display. Accessible by admin and customer roles.
+      operationId: getActiveBanners
+      tags: [Banners]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Active banners
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      banners:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/BannerResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/banners/{bannerId}:
+    get:
+      summary: Get banner details
+      description: Get a specific banner by ID. Requires admin role.
+      operationId: getBanner
+      tags: [Banners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: bannerId
+          required: true
+          schema:
+            type: string
+          example: bnr_abc123
+      responses:
+        '200':
+          description: Banner details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/BannerResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Banner not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      summary: Update banner
+      description: Update banner details. Requires admin role.
+      operationId: updateBanner
+      tags: [Banners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: bannerId
+          required: true
+          schema:
+            type: string
+          example: bnr_abc123
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBannerRequest'
+      responses:
+        '200':
+          description: Banner updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/BannerResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Banner not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      summary: Delete banner
+      description: Delete a banner by ID. Requires admin role.
+      operationId: deleteBanner
+      tags: [Banners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: bannerId
+          required: true
+          schema:
+            type: string
+          example: bnr_abc123
+      responses:
+        '204':
+          description: Banner deleted successfully
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Banner not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'

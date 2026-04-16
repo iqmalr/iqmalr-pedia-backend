@@ -544,7 +544,9 @@ services:
           {"url": "/specs/product-service.yml", "name": "Product Service"},
           {"url": "/specs/search-service.yml", "name": "Search Service"},
           {"url": "/specs/transaction-service.yml", "name": "Transaction Service"},
-          {"url": "/specs/shipping-service.yml", "name": "Shipping Service"}
+          {"url": "/specs/shipping-service.yml", "name": "Shipping Service"},
+          {"url": "/specs/promotion-service.yml", "name": "Promotion Service"},
+          {"url": "/specs/notification-service.yml", "name": "Notification Service"}
         ]
       URLS_PRIMARY_NAME: "Auth Service"
       TRY_IT_OUT_ENABLED: "true"
