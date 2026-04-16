@@ -1,0 +1,1663 @@
+openapi: 3.0.3
+info:
+  title: Media Service API
+  description: >
+    Manages media assets using Cloudinary for storage, transformation, and
+    delivery. Supports image and video upload, batch operations, on-the-fly
+    transformations, optimized URL generation, and client-side upload signature
+    generation.
+  version: 1.0.0
+  contact:
+    name: IqmalrPedia Engineering
+
+servers:
+  - url: http://media-service:3010/api/v1
+    description: Internal service base URL
+  - url: http://localhost:3010/api/v1
+    description: Local development
+
+tags:
+  - name: Media
+    description: Image and raw file upload, retrieval, update, delete, search, and transformation
+  - name: Video
+    description: Video upload and thumbnail generation
+  - name: Admin
+    description: Admin-only endpoints (storage statistics)
+  - name: Webhook
+    description: Server-to-server callback from Cloudinary (no auth)
+
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT issued by auth-service. Pass via Authorization header.
+
+  # -------------------------------------------------------------------------
+  # Reusable schemas
+  # -------------------------------------------------------------------------
+  schemas:
+
+    # --- Generic envelope ---------------------------------------------------
+    SuccessEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+
+    ErrorEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: string
+          example: MEDIA_005
+        message:
+          type: string
+          example: media not found
+
+    # --- Shared sub-schemas -------------------------------------------------
+    DimensionsResponse:
+      type: object
+      properties:
+        width:
+          type: integer
+          example: 1000
+        height:
+          type: integer
+          example: 800
+
+    ThumbnailResponse:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+          example: "https://res.cloudinary.com/demo/image/upload/w_200,h_200,c_fill/sample.webp"
+        width:
+          type: integer
+          example: 200
+        height:
+          type: integer
+          example: 200
+
+    PaginationMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        totalItems:
+          type: integer
+          format: int64
+          example: 145
+        totalPages:
+          type: integer
+          example: 8
+        hasNextPage:
+          type: boolean
+          example: true
+
+    ListSummary:
+      type: object
+      properties:
+        byType:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+          example:
+            image: 120
+            video: 15
+            raw: 10
+        totalSize:
+          type: integer
+          format: int64
+          example: 52428800
+
+    # --- Request schemas ----------------------------------------------------
+    UpdateMetadataRequest:
+      type: object
+      properties:
+        tags:
+          type: array
+          items:
+            type: string
+          example: ["product", "electronics", "laptop", "featured"]
+        context:
+          type: object
+          additionalProperties: true
+          example:
+            productId: "prod_123"
+            type: "main"
+            alt: "ASUS ROG Laptop - Main Product Image"
+        access:
+          type: string
+          enum: [public, private]
+          example: public
+
+    DeleteBatchRequest:
+      type: object
+      required:
+        - mediaIds
+      properties:
+        mediaIds:
+          type: array
+          minItems: 1
+          items:
+            type: string
+          example: ["med_abc123", "med_def456", "med_ghi789"]
+
+    SearchRequest:
+      type: object
+      properties:
+        query:
+          type: string
+          example: laptop
+        folder:
+          type: string
+          example: products
+        tags:
+          type: array
+          items:
+            type: string
+          example: ["electronics"]
+        resourceType:
+          type: string
+          enum: [image, video, raw]
+          example: image
+        context:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            productId: "prod_123"
+        dateRange:
+          $ref: '#/components/schemas/DateRangeFilter'
+        page:
+          type: integer
+          default: 1
+          example: 1
+        limit:
+          type: integer
+          default: 20
+          example: 20
+
+    DateRangeFilter:
+      type: object
+      properties:
+        start:
+          type: string
+          description: Start date in YYYY-MM-DD format
+          example: "2024-01-01"
+        end:
+          type: string
+          description: End date in YYYY-MM-DD format
+          example: "2024-01-31"
+
+    TransformRequest:
+      type: object
+      required:
+        - transformations
+      properties:
+        transformations:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/TransformationStep'
+        signed:
+          type: boolean
+          default: false
+          example: true
+        expiresIn:
+          type: integer
+          description: Signed URL expiry in seconds
+          example: 3600
+
+    TransformationStep:
+      type: object
+      properties:
+        width:
+          type: integer
+          nullable: true
+          example: 300
+        height:
+          type: integer
+          nullable: true
+          example: 300
+        crop:
+          type: string
+          example: fill
+        gravity:
+          type: string
+          example: auto
+        quality:
+          type: string
+          example: "auto:good"
+        format:
+          type: string
+          example: webp
+        effect:
+          type: string
+          example: "sharpen:100"
+
+    OptimizedURLsRequest:
+      type: object
+      required:
+        - mediaIds
+        - sizes
+      properties:
+        mediaIds:
+          type: array
+          minItems: 1
+          items:
+            type: string
+          example: ["med_abc123", "med_def456"]
+        sizes:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/SizeSpec'
+        format:
+          type: string
+          example: webp
+        quality:
+          type: string
+          example: auto
+
+    SizeSpec:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          example: thumbnail
+        width:
+          type: integer
+          nullable: true
+          example: 150
+        height:
+          type: integer
+          nullable: true
+          example: 150
+        crop:
+          type: string
+          example: fill
+
+    VideoThumbnailRequest:
+      type: object
+      properties:
+        timestamp:
+          type: number
+          format: double
+          description: Seconds into the video at which to capture the thumbnail
+          example: 5.5
+        width:
+          type: integer
+          example: 640
+        height:
+          type: integer
+          example: 360
+        format:
+          type: string
+          enum: [jpg, png, webp]
+          example: jpg
+        save:
+          type: boolean
+          description: Persist the generated thumbnail as a media asset
+          example: true
+
+    CloudinaryWebhookPayload:
+      type: object
+      properties:
+        notification_type:
+          type: string
+          example: upload
+        timestamp:
+          type: integer
+          format: int64
+          example: 1705315800
+        public_id:
+          type: string
+          example: "iqmalrpedia/products/prod_123_main"
+        resource_type:
+          type: string
+          example: image
+        type:
+          type: string
+          example: upload
+        url:
+          type: string
+          format: uri
+          example: "https://res.cloudinary.com/demo/image/upload/sample.webp"
+        secure_url:
+          type: string
+          format: uri
+          example: "https://res.cloudinary.com/demo/image/upload/sample.webp"
+        width:
+          type: integer
+          example: 1000
+        height:
+          type: integer
+          example: 800
+        bytes:
+          type: integer
+          format: int64
+          example: 125000
+        format:
+          type: string
+          example: webp
+
+    # --- Response schemas ---------------------------------------------------
+    MediaResponse:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abcdefgh123456
+        publicId:
+          type: string
+          example: "iqmalrpedia/products/prod_123_main"
+        resourceType:
+          type: string
+          example: image
+        format:
+          type: string
+          example: webp
+        originalFilename:
+          type: string
+          example: laptop-photo.jpg
+        url:
+          type: string
+          format: uri
+        secureUrl:
+          type: string
+          format: uri
+        thumbnail:
+          $ref: '#/components/schemas/ThumbnailResponse'
+        dimensions:
+          $ref: '#/components/schemas/DimensionsResponse'
+        fileSize:
+          type: integer
+          format: int64
+          example: 125000
+        folder:
+          type: string
+          example: "iqmalrpedia/products"
+        tags:
+          description: Array of tag strings (stored as jsonb)
+        context:
+          description: Arbitrary key-value metadata (stored as jsonb)
+        ownerType:
+          type: string
+          example: vendor
+        ownerId:
+          type: string
+          example: vnd_123
+        access:
+          type: string
+          enum: [public, private]
+          example: public
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    SignatureResponse:
+      type: object
+      properties:
+        signature:
+          type: string
+          example: abcdefgh123456789abcdef
+        timestamp:
+          type: integer
+          format: int64
+          example: 1705315800
+        apiKey:
+          type: string
+          example: "123456789012345"
+        cloudName:
+          type: string
+          example: dxyz123
+        uploadUrl:
+          type: string
+          format: uri
+          example: "https://api.cloudinary.com/v1_1/dxyz123/image/upload"
+        expiresAt:
+          type: string
+          format: date-time
+        params:
+          type: object
+          additionalProperties: true
+          example:
+            folder: "iqmalrpedia/products"
+            tags: "product"
+            timestamp: 1705315800
+            api_key: "123456789012345"
+            signature: "abcdefgh123456789abcdef"
+
+    DeletedResponse:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abcdefgh123456
+        publicId:
+          type: string
+          example: "iqmalrpedia/products/prod_123_main"
+        deleted:
+          type: boolean
+          example: true
+        deletedAt:
+          type: string
+          format: date-time
+
+    BatchDeleteResult:
+      type: object
+      properties:
+        deleted:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeletedItem'
+        failed:
+          type: array
+          items:
+            $ref: '#/components/schemas/FailedItem'
+        deletedCount:
+          type: integer
+          example: 2
+        failedCount:
+          type: integer
+          example: 1
+        deletedAt:
+          type: string
+          format: date-time
+
+    DeletedItem:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abc123
+        publicId:
+          type: string
+          example: "iqmalrpedia/products/prod_123_1"
+
+    FailedItem:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_ghi789
+        reason:
+          type: string
+          example: NOT_FOUND
+
+    ListResponse:
+      type: object
+      properties:
+        media:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaResponse'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+        summary:
+          $ref: '#/components/schemas/ListSummary'
+
+    UpdatedMetaResponse:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abcdefgh123456
+        publicId:
+          type: string
+          example: "iqmalrpedia/products/prod_123_main"
+        tags:
+          description: Updated tags (array or null)
+        context:
+          description: Updated context (object or null)
+        access:
+          type: string
+          enum: [public, private]
+          example: public
+        updatedAt:
+          type: string
+          format: date-time
+
+    UploadBatchResult:
+      type: object
+      properties:
+        batchId:
+          type: string
+          example: batch_abcdefgh123456
+        totalFiles:
+          type: integer
+          example: 3
+        uploaded:
+          type: array
+          items:
+            $ref: '#/components/schemas/BatchUploadedItem'
+        failed:
+          type: array
+          items:
+            $ref: '#/components/schemas/BatchFailedItem'
+        createdAt:
+          type: string
+          format: date-time
+
+    BatchUploadedItem:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abc123
+        publicId:
+          type: string
+          example: "iqmalrpedia/products/prod_123_1"
+        url:
+          type: string
+          format: uri
+        position:
+          type: integer
+          example: 1
+
+    BatchFailedItem:
+      type: object
+      properties:
+        filename:
+          type: string
+          example: broken-file.jpg
+        position:
+          type: integer
+          example: 2
+        reason:
+          type: string
+          example: FILE_TOO_LARGE
+
+    TransformResponse:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abcdefgh123456
+        transformedUrl:
+          type: string
+          format: uri
+        signedUrl:
+          type: string
+          format: uri
+          description: Present only when signed=true was requested
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Present only when a signed URL was generated
+        transformations:
+          description: Echo of applied transformations
+
+    SearchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResultItem'
+        totalResults:
+          type: integer
+          format: int64
+          example: 25
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        aggregations:
+          $ref: '#/components/schemas/SearchAggregations'
+
+    SearchResultItem:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abc123
+        publicId:
+          type: string
+          example: "iqmalrpedia/products/prod_123_main"
+        url:
+          type: string
+          format: uri
+        thumbnail:
+          type: string
+          format: uri
+        context:
+          description: Arbitrary context metadata
+        relevanceScore:
+          type: number
+          format: double
+          example: 0.95
+
+    SearchAggregations:
+      type: object
+      properties:
+        folders:
+          type: array
+          items:
+            $ref: '#/components/schemas/AggregationBucket'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/AggregationBucket'
+
+    AggregationBucket:
+      type: object
+      properties:
+        name:
+          type: string
+          example: products
+        count:
+          type: integer
+          example: 20
+
+    OptimizedURLsResponse:
+      type: object
+      properties:
+        media:
+          type: array
+          items:
+            $ref: '#/components/schemas/OptimizedMediaItem'
+
+    OptimizedMediaItem:
+      type: object
+      properties:
+        mediaId:
+          type: string
+          example: med_abc123
+        urls:
+          type: object
+          additionalProperties:
+            type: string
+            format: uri
+          example:
+            thumbnail: "https://res.cloudinary.com/demo/image/upload/w_150,h_150,c_fill,f_webp,q_auto/sample.webp"
+            small: "https://res.cloudinary.com/demo/image/upload/w_300,f_webp,q_auto/sample.webp"
+            medium: "https://res.cloudinary.com/demo/image/upload/w_500,f_webp,q_auto/sample.webp"
+            large: "https://res.cloudinary.com/demo/image/upload/w_1000,f_webp,q_auto/sample.webp"
+            original: "https://res.cloudinary.com/demo/image/upload/f_webp,q_auto/sample.webp"
+
+    VideoThumbnailResponse:
+      type: object
+      properties:
+        thumbnailId:
+          type: string
+          example: med_thumb_xyz789
+        url:
+          type: string
+          format: uri
+        timestamp:
+          type: number
+          format: double
+          example: 5.5
+        dimensions:
+          $ref: '#/components/schemas/DimensionsResponse'
+        createdAt:
+          type: string
+          format: date-time
+
+    StatisticsResponse:
+      type: object
+      properties:
+        period:
+          $ref: '#/components/schemas/StatsPeriod'
+        storage:
+          $ref: '#/components/schemas/StatsStorage'
+        uploads:
+          $ref: '#/components/schemas/StatsUploads'
+        deletions:
+          $ref: '#/components/schemas/StatsDeletions'
+
+    StatsPeriod:
+      type: object
+      properties:
+        start:
+          type: string
+          example: "2024-01-01"
+        end:
+          type: string
+          example: "2024-01-31"
+
+    StatsStorage:
+      type: object
+      properties:
+        totalBytes:
+          type: integer
+          format: int64
+          example: 1073741824
+        totalGB:
+          type: number
+          format: double
+          example: 1.0
+        byType:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/StatsTypeStorage'
+
+    StatsTypeStorage:
+      type: object
+      properties:
+        bytes:
+          type: integer
+          format: int64
+          example: 536870912
+        count:
+          type: integer
+          format: int64
+          example: 1500
+
+    StatsUploads:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+          example: 250
+        byType:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+          example:
+            image: 200
+            video: 30
+            raw: 20
+
+    StatsDeletions:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+          example: 45
+        freedBytes:
+          type: integer
+          format: int64
+          example: 52428800
+
+  # -------------------------------------------------------------------------
+  # Reusable response wrappers
+  # -------------------------------------------------------------------------
+  responses:
+    Unauthorized:
+      description: Missing or invalid JWT
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error: UNAUTHORIZED
+            message: invalid or expired token
+
+    Forbidden:
+      description: Authenticated but insufficient role
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error: FORBIDDEN
+            message: insufficient permissions
+
+    NotFound:
+      description: Media asset not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error: MEDIA_005
+            message: media not found
+
+    UnprocessableEntity:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error: VALIDATION_ERROR
+            message: folder is required
+
+# ---------------------------------------------------------------------------
+# Global security — all /api/v1 routes require Bearer JWT.
+# Overridden to [] on the webhook endpoint.
+# ---------------------------------------------------------------------------
+security:
+  - BearerAuth: []
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/upload
+  # --------------------------------------------------------------------------
+  /media/upload:
+    post:
+      tags: [Media]
+      summary: Upload a single media file
+      description: >
+        Upload one image, video, or raw file using multipart/form-data.
+        Roles: vendor, admin.
+      operationId: uploadMedia
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Binary file content
+                folder:
+                  type: string
+                  description: Target Cloudinary folder (e.g. products)
+                  example: products
+                tags:
+                  type: string
+                  description: Comma-separated tags
+                  example: "product,electronics"
+                context:
+                  type: string
+                  description: "Key=value pairs separated by | (e.g. productId=prod_123|variantId=var_456)"
+                  example: "productId=prod_123|variantId=var_456"
+                ownerType:
+                  type: string
+                  example: vendor
+                ownerId:
+                  type: string
+                  example: vnd_123
+                access:
+                  type: string
+                  enum: [public, private]
+                  example: public
+                publicId:
+                  type: string
+                  description: Optional custom public_id in Cloudinary
+                  example: prod_123_main
+                overwrite:
+                  type: boolean
+                  default: false
+      responses:
+        '201':
+          description: Media uploaded successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/MediaResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/upload-batch
+  # --------------------------------------------------------------------------
+  /media/upload-batch:
+    post:
+      tags: [Media]
+      summary: Upload multiple media files in one request
+      description: >
+        Upload up to N files simultaneously. Returns partial results — uploaded
+        and failed items are reported separately. Roles: vendor, admin.
+      operationId: uploadBatch
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - files
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                  description: One or more binary files
+                folder:
+                  type: string
+                  example: products
+                tags:
+                  type: string
+                  description: Comma-separated tags applied to all files
+                  example: "product,electronics"
+                context:
+                  type: string
+                  description: Context key=value pairs applied to all files
+                  example: "productId=prod_123"
+                ownerType:
+                  type: string
+                  example: vendor
+                ownerId:
+                  type: string
+                  example: vnd_123
+                access:
+                  type: string
+                  enum: [public, private]
+                  example: public
+      responses:
+        '201':
+          description: Batch upload completed (check failed array for partial failures)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/UploadBatchResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # GET /api/v1/media/upload-signature
+  # --------------------------------------------------------------------------
+  /media/upload-signature:
+    get:
+      tags: [Media]
+      summary: Generate a Cloudinary upload signature for client-side upload
+      description: >
+        Returns a time-limited signature so the client can upload directly to
+        Cloudinary without routing the binary through this service.
+        Roles: vendor, admin.
+      operationId: getUploadSignature
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: folder
+          in: query
+          required: true
+          schema:
+            type: string
+          example: products
+          description: Target Cloudinary folder
+        - name: tags
+          in: query
+          required: false
+          schema:
+            type: string
+          example: "product,electronics"
+          description: Comma-separated tags
+        - name: timestamp
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+          example: 1705315800
+          description: Unix timestamp; service generates one if omitted
+        - name: transformation
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Cloudinary transformation string to embed in the signature
+        - name: publicId
+          in: query
+          required: false
+          schema:
+            type: string
+          example: prod_123_main
+          description: Custom public_id to reserve
+      responses:
+        '200':
+          description: Upload signature generated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/SignatureResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # GET /api/v1/media
+  # --------------------------------------------------------------------------
+  /media:
+    get:
+      tags: [Media]
+      summary: List media assets with filtering and pagination
+      description: >
+        Returns a paginated list of media assets owned by or visible to the
+        calling user. Supports filtering by folder, tags, type, owner, and
+        date range.
+      operationId: listMedia
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: folder
+          in: query
+          required: false
+          schema:
+            type: string
+          example: products
+          description: Filter by folder path
+        - name: tags
+          in: query
+          required: false
+          schema:
+            type: string
+          example: "electronics,laptop"
+          description: Comma-separated tag filter
+        - name: ownerId
+          in: query
+          required: false
+          schema:
+            type: string
+          example: vnd_123
+          description: Filter by owner ID
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [image, video, raw]
+          example: image
+          description: Filter by resource type
+        - name: startDate
+          in: query
+          required: false
+          schema:
+            type: string
+          example: "2024-01-01"
+          description: Lower bound (RFC3339 or YYYY-MM-DD)
+        - name: endDate
+          in: query
+          required: false
+          schema:
+            type: string
+          example: "2024-01-31"
+          description: Upper bound (RFC3339 or YYYY-MM-DD)
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+          example: "-createdAt"
+          description: "Sort field; prefix with - for descending (e.g. -createdAt)"
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+          example: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+          example: 20
+      responses:
+        '200':
+          description: Paginated media list
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/delete-batch
+  # --------------------------------------------------------------------------
+  /media/delete-batch:
+    post:
+      tags: [Media]
+      summary: Delete multiple media assets
+      description: >
+        Deletes a list of media assets by their internal IDs. Returns partial
+        results. Roles: vendor, admin.
+      operationId: deleteBatch
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteBatchRequest'
+      responses:
+        '200':
+          description: Batch delete completed (check failedCount for partial failures)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/BatchDeleteResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/search
+  # --------------------------------------------------------------------------
+  /media/search:
+    post:
+      tags: [Media]
+      summary: Advanced search for media assets
+      description: >
+        Full-text and faceted search over media assets. Supports filtering by
+        query text, folder, tags, resource type, context key-values, and date
+        range. Returns relevance scores and aggregation buckets.
+      operationId: searchMedia
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Search results with aggregations
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/SearchResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/optimized-urls
+  # --------------------------------------------------------------------------
+  /media/optimized-urls:
+    post:
+      tags: [Media]
+      summary: Generate optimized URLs for multiple sizes and assets
+      description: >
+        Accepts a list of media IDs and a list of named size specs and returns
+        a map of Cloudinary delivery URLs per asset per size variant. Useful for
+        responsive image sets. Roles: vendor, admin.
+      operationId: getOptimizedURLs
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OptimizedURLsRequest'
+      responses:
+        '200':
+          description: Optimized URL map per media ID
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/OptimizedURLsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # GET /api/v1/media/statistics  (admin only)
+  # --------------------------------------------------------------------------
+  /media/statistics:
+    get:
+      tags: [Admin]
+      summary: Get storage and upload statistics
+      description: >
+        Returns aggregated storage, upload, and deletion metrics for a given
+        date window. Roles: admin only.
+      operationId: getStatistics
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: startDate
+          in: query
+          required: false
+          schema:
+            type: string
+          example: "2024-01-01"
+          description: Start of the reporting window (YYYY-MM-DD)
+        - name: endDate
+          in: query
+          required: false
+          schema:
+            type: string
+          example: "2024-01-31"
+          description: End of the reporting window (YYYY-MM-DD)
+      responses:
+        '200':
+          description: Statistics for the requested period
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/StatisticsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  # --------------------------------------------------------------------------
+  # GET /api/v1/media/{id}
+  # --------------------------------------------------------------------------
+  /media/{id}:
+    get:
+      tags: [Media]
+      summary: Get a media asset by ID
+      description: Returns full metadata for one media asset.
+      operationId: getMedia
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: med_abcdefgh123456
+      responses:
+        '200':
+          description: Media asset details
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/MediaResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      tags: [Media]
+      summary: Update media metadata
+      description: >
+        Update tags, context key-values, and access control for a media asset.
+        Roles: vendor, admin.
+      operationId: updateMedia
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: med_abcdefgh123456
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMetadataRequest'
+      responses:
+        '200':
+          description: Metadata updated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/UpdatedMetaResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags: [Media]
+      summary: Delete a media asset
+      description: >
+        Permanently removes the asset from Cloudinary and the database.
+        Roles: vendor, admin.
+      operationId: deleteMedia
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: med_abcdefgh123456
+      responses:
+        '200':
+          description: Media deleted
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/DeletedResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/{id}/transform
+  # --------------------------------------------------------------------------
+  /media/{id}/transform:
+    post:
+      tags: [Media]
+      summary: Generate a transformed Cloudinary URL for a media asset
+      description: >
+        Applies a chain of Cloudinary transformation steps and returns the
+        resulting delivery URL. When signed=true a time-limited signed URL is
+        also returned. Roles: vendor, admin.
+      operationId: transformMedia
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: med_abcdefgh123456
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransformRequest'
+      responses:
+        '200':
+          description: Transformed URL(s) generated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/TransformResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/video/upload
+  # --------------------------------------------------------------------------
+  /media/video/upload:
+    post:
+      tags: [Video]
+      summary: Upload a video file
+      description: >
+        Upload and process a video file. Cloudinary performs transcoding.
+        An auto-generated thumbnail is included in the response.
+        Roles: vendor, admin.
+      operationId: uploadVideo
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Video file (mp4, webm, mov, avi, mkv, flv, mpeg)
+                folder:
+                  type: string
+                  example: "products/videos"
+                tags:
+                  type: string
+                  description: Comma-separated tags
+                  example: "product,video"
+                context:
+                  type: string
+                  description: Context key=value pairs
+                  example: "productId=prod_123"
+                ownerType:
+                  type: string
+                  example: vendor
+                ownerId:
+                  type: string
+                  example: vnd_123
+                access:
+                  type: string
+                  enum: [public, private]
+                  example: public
+                publicId:
+                  type: string
+                  example: prod_123_video
+                overwrite:
+                  type: boolean
+                  default: false
+      responses:
+        '201':
+          description: Video uploaded and processing initiated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/MediaResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # POST /api/v1/media/video/{id}/thumbnail
+  # --------------------------------------------------------------------------
+  /media/video/{id}/thumbnail:
+    post:
+      tags: [Video]
+      summary: Generate a thumbnail from a video at a specific timestamp
+      description: >
+        Captures a frame from the video at the given timestamp and optionally
+        persists it as a separate media asset. Roles: vendor, admin.
+      operationId: videoThumbnail
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: med_video_abc123
+          description: Media ID of the source video
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VideoThumbnailRequest'
+      responses:
+        '201':
+          description: Thumbnail generated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/VideoThumbnailResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+  # --------------------------------------------------------------------------
+  # POST /media/webhook/cloudinary  (NO AUTH — outside /api/v1 group)
+  # --------------------------------------------------------------------------
+  /media/webhook/cloudinary:
+    post:
+      tags: [Webhook]
+      summary: Cloudinary webhook callback
+      description: >
+        Receives asynchronous notifications from Cloudinary (upload, delete,
+        moderation, etc.). This endpoint is registered outside the /api/v1
+        group and does not require a JWT. Cloudinary signs the payload using
+        the X-Cld-Signature header.
+      operationId: cloudinaryWebhook
+      security: []
+      servers:
+        - url: http://media-service:3010
+          description: Webhook path is not under /api/v1
+      parameters:
+        - name: X-Cld-Signature
+          in: header
+          required: false
+          schema:
+            type: string
+          description: HMAC-SHA1 signature from Cloudinary for payload verification
+        - name: X-Cld-Timestamp
+          in: header
+          required: false
+          schema:
+            type: integer
+            format: int64
+          description: Unix timestamp of the Cloudinary notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CloudinaryWebhookPayload'
+      responses:
+        '200':
+          description: Webhook received and acknowledged
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Webhook processed
+        '400':
+          description: Invalid payload or signature verification failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              example:
+                success: false
+                error: MEDIA_008
+                message: signature verification failed
