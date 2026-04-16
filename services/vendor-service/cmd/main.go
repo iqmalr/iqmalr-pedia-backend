@@ -32,7 +32,6 @@ import (
 	"github.com/gin-gonic/gin"
 	stripe "github.com/stripe/stripe-go/v81"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/config"
-	_ "github.com/iqmalr/iqmalr-pedia/vendor-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/handler"

@@ -30,7 +30,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/user-service/config"
-	_ "github.com/iqmalr/iqmalr-pedia/user-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/handler"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/repository"
 	"github.com/iqmalr/iqmalr-pedia/user-service/internal/server"

@@ -6,14 +6,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	appmw "github.com/iqmalr/iqmalr-pedia/user-service/pkg/middleware"
-	swaggerfiles "github.com/swaggo/files"
-	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 func RegisterRoutes(r *gin.Engine, uh *UserHandler, internalServiceSecret string, internalAPIToken string, uih *UserInternalHandler) {
-	r.GET("/swagger/users/*any", ginSwagger.WrapHandler(swaggerfiles.Handler,
-		ginSwagger.URL("/swagger/users/doc.json"),
-	))
 	r.GET("/health", healthCheck)
 	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readyCheck)

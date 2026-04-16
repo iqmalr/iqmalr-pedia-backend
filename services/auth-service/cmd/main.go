@@ -30,7 +30,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
-	_ "github.com/iqmalr/iqmalr-pedia/auth-service/docs"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/handler"

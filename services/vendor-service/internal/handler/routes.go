@@ -7,15 +7,12 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
 	appmw "github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/middleware"
-	swaggerfiles "github.com/swaggo/files"
-	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *VendorInternalHandler, internalToken string) {
 	r.GET("/health", healthCheck)
 	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readyCheck)
-	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
 
 	if uploadsDir != "" {
 		r.Static("/uploads", uploadsDir)
