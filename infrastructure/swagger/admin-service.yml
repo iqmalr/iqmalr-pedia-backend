@@ -6,9 +6,9 @@ info:
     Covers dashboard, user/vendor/product moderation, order management,
     disputes, reporting, and admin-user RBAC.
 
-    **This is a partial spec covering the first 15 endpoints (Auth, Dashboard,
-    Users, Vendors). Products, Orders, Disputes, Reports, and Admin-Users
-    endpoints will be added in subsequent spec updates.**
+    **This is a partial spec covering 27 endpoints (Auth, Dashboard, Users,
+    Vendors, Products, Orders). Disputes, Reports, and Admin-Users endpoints
+    will be added in subsequent spec updates.**
 
     All protected endpoints require an admin-issued JWT (separate from the
     customer/vendor JWT issued by auth-service). Two middleware layers apply
@@ -39,6 +39,10 @@ tags:
     description: Customer/vendor user management (permission varies per endpoint)
   - name: Vendors
     description: Vendor verification, suspension, and commission management (permission varies per endpoint)
+  - name: Products
+    description: Product listing, moderation queue, and moderation actions (permission varies per endpoint)
+  - name: Orders
+    description: Order listing and detail — read-only admin view (permission: orders.view)
   - name: System
     description: Liveness and readiness probes — no authentication required
 
@@ -950,6 +954,728 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /api/v1/admin/vendors/{id}/activate:
+    post:
+      tags: [Vendors]
+      summary: Activate vendor
+      description: |
+        Lifts a suspension on a vendor, returning their `status` to `active`.
+        Returns 409 if the vendor is not in `suspended` status. No request body
+        is required.
+        Requires permission: `vendors.suspend`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Vendor activated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: vendor activated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000015
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Vendor is not in suspended state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VENDOR_STATE_CONFLICT
+                  message: Vendor is not in suspended state
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000015
+                  timestamp: "2026-04-16T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/{id}/commission:
+    put:
+      tags: [Vendors]
+      summary: Update vendor commission rate
+      description: |
+        Sets the commission rate for a vendor. `rate` must be between 0 and 100
+        (inclusive), expressed as a percentage (e.g. `5.0` for 5 %).
+        Requires permission: `vendors.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCommissionRequest'
+            example:
+              rate: 7.5
+      responses:
+        '200':
+          description: Commission rate updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: commission updated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000016
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Products
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/products:
+    get:
+      tags: [Products]
+      summary: List products
+      description: |
+        Returns a paginated list of all products across all vendors. Results are
+        proxied from product-service's internal admin endpoint.
+        Requires permission: `products.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: search
+          in: query
+          description: Search by product name
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Filter by product status
+          schema:
+            type: string
+        - name: vendor_id
+          in: query
+          description: Filter by vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: category_id
+          in: query
+          description: Filter by category UUID
+          schema:
+            type: string
+            format: uuid
+        - name: sort
+          in: query
+          description: Sort field
+          schema:
+            type: string
+        - name: order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Products retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductListSuccessResponse'
+              example:
+                success: true
+                message: products retrieved
+                data:
+                  data:
+                    - id: product-uuid
+                      name: Laptop Pro 15
+                      slug: laptop-pro-15
+                      vendor_id: vendor-uuid
+                      category_id: cat-uuid
+                      price: 12999000
+                      status: active
+                      moderation_status: approved
+                      is_featured: false
+                      is_active: true
+                      created_at: "2026-02-01T08:00:00Z"
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 320
+                    total_pages: 16
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000017
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/moderation-queue:
+    get:
+      tags: [Products]
+      summary: List moderation queue
+      description: |
+        Returns a paginated list of products that require moderation action.
+        The `status` parameter defaults to `pending_review` when omitted.
+        Route is registered before `/:id` in Gin so the literal path segment
+        is never interpreted as a product UUID.
+        Requires permission: `products.moderate`.
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          description: Moderation status filter (default pending_review)
+          schema:
+            type: string
+            example: pending_review
+        - name: vendor_id
+          in: query
+          description: Filter by vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: category_id
+          in: query
+          description: Filter by category UUID
+          schema:
+            type: string
+            format: uuid
+        - name: from
+          in: query
+          description: Start of submission date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          description: End of submission date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Moderation queue retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductListSuccessResponse'
+              example:
+                success: true
+                message: moderation queue retrieved
+                data:
+                  data:
+                    - id: product-uuid
+                      name: Wireless Earbuds X
+                      slug: wireless-earbuds-x
+                      vendor_id: vendor-uuid
+                      category_id: null
+                      price: 350000
+                      status: inactive
+                      moderation_status: pending_review
+                      is_featured: false
+                      is_active: false
+                      created_at: "2026-04-15T09:00:00Z"
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 8
+                    total_pages: 1
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000018
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}:
+    get:
+      tags: [Products]
+      summary: Get product details
+      description: |
+        Returns the full product record proxied from product-service, including
+        all moderation fields (`moderation_status`, `moderation_notes`,
+        `moderated_by_admin_id`, `moderated_at`).
+        Requires permission: `products.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Product retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductFullSuccessResponse'
+              example:
+                success: true
+                message: product retrieved
+                data:
+                  id: product-uuid
+                  name: Laptop Pro 15
+                  slug: laptop-pro-15
+                  vendor_id: vendor-uuid
+                  category_id: cat-uuid
+                  sku: LP15-001
+                  description: High-performance laptop
+                  short_desc: 15-inch pro laptop
+                  price: 12999000
+                  compare_price: null
+                  currency: IDR
+                  stock_quantity: 50
+                  stock_status: in_stock
+                  status: active
+                  moderation_status: approved
+                  moderation_notes: null
+                  moderated_by_admin_id: admin-uuid
+                  moderated_at: "2026-02-02T10:00:00Z"
+                  is_featured: false
+                  is_active: true
+                  brand: ProTech
+                  rating_avg: 4.6
+                  total_reviews: 32
+                  total_sold: 18
+                  created_at: "2026-02-01T08:00:00Z"
+                  updated_at: "2026-02-02T10:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000019
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/approve:
+    post:
+      tags: [Products]
+      summary: Approve product
+      description: |
+        Transitions a product's `moderation_status` to `approved`, making the
+        product visible to buyers. Optional `notes` are stored as
+        `moderation_notes`.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Product meets all listing guidelines.
+      responses:
+        '200':
+          description: Product approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product approved
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000020
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/reject:
+    post:
+      tags: [Products]
+      summary: Reject product
+      description: |
+        Transitions a product's `moderation_status` to `rejected`. The `notes`
+        field contains the rejection reason and is stored as `moderation_notes`.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Images do not meet quality standards.
+      responses:
+        '200':
+          description: Product rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product rejected
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000021
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/request-changes:
+    post:
+      tags: [Products]
+      summary: Request changes on product
+      description: |
+        Sends the product back to the vendor for revision. Sets
+        `moderation_status` to `changes_requested`. The `notes` field is
+        required and describes what the vendor must fix; it is stored as
+        `moderation_notes`.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Please provide clearer product dimensions in the description.
+      responses:
+        '200':
+          description: Changes requested
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: changes requested
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000022
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/takedown:
+    post:
+      tags: [Products]
+      summary: Take down product
+      description: |
+        Immediately removes an approved product from public listing. Sets
+        `moderation_status` to `taken_down`. The `notes` field is required and
+        is stored as `moderation_notes` for audit purposes.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Counterfeit item — violates IP policy.
+      responses:
+        '200':
+          description: Product taken down
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product taken down
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000023
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/feature:
+    post:
+      tags: [Products]
+      summary: Toggle product featured flag
+      description: |
+        Sets or clears the `is_featured` flag on a product. Pass `featured:
+        true` to feature the product or `featured: false` to un-feature it.
+        Featured products are promoted in search results and the home page.
+        Requires permission: `products.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeatureProductRequest'
+            example:
+              featured: true
+      responses:
+        '200':
+          description: Featured flag updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product featured status updated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000024
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Orders
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/orders:
+    get:
+      tags: [Orders]
+      summary: List orders
+      description: |
+        Returns a paginated list of orders across all vendors, proxied from
+        transaction-service's internal admin endpoint. Supports rich filtering
+        by status, payment status, vendor, user, date range, and amount range.
+        Requires permission: `orders.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          description: Filter by order status
+          schema:
+            type: string
+            example: pending
+        - name: payment_status
+          in: query
+          description: Filter by payment status
+          schema:
+            type: string
+            example: paid
+        - name: vendor_id
+          in: query
+          description: Filter by vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: user_id
+          in: query
+          description: Filter by customer user UUID
+          schema:
+            type: string
+            format: uuid
+        - name: start_date
+          in: query
+          description: Start of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: end_date
+          in: query
+          description: End of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: search
+          in: query
+          description: Search by order number
+          schema:
+            type: string
+        - name: min_amount
+          in: query
+          description: Minimum total amount (decimal string)
+          schema:
+            type: string
+            example: "50000"
+        - name: max_amount
+          in: query
+          description: Maximum total amount (decimal string)
+          schema:
+            type: string
+            example: "5000000"
+      responses:
+        '200':
+          description: Orders retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderListSuccessResponse'
+              example:
+                success: true
+                message: orders retrieved
+                data:
+                  data:
+                    - id: order-uuid
+                      order_number: ORD-20260416-0001
+                      user_id: user-uuid
+                      status: processing
+                      payment_status: paid
+                      total_amount: "1250000.00"
+                      currency: IDR
+                      created_at: "2026-04-16T08:30:00Z"
+                      updated_at: "2026-04-16T08:31:00Z"
+                  pagination:
+                    total: 1042
+                    page: 1
+                    limit: 20
+                    total_pages: 53
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000025
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/orders/{id}:
+    get:
+      tags: [Orders]
+      summary: Get order details
+      description: |
+        Returns the full order record proxied from transaction-service's
+        internal admin endpoint. The response shape is the upstream
+        transaction-service JSON pass-through and may include nested items,
+        shipping, payment, and status-history fields.
+        Requires permission: `orders.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Order retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderDetailSuccessResponse'
+              example:
+                success: true
+                message: order retrieved
+                data:
+                  id: order-uuid
+                  order_number: ORD-20260416-0001
+                  user_id: user-uuid
+                  status: processing
+                  payment_status: paid
+                  total_amount: "1250000.00"
+                  currency: IDR
+                  created_at: "2026-04-16T08:30:00Z"
+                  updated_at: "2026-04-16T08:31:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000026
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
 # =============================================================================
 # Components
 # =============================================================================
@@ -1762,3 +2488,318 @@ components:
           minLength: 3
           example: Multiple customer complaints
       required: [reason]
+
+    UpdateCommissionRequest:
+      type: object
+      description: Request body for PUT /api/v1/admin/vendors/:id/commission
+      properties:
+        rate:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Commission percentage between 0 and 100 inclusive
+          example: 7.5
+      required: [rate]
+
+    # ---- Products ------------------------------------------------------------
+
+    ProductListItemDTO:
+      type: object
+      description: Single row in the admin product list
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: product-uuid
+        name:
+          type: string
+          example: Laptop Pro 15
+        slug:
+          type: string
+          example: laptop-pro-15
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: cat-uuid
+        price:
+          type: number
+          format: double
+          example: 12999000
+        status:
+          type: string
+          example: active
+        moderation_status:
+          type: string
+          example: approved
+        is_featured:
+          type: boolean
+          example: false
+        is_active:
+          type: boolean
+          nullable: true
+          example: true
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-02-01T08:00:00Z"
+      required: [id, name, slug, vendor_id, price, status, moderation_status, is_featured, created_at]
+
+    ProductListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    ProductListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: products retrieved
+        data:
+          $ref: '#/components/schemas/ProductListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    ProductFullDTO:
+      type: object
+      description: Full product record proxied from product-service including all moderation fields
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: product-uuid
+        name:
+          type: string
+          example: Laptop Pro 15
+        slug:
+          type: string
+          example: laptop-pro-15
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: cat-uuid
+        sku:
+          type: string
+          nullable: true
+          example: LP15-001
+        description:
+          type: string
+          nullable: true
+          example: High-performance laptop
+        short_desc:
+          type: string
+          nullable: true
+          example: 15-inch pro laptop
+        price:
+          type: number
+          format: double
+          example: 12999000
+        compare_price:
+          type: number
+          format: double
+          nullable: true
+          example: null
+        currency:
+          type: string
+          example: IDR
+        stock_quantity:
+          type: integer
+          example: 50
+        stock_status:
+          type: string
+          example: in_stock
+        status:
+          type: string
+          example: active
+        moderation_status:
+          type: string
+          example: approved
+        moderation_notes:
+          type: string
+          nullable: true
+          example: null
+        moderated_by_admin_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: admin-uuid
+        moderated_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-02-02T10:00:00Z"
+        is_featured:
+          type: boolean
+          example: false
+        is_active:
+          type: boolean
+          nullable: true
+          example: true
+        brand:
+          type: string
+          nullable: true
+          example: ProTech
+        rating_avg:
+          type: number
+          format: double
+          example: 4.6
+        total_reviews:
+          type: integer
+          example: 32
+        total_sold:
+          type: integer
+          example: 18
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-02-01T08:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-02-02T10:00:00Z"
+      required: [id, name, slug, vendor_id, price, currency, stock_quantity, stock_status, status, moderation_status, is_featured, rating_avg, total_reviews, total_sold, created_at, updated_at]
+
+    ProductFullSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: product retrieved
+        data:
+          $ref: '#/components/schemas/ProductFullDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    ModerateProductRequest:
+      type: object
+      description: |
+        Request body for approve / reject / request-changes / takedown actions.
+        `notes` is optional for approve; required (non-empty) for reject,
+        request-changes, and takedown — enforcement is done in the handler.
+      properties:
+        notes:
+          type: string
+          description: Human-readable notes stored as moderation_notes on the product
+          example: Product meets all listing guidelines.
+
+    FeatureProductRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/products/:id/feature
+      properties:
+        featured:
+          type: boolean
+          description: true to feature the product, false to un-feature it
+          example: true
+      required: [featured]
+
+    # ---- Orders --------------------------------------------------------------
+
+    OrderAdminListItemDTO:
+      type: object
+      description: Single row in the admin order list, mirroring transaction-service domain.Order JSON
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: order-uuid
+        order_number:
+          type: string
+          example: ORD-20260416-0001
+        user_id:
+          type: string
+          format: uuid
+          example: user-uuid
+        status:
+          type: string
+          example: processing
+        payment_status:
+          type: string
+          example: paid
+        total_amount:
+          type: string
+          description: Decimal string to preserve precision
+          example: "1250000.00"
+        currency:
+          type: string
+          example: IDR
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-04-16T08:30:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-04-16T08:31:00Z"
+      required: [id, order_number, user_id, status, payment_status, total_amount, currency, created_at, updated_at]
+
+    OrderAdminListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderAdminListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    OrderListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: orders retrieved
+        data:
+          $ref: '#/components/schemas/OrderAdminListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    OrderDetailSuccessResponse:
+      type: object
+      description: |
+        Success envelope for GET /admin/orders/:id. The `data` field is a
+        pass-through of the upstream transaction-service response and may
+        include nested items, shipping, payment, and status-history objects.
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: order retrieved
+        data:
+          type: object
+          description: Full order object proxied from transaction-service (shape mirrors domain.Order)
+          additionalProperties: true
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
