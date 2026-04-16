@@ -1,0 +1,2519 @@
+openapi: 3.0.3
+info:
+  title: Transaction Service API
+  version: 1.0.0
+  description: >
+    Shopping cart, orders, payments, checkout, vendor transactions, and
+    withdrawals for the IqmalrPedia platform. Service runs on port 8087.
+
+servers:
+  - url: http://localhost:8087/api/v1
+    description: Local development
+
+tags:
+  - name: Cart
+    description: Shopping cart management (authenticated users and guest sessions)
+  - name: Orders
+    description: Order lifecycle — create, view, cancel, and status updates
+  - name: Payments
+    description: Payment methods, processing, status, and proof upload
+  - name: Checkout
+    description: Guided checkout session — address, shipping method, promo, pay
+  - name: Vendors
+    description: Vendor-scoped transaction summaries and order-item fulfillment
+  - name: Withdrawals
+    description: Vendor withdrawal requests and admin processing
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    # ── Shared ────────────────────────────────────────────────────────────────
+
+    SuccessEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+
+    ErrorEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+
+    PaginationMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+
+    # ── Cart ─────────────────────────────────────────────────────────────────
+
+    CartSummary:
+      type: object
+      properties:
+        item_count:
+          type: integer
+        subtotal:
+          type: number
+          format: double
+        discount_amount:
+          type: number
+          format: double
+        total_amount:
+          type: number
+          format: double
+
+    CartItemResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        product_id:
+          type: string
+          format: uuid
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        vendor_id:
+          type: string
+          format: uuid
+        product_name:
+          type: string
+        product_slug:
+          type: string
+          nullable: true
+        variant_name:
+          type: string
+          nullable: true
+        product_image:
+          type: string
+          nullable: true
+        quantity:
+          type: integer
+        price:
+          type: number
+          format: double
+        subtotal:
+          type: number
+          format: double
+        is_available:
+          type: boolean
+
+    AppliedCouponResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        discount_type:
+          type: string
+        discount_value:
+          type: number
+          format: double
+        min_purchase:
+          type: number
+          format: double
+        max_discount:
+          type: number
+          format: double
+          nullable: true
+
+    CartGetData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+          nullable: true
+        session_id:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItemResponse'
+        item_count:
+          type: integer
+        subtotal:
+          type: number
+          format: double
+        discount_amount:
+          type: number
+          format: double
+        shipping_cost:
+          type: number
+          format: double
+        tax_amount:
+          type: number
+          format: double
+        total_amount:
+          type: number
+          format: double
+        applied_coupon:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/AppliedCouponResponse'
+
+    AddItemRequest:
+      type: object
+      required:
+        - product_id
+        - vendor_id
+        - quantity
+        - price
+        - product_name
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        vendor_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          minimum: 1
+        price:
+          type: number
+          format: double
+        product_name:
+          type: string
+        product_slug:
+          type: string
+          nullable: true
+        variant_name:
+          type: string
+          nullable: true
+        product_image:
+          type: string
+          nullable: true
+
+    AddItemData:
+      type: object
+      properties:
+        item:
+          $ref: '#/components/schemas/CartItemResponse'
+        cart_summary:
+          $ref: '#/components/schemas/CartSummary'
+
+    UpdateItemRequest:
+      type: object
+      required:
+        - quantity
+      properties:
+        quantity:
+          type: integer
+          minimum: 0
+
+    UpdateItemData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+        subtotal:
+          type: number
+          format: double
+        cart_summary:
+          $ref: '#/components/schemas/CartSummary'
+
+    RemoveItemData:
+      type: object
+      properties:
+        cart_summary:
+          $ref: '#/components/schemas/CartSummary'
+
+    ApplyCouponRequest:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: string
+
+    ApplyCouponData:
+      type: object
+      properties:
+        coupon:
+          $ref: '#/components/schemas/AppliedCouponResponse'
+        discount_amount:
+          type: number
+          format: double
+        cart_summary:
+          $ref: '#/components/schemas/CartSummary'
+
+    MergeCartRequest:
+      type: object
+      required:
+        - session_id
+      properties:
+        session_id:
+          type: string
+
+    MergeCartData:
+      type: object
+      properties:
+        merged_items:
+          type: integer
+        skipped_items:
+          type: integer
+        cart_summary:
+          $ref: '#/components/schemas/CartSummary'
+
+    ValidateCartItemResult:
+      type: object
+      properties:
+        cart_item_id:
+          type: string
+          format: uuid
+        product_id:
+          type: string
+          format: uuid
+        product_name:
+          type: string
+        requested_quantity:
+          type: integer
+        available_stock:
+          type: integer
+        status:
+          type: string
+          enum: [available, insufficient_stock, unavailable]
+        price_changed:
+          type: boolean
+        current_price:
+          type: number
+          format: double
+        cart_price:
+          type: number
+          format: double
+
+    RemovedCartItem:
+      type: object
+      properties:
+        cart_item_id:
+          type: string
+          format: uuid
+        product_name:
+          type: string
+        reason:
+          type: string
+
+    CartValidationWarning:
+      type: object
+      properties:
+        type:
+          type: string
+        message:
+          type: string
+
+    ValidateCartData:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidateCartItemResult'
+        removed_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RemovedCartItem'
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartValidationWarning'
+
+    # ── Orders ────────────────────────────────────────────────────────────────
+
+    AddressSnapshot:
+      type: object
+      required:
+        - recipient_name
+        - phone
+        - address_line1
+        - city
+        - state
+        - postal_code
+        - country
+      properties:
+        recipient_name:
+          type: string
+        phone:
+          type: string
+        address_line1:
+          type: string
+        address_line2:
+          type: string
+          nullable: true
+        city:
+          type: string
+        city_id:
+          type: string
+        state:
+          type: string
+        postal_code:
+          type: string
+        country:
+          type: string
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+
+    CreateOrderItemLine:
+      type: object
+      required:
+        - product_id
+        - quantity
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        quantity:
+          type: integer
+          minimum: 1
+
+    CreateOrderRequest:
+      type: object
+      required:
+        - items
+      properties:
+        shipping_address_id:
+          type: string
+          format: uuid
+          nullable: true
+        shipping_address:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/AddressSnapshot'
+        billing_address_id:
+          type: string
+          format: uuid
+          nullable: true
+        billing_address:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/AddressSnapshot'
+        shipping_method_id:
+          type: string
+          nullable: true
+        payment_method:
+          type: string
+        payment_gateway:
+          type: string
+        coupon_code:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/CreateOrderItemLine'
+
+    VendorMini:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+
+    OrderItemResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        product_id:
+          type: string
+          format: uuid
+        product_name:
+          type: string
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        variant_name:
+          type: string
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        quantity:
+          type: integer
+        unit_price:
+          type: number
+          format: double
+        subtotal:
+          type: number
+          format: double
+        fulfillment_status:
+          type: string
+        vendor_id:
+          type: string
+          format: uuid
+          nullable: true
+        vendor:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/VendorMini'
+        product_slug:
+          type: string
+          nullable: true
+        tracking_number:
+          type: string
+          nullable: true
+        shipped_at:
+          type: string
+          format: date-time
+          nullable: true
+        delivered_at:
+          type: string
+          format: date-time
+          nullable: true
+        product_image:
+          type: string
+          nullable: true
+
+    OrderPaymentStub:
+      type: object
+      properties:
+        id:
+          type: string
+        payment_method:
+          type: string
+        payment_gateway:
+          type: string
+        amount:
+          type: number
+          format: double
+        status:
+          type: string
+        va_number:
+          type: string
+          nullable: true
+        va_bank:
+          type: string
+          nullable: true
+        expired_at:
+          type: string
+          format: date-time
+          nullable: true
+        payment_instructions:
+          type: array
+          items:
+            type: string
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    OrderShippingDetail:
+      type: object
+      properties:
+        recipient_name:
+          type: string
+        phone:
+          type: string
+        address_line1:
+          type: string
+        address_line2:
+          type: string
+          nullable: true
+        city:
+          type: string
+        state:
+          type: string
+        postal_code:
+          type: string
+        country:
+          type: string
+
+    OrderBillingDetail:
+      type: object
+      properties:
+        recipient_name:
+          type: string
+        address_line1:
+          type: string
+        city:
+          type: string
+
+    ShippingMethodOut:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        carrier:
+          type: string
+        estimated_days:
+          type: string
+
+    StatusHistoryEntry:
+      type: object
+      properties:
+        status:
+          type: string
+        notes:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    OrderResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        order_number:
+          type: string
+        user_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending_payment, processing, shipped, delivered, cancelled, refunded]
+        payment_status:
+          type: string
+        fulfillment_status:
+          type: string
+        shipping_name:
+          type: string
+          nullable: true
+        shipping_phone:
+          type: string
+          nullable: true
+        shipping_address:
+          description: JSON snapshot of the shipping address
+        billing:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/OrderBillingDetail'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemResponse'
+        subtotal:
+          type: number
+          format: double
+        shipping_cost:
+          type: number
+          format: double
+        tax_amount:
+          type: number
+          format: double
+        discount_amount:
+          type: number
+          format: double
+        total_amount:
+          type: number
+          format: double
+        payment:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/OrderPaymentStub'
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderPaymentStub'
+        shipping_method:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ShippingMethodOut'
+        coupon_code:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        status_history:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusHistoryEntry'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    OrderItemPreview:
+      type: object
+      properties:
+        product_name:
+          type: string
+        quantity:
+          type: integer
+        thumbnail:
+          type: string
+          nullable: true
+
+    OrderListItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        order_number:
+          type: string
+        status:
+          type: string
+        payment_status:
+          type: string
+        total_amount:
+          type: number
+          format: double
+        item_count:
+          type: integer
+        items_preview:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemPreview'
+        created_at:
+          type: string
+          format: date-time
+
+    OrderListResponse:
+      type: object
+      properties:
+        orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderListItem'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    CancelOrderRequest:
+      type: object
+      required:
+        - reason
+      properties:
+        reason:
+          type: string
+
+    CancelOrderData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+        refund_status:
+          type: string
+        refund_amount:
+          type: number
+          format: double
+        cancelled_at:
+          type: string
+          format: date-time
+
+    UpdateOrderStatusRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+        tracking_number:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    UpdateFulfillmentRequest:
+      type: object
+      required:
+        - fulfillment_status
+      properties:
+        fulfillment_status:
+          type: string
+        tracking_number:
+          type: string
+          nullable: true
+        shipping_carrier:
+          type: string
+          nullable: true
+        shipped_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    VendorOrderItemRow:
+      type: object
+      properties:
+        item:
+          $ref: '#/components/schemas/OrderItemResponse'
+        order_id:
+          type: string
+          format: uuid
+        order_number:
+          type: string
+        order_status:
+          type: string
+        order_created_at:
+          type: string
+          format: date-time
+
+    VendorOrderItemListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorOrderItemRow'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    # ── Payments ──────────────────────────────────────────────────────────────
+
+    PaymentGatewayResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        logo:
+          type: string
+        fee:
+          type: number
+          format: double
+
+    PaymentMethodResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        icon:
+          type: string
+        description:
+          type: string
+        is_active:
+          type: boolean
+        gateways:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentGatewayResponse'
+
+    PaymentMethodsListResponse:
+      type: object
+      properties:
+        methods:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMethodResponse'
+
+    ProcessPaymentRequest:
+      type: object
+      required:
+        - order_id
+        - payment_method
+        - payment_gateway
+      properties:
+        order_id:
+          type: string
+          format: uuid
+        payment_method:
+          type: string
+        payment_gateway:
+          type: string
+
+    ProcessPaymentResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        order_id:
+          type: string
+        order_number:
+          type: string
+        payment_method:
+          type: string
+        payment_gateway:
+          type: string
+        amount:
+          type: number
+          format: double
+        status:
+          type: string
+        va_number:
+          type: string
+          nullable: true
+        va_bank:
+          type: string
+          nullable: true
+        expired_at:
+          type: string
+          nullable: true
+        payment_instructions:
+          type: array
+          items:
+            type: string
+        qr_string:
+          type: string
+          nullable: true
+        web_url:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+
+    PaymentStatusResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        order_id:
+          type: string
+        order_number:
+          type: string
+        amount:
+          type: number
+          format: double
+        status:
+          type: string
+        payment_method:
+          type: string
+        va_number:
+          type: string
+          nullable: true
+        va_bank:
+          type: string
+          nullable: true
+        paid_at:
+          type: string
+          nullable: true
+        transaction_id:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+
+    UploadPaymentProofResponse:
+      type: object
+      properties:
+        payment_proof_url:
+          type: string
+        uploaded_at:
+          type: string
+
+    # ── Checkout ─────────────────────────────────────────────────────────────
+
+    CreateCheckoutSessionRequest:
+      type: object
+      required:
+        - cart_id
+      properties:
+        cart_id:
+          type: string
+          format: uuid
+
+    SetShippingAddressRequest:
+      type: object
+      required:
+        - recipient_name
+        - phone
+        - address_line1
+        - city
+        - state
+        - postal_code
+        - country
+      properties:
+        recipient_name:
+          type: string
+        phone:
+          type: string
+        address_line1:
+          type: string
+        address_line2:
+          type: string
+          nullable: true
+        city:
+          type: string
+        city_id:
+          type: string
+        state:
+          type: string
+        postal_code:
+          type: string
+        country:
+          type: string
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+
+    SetShippingMethodRequest:
+      type: object
+      required:
+        - method_id
+        - cost
+      properties:
+        method_id:
+          type: string
+        cost:
+          type: number
+          format: double
+
+    ApplyPromoRequest:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: string
+
+    ProcessCheckoutPaymentRequest:
+      type: object
+      required:
+        - payment_method
+        - payment_gateway
+      properties:
+        payment_method:
+          type: string
+        payment_gateway:
+          type: string
+
+    ShippingOption:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        carrier:
+          type: string
+        estimated_days:
+          type: string
+        cost:
+          type: number
+          format: double
+
+    CheckoutSessionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        cart_snapshot:
+          description: Snapshot of cart items at session creation time
+        shipping_address:
+          description: Selected shipping address
+        shipping_method:
+          type: string
+          nullable: true
+        shipping_cost:
+          type: number
+          format: double
+        promo_code:
+          type: string
+          nullable: true
+        discount_amount:
+          type: number
+          format: double
+        subtotal:
+          type: number
+          format: double
+        grand_total:
+          type: number
+          format: double
+        status:
+          type: string
+        expires_at:
+          type: string
+
+    # ── Transactions ─────────────────────────────────────────────────────────
+
+    OrderItemBrief:
+      type: object
+      properties:
+        order_id:
+          type: string
+        order_number:
+          type: string
+        product_name:
+          type: string
+
+    TransactionItemResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        vendor_id:
+          type: string
+        order_item:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/OrderItemBrief'
+        type:
+          type: string
+          enum: [sale, refund, commission, withdrawal]
+        amount:
+          type: number
+          format: double
+        commission_rate:
+          type: number
+          format: double
+        commission_amount:
+          type: number
+          format: double
+        net_amount:
+          type: number
+          format: double
+        status:
+          type: string
+          enum: [pending, completed, failed]
+        description:
+          type: string
+        created_at:
+          type: string
+
+    TransactionListResponse:
+      type: object
+      properties:
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionItemResponse'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    TransactionSummaryResponse:
+      type: object
+      properties:
+        total_sales:
+          type: number
+          format: double
+        total_refunds:
+          type: number
+          format: double
+        total_commissions:
+          type: number
+          format: double
+        total_withdrawals:
+          type: number
+          format: double
+        net_earnings:
+          type: number
+          format: double
+        pending_amount:
+          type: number
+          format: double
+        available_balance:
+          type: number
+          format: double
+
+    # ── Withdrawals ───────────────────────────────────────────────────────────
+
+    CreateWithdrawalRequest:
+      type: object
+      required:
+        - bank_account_id
+        - amount
+      properties:
+        bank_account_id:
+          type: string
+          format: uuid
+        amount:
+          type: number
+          format: double
+          exclusiveMinimum: 0
+        notes:
+          type: string
+          nullable: true
+
+    ProcessWithdrawalRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: [completed, failed, rejected]
+        transaction_reference:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    BankAccountBrief:
+      type: object
+      properties:
+        bank_name:
+          type: string
+        account_number:
+          type: string
+        account_holder:
+          type: string
+
+    WithdrawalResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        vendor_id:
+          type: string
+        bank_account:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/BankAccountBrief'
+        amount:
+          type: number
+          format: double
+        admin_fee:
+          type: number
+          format: double
+        net_amount:
+          type: number
+          format: double
+        status:
+          type: string
+        created_at:
+          type: string
+
+    WithdrawalListResponse:
+      type: object
+      properties:
+        withdrawals:
+          type: array
+          items:
+            $ref: '#/components/schemas/WithdrawalResponse'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+
+paths:
+
+  # ── Health ───────────────────────────────────────────────────────────────────
+
+  /health:
+    get:
+      summary: Liveness probe
+      operationId: getHealth
+      tags: []
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /ready:
+    get:
+      summary: Readiness probe (checks DB connectivity)
+      operationId: getReady
+      tags: []
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+        '503':
+          description: Service not ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not_ready
+                  database:
+                    type: string
+                    example: unavailable
+
+  # ── Cart ─────────────────────────────────────────────────────────────────────
+
+  /cart:
+    get:
+      summary: Get cart
+      description: >
+        Returns the current cart for an authenticated user or guest session.
+        Pass `Authorization: Bearer <token>` for logged-in users, or
+        `X-Session-ID` header for guest carts.
+      operationId: getCart
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+        - {}
+      parameters:
+        - in: header
+          name: X-Session-ID
+          schema:
+            type: string
+          description: Guest session identifier (alternative to Bearer token)
+      responses:
+        '200':
+          description: Cart retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CartGetData'
+
+    delete:
+      summary: Clear cart
+      description: Removes all items from the cart.
+      operationId: clearCart
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Cart cleared successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+
+  /cart/items:
+    post:
+      summary: Add item to cart
+      description: Adds a product (with optional variant) to the cart.
+      operationId: addCartItem
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemRequest'
+      responses:
+        '201':
+          description: Item added to cart
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/AddItemData'
+        '400':
+          description: Validation error or insufficient stock
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cart/items/{id}:
+    put:
+      summary: Update cart item quantity
+      operationId: updateCartItem
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Cart item ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateItemRequest'
+      responses:
+        '200':
+          description: Cart item updated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/UpdateItemData'
+        '404':
+          description: Cart item not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+    delete:
+      summary: Remove cart item
+      operationId: removeCartItem
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Cart item ID
+      responses:
+        '200':
+          description: Item removed from cart
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/RemoveItemData'
+
+  /cart/coupon:
+    post:
+      summary: Apply coupon to cart
+      operationId: applyCartCoupon
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyCouponRequest'
+      responses:
+        '200':
+          description: Coupon applied successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ApplyCouponData'
+        '400':
+          description: Invalid, expired, or limit-reached coupon
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+    delete:
+      summary: Remove coupon from cart
+      operationId: removeCartCoupon
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Coupon removed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+
+  /cart/validate:
+    post:
+      summary: Validate cart before checkout
+      description: >
+        Checks stock availability and price currency for all cart items.
+        Returns a validation result — always HTTP 200; inspect `data.valid`
+        for the actual pass/fail status.
+      operationId: validateCart
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Validation result (valid or with issues)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ValidateCartData'
+
+  /cart/merge:
+    post:
+      summary: Merge guest cart into authenticated user cart
+      description: >
+        Called after login to fold a guest session cart into the user's
+        persisted cart. Requires a full JWT (not just a session ID).
+      operationId: mergeCart
+      tags: [Cart]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MergeCartRequest'
+      responses:
+        '200':
+          description: Cart merged successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/MergeCartData'
+
+  # ── Orders ───────────────────────────────────────────────────────────────────
+
+  /orders:
+    post:
+      summary: Create order
+      description: >
+        Creates a new order from validated cart items. Either
+        `shipping_address_id` (saved address) or an inline `shipping_address`
+        object must be provided.
+      operationId: createOrder
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Order created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/OrderResponse'
+        '400':
+          description: Validation error (empty cart, insufficient stock, etc.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+    get:
+      summary: List orders
+      description: Returns the paginated order history for the authenticated user.
+      operationId: listOrders
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: status
+          schema:
+            type: string
+          description: Filter by order status
+        - in: query
+          name: payment_status
+          schema:
+            type: string
+          description: Filter by payment status
+        - in: query
+          name: start_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: sort
+          schema:
+            type: string
+        - in: query
+          name: order
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Orders retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/OrderListResponse'
+
+  /orders/number/{orderNumber}:
+    get:
+      summary: Get order by order number
+      operationId: getOrderByNumber
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: orderNumber
+          required: true
+          schema:
+            type: string
+          description: Human-readable order number (e.g. ORD-20250118-0001)
+      responses:
+        '200':
+          description: Order retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/OrderResponse'
+        '404':
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /orders/{id}:
+    get:
+      summary: Get order by ID
+      operationId: getOrderByID
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/OrderResponse'
+        '404':
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /orders/{id}/cancel:
+    put:
+      summary: Cancel order
+      description: Cancels an order. Only the order owner can cancel; refund is initiated automatically if payment was captured.
+      operationId: cancelOrder
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelOrderRequest'
+      responses:
+        '200':
+          description: Order cancelled successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CancelOrderData'
+        '400':
+          description: Order cannot be cancelled in its current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /orders/{id}/status:
+    put:
+      summary: Update order status
+      description: Updates order status (Admin or Vendor only). Optionally attaches a tracking number.
+      operationId: updateOrderStatus
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrderStatusRequest'
+      responses:
+        '200':
+          description: Status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '400':
+          description: Invalid status transition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /orders/{id}/items/{itemId}/fulfillment:
+    put:
+      summary: Update order item fulfillment
+      description: Vendors use this to mark their individual order items as shipped or delivered.
+      operationId: updateFulfillment
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Order ID
+        - in: path
+          name: itemId
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Order item ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFulfillmentRequest'
+      responses:
+        '200':
+          description: Fulfillment updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '404':
+          description: Order or item not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  # ── Payments ─────────────────────────────────────────────────────────────────
+
+  /payments/methods:
+    get:
+      summary: Get available payment methods
+      description: Returns all active payment methods and their nested gateway options. No authentication required.
+      operationId: getPaymentMethods
+      tags: [Payments]
+      responses:
+        '200':
+          description: Payment methods retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/PaymentMethodsListResponse'
+
+  /payments/webhook/stripe:
+    post:
+      summary: Stripe webhook receiver
+      description: >
+        Receives Stripe event webhooks (signature verified server-side).
+        Not intended for direct client use.
+      operationId: stripeWebhook
+      tags: [Payments]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Raw Stripe event payload
+      responses:
+        '200':
+          description: Webhook acknowledged
+
+  /payments/process:
+    post:
+      summary: Process payment for an order
+      description: >
+        Initiates payment via the selected gateway. Requires an
+        `Idempotency-Key` header to prevent duplicate charges.
+      operationId: processPayment
+      tags: [Payments]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+          description: Client-generated unique key to prevent duplicate payment submissions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessPaymentRequest'
+      responses:
+        '201':
+          description: Payment initiated successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProcessPaymentResponse'
+        '400':
+          description: Payment failed or expired
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /payments/{id}:
+    get:
+      summary: Get payment status
+      operationId: getPaymentStatus
+      tags: [Payments]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Payment ID
+      responses:
+        '200':
+          description: Payment status retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/PaymentStatusResponse'
+        '404':
+          description: Payment not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /payments/{id}/proof:
+    post:
+      summary: Upload payment proof
+      description: >
+        Uploads a manual payment proof image (multipart/form-data). Used for
+        bank-transfer orders that require manual confirmation.
+      operationId: uploadPaymentProof
+      tags: [Payments]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Payment ID
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Payment proof image
+                notes:
+                  type: string
+                  description: Optional notes for the proof
+      responses:
+        '200':
+          description: Payment proof uploaded successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/UploadPaymentProofResponse'
+
+  # ── Checkout ─────────────────────────────────────────────────────────────────
+
+  /checkout:
+    post:
+      summary: Create checkout session
+      description: Initialises a checkout session from an existing cart. Session expires after a fixed TTL.
+      operationId: createCheckoutSession
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCheckoutSessionRequest'
+      responses:
+        '201':
+          description: Checkout session created
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CheckoutSessionResponse'
+
+  /checkout/{id}:
+    get:
+      summary: Get checkout session
+      operationId: getCheckoutSession
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Session retrieved
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CheckoutSessionResponse'
+        '404':
+          description: Session not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /checkout/{id}/address:
+    put:
+      summary: Set shipping address on checkout session
+      operationId: setCheckoutShippingAddress
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetShippingAddressRequest'
+      responses:
+        '200':
+          description: Shipping address updated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CheckoutSessionResponse'
+
+  /checkout/{id}/shipping-methods:
+    get:
+      summary: Get available shipping methods for checkout session
+      description: Queries the shipping service with the destination address from the session and returns courier options.
+      operationId: getCheckoutShippingMethods
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Shipping options retrieved
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ShippingOption'
+
+  /checkout/{id}/shipping:
+    put:
+      summary: Set shipping method on checkout session
+      operationId: setCheckoutShippingMethod
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetShippingMethodRequest'
+      responses:
+        '200':
+          description: Shipping method set
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CheckoutSessionResponse'
+
+  /checkout/{id}/apply-promo:
+    post:
+      summary: Apply promo code to checkout session
+      operationId: applyCheckoutPromo
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyPromoRequest'
+      responses:
+        '200':
+          description: Promo applied
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CheckoutSessionResponse'
+        '400':
+          description: Invalid or inapplicable promo code
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /checkout/{id}/promo:
+    delete:
+      summary: Remove promo code from checkout session
+      operationId: removeCheckoutPromo
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Promo removed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+
+  /checkout/{id}/pay:
+    post:
+      summary: Pay and finalise checkout session
+      description: >
+        Converts the checkout session into an order and initiates payment.
+        Requires an `Idempotency-Key` header.
+      operationId: processCheckoutPayment
+      tags: [Checkout]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessCheckoutPaymentRequest'
+      responses:
+        '201':
+          description: Checkout completed and payment initiated
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/OrderResponse'
+        '400':
+          description: Session expired or payment failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  # ── Vendors ──────────────────────────────────────────────────────────────────
+
+  /vendors/{id}/transactions/summary:
+    get:
+      summary: Get vendor transaction summary
+      description: Returns aggregated financial totals for a vendor (sales, refunds, commissions, balance).
+      operationId: getVendorTransactionSummary
+      tags: [Vendors]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Vendor ID
+      responses:
+        '200':
+          description: Transaction summary retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/TransactionSummaryResponse'
+
+  /vendors/{id}/transactions:
+    get:
+      summary: List vendor transactions
+      description: Paginated list of ledger transactions for a vendor, filterable by type, status, and date range.
+      operationId: listVendorTransactions
+      tags: [Vendors]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Vendor ID
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [sale, refund, commission, withdrawal]
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [pending, completed, failed]
+        - in: query
+          name: start_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end_date
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Transactions retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/TransactionListResponse'
+
+  /vendors/{id}/order-items:
+    get:
+      summary: List vendor order items
+      description: Returns order items belonging to a vendor, filterable by fulfillment status and date.
+      operationId: listVendorOrderItems
+      tags: [Vendors]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Vendor ID
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: fulfillment_status
+          schema:
+            type: string
+            enum: [pending, processing, shipped, delivered]
+        - in: query
+          name: start_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end_date
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Vendor order items retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/VendorOrderItemListResponse'
+
+  # ── Withdrawals ───────────────────────────────────────────────────────────────
+
+  /vendors/{id}/withdrawals:
+    post:
+      summary: Create withdrawal request
+      description: Vendor submits a withdrawal of their available balance to a registered bank account.
+      operationId: createWithdrawal
+      tags: [Withdrawals]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Vendor ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateWithdrawalRequest'
+      responses:
+        '201':
+          description: Withdrawal request created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/WithdrawalResponse'
+        '400':
+          description: Insufficient balance or below minimum amount
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+    get:
+      summary: List vendor withdrawals
+      description: Returns the paginated withdrawal history for a vendor.
+      operationId: listVendorWithdrawals
+      tags: [Withdrawals]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Vendor ID
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Withdrawals retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/WithdrawalListResponse'
+
+  /withdrawals/{id}/process:
+    put:
+      summary: Process withdrawal (Admin)
+      description: Admin marks a pending withdrawal as completed, failed, or rejected and optionally records a transaction reference.
+      operationId: processWithdrawal
+      tags: [Withdrawals]
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Withdrawal ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessWithdrawalRequest'
+      responses:
+        '200':
+          description: Withdrawal processed successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/WithdrawalResponse'
+        '404':
+          description: Withdrawal not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'

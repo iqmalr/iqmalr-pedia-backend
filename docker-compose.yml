@@ -533,18 +533,18 @@ services:
     image: swaggerapi/swagger-ui
     ports:
       - "8080:8080"
+    volumes:
+      - ./infrastructure/swagger:/usr/share/nginx/html/specs:ro
     environment:
       URLS: >-
         [
-          {"url": "http://localhost:8000/swagger/auth/doc.json", "name": "Auth Service"},
-          {"url": "http://localhost:8000/swagger/users/doc.json", "name": "User Service"}
+          {"url": "/specs/auth-service.yml", "name": "Auth Service"},
+          {"url": "/specs/product-service.yml", "name": "Product Service"},
+          {"url": "/specs/transaction-service.yml", "name": "Transaction Service"}
         ]
       URLS_PRIMARY_NAME: "Auth Service"
       TRY_IT_OUT_ENABLED: "true"
       DISPLAY_REQUEST_DURATION: "true"
-    depends_on:
-      kong:
-        condition: service_healthy
     networks:
       - iqmalr
 
