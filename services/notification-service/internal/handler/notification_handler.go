@@ -139,3 +139,63 @@ func mustUserID(c *gin.Context) (uuid.UUID, bool) {
 	}
 	return id, true
 }
+
+// SendBulk handles POST /notifications/send-bulk.
+func (h *NotificationHandler) SendBulk(c *gin.Context) {
+	var req dto.SendBulkRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+	if len(req.UserIDs) == 0 && req.UserSegment == nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "userIds or userSegment required")
+		return
+	}
+
+	resp, err := h.svc.SendBulk(c.Request.Context(), &req)
+	if err != nil {
+		h.logger.Error("send bulk", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to send bulk notifications")
+		return
+	}
+	SuccessResponse(c, http.StatusCreated, "Bulk notifications sent", resp)
+}
+
+// TestNotification handles POST /notifications/test.
+func (h *NotificationHandler) TestNotification(c *gin.Context) {
+	var req dto.TestNotificationRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+
+	resp, err := h.svc.TestNotification(c.Request.Context(), &req)
+	if err != nil {
+		h.logger.Error("test notification", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to send test notification")
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Test notification sent", resp)
+}
+
+// GetStatistics handles GET /notifications/statistics.
+func (h *NotificationHandler) GetStatistics(c *gin.Context) {
+	raw, exists := c.Get("user_id")
+	if !exists {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "user not authenticated")
+		return
+	}
+	userID, ok := raw.(uuid.UUID)
+	if !ok {
+		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "invalid user identity")
+		return
+	}
+
+	resp, err := h.svc.GetStatistics(c.Request.Context(), userID)
+	if err != nil {
+		h.logger.Error("get statistics", zap.Error(err))
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to get statistics")
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Statistics retrieved", resp)
+}

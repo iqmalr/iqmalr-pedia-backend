@@ -42,6 +42,9 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 		notifRoles := middleware.RequireRole("customer", "vendor")
 
 		// Static paths must be registered before parameterised ones to avoid conflicts.
+		api.POST("/notifications/send-bulk", notifRoles, cfg.NotificationHandler.SendBulk)
+		api.POST("/notifications/test", notifRoles, cfg.NotificationHandler.TestNotification)
+		api.GET("/notifications/statistics", notifRoles, cfg.NotificationHandler.GetStatistics)
 		api.GET("/notifications/unread-count", notifRoles, cfg.NotificationHandler.UnreadCount)
 		api.PUT("/notifications/read-all", notifRoles, cfg.NotificationHandler.MarkAllRead)
 		api.GET("/notifications/preferences", notifRoles, cfg.PreferenceHandler.GetPreferences)

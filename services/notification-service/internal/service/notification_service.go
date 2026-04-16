@@ -279,3 +279,84 @@ func (s *notificationService) GetUnreadCount(ctx context.Context, userID uuid.UU
 
 	return resp, nil
 }
+
+// SendBulk sends notifications to multiple users.
+func (s *notificationService) SendBulk(ctx context.Context, req *dto.SendBulkRequest) (*dto.SendBulkResponse, error) {
+	sent, failed := 0, 0
+	for _, uid := range req.UserIDs {
+		_, err := s.Send(ctx, &dto.SendNotificationRequest{
+			UserID:   uid,
+			Type:     req.Type,
+			Channels: req.Channels,
+			Template: req.Template,
+			Data:     req.Data,
+			Priority: req.Priority,
+		})
+		if err != nil {
+			s.logger.Warn("bulk send failed for user", zap.String("user_id", uid), zap.Error(err))
+			failed++
+		} else {
+			sent++
+		}
+	}
+
+	return &dto.SendBulkResponse{
+		BulkID:          uuid.Must(uuid.NewV7()).String(),
+		TotalRecipients: len(req.UserIDs),
+		Status:          "completed",
+		Summary:         dto.BulkSummary{Queued: 0, Sent: sent, Failed: failed},
+		CreatedAt:       time.Now().UTC(),
+	}, nil
+}
+
+// TestNotification sends a test notification to a specific recipient.
+func (s *notificationService) TestNotification(ctx context.Context, req *dto.TestNotificationRequest) (*dto.TestNotificationResponse, error) {
+	now := time.Now().UTC()
+	// Reuse Send() with a synthetic user ID (test mode).
+	_, err := s.Send(ctx, &dto.SendNotificationRequest{
+		Email:    req.Recipient,
+		Type:     "test",
+		Channels: []string{req.Channel},
+		Template: req.Template,
+		Data:     req.Data,
+		Priority: "high",
+	})
+	status := "sent"
+	if err != nil {
+		status = "failed"
+	}
+
+	return &dto.TestNotificationResponse{
+		TestID:    uuid.Must(uuid.NewV7()).String(),
+		Template:  req.Template,
+		Channel:   req.Channel,
+		Recipient: req.Recipient,
+		Status:    status,
+		SentAt:    &now,
+	}, nil
+}
+
+// GetStatistics returns notification statistics for a user.
+func (s *notificationService) GetStatistics(ctx context.Context, userID uuid.UUID) (*dto.NotificationStatisticsResponse, error) {
+	total, read, unread, byType, byChannel, byStatus, err := s.notifRepo.CountByStatus(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	var lastNotified *time.Time
+	latest, latestErr := s.notifRepo.FindLatestForUser(ctx, userID)
+	if latestErr == nil && latest != nil {
+		lastNotified = &latest.CreatedAt
+	}
+
+	return &dto.NotificationStatisticsResponse{
+		TotalCount:   total,
+		ReadCount:    read,
+		UnreadCount:  unread,
+		ByType:       byType,
+		ByChannel:    byChannel,
+		ByStatus:     byStatus,
+		LastNotified: lastNotified,
+		StatisticsAt: time.Now().UTC(),
+	}, nil
+}

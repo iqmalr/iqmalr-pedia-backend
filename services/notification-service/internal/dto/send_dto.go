@@ -75,3 +75,15 @@ type TestNotificationResponse struct {
 	Status    string     `json:"status"`
 	SentAt    *time.Time `json:"sentAt,omitempty"`
 }
+
+// NotificationStatisticsResponse is returned by GET /notifications/statistics.
+type NotificationStatisticsResponse struct {
+	TotalCount   int64            `json:"totalCount"`
+	ReadCount    int64            `json:"readCount"`
+	UnreadCount  int64            `json:"unreadCount"`
+	ByType       map[string]int64 `json:"byType"`
+	ByChannel    map[string]int64 `json:"byChannel"`
+	ByStatus     map[string]int64 `json:"byStatus"`
+	LastNotified *time.Time       `json:"lastNotified,omitempty"`
+	StatisticsAt time.Time        `json:"statisticsAt"`
+}

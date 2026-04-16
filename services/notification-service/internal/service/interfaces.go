@@ -10,6 +10,9 @@ import (
 // NotificationService defines business operations for user notifications.
 type NotificationService interface {
 	Send(ctx context.Context, req *dto.SendNotificationRequest) (*dto.SendNotificationResponse, error)
+	SendBulk(ctx context.Context, req *dto.SendBulkRequest) (*dto.SendBulkResponse, error)
+	TestNotification(ctx context.Context, req *dto.TestNotificationRequest) (*dto.TestNotificationResponse, error)
+	GetStatistics(ctx context.Context, userID uuid.UUID) (*dto.NotificationStatisticsResponse, error)
 	GetUserNotifications(ctx context.Context, userID uuid.UUID, q *dto.ListNotificationsRequest) (*dto.ListNotificationsResponse, error)
 	MarkRead(ctx context.Context, userID, notificationID uuid.UUID) (*dto.MarkReadResponse, error)
 	MarkAllRead(ctx context.Context, userID uuid.UUID) (*dto.MarkAllReadResponse, error)

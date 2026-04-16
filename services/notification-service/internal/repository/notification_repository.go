@@ -21,12 +21,14 @@ type NotificationFilter struct {
 // NotificationRepository defines read/write operations on the notifications table.
 type NotificationRepository interface {
 	Create(ctx context.Context, n *domain.Notification) error
+	CreateBulk(ctx context.Context, notifications []*domain.Notification) error
 	FindByUserID(ctx context.Context, userID uuid.UUID, filter NotificationFilter, page, limit int) ([]*domain.Notification, int64, error)
 	FindByID(ctx context.Context, id uuid.UUID) (*domain.Notification, error)
 	MarkRead(ctx context.Context, id, userID uuid.UUID) (*domain.Notification, error)
 	MarkAllRead(ctx context.Context, userID uuid.UUID) (int64, error)
 	Delete(ctx context.Context, id, userID uuid.UUID) error
 	CountUnread(ctx context.Context, userID uuid.UUID) (int64, error)
+	CountByStatus(ctx context.Context, userID uuid.UUID) (total, read, unread int64, byType, byChannel, byStatus map[string]int64, err error)
 	FindLatestForUser(ctx context.Context, userID uuid.UUID) (*domain.Notification, error)
 }
 
@@ -159,6 +161,63 @@ func (r *notificationRepository) CountUnread(ctx context.Context, userID uuid.UU
 		return 0, fmt.Errorf("notification countUnread: %w", err)
 	}
 	return count, nil
+}
+
+func (r *notificationRepository) CreateBulk(ctx context.Context, notifications []*domain.Notification) error {
+	if len(notifications) == 0 {
+		return nil
+	}
+	return r.db.WithContext(ctx).Create(&notifications).Error
+}
+
+func (r *notificationRepository) CountByStatus(ctx context.Context, userID uuid.UUID) (total, read, unread int64, byType, byChannel, byStatus map[string]int64, err error) {
+	q := r.db.WithContext(ctx).Model(&domain.Notification{}).Where("user_id = ?", userID)
+
+	if err = q.Count(&total).Error; err != nil {
+		return
+	}
+	if err = q.Where("is_read = TRUE").Count(&read).Error; err != nil {
+		return
+	}
+	unread = total - read
+
+	byType = make(map[string]int64)
+	byChannel = make(map[string]int64)
+	byStatus = make(map[string]int64)
+
+	type kv struct {
+		Key   string
+		Count int64
+	}
+
+	var typeRows []kv
+	r.db.WithContext(ctx).Model(&domain.Notification{}).
+		Select("type as key, count(*) as count").
+		Where("user_id = ?", userID).
+		Group("type").Scan(&typeRows)
+	for _, row := range typeRows {
+		byType[row.Key] = row.Count
+	}
+
+	var channelRows []kv
+	r.db.WithContext(ctx).Model(&domain.Notification{}).
+		Select("channel as key, count(*) as count").
+		Where("user_id = ?", userID).
+		Group("channel").Scan(&channelRows)
+	for _, row := range channelRows {
+		byChannel[row.Key] = row.Count
+	}
+
+	var statusRows []kv
+	r.db.WithContext(ctx).Model(&domain.Notification{}).
+		Select("status as key, count(*) as count").
+		Where("user_id = ?", userID).
+		Group("status").Scan(&statusRows)
+	for _, row := range statusRows {
+		byStatus[row.Key] = row.Count
+	}
+
+	return
 }
 
 func (r *notificationRepository) FindLatestForUser(ctx context.Context, userID uuid.UUID) (*domain.Notification, error) {
