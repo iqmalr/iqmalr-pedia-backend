@@ -1,0 +1,1618 @@
+[
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "S Putih",
+    "sku": "VLT-BKP-B01-SPU",
+    "options": {"size": "S", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "S Light Blue",
+    "sku": "VLT-BKP-B01-SLB",
+    "options": {"size": "S", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "M Putih",
+    "sku": "VLT-BKP-B01-MPU",
+    "options": {"size": "M", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "M Light Blue",
+    "sku": "VLT-BKP-B01-MLB",
+    "options": {"size": "M", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "M Pink Soft",
+    "sku": "VLT-BKP-B01-MPK",
+    "options": {"size": "M", "color": "Pink Soft"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "L Putih",
+    "sku": "VLT-BKP-B01-LPU",
+    "options": {"size": "L", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "L Light Blue",
+    "sku": "VLT-BKP-B01-LLB",
+    "options": {"size": "L", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "XL Putih",
+    "sku": "VLT-BKP-B01-XLPU",
+    "options": {"size": "XL", "color": "Putih"},
+    "price_adjustment": 20000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "XL Light Blue",
+    "sku": "VLT-BKP-B01-XLLB",
+    "options": {"size": "XL", "color": "Light Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-kantor-polos-wanita",
+    "name": "XXL Putih",
+    "sku": "VLT-BKP-B01-XXPU",
+    "options": {"size": "XXL", "color": "Putih"},
+    "price_adjustment": 40000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "S Champagne",
+    "sku": "VLT-BSA-S02-SCH",
+    "options": {"size": "S", "color": "Champagne"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "S Hitam",
+    "sku": "VLT-BSA-S02-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "M Champagne",
+    "sku": "VLT-BSA-S02-MCH",
+    "options": {"size": "M", "color": "Champagne"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "M Hitam",
+    "sku": "VLT-BSA-S02-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "M Sage Green",
+    "sku": "VLT-BSA-S02-MSG",
+    "options": {"size": "M", "color": "Sage Green"},
+    "price_adjustment": 30000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "L Champagne",
+    "sku": "VLT-BSA-S02-LCH",
+    "options": {"size": "L", "color": "Champagne"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "L Hitam",
+    "sku": "VLT-BSA-S02-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "XL Champagne",
+    "sku": "VLT-BSA-S02-XLCH",
+    "options": {"size": "XL", "color": "Champagne"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "XL Hitam",
+    "sku": "VLT-BSA-S02-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "blouse-satin-wanita",
+    "name": "XXL Champagne",
+    "sku": "VLT-BSA-S02-XXCH",
+    "options": {"size": "XXL", "color": "Champagne"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "S Putih",
+    "sku": "VLT-KWP-K03-SPU",
+    "options": {"size": "S", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "S Light Blue Stripe",
+    "sku": "VLT-KWP-K03-SLS",
+    "options": {"size": "S", "color": "Light Blue Stripe"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "M Putih",
+    "sku": "VLT-KWP-K03-MPU",
+    "options": {"size": "M", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "M Light Blue Stripe",
+    "sku": "VLT-KWP-K03-MLS",
+    "options": {"size": "M", "color": "Light Blue Stripe"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "M Navy",
+    "sku": "VLT-KWP-K03-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "L Putih",
+    "sku": "VLT-KWP-K03-LPU",
+    "options": {"size": "L", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "L Light Blue Stripe",
+    "sku": "VLT-KWP-K03-LLS",
+    "options": {"size": "L", "color": "Light Blue Stripe"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "XL Putih",
+    "sku": "VLT-KWP-K03-XLPU",
+    "options": {"size": "XL", "color": "Putih"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "XL Light Blue Stripe",
+    "sku": "VLT-KWP-K03-XLLS",
+    "options": {"size": "XL", "color": "Light Blue Stripe"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kemeja-wanita-lengan-panjang",
+    "name": "XXL Putih",
+    "sku": "VLT-KWP-K03-XXPU",
+    "options": {"size": "XXL", "color": "Putih"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "S Pink Floral",
+    "sku": "LBC-BFP-F04-SPF",
+    "options": {"size": "S", "color": "Pink Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "S Blue Floral",
+    "sku": "LBC-BFP-F04-SBF",
+    "options": {"size": "S", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "M Pink Floral",
+    "sku": "LBC-BFP-F04-MPF",
+    "options": {"size": "M", "color": "Pink Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "M Blue Floral",
+    "sku": "LBC-BFP-F04-MBF",
+    "options": {"size": "M", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "M Yellow Floral",
+    "sku": "LBC-BFP-F04-MYF",
+    "options": {"size": "M", "color": "Yellow Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "L Pink Floral",
+    "sku": "LBC-BFP-F04-LPF",
+    "options": {"size": "L", "color": "Pink Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "L Blue Floral",
+    "sku": "LBC-BFP-F04-LBF",
+    "options": {"size": "L", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "XL Pink Floral",
+    "sku": "LBC-BFP-F04-XLPF",
+    "options": {"size": "XL", "color": "Pink Floral"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "XL Blue Floral",
+    "sku": "LBC-BFP-F04-XLBF",
+    "options": {"size": "XL", "color": "Blue Floral"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "blouse-floral-print-wanita",
+    "name": "XXL Pink Floral",
+    "sku": "LBC-BFP-F04-XXPF",
+    "options": {"size": "XXL", "color": "Pink Floral"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "S White",
+    "sku": "LBC-CTB-C05-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "S Black",
+    "sku": "LBC-CTB-C05-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "M White",
+    "sku": "LBC-CTB-C05-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "M Black",
+    "sku": "LBC-CTB-C05-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "M Grey",
+    "sku": "LBC-CTB-C05-MGR",
+    "options": {"size": "M", "color": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "L White",
+    "sku": "LBC-CTB-C05-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "L Black",
+    "sku": "LBC-CTB-C05-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "XL White",
+    "sku": "LBC-CTB-C05-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "XL Black",
+    "sku": "LBC-CTB-C05-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "crop-top-blus-wanita",
+    "name": "XXL White",
+    "sku": "LBC-CTB-C05-XXWH",
+    "options": {"size": "XXL", "color": "White"},
+    "price_adjustment": 40000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "S White",
+    "sku": "LBC-BPS-P06-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "S Lilac",
+    "sku": "LBC-BPS-P06-SLC",
+    "options": {"size": "S", "color": "Lilac"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "M White",
+    "sku": "LBC-BPS-P06-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "M Lilac",
+    "sku": "LBC-BPS-P06-MLC",
+    "options": {"size": "M", "color": "Lilac"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "M Sage Green",
+    "sku": "LBC-BPS-P06-MSG",
+    "options": {"size": "M", "color": "Sage Green"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "L White",
+    "sku": "LBC-BPS-P06-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "L Lilac",
+    "sku": "LBC-BPS-P06-LLC",
+    "options": {"size": "L", "color": "Lilac"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "XL White",
+    "sku": "LBC-BPS-P06-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "XL Lilac",
+    "sku": "LBC-BPS-P06-XLLC",
+    "options": {"size": "XL", "color": "Lilac"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blouse-puff-sleeve-wanita",
+    "name": "XXL White",
+    "sku": "LBC-BPS-P06-XXWH",
+    "options": {"size": "XXL", "color": "White"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "S Dusty Pink",
+    "sku": "HJS-BTM-T07-SDP",
+    "options": {"size": "S", "color": "Dusty Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "S Cream",
+    "sku": "HJS-BTM-T07-SCR",
+    "options": {"size": "S", "color": "Cream"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "M Dusty Pink",
+    "sku": "HJS-BTM-T07-MDP",
+    "options": {"size": "M", "color": "Dusty Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "M Cream",
+    "sku": "HJS-BTM-T07-MCR",
+    "options": {"size": "M", "color": "Cream"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "M Navy",
+    "sku": "HJS-BTM-T07-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "L Dusty Pink",
+    "sku": "HJS-BTM-T07-LDP",
+    "options": {"size": "L", "color": "Dusty Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "L Cream",
+    "sku": "HJS-BTM-T07-LCR",
+    "options": {"size": "L", "color": "Cream"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "L Navy",
+    "sku": "HJS-BTM-T07-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "XL Dusty Pink",
+    "sku": "HJS-BTM-T07-XLDP",
+    "options": {"size": "XL", "color": "Dusty Pink"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "XL Cream",
+    "sku": "HJS-BTM-T07-XLCR",
+    "options": {"size": "XL", "color": "Cream"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "blouse-muslimah-tunik-wanita",
+    "name": "XXL Dusty Pink",
+    "sku": "HJS-BTM-T07-XXDP",
+    "options": {"size": "XXL", "color": "Dusty Pink"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "S Coklat Batik",
+    "sku": "HJS-ABM-M08-SCB",
+    "options": {"size": "S", "color": "Coklat Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "S Biru Batik",
+    "sku": "HJS-ABM-M08-SBB",
+    "options": {"size": "S", "color": "Biru Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "M Coklat Batik",
+    "sku": "HJS-ABM-M08-MCB",
+    "options": {"size": "M", "color": "Coklat Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "M Biru Batik",
+    "sku": "HJS-ABM-M08-MBB",
+    "options": {"size": "M", "color": "Biru Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "M Hitam Batik",
+    "sku": "HJS-ABM-M08-MHB",
+    "options": {"size": "M", "color": "Hitam Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "L Coklat Batik",
+    "sku": "HJS-ABM-M08-LCB",
+    "options": {"size": "L", "color": "Coklat Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "L Biru Batik",
+    "sku": "HJS-ABM-M08-LBB",
+    "options": {"size": "L", "color": "Biru Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "XL Coklat Batik",
+    "sku": "HJS-ABM-M08-XLCB",
+    "options": {"size": "XL", "color": "Coklat Batik"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "XL Biru Batik",
+    "sku": "HJS-ABM-M08-XLBB",
+    "options": {"size": "XL", "color": "Biru Batik"},
+    "price_adjustment": 20000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "atasan-batik-modern-wanita",
+    "name": "XXL Coklat Batik",
+    "sku": "HJS-ABM-M08-XXCB",
+    "options": {"size": "XXL", "color": "Coklat Batik"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "S Gold",
+    "sku": "HJS-BBK-B09-SGD",
+    "options": {"size": "S", "color": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "S Silver",
+    "sku": "HJS-BBK-B09-SSV",
+    "options": {"size": "S", "color": "Silver"},
+    "price_adjustment": 30000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "M Gold",
+    "sku": "HJS-BBK-B09-MGD",
+    "options": {"size": "M", "color": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "M Silver",
+    "sku": "HJS-BBK-B09-MSV",
+    "options": {"size": "M", "color": "Silver"},
+    "price_adjustment": 30000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "M Maroon",
+    "sku": "HJS-BBK-B09-MMR",
+    "options": {"size": "M", "color": "Maroon"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "L Gold",
+    "sku": "HJS-BBK-B09-LGD",
+    "options": {"size": "L", "color": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "L Silver",
+    "sku": "HJS-BBK-B09-LSV",
+    "options": {"size": "L", "color": "Silver"},
+    "price_adjustment": 30000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "L Maroon",
+    "sku": "HJS-BBK-B09-LMR",
+    "options": {"size": "L", "color": "Maroon"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "XL Gold",
+    "sku": "HJS-BBK-B09-XLGD",
+    "options": {"size": "XL", "color": "Gold"},
+    "price_adjustment": 20000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "XL Maroon",
+    "sku": "HJS-BBK-B09-XLMR",
+    "options": {"size": "XL", "color": "Maroon"},
+    "price_adjustment": 20000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "blouse-brokat-wanita",
+    "name": "XXL Gold",
+    "sku": "HJS-BBK-B09-XXGD",
+    "options": {"size": "XXL", "color": "Gold"},
+    "price_adjustment": 40000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "S White",
+    "sku": "UFS-OST-O10-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "S Coral",
+    "sku": "UFS-OST-O10-SCR",
+    "options": {"size": "S", "color": "Coral"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "M White",
+    "sku": "UFS-OST-O10-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "M Coral",
+    "sku": "UFS-OST-O10-MCR",
+    "options": {"size": "M", "color": "Coral"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "M Black",
+    "sku": "UFS-OST-O10-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "L White",
+    "sku": "UFS-OST-O10-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "L Coral",
+    "sku": "UFS-OST-O10-LCR",
+    "options": {"size": "L", "color": "Coral"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "XL White",
+    "sku": "UFS-OST-O10-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "XL Black",
+    "sku": "UFS-OST-O10-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "off-shoulder-top-wanita",
+    "name": "XXL White",
+    "sku": "UFS-OST-O10-XXWH",
+    "options": {"size": "XXL", "color": "White"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "S Black",
+    "sku": "UFS-TTC-T11-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "S White",
+    "sku": "UFS-TTC-T11-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "M Black",
+    "sku": "UFS-TTC-T11-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "M White",
+    "sku": "UFS-TTC-T11-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "M Nude",
+    "sku": "UFS-TTC-T11-MNU",
+    "options": {"size": "M", "color": "Nude"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "L Black",
+    "sku": "UFS-TTC-T11-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "L White",
+    "sku": "UFS-TTC-T11-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "XL Black",
+    "sku": "UFS-TTC-T11-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "XL White",
+    "sku": "UFS-TTC-T11-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "tank-top-camisole-wanita",
+    "name": "XXL Black",
+    "sku": "UFS-TTC-T11-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "S Red",
+    "sku": "UFS-HNT-H12-SRD",
+    "options": {"size": "S", "color": "Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "S Black",
+    "sku": "UFS-HNT-H12-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "M Red",
+    "sku": "UFS-HNT-H12-MRD",
+    "options": {"size": "M", "color": "Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "M Black",
+    "sku": "UFS-HNT-H12-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "M Emerald Green",
+    "sku": "UFS-HNT-H12-MEG",
+    "options": {"size": "M", "color": "Emerald Green"},
+    "price_adjustment": 30000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "L Red",
+    "sku": "UFS-HNT-H12-LRD",
+    "options": {"size": "L", "color": "Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "L Black",
+    "sku": "UFS-HNT-H12-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "XL Red",
+    "sku": "UFS-HNT-H12-XLRD",
+    "options": {"size": "XL", "color": "Red"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "XL Black",
+    "sku": "UFS-HNT-H12-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "halter-neck-top-wanita",
+    "name": "XXL Red",
+    "sku": "UFS-HNT-H12-XXRD",
+    "options": {"size": "XXL", "color": "Red"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "S Ivory Lace",
+    "sku": "PRL-BLC-L13-SIL",
+    "options": {"size": "S", "color": "Ivory Lace"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "S White Lace",
+    "sku": "PRL-BLC-L13-SWL",
+    "options": {"size": "S", "color": "White Lace"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "M Ivory Lace",
+    "sku": "PRL-BLC-L13-MIL",
+    "options": {"size": "M", "color": "Ivory Lace"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "M White Lace",
+    "sku": "PRL-BLC-L13-MWL",
+    "options": {"size": "M", "color": "White Lace"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "M Black Lace",
+    "sku": "PRL-BLC-L13-MBL",
+    "options": {"size": "M", "color": "Black Lace"},
+    "price_adjustment": 30000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "L Ivory Lace",
+    "sku": "PRL-BLC-L13-LIL",
+    "options": {"size": "L", "color": "Ivory Lace"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "L White Lace",
+    "sku": "PRL-BLC-L13-LWL",
+    "options": {"size": "L", "color": "White Lace"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "XL Ivory Lace",
+    "sku": "PRL-BLC-L13-XLIL",
+    "options": {"size": "XL", "color": "Ivory Lace"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "XL Black Lace",
+    "sku": "PRL-BLC-L13-XLBL",
+    "options": {"size": "XL", "color": "Black Lace"},
+    "price_adjustment": 50000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "blouse-lace-wanita",
+    "name": "XXL Ivory Lace",
+    "sku": "PRL-BLC-L13-XXIL",
+    "options": {"size": "XXL", "color": "Ivory Lace"},
+    "price_adjustment": 40000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "S Champagne Silk",
+    "sku": "PRL-SBP-S14-SCH",
+    "options": {"size": "S", "color": "Champagne Silk"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "S Pearl White",
+    "sku": "PRL-SBP-S14-SPW",
+    "options": {"size": "S", "color": "Pearl White"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "M Champagne Silk",
+    "sku": "PRL-SBP-S14-MCH",
+    "options": {"size": "M", "color": "Champagne Silk"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "M Pearl White",
+    "sku": "PRL-SBP-S14-MPW",
+    "options": {"size": "M", "color": "Pearl White"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "M Blush Pink Silk",
+    "sku": "PRL-SBP-S14-MBP",
+    "options": {"size": "M", "color": "Blush Pink Silk"},
+    "price_adjustment": 30000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "L Champagne Silk",
+    "sku": "PRL-SBP-S14-LCH",
+    "options": {"size": "L", "color": "Champagne Silk"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "L Pearl White",
+    "sku": "PRL-SBP-S14-LPW",
+    "options": {"size": "L", "color": "Pearl White"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "XL Champagne Silk",
+    "sku": "PRL-SBP-S14-XLCH",
+    "options": {"size": "XL", "color": "Champagne Silk"},
+    "price_adjustment": 20000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "XL Blush Pink Silk",
+    "sku": "PRL-SBP-S14-XLBP",
+    "options": {"size": "XL", "color": "Blush Pink Silk"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "silk-blouse-premium-wanita",
+    "name": "XXL Champagne Silk",
+    "sku": "PRL-SBP-S14-XXCH",
+    "options": {"size": "XXL", "color": "Champagne Silk"},
+    "price_adjustment": 40000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "S Soft Pink",
+    "sku": "PRL-CBF-C15-SSP",
+    "options": {"size": "S", "color": "Soft Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "S Ivory",
+    "sku": "PRL-CBF-C15-SIV",
+    "options": {"size": "S", "color": "Ivory"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "M Soft Pink",
+    "sku": "PRL-CBF-C15-MSP",
+    "options": {"size": "M", "color": "Soft Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "M Ivory",
+    "sku": "PRL-CBF-C15-MIV",
+    "options": {"size": "M", "color": "Ivory"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "M Mint Green",
+    "sku": "PRL-CBF-C15-MMG",
+    "options": {"size": "M", "color": "Mint Green"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "L Soft Pink",
+    "sku": "PRL-CBF-C15-LSP",
+    "options": {"size": "L", "color": "Soft Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "L Ivory",
+    "sku": "PRL-CBF-C15-LIV",
+    "options": {"size": "L", "color": "Ivory"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "XL Soft Pink",
+    "sku": "PRL-CBF-C15-XLSP",
+    "options": {"size": "XL", "color": "Soft Pink"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "XL Ivory",
+    "sku": "PRL-CBF-C15-XLIV",
+    "options": {"size": "XL", "color": "Ivory"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "chiffon-blouse-flowy-wanita",
+    "name": "XXL Soft Pink",
+    "sku": "PRL-CBF-C15-XXSP",
+    "options": {"size": "XXL", "color": "Soft Pink"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "S Earth Tone",
+    "sku": "BHC-BEP-E16-SET",
+    "options": {"size": "S", "color": "Earth Tone"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "S Terracotta",
+    "sku": "BHC-BEP-E16-STR",
+    "options": {"size": "S", "color": "Terracotta"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "M Earth Tone",
+    "sku": "BHC-BEP-E16-MET",
+    "options": {"size": "M", "color": "Earth Tone"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "M Terracotta",
+    "sku": "BHC-BEP-E16-MTR",
+    "options": {"size": "M", "color": "Terracotta"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "M Olive Ethnic",
+    "sku": "BHC-BEP-E16-MOE",
+    "options": {"size": "M", "color": "Olive Ethnic"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "L Earth Tone",
+    "sku": "BHC-BEP-E16-LET",
+    "options": {"size": "L", "color": "Earth Tone"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "L Terracotta",
+    "sku": "BHC-BEP-E16-LTR",
+    "options": {"size": "L", "color": "Terracotta"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "XL Earth Tone",
+    "sku": "BHC-BEP-E16-XLET",
+    "options": {"size": "XL", "color": "Earth Tone"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "XL Terracotta",
+    "sku": "BHC-BEP-E16-XLTR",
+    "options": {"size": "XL", "color": "Terracotta"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "blouse-etnik-printed-wanita",
+    "name": "XXL Earth Tone",
+    "sku": "BHC-BEP-E16-XXET",
+    "options": {"size": "XXL", "color": "Earth Tone"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "S White Embroidery",
+    "sku": "BHC-PBE-P17-SWE",
+    "options": {"size": "S", "color": "White Embroidery"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "S Beige",
+    "sku": "BHC-PBE-P17-SBG",
+    "options": {"size": "S", "color": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "M White Embroidery",
+    "sku": "BHC-PBE-P17-MWE",
+    "options": {"size": "M", "color": "White Embroidery"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "M Beige",
+    "sku": "BHC-PBE-P17-MBG",
+    "options": {"size": "M", "color": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "M Sky Blue",
+    "sku": "BHC-PBE-P17-MSB",
+    "options": {"size": "M", "color": "Sky Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "L White Embroidery",
+    "sku": "BHC-PBE-P17-LWE",
+    "options": {"size": "L", "color": "White Embroidery"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "L Beige",
+    "sku": "BHC-PBE-P17-LBG",
+    "options": {"size": "L", "color": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "XL White Embroidery",
+    "sku": "BHC-PBE-P17-XLWE",
+    "options": {"size": "XL", "color": "White Embroidery"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "XL Beige",
+    "sku": "BHC-PBE-P17-XLBG",
+    "options": {"size": "XL", "color": "Beige"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "peasant-blouse-embroidered-wanita",
+    "name": "XXL White Embroidery",
+    "sku": "BHC-PBE-P17-XXWE",
+    "options": {"size": "XXL", "color": "White Embroidery"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "S Bold Print A",
+    "sku": "BHC-TTP-T18-SBA",
+    "options": {"size": "S", "color": "Bold Print A"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "S Tropical Print",
+    "sku": "BHC-TTP-T18-STP",
+    "options": {"size": "S", "color": "Tropical Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "M Bold Print A",
+    "sku": "BHC-TTP-T18-MBA",
+    "options": {"size": "M", "color": "Bold Print A"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "M Tropical Print",
+    "sku": "BHC-TTP-T18-MTP",
+    "options": {"size": "M", "color": "Tropical Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "M Geometric Print",
+    "sku": "BHC-TTP-T18-MGP",
+    "options": {"size": "M", "color": "Geometric Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "L Bold Print A",
+    "sku": "BHC-TTP-T18-LBA",
+    "options": {"size": "L", "color": "Bold Print A"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "L Tropical Print",
+    "sku": "BHC-TTP-T18-LTP",
+    "options": {"size": "L", "color": "Tropical Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "XL Bold Print A",
+    "sku": "BHC-TTP-T18-XLBA",
+    "options": {"size": "XL", "color": "Bold Print A"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "XL Tropical Print",
+    "sku": "BHC-TTP-T18-XLTP",
+    "options": {"size": "XL", "color": "Tropical Print"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "tube-top-patterned-wanita",
+    "name": "XXL Bold Print A",
+    "sku": "BHC-TTP-T18-XXBA",
+    "options": {"size": "XXL", "color": "Bold Print A"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "S White",
+    "sku": "OLF-BKS-O19-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "S Light Blue",
+    "sku": "OLF-BKS-O19-SLB",
+    "options": {"size": "S", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "M White",
+    "sku": "OLF-BKS-O19-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "M Light Blue",
+    "sku": "OLF-BKS-O19-MLB",
+    "options": {"size": "M", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "M Navy",
+    "sku": "OLF-BKS-O19-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "L White",
+    "sku": "OLF-BKS-O19-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "L Light Blue",
+    "sku": "OLF-BKS-O19-LLB",
+    "options": {"size": "L", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "XL White",
+    "sku": "OLF-BKS-O19-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "XL Light Blue",
+    "sku": "OLF-BKS-O19-XLLB",
+    "options": {"size": "XL", "color": "Light Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "blouse-kerah-shanghai-wanita",
+    "name": "XXL White",
+    "sku": "OLF-BKS-O19-XXWH",
+    "options": {"size": "XXL", "color": "White"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "S White",
+    "sku": "OLF-STK-S20-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "S Black",
+    "sku": "OLF-STK-S20-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "M White",
+    "sku": "OLF-STK-S20-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 54
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "M Black",
+    "sku": "OLF-STK-S20-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "M Nude",
+    "sku": "OLF-STK-S20-MNU",
+    "options": {"size": "M", "color": "Nude"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "L White",
+    "sku": "OLF-STK-S20-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "L Black",
+    "sku": "OLF-STK-S20-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "XL White",
+    "sku": "OLF-STK-S20-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "XL Black",
+    "sku": "OLF-STK-S20-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "shell-top-kerja-wanita",
+    "name": "XXL White",
+    "sku": "OLF-STK-S20-XXWH",
+    "options": {"size": "XXL", "color": "White"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  }
+]
