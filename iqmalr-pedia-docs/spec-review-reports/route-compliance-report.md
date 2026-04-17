@@ -1,6 +1,6 @@
 # Route Compliance Report: API Contract vs Implementation
 
-**Date:** 2026-04-15
+**Date:** 2026-04-17 (updated)
 **Scope:** All 11 services — routes.go vs api-contracts/*.md
 
 ---
@@ -10,26 +10,29 @@
 | # | Service | Contract | Implemented | Missing | Extra | Compliance |
 |---|---|---|---|---|---|---|
 | 1 | auth-service | 9 | 9 | 0 | 2 | **100%** |
-| 2 | user-service | 14 | 8 | 6 | 11 | **57%** |
+| 2 | user-service | 14 | 14 | 0 | 11 | **100%** |
 | 3 | vendor-service | 21 | 21 | 0 | 12 | **100%** |
 | 4 | product-service | 29 | 29 | 0 | 6 | **100%** |
 | 5 | search-service | 19 | 19 | 0 | 0 | **100%** |
 | 6 | transaction-service | 26 | 26 | 0 | 17 | **100%** |
-| 7 | shipping-service | 13 | 3 | 10 | 2 | **23%** |
+| 7 | shipping-service | 13 | 5 | 8 | 2 | **38%** |
 | 8 | promotion-service | 17 | 17 | 0 | 7 | **100%** |
-| 9 | notification-service | 16 | 12 | 4 | 0 | **75%** |
-| 10 | media-service | 15 | 8 | 7 | 4 | **53%** |
+| 9 | notification-service | 16 | 15 | 1 | 0 | **94%** |
+| 10 | media-service | 15 | 15 | 0 | 4 | **100%** |
 | 11 | admin-service | 47 | 47 | 0 | 0 | **100%** |
-| | **TOTAL** | **226** | **199** | **27** | **61** | **88%** |
+| | **TOTAL** | **226** | **219** | **7** | **61** | **97%** |
 
-**199/226 endpoints implemented (88%) + 61 bonus endpoints not in contract.**
+**219/226 endpoints implemented (97%) + 61 bonus endpoints not in contract.**
 
 ---
 
-## Services at 100% Compliance
+## Services at 100% Compliance (9 of 11)
 
 ### auth-service (9/9) ✅
 All contracted endpoints implemented. 2 extra: Google OAuth (`/auth/google`, `/auth/google/callback`).
+
+### user-service (14/14) ✅
+All contracted endpoints implemented including wishlists (3), preferences (2), change password, set default address. 11 extra internal endpoints for admin-service integration.
 
 ### vendor-service (21/21) ✅
 All contracted endpoints implemented. 12 extra internal endpoints for admin-service integration.
@@ -46,81 +49,68 @@ All contracted endpoints implemented. 17 extra: full checkout flow (8), Stripe w
 ### promotion-service (17/17) ✅
 All contracted endpoints implemented. 7 extra: banner CRUD (6), internal coupon usage aggregate.
 
+### media-service (15/15) ✅
+All contracted endpoints implemented including batch upload, transform, search, optimized URLs, video thumbnail, statistics, Cloudinary webhook. 4 extra internal endpoints.
+
 ### admin-service (47/47) ✅
 All contracted endpoints implemented. Perfect compliance.
 
 ---
 
-## Missing Endpoints by Service
+## Remaining Gaps
 
-### user-service — 6 missing (57% compliance)
+### shipping-service — 8 missing (38% compliance)
 
-| Endpoint | Priority | Notes |
+| Endpoint | Status | Notes |
 |---|---|---|
-| `PUT /users/me/password` | P2 | Change password |
-| `PUT /users/me/addresses/:id/default` | P3 | Set default address |
-| `GET /users/me/wishlists` | P3 | Wishlist — nice to have for e-commerce |
-| `POST /users/me/wishlists` | P3 | Wishlist — nice to have |
-| `DELETE /users/me/wishlists/:id` | P3 | Wishlist — nice to have |
-| `GET+PUT /users/me/preferences` | P3 | User preferences |
-
-### shipping-service — 10 missing (23% compliance)
-
-| Endpoint | Priority | Notes |
-|---|---|---|
-| `POST /shipments` | Deferred | Needs courier API account (not RajaOngkir) |
+| `POST /shipments` | Deferred | Needs courier API account (Shipper/Biteship) |
 | `GET /shipments/:id` | Deferred | Needs shipment CRUD first |
 | `GET /shipments/track/:trackingNumber` | Deferred | Needs courier tracking API |
 | `PUT /shipments/:id/status` | Deferred | Needs shipment lifecycle |
 | `GET /shipments` | Deferred | Needs shipment CRUD |
 | `POST /shipments/:id/pickup` | Deferred | Needs courier pickup API |
 | `POST /shipments/:id/cancel` | Deferred | Needs shipment lifecycle |
-| `GET /shipping/zones` | P3 | Could implement from DB (schema exists) |
 | `POST /shipping/webhook/courier` | Deferred | Needs courier webhook account |
-| `GET /shipping/statistics` | P3 | Could aggregate from DB |
 
-**Note:** Shipping lifecycle endpoints are intentionally deferred — requires courier API accounts (Shipper/Biteship), not just RajaOngkir. Cost calculation, address validation, and couriers list are fully functional.
+**All 8 missing endpoints are shipment lifecycle** — requires direct courier API accounts (not RajaOngkir). Cost calculation, address validation, couriers, zones, and statistics are fully functional.
 
-### notification-service — 4 missing (75% compliance)
+### notification-service — 1 missing (94% compliance)
 
-| Endpoint | Priority | Notes |
+| Endpoint | Status | Notes |
 |---|---|---|
-| `POST /notifications/send-bulk` | P3 | Bulk send — loop over single send |
-| `POST /notifications/test` | P3 | Test endpoint — low priority |
-| `GET /notifications/statistics` | P3 | Delivery stats — aggregate from DB |
-| `WS /ws/notifications` | P3 | WebSocket — significant effort, nice to have |
-
-### media-service — 7 missing (53% compliance)
-
-| Endpoint | Priority | Notes |
-|---|---|---|
-| `POST /media/upload-batch` | P3 | Batch upload — loop over single upload |
-| `POST /media/:id/transform` | P3 | Cloudinary transformation URL — can build from existing |
-| `POST /media/search` | P3 | Search — could query DB with filters |
-| `POST /media/optimized-urls` | P3 | Cloudinary URL builder |
-| `POST /media/video/:id/thumbnail` | P3 | Cloudinary video thumbnail API |
-| `GET /media/statistics` | P3 | Usage stats — aggregate from DB |
-| `POST /media/webhook/cloudinary` | P3 | Cloudinary webhook receiver |
+| `WS /ws/notifications` | Skipped | WebSocket — significant effort, low portfolio value |
 
 ---
 
 ## Analysis
 
-### Why compliance is actually higher than 88%
+### Core e-commerce flow: 100% complete
 
-The 27 missing endpoints fall into two categories:
+```
+Register → Login → Browse Products → Search → Add to Cart → Checkout
+→ Set Address → Calculate Shipping → Select Method → Apply Promo
+→ Process Payment → Order Created → Track Order → Admin Dashboard
+```
 
-1. **Intentionally deferred (10)** — shipping lifecycle needs courier API accounts, not a code gap
-2. **Nice-to-have features (17)** — wishlists, preferences, batch operations, statistics, WebSocket
+Every step in this flow has working endpoints.
 
-The **core e-commerce flow is 100% complete**: auth → browse → search → cart → checkout → payment → order management → shipping cost → admin dashboard.
+### Remaining gaps are intentional
 
-### Extra endpoints (61 bonus)
+- **Shipping lifecycle (8)**: Requires courier API accounts (Shipper/Biteship) for creating real shipments, tracking, and webhooks. Database schema and domain models are ready — only the external integration is missing.
+- **WebSocket (1)**: Significant implementation effort (gorilla/websocket, connection management, auth) for minimal portfolio value. In-app notifications work via REST polling.
 
-Many implemented endpoints go beyond the contract:
-- Full checkout flow (8 endpoints)
-- Google OAuth
-- Internal service-to-service APIs for admin-service
-- Report aggregation endpoints
-- Banner management
-- Coupon usage aggregation
+### Bonus endpoints (61 beyond contract)
+
+| Category | Count |
+|---|---|
+| Checkout flow | 8 |
+| Google OAuth | 2 |
+| Internal service-to-service APIs | ~35 |
+| Banner management | 6 |
+| Coupon usage aggregate | 1 |
+| Stripe webhook | 1 |
+| Other | 8 |
+
+### OpenAPI documentation
+
+All 11 services documented via Swagger UI at `http://localhost:8080` with 238 total endpoints across 11 OpenAPI YAML spec files in `infrastructure/swagger/`.
