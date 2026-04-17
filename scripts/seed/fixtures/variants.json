@@ -1,0 +1,20 @@
+[
+  {"product_slug": "iphone-15-pro-max-256gb", "name": "256GB Black Titanium", "sku": "IPH15PM-256-BLK", "options": {"storage": "256GB", "color": "Black Titanium"}, "price_adjustment": 0, "stock_quantity": 25},
+  {"product_slug": "iphone-15-pro-max-256gb", "name": "256GB Natural Titanium", "sku": "IPH15PM-256-NAT", "options": {"storage": "256GB", "color": "Natural Titanium"}, "price_adjustment": 0, "stock_quantity": 15},
+  {"product_slug": "iphone-15-pro-max-256gb", "name": "512GB Black Titanium", "sku": "IPH15PM-512-BLK", "options": {"storage": "512GB", "color": "Black Titanium"}, "price_adjustment": 2000000, "stock_quantity": 10},
+
+  {"product_slug": "samsung-galaxy-s24-ultra", "name": "256GB Titanium Gray", "sku": "SGS24U-256-GRY", "options": {"storage": "256GB", "color": "Titanium Gray"}, "price_adjustment": 0, "stock_quantity": 20},
+  {"product_slug": "samsung-galaxy-s24-ultra", "name": "512GB Titanium Violet", "sku": "SGS24U-512-VIO", "options": {"storage": "512GB", "color": "Titanium Violet"}, "price_adjustment": 2500000, "stock_quantity": 8},
+
+  {"product_slug": "kemeja-batik-premium-pria", "name": "M", "sku": "FH-BTK-M", "options": {"size": "M"}, "price_adjustment": 0, "stock_quantity": 30},
+  {"product_slug": "kemeja-batik-premium-pria", "name": "L", "sku": "FH-BTK-L", "options": {"size": "L"}, "price_adjustment": 0, "stock_quantity": 25},
+  {"product_slug": "kemeja-batik-premium-pria", "name": "XL", "sku": "FH-BTK-XL", "options": {"size": "XL"}, "price_adjustment": 0, "stock_quantity": 20},
+
+  {"product_slug": "kaos-polos-cotton-combed", "name": "S Black", "sku": "FH-TEE-S-BLK", "options": {"size": "S", "color": "Black"}, "price_adjustment": 0, "stock_quantity": 50},
+  {"product_slug": "kaos-polos-cotton-combed", "name": "M Black", "sku": "FH-TEE-M-BLK", "options": {"size": "M", "color": "Black"}, "price_adjustment": 0, "stock_quantity": 50},
+  {"product_slug": "kaos-polos-cotton-combed", "name": "L White", "sku": "FH-TEE-L-WHT", "options": {"size": "L", "color": "White"}, "price_adjustment": 0, "stock_quantity": 40},
+
+  {"product_slug": "sepatu-sneakers-putih", "name": "Size 40", "sku": "FH-SNK-40", "options": {"size": "40"}, "price_adjustment": 0, "stock_quantity": 15},
+  {"product_slug": "sepatu-sneakers-putih", "name": "Size 42", "sku": "FH-SNK-42", "options": {"size": "42"}, "price_adjustment": 0, "stock_quantity": 20},
+  {"product_slug": "sepatu-sneakers-putih", "name": "Size 43", "sku": "FH-SNK-43", "options": {"size": "43"}, "price_adjustment": 0, "stock_quantity": 12}
+]

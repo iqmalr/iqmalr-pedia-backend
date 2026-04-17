@@ -81,6 +81,49 @@ done < <(cat "$PRODUCTS_JSON" | tr -d '\n' | sed 's/},{/}\n{/g' | sed 's/^\[{/{/
 
 ok "Products created ($created/$total), published ($published)"
 
+# --- Create variants ---
+VARIANTS_JSON="$SEED_DIR/fixtures/variants.json"
+variant_count=0
+
+while IFS= read -r line; do
+  prod_slug=$(echo "$line" | grep -o '"product_slug":"[^"]*"' | cut -d'"' -f4)
+  vname=$(echo "$line" | grep -o '"name":"[^"]*"' | cut -d'"' -f4)
+  vsku=$(echo "$line" | grep -o '"sku":"[^"]*"' | cut -d'"' -f4)
+  options=$(echo "$line" | grep -o '"options":{[^}]*}' | sed 's/"options"://')
+  padj=$(echo "$line" | grep -o '"price_adjustment":[0-9]*' | cut -d':' -f2)
+  stock=$(echo "$line" | grep -o '"stock_quantity":[0-9]*' | cut -d':' -f2)
+
+  [ -z "$prod_slug" ] && continue
+
+  product_id="${PRODUCT_IDS[$prod_slug]:-}"
+  vendor_slug=""
+  for vs in "toko-elektronik-jaya" "fashion-house-id" "dapur-nusantara"; do
+    # Find which vendor owns this product by checking the products fixture
+    if grep -q "\"$prod_slug\"" "$PRODUCTS_JSON" && grep -q "\"$vs\".*\"$prod_slug\"\|\"$prod_slug\".*\"$vs\"" "$PRODUCTS_JSON" 2>/dev/null; then
+      vendor_slug="$vs"
+      break
+    fi
+  done
+  # Simpler: find vendor from product fixture line
+  vendor_slug=$(grep "$prod_slug" "$PRODUCTS_JSON" | grep -o '"vendor_slug":"[^"]*"' | cut -d'"' -f4)
+  email="${VENDOR_EMAILS[$vendor_slug]:-}"
+  token="${TOKENS[$email]:-}"
+
+  if [ -z "$token" ] || [ -z "$product_id" ]; then
+    continue
+  fi
+
+  resp=$(api_post "$token" "/api/v1/products/$product_id/variants" \
+    "{\"name\":\"$vname\",\"sku\":\"$vsku\",\"options\":$options,\"price_adjustment\":${padj:-0},\"stock_quantity\":${stock:-10}}")
+
+  ok_flag=$(echo "$resp" | grep -o '"success":true' || true)
+  if [ -n "$ok_flag" ]; then
+    variant_count=$((variant_count + 1))
+  fi
+done < <(cat "$VARIANTS_JSON" | tr -d '\n' | sed 's/},{/}\n{/g' | sed 's/^\[{/{/' | sed 's/}]$/}/')
+
+ok "Variants created ($variant_count)"
+
 # Wait for search index to update via RabbitMQ
 echo "  Waiting 5s for search index update..."
 sleep 5
