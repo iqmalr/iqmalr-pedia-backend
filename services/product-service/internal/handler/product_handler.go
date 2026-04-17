@@ -238,6 +238,31 @@ func (h *ProductHandler) GetBySlug(c *gin.Context) {
 	SuccessResponse(c, http.StatusOK, "Product retrieved successfully", product)
 }
 
+// GetByVendorAndSlug handles GET /products/vendor/:vendorId/slug/:slug
+// Resolves a product by vendor_id + slug — supports the /:vendorSlug/:productSlug FE URL pattern.
+func (h *ProductHandler) GetByVendorAndSlug(c *gin.Context) {
+	vendorID, err := uuid.Parse(c.Param("vendorId"))
+	if err != nil {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "invalid vendor ID")
+		return
+	}
+	slugStr := c.Param("slug")
+	if slugStr == "" {
+		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "slug required")
+		return
+	}
+	product, err := h.svc.GetByVendorAndSlug(c.Request.Context(), vendorID, slugStr)
+	if err != nil {
+		if err == service.ErrProductNotFound {
+			ErrorResponse(c, http.StatusNotFound, "PRODUCT_NOT_FOUND", "Product not found")
+			return
+		}
+		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
+		return
+	}
+	SuccessResponse(c, http.StatusOK, "Product retrieved successfully", product)
+}
+
 func (h *ProductHandler) Update(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := uuid.Parse(idStr)

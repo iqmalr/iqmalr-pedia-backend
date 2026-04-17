@@ -54,6 +54,7 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uplo
 			// Public reads
 			products.GET("", ph.List)
 			products.GET("/vendor/:vendorId", ph.ListByVendor)
+			products.GET("/vendor/:vendorId/slug/:slug", ph.GetByVendorAndSlug)
 			products.GET("/slug/:slug", ph.GetBySlug)
 			products.GET("/:id", ph.GetByID)
 			products.GET("/:id/variants", ph.ListVariants)

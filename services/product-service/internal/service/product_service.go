@@ -326,6 +326,17 @@ func (s *ProductService) GetBySlug(ctx context.Context, slugStr string) (*dto.Pr
 	return s.productToDetailResponse(ctx, p)
 }
 
+func (s *ProductService) GetByVendorAndSlug(ctx context.Context, vendorID uuid.UUID, slugStr string) (*dto.ProductDetailResponse, error) {
+	p, err := s.repo.GetBySlug(ctx, slugStr, &vendorID)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrProductNotFound
+		}
+		return nil, err
+	}
+	return s.productToDetailResponse(ctx, p)
+}
+
 func (s *ProductService) Update(ctx context.Context, id uuid.UUID, req dto.UpdateProductRequest) (*dto.ProductDetailResponse, error) {
 	p, err := s.repo.GetByID(ctx, id)
 	if err != nil {
