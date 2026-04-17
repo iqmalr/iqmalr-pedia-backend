@@ -1,0 +1,29 @@
+[
+  {
+    "owner_email": "vendor.elektronik@example.com",
+    "store_name": "Toko Elektronik Jaya",
+    "slug": "toko-elektronik-jaya",
+    "description": "Toko elektronik terlengkap dengan harga terjangkau. Menjual smartphone, laptop, audio, dan aksesoris terbaru.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {"bank_name": "BCA", "account_number": "1234567890", "account_holder": "PT Elektronik Jaya"}
+  },
+  {
+    "owner_email": "vendor.fashion@example.com",
+    "store_name": "Fashion House ID",
+    "slug": "fashion-house-id",
+    "description": "Fashion brand lokal dengan kualitas premium. Koleksi pakaian pria, wanita, sepatu, dan aksesoris.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {"bank_name": "Mandiri", "account_number": "0987654321", "account_holder": "CV Fashion House Indonesia"}
+  },
+  {
+    "owner_email": "vendor.dapur@example.com",
+    "store_name": "Dapur Nusantara",
+    "slug": "dapur-nusantara",
+    "description": "Produk kuliner nusantara dan peralatan dapur berkualitas. Sambal, kopi, teh, dan alat masak pilihan.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {"bank_name": "BRI", "account_number": "1122334455", "account_holder": "UD Dapur Nusantara"}
+  }
+]

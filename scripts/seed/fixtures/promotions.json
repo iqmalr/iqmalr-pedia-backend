@@ -1,0 +1,64 @@
+{
+  "coupons": [
+    {
+      "code": "WELCOME10",
+      "name": "Welcome 10% Off",
+      "description": "Diskon 10% untuk pembelian pertama, maksimal Rp 50.000",
+      "type": "PERCENTAGE",
+      "value": 10,
+      "max_discount": 50000,
+      "min_purchase": 100000,
+      "usage_limit": 1000,
+      "usage_per_user": 1,
+      "start_date": "2026-01-01T00:00:00Z",
+      "end_date": "2026-12-31T23:59:59Z",
+      "is_active": true
+    },
+    {
+      "code": "HEMAT25K",
+      "name": "Hemat Rp 25.000",
+      "description": "Potongan langsung Rp 25.000 untuk minimum pembelian Rp 200.000",
+      "type": "FIXED_AMOUNT",
+      "value": 25000,
+      "min_purchase": 200000,
+      "usage_limit": 500,
+      "usage_per_user": 3,
+      "start_date": "2026-01-01T00:00:00Z",
+      "end_date": "2026-12-31T23:59:59Z",
+      "is_active": true
+    },
+    {
+      "code": "FREESHIP",
+      "name": "Free Shipping",
+      "description": "Gratis ongkir untuk minimum pembelian Rp 150.000",
+      "type": "FREE_SHIPPING",
+      "value": 0,
+      "min_purchase": 150000,
+      "usage_limit": 2000,
+      "usage_per_user": 5,
+      "start_date": "2026-01-01T00:00:00Z",
+      "end_date": "2026-12-31T23:59:59Z",
+      "is_active": true
+    }
+  ],
+  "banners": [
+    {
+      "title": "Flash Sale Elektronik",
+      "image_url": "https://picsum.photos/seed/banner-flash-sale/1200/400",
+      "link_url": "/categories/electronics",
+      "position": "homepage_top",
+      "is_active": true,
+      "start_date": "2026-01-01T00:00:00Z",
+      "end_date": "2026-12-31T23:59:59Z"
+    },
+    {
+      "title": "Koleksi Fashion Terbaru",
+      "image_url": "https://picsum.photos/seed/banner-fashion/1200/400",
+      "link_url": "/categories/fashion",
+      "position": "homepage_middle",
+      "is_active": true,
+      "start_date": "2026-01-01T00:00:00Z",
+      "end_date": "2026-12-31T23:59:59Z"
+    }
+  ]
+}

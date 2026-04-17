@@ -1,0 +1,11 @@
+[
+  {"email": "admin@iqmalrpedia.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Admin IqmalrPedia", "role": "admin"},
+  {"email": "budi@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Budi Santoso"},
+  {"email": "siti@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Siti Rahayu"},
+  {"email": "andi@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Andi Pratama"},
+  {"email": "dewi@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Dewi Lestari"},
+  {"email": "riko@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Riko Firmansyah"},
+  {"email": "vendor.elektronik@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Jaya Electronics"},
+  {"email": "vendor.fashion@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Fashion House"},
+  {"email": "vendor.dapur@example.com", "password": "Seeder1234!", "confirm_password": "Seeder1234!", "full_name": "Dapur Nusantara"}
+]
