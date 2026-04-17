@@ -1,0 +1,82 @@
+[
+  {
+    "product_slug": "kemeja-formal-putih-slim-fit-cotton-stretch",
+    "name": "Size S",
+    "sku": "DSF-001-WST-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kemeja-formal-putih-slim-fit-cotton-stretch",
+    "name": "Size M",
+    "sku": "DSF-001-WST-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kemeja-formal-putih-slim-fit-cotton-stretch",
+    "name": "Size L",
+    "sku": "DSF-001-WST-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "kemeja-formal-putih-slim-fit-cotton-stretch",
+    "name": "Size XL",
+    "sku": "DSF-001-WST-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kemeja-formal-putih-slim-fit-cotton-stretch",
+    "name": "Size XXL",
+    "sku": "DSF-001-WST-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "kemeja-formal-biru-muda-light-blue-regular-fit",
+    "name": "Size S",
+    "sku": "DSF-002-LBR-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kemeja-formal-biru-muda-light-blue-regular-fit",
+    "name": "Size M",
+    "sku": "DSF-002-LBR-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "kemeja-formal-biru-muda-light-blue-regular-fit",
+    "name": "Size L",
+    "sku": "DSF-002-LBR-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kemeja-formal-biru-muda-light-blue-regular-fit",
+    "name": "Size XL",
+    "sku": "DSF-002-LBR-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "kemeja-formal-biru-muda-light-blue-regular-fit",
+    "name": "Size XXL",
+    "sku": "DSF-002-LBR-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 14
+  }
+]
