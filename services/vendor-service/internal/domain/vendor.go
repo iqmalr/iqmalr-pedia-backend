@@ -45,7 +45,7 @@ type VendorStore struct {
 	Instagram     string    `gorm:"size:100"`
 	Facebook      string    `gorm:"size:100"`
 	Twitter       string    `gorm:"size:100"`
-	TikTok        string    `gorm:"size:100"`
+	TikTok        string    `gorm:"column:tiktok;size:100"`
 	MetaTitle     string    `gorm:"size:60"`
 	MetaDescription string  `gorm:"size:160"`
 	CreatedAt     time.Time      `gorm:"autoCreateTime"`

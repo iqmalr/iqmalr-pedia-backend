@@ -38,7 +38,13 @@ slug_to_name() {
   clean=$(echo "$slug" \
     | sed -E 's/-(indonesia|official|store|id)$//g' \
     | sed -E 's/-(indonesia|official|store|id)$//g')
-  echo "$clean" | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1'
+  local name
+  name=$(echo "$clean" | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1')
+  # Ensure name is at least 3 chars (API min validation)
+  if [ ${#name} -lt 3 ]; then
+    name=$(echo "$slug" | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1')
+  fi
+  echo "$name"
 }
 
 slug_to_email() {

@@ -78,39 +78,46 @@ api_get() {
 
 # register_and_login <email> <password> <name>
 # Registers user (ignores if exists), then logs in and stores token.
+# Retries register up to 2 times on failure.
 register_and_login() {
   local email="$1" password="$2" name="$3"
+  local reg_resp attempt
 
-  # Register (ignore errors — user may already exist)
-  curl -s -X POST "${BASE_URL}/api/v1/auth/register" \
-    -H "Content-Type: application/json" \
-    -d "{\"email\":\"$email\",\"password\":\"$password\",\"confirm_password\":\"$password\",\"full_name\":\"$name\"}" \
-    > /dev/null 2>&1 || true
+  # Register with retry
+  for attempt in 1 2 3; do
+    reg_resp=$(curl -s --max-time 10 -X POST "${BASE_URL}/api/v1/auth/register" \
+      -H "Content-Type: application/json" \
+      -d "{\"email\":\"$email\",\"password\":\"$password\",\"confirm_password\":\"$password\",\"full_name\":\"$name\"}" 2>/dev/null || echo "{}")
+
+    # Success or already exists — both are fine
+    if echo "$reg_resp" | grep -q '"success":true\|already\|CONFLICT'; then
+      break
+    fi
+    sleep 0.3
+  done
 
   # Verify email directly in DB (skip email verification flow)
   docker exec iqmalr-pedia-postgres-1 psql -U postgres -d auth_db -c \
     "UPDATE users SET is_verified = true WHERE email = '$email' AND is_verified = false;" \
     > /dev/null 2>&1 || true
 
-  # Login
-  local resp
-  resp=$(curl -s -X POST "${BASE_URL}/api/v1/auth/login" \
-    -H "Content-Type: application/json" \
-    -d "{\"email\":\"$email\",\"password\":\"$password\"}" 2>/dev/null || echo "{}")
+  # Login with retry
+  local resp token
+  for attempt in 1 2; do
+    resp=$(curl -s --max-time 10 -X POST "${BASE_URL}/api/v1/auth/login" \
+      -H "Content-Type: application/json" \
+      -d "{\"email\":\"$email\",\"password\":\"$password\"}" 2>/dev/null || echo "{}")
 
-  local token
-  token=$(echo "$resp" | grep -o '"accessToken":"[^"]*"' | cut -d'"' -f4)
-  if [ -z "$token" ]; then
     token=$(echo "$resp" | grep -o '"access_token":"[^"]*"' | cut -d'"' -f4)
-  fi
+    if [ -n "$token" ]; then
+      TOKENS["$email"]="$token"
+      return 0
+    fi
+    sleep 0.3
+  done
 
-  if [ -n "$token" ]; then
-    TOKENS["$email"]="$token"
-    return 0
-  else
-    warn "Login failed for $email"
-    return 1
-  fi
+  warn "Login failed for $email"
+  return 1
 }
 
 # ---------------------------------------------------------------------------
