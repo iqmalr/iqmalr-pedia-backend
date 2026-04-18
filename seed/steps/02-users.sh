@@ -2,7 +2,7 @@
 # Reads from seed/fixtures/users.json
 
 USERS_JSON="$SEED_DIR/fixtures/users.json"
-PASSWORD="Seeder1234!"
+PASSWORD="password123"
 
 success=0
 total=$(grep -c '"email"' "$USERS_JSON")

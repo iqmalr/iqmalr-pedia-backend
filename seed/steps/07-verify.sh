@@ -34,7 +34,7 @@ fi
 # Login check
 login_resp=$(curl -s -X POST "$BASE_URL/api/v1/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"email":"budi@example.com","password":"Seeder1234!"}')
+  -d '{"email":"budi@example.com","password":"password123"}')
 login_ok=$(echo "$login_resp" | grep -o '"success":true' || true)
 if [ -n "$login_ok" ]; then
   echo "  Login (budi@example.com): OK"
