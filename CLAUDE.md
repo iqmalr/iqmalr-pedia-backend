@@ -2,6 +2,26 @@
 
 Go microservices e-commerce platform. Services communicate via REST (sync) and RabbitMQ (async). API Gateway: Kong.
 
+## Agent Routing — MANDATORY
+
+**ALL development tasks MUST be routed through `iqmalr-orchestrator` first.** Do NOT directly call backend, devops, PM, or spec-reviewer agents. The orchestrator decides which agent(s) to invoke and in what order.
+
+This includes:
+- Feature requests (any size)
+- Bug fixes
+- Infrastructure/DevOps tasks
+- Code review or spec compliance checks
+- Refactoring or migrations
+- Task planning or breakdown
+
+**Exceptions** (may handle directly without orchestrator):
+- Questions about the codebase (use Explore agent or read files directly)
+- Git operations (commit, PR, etc.)
+- Documentation-only edits
+- Memory management
+
+When spawning the orchestrator, provide the **full user request** as context. Do not pre-process, summarize, or filter — let the orchestrator analyze and delegate.
+
 ## Active Milestone
 **M4 - Transaction Core** — `services/transaction-service/`
 
