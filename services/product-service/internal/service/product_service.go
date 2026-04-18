@@ -296,6 +296,19 @@ func (s *ProductService) Create(ctx context.Context, req dto.CreateProductReques
 	if err := s.repo.Create(ctx, p); err != nil {
 		return nil, err
 	}
+	// Auto-create default placeholder image for the product
+	placeholderURL := "https://placehold.co/800x800?text=" + slugStr
+	thumbURL := "https://placehold.co/300x300?text=" + slugStr
+	defaultImg := &domain.ProductImage{
+		ID:           uuid.Must(uuid.NewV7()),
+		ProductID:    p.ID,
+		ImageURL:     placeholderURL,
+		ThumbnailURL: &thumbURL,
+		IsPrimary:    true,
+		Position:     0,
+	}
+	_ = s.repo.CreateProductImage(ctx, defaultImg)
+
 	if len(req.Attributes) > 0 {
 		attrRows := attributeInputsToRows(p.ID, req.Attributes)
 		_ = s.repo.ReplaceAttributesByProductID(ctx, p.ID, attrRows)

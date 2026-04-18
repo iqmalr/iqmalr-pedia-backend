@@ -292,10 +292,14 @@ func (s *shippingService) ListCouriers(ctx context.Context) (*dto.CourierListRes
 				Features:    inferFeatures(p.Code, m.Code),
 			})
 		}
+		logo := p.LogoURL
+		if logo == "" {
+			logo = "https://placehold.co/100x100?text=" + p.Code
+		}
 		couriers = append(couriers, domain.CourierWithServices{
 			Code:     p.Code,
 			Name:     p.Name,
-			Logo:     p.LogoURL,
+			Logo:     logo,
 			Coverage: "nationwide",
 			IsActive: p.IsActive,
 			Services: services,

@@ -53,7 +53,7 @@ func (s *bannerService) Create(ctx context.Context, req *dto.CreateBannerRequest
 		Title:          req.Title,
 		Subtitle:       req.Subtitle,
 		Description:    req.Description,
-		ImageURL:       req.ImageURL,
+		ImageURL:       defaultIfEmpty(req.ImageURL, "https://placehold.co/1200x400?text=Banner"),
 		ImageMobileURL: req.ImageMobileURL,
 		LinkURL:        req.LinkURL,
 		LinkType:       req.LinkType,
@@ -207,6 +207,13 @@ func (s *bannerService) GetActiveByPosition(ctx context.Context, position string
 }
 
 // --- Helper ---
+
+func defaultIfEmpty(val, fallback string) string {
+	if val == "" {
+		return fallback
+	}
+	return val
+}
 
 func mapBannerToResponse(b *domain.Banner) *dto.BannerResponse {
 	return &dto.BannerResponse{

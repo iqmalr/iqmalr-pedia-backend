@@ -63,7 +63,8 @@ func (s *UserService) GetMe(ctx context.Context, userID uuid.UUID) (*domain.Prof
 	}
 	if errors.Is(err, ErrNotFound) {
 		// Lazy create minimal profile so Auth-only users get a profile on first /me
-		profile := &domain.Profile{ID: userID}
+		defaultAvatar := "https://placehold.co/200x200?text=User"
+		profile := &domain.Profile{ID: userID, AvatarURL: &defaultAvatar}
 		if err := s.repo.Create(ctx, profile); err != nil {
 			return nil, err
 		}

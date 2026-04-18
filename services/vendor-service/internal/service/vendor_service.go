@@ -143,6 +143,8 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 		BusinessType: businessType,
 		TaxID:        req.TaxID,
 		Status:       "pending",
+		LogoURL:      "https://placehold.co/200x200?text=" + slug,
+		BannerURL:    "https://placehold.co/1200x400?text=" + slug,
 		AddressLine1: addressLine1,
 		AddressLine2: addressLine2,
 		City:         city,
