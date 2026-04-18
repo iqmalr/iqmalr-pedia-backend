@@ -1,0 +1,802 @@
+[
+  {
+    "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+    "name": "Size S",
+    "sku": "CSH-001-WHT-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+    "name": "Size M",
+    "sku": "CSH-001-WHT-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 95
+  },
+  {
+    "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+    "name": "Size L",
+    "sku": "CSH-001-WHT-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 105
+  },
+  {
+    "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+    "name": "Size XL",
+    "sku": "CSH-001-WHT-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+    "name": "Size XXL",
+    "sku": "CSH-001-WHT-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kaos-polos-hitam-premium-soft-touch",
+    "name": "Size S",
+    "sku": "CSH-002-BLK-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "kaos-polos-hitam-premium-soft-touch",
+    "name": "Size M",
+    "sku": "CSH-002-BLK-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 88
+  },
+  {
+    "product_slug": "kaos-polos-hitam-premium-soft-touch",
+    "name": "Size L",
+    "sku": "CSH-002-BLK-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 98
+  },
+  {
+    "product_slug": "kaos-polos-hitam-premium-soft-touch",
+    "name": "Size XL",
+    "sku": "CSH-002-BLK-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kaos-polos-hitam-premium-soft-touch",
+    "name": "Size XXL",
+    "sku": "CSH-002-BLK-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+    "name": "Size S",
+    "sku": "CSH-003-HGR-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+    "name": "Size M",
+    "sku": "CSH-003-HGR-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 82
+  },
+  {
+    "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+    "name": "Size L",
+    "sku": "CSH-003-HGR-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 92
+  },
+  {
+    "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+    "name": "Size XL",
+    "sku": "CSH-003-HGR-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+    "name": "Size XXL",
+    "sku": "CSH-003-HGR-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kaos-navy-blue-classic-essential",
+    "name": "Size S",
+    "sku": "CSH-004-NVY-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kaos-navy-blue-classic-essential",
+    "name": "Size M",
+    "sku": "CSH-004-NVY-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 78
+  },
+  {
+    "product_slug": "kaos-navy-blue-classic-essential",
+    "name": "Size L",
+    "sku": "CSH-004-NVY-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 88
+  },
+  {
+    "product_slug": "kaos-navy-blue-classic-essential",
+    "name": "Size XL",
+    "sku": "CSH-004-NVY-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "kaos-navy-blue-classic-essential",
+    "name": "Size XXL",
+    "sku": "CSH-004-NVY-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "name": "Size S",
+    "sku": "CSH-005-MRN-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "name": "Size M",
+    "sku": "CSH-005-MRN-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "name": "Size L",
+    "sku": "CSH-005-MRN-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 82
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "name": "Size XL",
+    "sku": "CSH-005-MRN-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "name": "Size XXL",
+    "sku": "CSH-005-MRN-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "kaos-hijau-army-olive-drab-military-style",
+    "name": "Size S",
+    "sku": "CSH-006-OLV-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "kaos-hijau-army-olive-drab-military-style",
+    "name": "Size M",
+    "sku": "CSH-006-OLV-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "kaos-hijau-army-olive-drab-military-style",
+    "name": "Size L",
+    "sku": "CSH-006-OLV-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 78
+  },
+  {
+    "product_slug": "kaos-hijau-army-olive-drab-military-style",
+    "name": "Size XL",
+    "sku": "CSH-006-OLV-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kaos-hijau-army-olive-drab-military-style",
+    "name": "Size XXL",
+    "sku": "CSH-006-OLV-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+    "name": "Size S",
+    "sku": "CSH-007-KHK-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+    "name": "Size M",
+    "sku": "CSH-007-KHK-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 75
+  },
+  {
+    "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+    "name": "Size L",
+    "sku": "CSH-007-KHK-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 85
+  },
+  {
+    "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+    "name": "Size XL",
+    "sku": "CSH-007-KHK-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+    "name": "Size XXL",
+    "sku": "CSH-007-KHK-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "kaos-biru-denim-indigo-washed-look",
+    "name": "Size S",
+    "sku": "CSH-008-DNM-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "kaos-biru-denim-indigo-washed-look",
+    "name": "Size M",
+    "sku": "CSH-008-DNM-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 70
+  },
+  {
+    "product_slug": "kaos-biru-denim-indigo-washed-look",
+    "name": "Size L",
+    "sku": "CSH-008-DNM-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 78
+  },
+  {
+    "product_slug": "kaos-biru-denim-indigo-washed-look",
+    "name": "Size XL",
+    "sku": "CSH-008-DNM-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kaos-biru-denim-indigo-washed-look",
+    "name": "Size XXL",
+    "sku": "CSH-008-DNM-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+    "name": "Size S",
+    "sku": "CSH-009-DPK-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+    "name": "Size M",
+    "sku": "CSH-009-DPK-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 64
+  },
+  {
+    "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+    "name": "Size L",
+    "sku": "CSH-009-DPK-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+    "name": "Size XL",
+    "sku": "CSH-009-DPK-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+    "name": "Size XXL",
+    "sku": "CSH-009-DPK-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "kaos-orange-coral-vibrant-energy",
+    "name": "Size S",
+    "sku": "CSH-010-CRL-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "kaos-orange-coral-vibrant-energy",
+    "name": "Size M",
+    "sku": "CSH-010-CRL-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 66
+  },
+  {
+    "product_slug": "kaos-orange-coral-vibrant-energy",
+    "name": "Size L",
+    "sku": "CSH-010-CRL-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 74
+  },
+  {
+    "product_slug": "kaos-orange-coral-vibrant-energy",
+    "name": "Size XL",
+    "sku": "CSH-010-CRL-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kaos-orange-coral-vibrant-energy",
+    "name": "Size XXL",
+    "sku": "CSH-010-CRL-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kaos-ungu-royal-purple-luxury-tone",
+    "name": "Size S",
+    "sku": "CSH-011-RYL-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kaos-ungu-royal-purple-luxury-tone",
+    "name": "Size M",
+    "sku": "CSH-011-RYL-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "kaos-ungu-royal-purple-luxury-tone",
+    "name": "Size L",
+    "sku": "CSH-011-RYL-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 70
+  },
+  {
+    "product_slug": "kaos-ungu-royal-purple-luxury-tone",
+    "name": "Size XL",
+    "sku": "CSH-011-RYL-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kaos-ungu-royal-purple-luxury-tone",
+    "name": "Size XXL",
+    "sku": "CSH-011-RYL-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+    "name": "Size S",
+    "sku": "CSH-012-TSL-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+    "name": "Size M",
+    "sku": "CSH-012-TSL-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 64
+  },
+  {
+    "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+    "name": "Size L",
+    "sku": "CSH-012-TSL-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+    "name": "Size XL",
+    "sku": "CSH-012-TSL-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+    "name": "Size XXL",
+    "sku": "CSH-012-TSL-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+    "name": "Size S",
+    "sku": "CSH-013-PKT-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+    "name": "Size M",
+    "sku": "CSH-013-PKT-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+    "name": "Size L",
+    "sku": "CSH-013-PKT-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 80
+  },
+  {
+    "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+    "name": "Size XL",
+    "sku": "CSH-013-PKT-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+    "name": "Size XXL",
+    "sku": "CSH-013-PKT-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "name": "Size S",
+    "sku": "CSH-014-GRP-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "name": "Size M",
+    "sku": "CSH-014-GRP-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "name": "Size L",
+    "sku": "CSH-014-GRP-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "name": "Size XL",
+    "sku": "CSH-014-GRP-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "name": "Size XXL",
+    "sku": "CSH-014-GRP-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+    "name": "Size S",
+    "sku": "CSH-015-STR-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+    "name": "Size M",
+    "sku": "CSH-015-STR-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 64
+  },
+  {
+    "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+    "name": "Size L",
+    "sku": "CSH-015-STR-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+    "name": "Size XL",
+    "sku": "CSH-015-STR-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+    "name": "Size XXL",
+    "sku": "CSH-015-STR-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+    "name": "Size S",
+    "sku": "CSH-016-OVS-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+    "name": "Size M",
+    "sku": "CSH-016-OVS-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+    "name": "Size L",
+    "sku": "CSH-016-OVS-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+    "name": "Size XL",
+    "sku": "CSH-016-OVS-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+    "name": "Size XXL",
+    "sku": "CSH-016-OVS-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+    "name": "Size S",
+    "sku": "CSH-017-VNK-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+    "name": "Size M",
+    "sku": "CSH-017-VNK-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+    "name": "Size L",
+    "sku": "CSH-017-VNK-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 76
+  },
+  {
+    "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+    "name": "Size XL",
+    "sku": "CSH-017-VNK-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+    "name": "Size XXL",
+    "sku": "CSH-017-VNK-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kaos-henley-3-button-grey-marl-classic",
+    "name": "Size S",
+    "sku": "CSH-018-HNL-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kaos-henley-3-button-grey-marl-classic",
+    "name": "Size M",
+    "sku": "CSH-018-HNL-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "kaos-henley-3-button-grey-marl-classic",
+    "name": "Size L",
+    "sku": "CSH-018-HNL-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "kaos-henley-3-button-grey-marl-classic",
+    "name": "Size XL",
+    "sku": "CSH-018-HNL-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "kaos-henley-3-button-grey-marl-classic",
+    "name": "Size XXL",
+    "sku": "CSH-018-HNL-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+    "name": "Size S",
+    "sku": "CSH-019-TDY-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+    "name": "Size M",
+    "sku": "CSH-019-TDY-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+    "name": "Size L",
+    "sku": "CSH-019-TDY-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 56
+  },
+  {
+    "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+    "name": "Size XL",
+    "sku": "CSH-019-TDY-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+    "name": "Size XXL",
+    "sku": "CSH-019-TDY-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "kaos-long-sleeve-white-thermal-base-layer",
+    "name": "Size S",
+    "sku": "CSH-020-LSW-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "kaos-long-sleeve-white-thermal-base-layer",
+    "name": "Size M",
+    "sku": "CSH-020-LSW-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kaos-long-sleeve-white-thermal-base-layer",
+    "name": "Size L",
+    "sku": "CSH-020-LSW-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "kaos-long-sleeve-white-thermal-base-layer",
+    "name": "Size XL",
+    "sku": "CSH-020-LSW-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 10000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kaos-long-sleeve-white-thermal-base-layer",
+    "name": "Size XXL",
+    "sku": "CSH-020-LSW-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 18
+  }
+]

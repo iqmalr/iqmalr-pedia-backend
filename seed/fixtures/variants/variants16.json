@@ -1,0 +1,698 @@
+[
+  {
+    "product_slug": "olivia-sofa-bed-3-seater-minimalis",
+    "name": "Abu-abu Tua",
+    "sku": "OLV-SB3M-001-GRY",
+    "options": {"color": "Abu-abu Tua"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "olivia-sofa-bed-3-seater-minimalis",
+    "name": "Coklat Muda",
+    "sku": "OLV-SB3M-001-BRN",
+    "options": {"color": "Coklat Muda"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "olivia-sofa-l-shape-sudut-modern",
+    "name": "L Right Abu-abu",
+    "sku": "OLV-SLS2-002-LRGY",
+    "options": {"configuration": "L Right", "color": "Abu-abu"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "olivia-sofa-l-shape-sudut-modern",
+    "name": "L Left Beige",
+    "sku": "OLV-SLS2-002-LLBG",
+    "options": {"configuration": "L Left", "color": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "olivia-coffee-table-kayu-solid",
+    "name": "Natural Mahogany",
+    "sku": "OLV-CT01-003-NAT",
+    "options": {"finish": "Natural Mahogany"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "olivia-coffee-table-kayu-solid",
+    "name": "Walnut Dark",
+    "sku": "OLV-CT01-003-WAL",
+    "options": {"finish": "Walnut Dark"},
+    "price_adjustment": 50000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "informa-astoria-sofa-2-seater-fabric",
+    "name": "Light Grey Fabric",
+    "sku": "INF-AS22-004-LGY",
+    "options": {"color": "Light Grey", "material": "Fabric"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "informa-astoria-sofa-2-seater-fabric",
+    "name": "Beige Cream Fabric",
+    "sku": "INF-AS22-004-BGE",
+    "options": {"color": "Beige Cream", "material": "Fabric"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "informa-verona-tv-cabinet-160cm",
+    "name": "Sonoma Oak",
+    "sku": "INF-VT16-005-SNO",
+    "options": {"finish": "Sonoma Oak"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "informa-verona-tv-cabinet-160cm",
+    "name": "White Stained Oak",
+    "sku": "INF-VT16-005-WSO",
+    "options": {"finish": "White Stained Oak"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "informa-nordic-bookshelf-5-tier",
+    "name": "White Matte",
+    "sku": "INF-NB5T-006-WHT",
+    "options": {"color": "White Matte"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "informa-nordic-bookshelf-5-tier",
+    "name": "Oak Effect",
+    "sku": "INF-NB5T-006-OAK",
+    "options": {"color": "Oak Effect"},
+    "price_adjustment": 80000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "graver-recliner-sofa-1-seater-electric",
+    "name": "Black Leather",
+    "sku": "GRV-RSE1-007-BLK",
+    "options": {"color": "Black", "material": "Leather"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "graver-recliner-sofa-1-seater-electric",
+    "name": "Brown Leather",
+    "sku": "GRV-RSE1-007-BRN",
+    "options": {"color": "Brown", "material": "Leather"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "graver-tv-stand-industrial-150cm-metal-wood",
+    "name": "Rustic Brown",
+    "sku": "GRV-TSI15-008-RSB",
+    "options": {"wood_finish": "Rustic Brown"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "graver-side-table-nordic-round",
+    "name": "White",
+    "sku": "GRV-STNR-009-WHT",
+    "options": {"color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "graver-side-table-nordic-round",
+    "name": "Black",
+    "sku": "GRV-STNR-009-BLK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "homeco-scandi-sofa-3-seater-kain-linen",
+    "name": "Linen Grey",
+    "sku": "HMC-SS3L-010-LGY",
+    "options": {"color": "Linen Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "homeco-scandi-sofa-3-seater-kain-linen",
+    "name": "Linen Beige",
+    "sku": "HMC-SS3L-010-LBE",
+    "options": {"color": "Linen Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "homeco-meja-tv-minimalis-putih-140cm",
+    "name": "Putih Doff",
+    "sku": "HMC-MTV14-011-WDF",
+    "options": {"finish": "Putih Doff"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "homeco-rak-dinding-floating-4-shelf",
+    "name": "White 4 Level",
+    "sku": "HMC-FS4L-012-WHT",
+    "options": {"color": "White", "levels": "4"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "homeco-rak-dinding-floating-4-shelf",
+    "name": "Black 4 Level",
+    "sku": "HMC-FS4L-012-BLK",
+    "options": {"color": "Black", "levels": "4"},
+    "price_adjustment": 30000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "aero-sofa-modular-sectional-customizable",
+    "name": "3 Module Basic Set",
+    "sku": "AER-SMC-013-3MB",
+    "options": {"configuration": "3 Module Basic"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "aero-sofa-modular-sectional-customizable",
+    "name": "5 Module Full Set",
+    "sku": "AER-SMC-013-5MF",
+    "options": {"configuration": "5 Module Full"},
+    "price_adjustment": 3500000,
+    "stock_quantity": 3
+  },
+  {
+    "product_slug": "aero-meja-tamu-marmer-look-120cm",
+    "name": "White Marble + Gold",
+    "sku": "AER-MTM12-014-WMG",
+    "options": {"top_color": "White Marble", "frame": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "aero-meja-tamu-marber-look-120cm",
+    "name": "Black Marble + Black",
+    "sku": "AER-MTM12-014-BMB",
+    "options": {"top_color": "Black Marble", "frame": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "aero-rak-tv-low-profile-industrial",
+    "name": "Black Metal + Rustic Wood",
+    "sku": "AER-RTLP-015-BMR",
+    "options": {"metal": "Black", "wood": "Rustic"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "furninova-chesterfield-sofa-2-seater-kulit",
+    "name": "Deep Brown Leather",
+    "sku": "FNV-CS2K-016-DBR",
+    "options": {"color": "Deep Brown", "material": "Leather"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "furninova-chesterfield-sofa-2-seater-kulit",
+    "name": "Vintage Tan Leather",
+    "sku": "FNV-CS2K-016-VTN",
+    "options": {"color": "Vintage Tan", "material": "Leather"},
+    "price_adjustment": 500000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "furninova-accent-chair-wingback-fabric",
+    "name": "Emerald Green Velvet",
+    "sku": "FNV-ACWV-017-EGV",
+    "options": {"color": "Emerald Green", "material": "Velvet"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "furninova-accent-chair-wingback-fabric",
+    "name": "Dusty Blue Velvet",
+    "sku": "FNV-ACWV-017-DBV",
+    "options": {"color": "Dusty Blue", "material": "Velvet"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "furninova-console-table-entryway-marble-top",
+    "name": "White Marble + Gold",
+    "sku": "FNV-CTMP-018-WMG",
+    "options": {"marble": "White", "frame": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "deko-prima-sofa-minimalis-2-seater-oscar",
+    "name": "Hitam Oscar",
+    "sku": "DKP-SM2O-019-BLK",
+    "options": {"color": "Hitam", "material": "Oscar"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "deko-prima-sofa-minimalis-2-seater-oscar",
+    "name": "Coklat Oscar",
+    "sku": "DKP-SM2O-019-BRN",
+    "options": {"color": "Coklat", "material": "Oscar"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "deko-prima-meja-tv-rack-120cm-modern",
+    "name": "Dark Sonoma",
+    "sku": "DKP-MTR12-020-DSN",
+    "options": {"finish": "Dark Sonoma"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "deko-prima-meja-tv-rack-120cm-modern",
+    "name": "White Modern",
+    "sku": "DKP-MTR12-020-WHM",
+    "options": {"finish": "White Modern"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "deko-prima-nakas-laci-2-drawer-bedside",
+    "name": "White Glossy",
+    "sku": "DKP-ND2L-021-WHG",
+    "options": {"finish": "White Glossy"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "deko-prima-nakas-laci-2-drawer-bedside",
+    "name": "Walnut Wood Grain",
+    "sku": "DKP-ND2L-021-WWG",
+    "options": {"finish": "Walnut Wood Grain"},
+    "price_adjustment": 40000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "prodesign-loft-sofa-bed-recliner-manual",
+    "name": "Grey Linen",
+    "sku": "PRD-LSRB-022-GLY",
+    "options": {"color": "Grey Linen"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "prodesign-loft-sofa-bed-recliner-manual",
+    "name": "Beige Linen",
+    "sku": "PRD-LSRB-022-BLN",
+    "options": {"color": "Beige Linen"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "prodesign-entertainment-unit-180cm-wide",
+    "name": "Matte Black",
+    "sku": "PRD-EU18-023-MBK",
+    "options": {"finish": "Matte Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "prodesign-entertainment-unit-180cm-wide",
+    "name": "Walnut Matte",
+    "sku": "PRD-EU18-023-WNM",
+    "options": {"finish": "Walnut Matte"},
+    "price_adjustment": 200000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "prodesign-bookcase-floor-to-ceiling-200cm",
+    "name": "White",
+    "sku": "PRD-BC20-024-WHT",
+    "options": {"color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "prodesign-bookcase-floor-to-ceiling-200cm",
+    "name": "Oak Effect",
+    "sku": "PRD-BC20-024-OAK",
+    "options": {"color": "Oak Effect"},
+    "price_adjustment": 150000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "urban-icon-sofa-bean-bag-giant-jumbo",
+    "name": "Dark Grey",
+    "sku": "URB-BBGJ-025-DGY",
+    "options": {"color": "Dark Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "urban-icon-sofa-bean-bag-giant-jumbo",
+    "name": "Navy Blue",
+    "sku": "URB-BBGJ-025-NVB",
+    "options": {"color": "Navy Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "urban-icon-sofa-bean-bag-giant-jumbo",
+    "name": "Khaki Beige",
+    "sku": "URB-BBGJ-025-KHB",
+    "options": {"color": "Khaki Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "urban-icon-coffee-table-glass-metal-round",
+    "name": "Clear Glass + Gold",
+    "sku": "URB-CTGM-026-CGG",
+    "options": {"glass": "Clear", "frame": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-icon-coffee-table-glass-metal-round",
+    "name": "Smoked Glass + Black",
+    "sku": "URB-CTGM-026-SGB",
+    "options": {"glass": "Smoked", "frame": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "urban-icon-tv-stand-marble-white-130cm",
+    "name": "White Marble",
+    "sku": "URN-TSMW-027-WML",
+    "options": {"marble": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "west-elm-mid-century-sofa-3-seater-show-wood",
+    "name": "Performance Heathered Twill Charcoal",
+    "sku": "WEM-MCS3-028-HTC",
+    "options": {"fabric": "Heathered Twill Charcoal"},
+    "price_adjustment": 0,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "west-elm-mid-century-sofa-3-seater-show-wood",
+    "name": "Performance Basket Weave Oatmeal",
+    "sku": "WEM-MCS3-028-BWO",
+    "options": {"fabric": "Basket Weave Oatmeal"},
+    "price_adjustment": 0,
+    "stock_quantity": 3
+  },
+  {
+    "product_slug": "west-elm-media-console-acrylic-door-72-inch",
+    "name": "Acrylic Fluted + Walnut",
+    "sku": "WEM-MCA72-029-AFW",
+    "options": {"door": "Acrylic Fluted", "base": "Walnut"},
+    "price_adjustment": 0,
+    "stock_quantity": 3
+  },
+  {
+    "product_slug": "west-elm-bookcase-tower-etagere-metal",
+    "name": "Antique Bronze",
+    "sku": "WEM-BCT5-030-ABZ",
+    "options": {"finish": "Antique Bronze"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "ikea-klippan-2-seat-sofa-cover",
+    "name": "Cover Grey",
+    "sku": "IKA-KLP2-031-GRY",
+    "options": {"cover": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "ikea-klippan-2-seat-sofa-cover",
+    "name": "Cover Blue",
+    "sku": "IKA-KLP2-031-BLU",
+    "options": {"cover": "Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "ikea-klippan-2-seat-sofa-cover",
+    "name": "Cover Beige",
+    "sku": "IKA-KLP2-031-BGE",
+    "options": {"cover": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "ikea-besta-tv-unit-with-drawers-180x42x39cm",
+    "name": "Lappviken Black-Brown",
+    "sku": "IKA-BST18-032-LBB",
+    "options": {"front": "Lappviken Black-Brown"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "ikea-besta-tv-unit-with-drawers-180x42x39cm",
+    "name": "Hasslarp Light Grey",
+    "sku": "IKA-BST18-032-HLG",
+    "options": {"front": "Hasslarp Light Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "ikea-billy-bookcase-80x28x202cm-white",
+    "name": "White",
+    "sku": "IKA-BLY8-033-WHT",
+    "options": {"color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "ikea-billy-bookcase-80x28x202cm-white",
+    "name": "Black-Brown",
+    "sku": "IKA-BLY8-033-BKB",
+    "options": {"color": "Black-Brown"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "ikea-lack-side-table-white-55x55cm",
+    "name": "White",
+    "sku": "IKA-LCK55-034-WHT",
+    "options": {"color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "ikea-lack-side-table-white-55x55cm",
+    "name": "Black",
+    "sku": "IKA-LCK55-034-BLK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+    "name": "Full Set Grey Fabric",
+    "sku": "CRT-MHTFS-035-GFY",
+    "options": {"color": "Grey Fabric"},
+    "price_adjustment": 0,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+    "name": "Full Set Beige Fabric",
+    "sku": "CRT-MHTFS-035-BFY",
+    "options": {"color": "Beige Fabric"},
+    "price_adjustment": 0,
+    "stock_quantity": 3
+  },
+  {
+    "product_slug": "courts-tv-cabinet-entertainment-center-170cm",
+    "name": "Walnut Veneer",
+    "sku": "CRT-TVC17-036-WLV",
+    "options": {"finish": "Walnut Veneer"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "courts-display-shelf-wall-unit-5-tier",
+    "name": "Dark Wood Grain",
+    "sku": "CRT-DS5T-037-DWG",
+    "options": {"finish": "Dark Wood Grain"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+    "name": "L Right Grey",
+    "sku": "EXP-SLS25-038-LRGY",
+    "options": {"config": "L Right", "color": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+    "name": "L Left Beige",
+    "sku": "EXP-SLS25-038-LLBE",
+    "options": {"config": "L Left", "color": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "expo-meja-kopi-rotating-center-table",
+    "name": "White Marble + Gold",
+    "sku": "EXP-MKR09-039-WMG",
+    "options": {"top": "White Marble", "base": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "expo-rak-tv-minimalis-putih-140cm",
+    "name": "Putih Doff Standard",
+    "sku": "EXP-RT14W-040-WDS",
+    "options": {"variant": "Standard White"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+    "name": "Emerald Green Velvet",
+    "sku": "WIL-VS2E-041-EGV",
+    "options": {"color": "Emerald Green", "material": "Velvet"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+    "name": "Blush Pink Velvet",
+    "sku": "WIL-VS2E-041-BPV",
+    "options": {"color": "Blush Pink", "material": "Velvet"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "willow-marble-coffee-table-rectangle-130cm",
+    "name": "Calacatta Gold",
+    "sku": "WIL-MCT13-042-CLG",
+    "options": {"marble": "Calacatta Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "willow-tv-console-160cm-gold-metal-legs",
+    "name": "Matte White Body",
+    "sku": "WIL-TVC16-043-MWB",
+    "options": {"body": "Matte White"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "nitori-nemo-3-seater-sofa-fabric-light-gray",
+    "name": "Light Grey",
+    "sku": "NTR-NM3G-044-LGY",
+    "options": {"color": "Light Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 9
+  },
+  {
+    "product_slug": "nitori-nemo-3-seater-sofa-fabric-light-gray",
+    "name": "Beige",
+    "sku": "NTR-NM3G-044-BGE",
+    "options": {"color": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 7
+  },
+  {
+    "product_slug": "nitori-tv-board-150cm-natural-oak-finish",
+    "name": "Natural Oak",
+    "sku": "NTR-TV15O-045-NAK",
+    "options": {"finish": "Natural Oak"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "nitori-low-bookshelf-4-tier-width-100cm",
+    "name": "Oak Laminate",
+    "sku": "NTR-LB4T-046-OAK",
+    "options": {"finish": "Oak Laminate"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "nitori-low-bookshelf-4-tier-width-100cm",
+    "name": "White Laminate",
+    "sku": "NTR-LB4T-046-WHL",
+    "options": {"finish": "White Laminate"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "boxliving-oslo-sofa-25-seater-linen-beige",
+    "name": "Linen Beige",
+    "sku": "BXL-OS25B-047-LNB",
+    "options": {"color": "Linen Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 7
+  },
+  {
+    "product_slug": "boxliving-oslo-sofa-25-seater-linen-beige",
+    "name": "Linen Grey",
+    "sku": "BXL-OS25B-047-LNG",
+    "options": {"color": "Linen Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "boxliving-stockholm-tv-unit-walnut-170cm",
+    "name": "American Walnut",
+    "sku": "BXL-ST17W-048-AWN",
+    "options": {"finish": "American Walnut"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "boxliving-helsinki-bookroom-divider-180cm",
+    "name": "Birch Plywood Natural",
+    "sku": "BXL-HL18B-049-BPN",
+    "options": {"finish": "Birch Natural"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+    "name": "Canvas Khaki",
+    "sku": "ART-POR5-050-CKH",
+    "options": {"color": "Khaki Canvas"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+    "name": "Canvas Terracotta",
+    "sku": "ART-POR5-050-CTR",
+    "options": {"color": "Terracotta Canvas"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+    "name": "Canvas Charcoal",
+    "sku": "ART-POR5-050-CCH",
+    "options": {"color": "Charcoal Canvas"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  }
+]

@@ -1,0 +1,666 @@
+[
+  {
+    "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+    "name": "Abu-abu Tua",
+    "sku": "MLV-SPC16-001-GRY",
+    "options": {"color": "Abu-abu Tua", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+    "name": "Putih",
+    "sku": "MLV-SPC16-001-WHT",
+    "options": {"color": "Putih", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+    "name": "Coklat Muda",
+    "sku": "MLV-SPC16-001-BRN",
+    "options": {"color": "Coklat Muda", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "mylove-sprei-motif-bunga-katun-cvc-180x200cm",
+    "name": "Floral Navy",
+    "sku": "MLV-SMB18-002-FLN",
+    "options": {"pattern": "Floral Navy", "size": "King 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "mylove-sprei-motif-bunga-katun-cvc-180x200cm",
+    "name": "Floral Dusty Pink",
+    "sku": "MLV-SMB18-002-FDP",
+    "options": {"pattern": "Floral Dusty Pink", "size": "King 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "mylove-set-sprei-sarung-bantal-guling-3in1",
+    "name": "Motif Scandi Grey",
+    "sku": "MLV-SS3Q-003-SCG",
+    "options": {"motif": "Scandi Grey", "set_type": "3in1 Queen"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "mylove-set-sprei-sarung-bantal-guling-3in1",
+    "name": "Motif Sage Green",
+    "sku": "MLV-SS3Q-003-SGG",
+    "options": {"motif": "Sage Green", "set_type": "3in1 Queen"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "kendra-sprei-katun-jepang-100-cotton-160x200",
+    "name": "White Solid",
+    "sku": "KDR-KJ16-004-WHT",
+    "options": {"color": "White", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kendra-sprei-katun-jepang-100-cotton-160x200",
+    "name": "Ivory Solid",
+    "sku": "KDR-KJ16-004-IVY",
+    "options": {"color": "Ivory", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+    "name": "White 1200g",
+    "sku": "KDR-SBAQ-005-WHT",
+    "options": {"color": "White", "fill_weight": "1200g"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+    "name": "Grey 1200g",
+    "sku": "KDR-SBAQ-005-GRY",
+    "options": {"color": "Grey", "fill_weight": "1200g"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "bonita-sprei-microfiber-emboss-3d-160x200cm",
+    "name": "Grey Emboss",
+    "sku": "BNT-ME3D-006-GYE",
+    "options": {"color": "Grey", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "bonita-sprei-microfiber-emboss-3d-160x200cm",
+    "name": "Beige Emboss",
+    "sku": "BNT-ME3D-006-BGE",
+    "options": {"color": "Beige", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+    "name": "Scandinavian Grey Set",
+    "sku": "BNT-SBC6-007-SCG",
+    "options": {"motif": "Scandinavian Grey", "size": "King 6pcs"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+    "name": "Minimal Beige Set",
+    "sku": "BNT-SBC6-007-MNB",
+    "options": {"motif": "Minimal Beige", "size": "King 6pcs"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "ladyrose-sprei-katun-bamboo-180x200-king-size",
+    "name": "Natural White",
+    "sku": "LRS-SBK18-008-NWT",
+    "options": {"color": "Natural White", "size": "King 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "ladyrose-sprei-katun-bamboo-180x200-king-size",
+    "name": "Sage Green",
+    "sku": "LRS-SBK18-008-SGG",
+    "options": {"color": "Sage Green", "size": "King 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "ladyrose-quilted-comforter-set-5in1-queen",
+    "name": "Diamond Quilt Grey",
+    "sku": "LRS-QC5Q-009-DQG",
+    "options": {"pattern": "Diamond Quilt Grey", "set": "5in1 Queen"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "ladyrose-quilted-comforter-set-5in1-queen",
+    "name": "Diamond Quilt Blush",
+    "sku": "LRS-QC5Q-009-DQB",
+    "options": {"pattern": "Diamond Quilt Blush", "set": "5in1 Queen"},
+    "price_adjustment": 0,
+    "stock_quantity": 11
+  },
+  {
+    "product_slug": "fata-sprei-waterproof-pelindung-kasur-160x200",
+    "name": "Waterproof White",
+    "sku": "FTA-WP16-010-WTP",
+    "options": {"variant": "Waterproof White", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "fata-sprei-waterproof-pelindung-kasur-160x200",
+    "name": "Waterproof Grey",
+    "sku": "FTA-WP16-010-WTG",
+    "options": {"variant": "Waterproof Grey", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "fata-selimut-microfiber-tebal-winter-200x220",
+    "name": "Dark Grey Thick",
+    "sku": "FATA-SMT20-011-DGY",
+    "options": {"color": "Dark Grey", "size": "Super King 200x220"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "fata-selimut-microfiber-tebal-winter-200x220",
+    "name": "Navy Blue Thick",
+    "sku": "FATA-SMT20-011-NVB",
+    "options": {"color": "Navy Blue", "size": "Super King 200x220"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "terry-palmer-handuk-mandi-premium-70x140cm",
+    "name": "White Classic",
+    "sku": "TPR-HM71-012-WHC",
+    "options": {"color": "White Classic", "size": "Bath 70x140"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "terry-palmer-handuk-mandi-premium-70x140cm",
+    "name": "Charcoal Grey",
+    "sku": "TPR-HM71-012-CHG",
+    "options": {"color": "Charcoal Grey", "size": "Bath 70x140"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "terry-palmer-handuk-muka-set-isi-3-34x75cm",
+    "name": "Set Tri-Color Pastel",
+    "sku": "TPR-HMF3-013-TRP",
+    "options": {"color_set": "Tri-Color Pastel", "size": "Face 34x75", "qty": "3pcs"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "terry-palmer-handuk-muka-set-isi-3-34x75cm",
+    "name": "Set Monochrome Grey",
+    "sku": "TPR-HMF3-013-MNG",
+    "options": {"color_set": "Monochrome Grey", "size": "Face 34x75", "qty": "3pcs"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "terry-palmer-handuk-sport-quick-dry-35x75cm",
+    "name": "Navy Blue Sport",
+    "sku": "TPR-HSQD-014-NVB",
+    "options": {"color": "Navy Blue", "size": "Sport 35x75"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "terry-palmer-handuk-sport-quick-dry-35x75cm",
+    "name": "Black Sport",
+    "sku": "TPR-HSQD-014-BLK",
+    "options": {"color": "Black", "size": "Sport 35x75"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+    "name": "Grey Velvet",
+    "sku": "ESS-KMF5-015-GRY",
+    "options": {"color": "Grey Velvet", "size": "50x80cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+    "name": "Beige Velvet",
+    "sku": "ESS-KMF5-015-BGE",
+    "options": {"color": "Beige Velvet", "size": "50x80cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "essenza-tirai-shower-polyester-waterproof-180x200cm",
+    "name": "Grey Minimalist",
+    "sku": "ESS-TS18-016-GYM",
+    "options": {"design": "Grey Minimalist", "size": "Standard 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "essenza-tirai-shower-polyster-waterproof-180x200cm",
+    "name": "Blue Marble",
+    "sku": "ESS-TS18-016-BMB",
+    "options": {"design": "Blue Marble", "size": "Standard 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "essenza-jubah-mandi-kimono-cotton-xl",
+    "name": "White Kimono",
+    "sku": "ESS-JMKX-017-WHK",
+    "options": {"color": "White", "size": "XL"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "essenza-jubah-mandi-kimono-cotton-xl",
+    "name": "Grey Kimono",
+    "sku": "ESS-JMKX-017-GRK",
+    "options": {"color": "Grey", "size": "XL"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "ikea-dvala-flat-sheet-150x250cm-white",
+    "name": "White Flat",
+    "sku": "IKA-DVL15-018-WHF",
+    "options": {"color": "White", "type": "Flat Sheet 150x250"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+    "name": "Light Grey Tone",
+    "sku": "IKA-VGJS-019-LGT",
+    "options": {"color": "Light Grey", "set": "Quilt Cover + 2 PC"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+    "name": "Beige Tone",
+    "sku": "IKA-VGJS-019-BET",
+    "options": {"color": "Beige", "set": "Quilt Cover + 2 PC"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "ikea-salviken-bath-sheet-100x150cm",
+    "name": "White Bath Sheet",
+    "sku": "IKA-SLK10-020-WHB",
+    "options": {"color": "White", "size": "Bath Sheet 100x150"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "ikea-toftbo-bath-mat-50x80cm-grey",
+    "name": "Grey Bath Mat",
+    "sku": "IKA-TFB5-021-GRB",
+    "options": {"color": "Grey", "size": "50x80cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "ikea-toftbo-bath-mat-50x80cm-grey",
+    "name": "Black Bath Mat",
+    "sku": "IKA-TFB5-021-BLB",
+    "options": {"color": "Black", "size": "50x80cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+    "name": "White Tencel",
+    "sku": "INF-ST18-022-WHT",
+    "options": {"color": "White", "material": "Tencel Lyocell", "size": "King 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+    "name": "Sand Tencel",
+    "sku": "INF-ST18-022-SND",
+    "options": {"color": "Sand", "material": "Tencel Lyocell", "size": "King 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "informa-set-handuk-egyptian-cotton-500gsm-4pcs",
+    "name": "White 4pcs Set",
+    "sku": "INF-SHE4-023-WH4",
+    "options": {"color": "White", "set": "4 Pieces (2 Bath + 2 Hand)"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "informa-set-handuk-egyptian-cotton-500gsm-4pcs",
+    "name": "Charcoal 4pcs Set",
+    "sku": "INF-SHE4-023-CH4",
+    "options": {"color": "Charcoal", "set": "4 Pieces (2 Bath + 2 Hand)"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "olivia-sprei-polkadot-katun-cvc-120x200-single",
+    "name": "Polka Pink",
+    "sku": "OLV-SPS12-024-PKP",
+    "options": {"pattern": "Polka Pink", "size": "Single 120x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "olivia-sprei-polkadot-katun-cvc-120x200-single",
+    "name": "Polka Navy",
+    "sku": "OLV-SPS12-024-PKN",
+    "options": {"pattern": "Polka Navy", "size": "Single 120x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+    "name": "Dark Grey Large",
+    "sku": "OLV-KM69-025-DGL",
+    "options": {"color": "Dark Grey", "size": "Large 60x90"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+    "name": "Cream Large",
+    "sku": "OLV-KM69-025-CRM",
+    "options": {"color": "Cream", "size": "Large 60x90"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+    "name": "Medium Firm Standard",
+    "sku": "HMP-BTL5-026-MFS",
+    "options": {"firmness": "Medium Firm", "size": "Standard 50x70"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+    "name": "Soft Standard",
+    "sku": "HMP-BTL5-026-SFT",
+    "options": {"firmness": "Soft", "size": "Standard 50x70"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "homyped-guling-latex-full-35x100cm",
+    "name": "Firm Full Length",
+    "sku": "HMP-GLF3-027-FRF",
+    "options": {"firmness": "Firm", "size": "Full 35x100"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "homyped-protector-kasur-waterproof-encasement",
+    "name": "Queen 160x200 Waterproof",
+    "sku": "HMP-PKW3-028-QWP",
+    "options": {"size": "Queen 160x200", "type": "6-Side Encasement"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "homyped-protector-kasur-waterproof-encasement",
+    "name": "King 180x200 Waterproof",
+    "sku": "HMP-PKW3-028-KWP",
+    "options": {"size": "King 180x200", "type": "6-Side Encasement"},
+    "price_adjustment": 50000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+    "name": "Champagne Gold Silk",
+    "sku": "AER-SS18-029-CHG",
+    "options": {"color": "Champagne Gold", "material": "Silk Blend Satin"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+    "name": "Ivory White Silk",
+    "sku": "AER-SS18-029-IVW",
+    "options": {"color": "Ivory White", "material": "Silk Blend Satin"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "aero-weighted-blanket-7kg-150x200cm",
+    "name": "Grey 7kg",
+    "sku": "AER-WB7-030-GY7",
+    "options": {"color": "Grey", "weight_kg": "7"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "aero-weighted-blanket-7kg-150x200cm",
+    "name": "Navy 7kg",
+    "sku": "AER-WB7-030-NV7",
+    "options": {"color": "Navy", "weight_kg": "7"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "graver-set-handuk-bamboo-fiber-3pcs-premium",
+    "name": "White Bamboo 3pcs",
+    "sku": "GRV-SHB3-031-WB3",
+    "options": {"color": "White", "material": "Bamboo Viscose", "set": "3pcs"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "graver-set-handuk-bamboo-fiber-3pcs-premium",
+    "name": "Natural Bamboo 3pcs",
+    "sku": "GRV-SHB3-031-NB3",
+    "options": {"color": "Natural", "material": "Bamboo Viscose", "set": "3pcs"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "graver-shower-curtain-peva-eco-friendly-180x180cm",
+    "name": "Clear Frosted PEVA",
+    "sku": "GRV-SCPE-032-CFP",
+    "options": {"design": "Clear Frosted", "material": "PEVA Eco"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "deko-prima-sprei-motif-kartun-anak-100x200x20",
+    "name": "Unicorn Pink",
+    "sku": "DKP-SPA1-033-UCP",
+    "options": {"motif": "Unicorn Pink", "size": "Single 100x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "deko-prima-sprei-motif-kartun-anak-100x200x20",
+    "name": "Dino Blue",
+    "sku": "DKP-SPA1-033-DBL",
+    "options": {"motif": "Dino Blue", "size": "Single 100x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "deko-prima-selimut-panel-bulu-halus-150x200",
+    "name": "Reversible Grey/Cream",
+    "sku": "DKP-SPB1-034-RGC",
+    "options": {"color_combo": "Grey/Cream Reversible", "size": "Queen 150x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "prodesign-sprei-percale-hotel-style-200x200-super-king",
+    "name": "White Stripe Header",
+    "sku": "PRD-SPH2-035-WST",
+    "options": {"style": "White Sateen Stripe", "size": "Super King 200x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "prodesign-bath-towel-set-egyptian-cotton-600gsm-3pcs",
+    "name": "Ivory 3pcs Set",
+    "sku": "PRT-BTE3-036-IV3",
+    "options": {"color": "Ivory", "set": "3pcs Mix Sizes"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+    "name": "Heather Grey Jersey",
+    "sku": "URB-SJS16-037-HGJ",
+    "options": {"color": "Heather Grey", "material": "Jersey Cotton"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+    "name": "Blush Pink Jersey",
+    "sku": "URB-SJS16-037-BPJ",
+    "options": {"color": "Blush Pink", "material": "Jersey Cotton"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "urban-icon-keset-rubber-anti-slip-60x40cm-door-mat",
+    "name": "Brown Rubber",
+    "sku": "URN-KRD6-038-BRW",
+    "options": {"color": "Brown", "type": "Rubber Door Mat"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "urban-icon-keset-rubber-anti-slip-60x40cm-door-mat",
+    "name": "Grey Rubber",
+    "sku": "URN-KRD6-038-GRY",
+    "options": {"color": "Grey", "type": "Rubber Door Mat"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "west-elm-belgian-flax-linen-sheet-set-queen",
+    "name": "Natural Linen",
+    "sku": "WEM-BFLQ-039-NLN",
+    "options": {"color": "Natural Undyed", "material": "Belgian Flax Linen", "set": "Full Set Queen"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "west-elm-sculpted-cable-knit-throw-blanket",
+    "name": "Oatmeal Cable Knit",
+    "sku": "WEM-SCKT-040-OTM",
+    "options": {"color": "Oatmeal", "knit_style": "Cable Sculpted"},
+    "price_adjustment": 0,
+    "stock_quantity": 9
+  },
+  {
+    "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+    "name": "Happy Family Multi",
+    "sku": "CRT-SM6K-041-HFM",
+    "options": {"motif": "Happy Family Multi", "set": "6in1 King Family Pack"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "courts-handuk-set-keluarga-8pcs-mixed-sizes",
+    "name": "Assorted Colors 8pcs",
+    "sku": "CRT-HSK8-042-AC8",
+    "options": {"color_scheme": "Assorted", "set": "8pcs Family Mix"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "expo-sprei-katun-egypt-400tc-180x200-king",
+    "name": "Ivory 400TC",
+    "sku": "EXP-SE18-043-IV4",
+    "options": {"color": "Ivory", "thread_count": "400TC Egyptian", "size": "King 180x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "expo-selimut-down-alternative-220gsm-super-light",
+    "name": "White Lightweight",
+    "sku": "EXP-SDAL-044-WHL",
+    "options": {"color": "White", "gsm": "220gsm Ultra-Light"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+    "name": "Emerald Velvet",
+    "sku": "WIL-VQC3-045-EMV",
+    "options": {"color": "Emerald", "material": "Velvet Cotton", "set": "3in1 Queen"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+    "name": "Dusty Rose Velvet",
+    "sku": "WIL-VQC3-045-DRV",
+    "options": {"color": "Dusty Rose", "material": "Velvet Cotton", "set": "3in1 Queen"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "willow-waffle-weave-bath-towel-set-4pcs",
+    "name": "White Waffle 4pcs",
+    "sku": "WIL-WWT4-046-WW4",
+    "options": {"color": "White", "weave": "Waffle", "set": "4pcs (2 Bath + 2 Hand)"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "nitori-sprei-double-gauze-cotton-160x200-japanese",
+    "name": "Natural Crinkle",
+    "sku": "NTR-SDG16-047-NCR",
+    "options": {"color": "Natural Undyed", "weave": "Double Gauze", "size": "Queen 160x200"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "nitori-imabari-towel-gold-label-bath-63x120cm",
+    "name": "Gold Label White",
+    "sku": "NTR-ITG6-048-GLW",
+    "options": {"grade": "Gold Label", "color": "Pure White", "size": "Bath 63x120"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "boxliving-organic-cotton-sheet-set-full",
+    "name": "Organic Cream Full Set",
+    "sku": "BXL-OCSF-049-OCF",
+    "options": {"color": "Organic Cream", "certification": "GOTS", "set": "Full Set"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "boxliving-linen-waffle-bath-mat-50x80cm-set-2",
+    "name": "Natural Linen 2pcs",
+    "sku": "BXL-LWM2-050-NL2",
+    "options": {"color": "Natural Linen", "material": "French Linen Waffle", "set": "2pcs"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  }
+]

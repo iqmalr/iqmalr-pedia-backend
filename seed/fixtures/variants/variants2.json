@@ -1,0 +1,850 @@
+[
+  {
+    "product_slug": "kopi-arabica-gayo-aceh-whole-bean-premium",
+    "name": "100 Gram",
+    "sku": "KPI-001-GAY-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "kopi-arabica-gayo-aceh-whole-bean-premium",
+    "name": "250 Gram",
+    "sku": "KPI-001-GAY-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 75000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kopi-arabica-gayo-aceh-whole-bean-premium",
+    "name": "500 Gram",
+    "sku": "KPI-001-GAY-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 185000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kopi-robusta-lampung-dark-roast-bubuk",
+    "name": "100 Gram",
+    "sku": "KPI-002-LMP-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kopi-robusta-lampung-dark-roast-bubuk",
+    "name": "200 Gram",
+    "sku": "KPI-002-LMP-200G",
+    "options": {"weight": "200g"},
+    "price_adjustment": 55000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kopi-robusta-lampung-dark-roast-bubuk",
+    "name": "500 Gram",
+    "sku": "KPI-002-LMP-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 155000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+    "name": "100 Gram",
+    "sku": "KPI-003-TRJ-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+    "name": "250 Gram",
+    "sku": "KPI-003-TRJ-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 85000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+    "name": "500 Gram",
+    "sku": "KPI-003-TRJ-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 195000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "kopi-susu-gula-aren-instant-sachet",
+    "name": "Pack 5 Sachet",
+    "sku": "KPI-004-KSA-5S",
+    "options": {"pack": "5 Sachet"},
+    "price_adjustment": 0,
+    "stock_quantity": 85
+  },
+  {
+    "product_slug": "kopi-susu-gula-aren-instant-sachet",
+    "name": "Pack 10 Sachet",
+    "sku": "KPI-004-KSA-10S",
+    "options": {"pack": "10 Sachet"},
+    "price_adjustment": 30000,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "kopi-susu-gula-aren-instant-sachet",
+    "name": "Pack 20 Sachet",
+    "sku": "KPI-004-KSA-20S",
+    "options": {"pack": "20 Sachet"},
+    "price_adjustment": 55000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "teh-hijau-green-tea-sencha-jepang",
+    "name": "50 Gram",
+    "sku": "THJ-001-SNJ-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "teh-hijau-green-tea-sencha-jepang",
+    "name": "100 Gram",
+    "sku": "THJ-001-SNJ-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 75000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "teh-hitam-black-tea-earl-grey-classic",
+    "name": "50 Gram",
+    "sku": "THJ-002-EGC-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "teh-hitam-black-tea-earl-grey-classic",
+    "name": "100 Gram",
+    "sku": "THJ-002-EGC-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 65000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kopi-tubruk-java-preanger-coarse-ground",
+    "name": "100 Gram",
+    "sku": "KPI-005-JVP-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "kopi-tubruk-java-preanger-coarse-ground",
+    "name": "200 Gram",
+    "sku": "KPI-005-JVP-200G",
+    "options": {"weight": "200g"},
+    "price_adjustment": 48000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "kopi-tubruk-java-preanger-coarse-ground",
+    "name": "500 Gram",
+    "sku": "KPI-005-JVP-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 135000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+    "name": "Pack 25 Gram",
+    "sku": "THJ-003-JMT-25G",
+    "options": {"pack": "25 Gram"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+    "name": "Pack 50 Gram",
+    "sku": "THJ-003-JMT-50G",
+    "options": {"pack": "50 Gram"},
+    "price_adjustment": 38000,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+    "name": "Pack 80 Gram",
+    "sku": "THJ-003-JMT-80G",
+    "options": {"pack": "80 Gram"},
+    "price_adjustment": 65000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kopi-arabica-kintamani-bali-single-origin",
+    "name": "100 Gram",
+    "sku": "KPI-006-KTM-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kopi-arabica-kintamani-bali-single-origin",
+    "name": "250 Gram",
+    "sku": "KPI-006-KTM-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 95000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "kopi-arabica-kintamani-bali-single-origin",
+    "name": "500 Gram",
+    "sku": "KPI-006-KTM-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 215000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "kopi-espresso-blend-italia-style-beans",
+    "name": "250 Gram",
+    "sku": "KPI-007-ESB-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kopi-espresso-blend-italia-style-beans",
+    "name": "500 Gram",
+    "sku": "KPI-007-ESB-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 110000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kopi-espresso-blend-italia-style-beans",
+    "name": "1 Kg",
+    "sku": "KPI-007-ESB-1KG",
+    "options": {"weight": "1kg"},
+    "price_adjustment": 275000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "teh-oolong-tie-guan-yin-iron-goddess",
+    "name": "40 Gram Jar",
+    "sku": "THJ-004-TGY-40G",
+    "options": {"weight": "40g Jar"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "teh-oolong-tie-guan-yin-iron-goddess",
+    "name": "80 Gram Jar",
+    "sku": "THJ-004-TGY-80G",
+    "options": {"weight": "80g Jar"},
+    "price_adjustment": 155000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+    "name": "25 Gram",
+    "sku": "KPI-008-LWK-25G",
+    "options": {"weight": "25g"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+    "name": "50 Gram",
+    "sku": "KPI-008-LWK-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 420000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+    "name": "100 Gram",
+    "sku": "KPI-008-LWK-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 895000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "teh-puerh-aged-fermented-tea-cake",
+    "name": "100 Gram Cake",
+    "sku": "THJ-005-PUR-100G",
+    "options": {"weight": "100g Cake"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "teh-puerh-aged-fermented-tea-cake",
+    "name": "357 Gram Full Cake",
+    "sku": "THJ-005-PUR-357G",
+    "options": {"weight": "357g Full Cake"},
+    "price_adjustment": 850000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+    "name": "100 Gram",
+    "sku": "KPI-009-FLR-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+    "name": "250 Gram",
+    "sku": "KPI-009-FLR-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 90000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+    "name": "500 Gram",
+    "sku": "KPI-009-FLR-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 205000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "kopi-cold-brew-concentrate-bottle-ready-to-drink",
+    "name": "Bottle 500ml",
+    "sku": "KPI-010-CBD-500ML",
+    "options": {"size": "500ml Bottle"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kopi-cold-brew-concentrate-bottle-ready-to-drink",
+    "name": "Bottle 1 Liter",
+    "sku": "KPI-010-CBD-1L",
+    "options": {"size": "1 Liter Bottle"},
+    "price_adjustment": 45000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "teh-celup-herbal-peppermint-refreshing",
+    "name": "Pack 15 Tea Bags",
+    "sku": "THJ-006-PPM-15TB",
+    "options": {"pack": "15 Tea Bags"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "teh-celup-herbal-peppermint-refreshing",
+    "name": "Pack 30 Tea Bags",
+    "sku": "THJ-006-PPM-30TB",
+    "options": {"pack": "30 Tea Bags"},
+    "price_adjustment": 32000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+    "name": "30 Gram Tin",
+    "sku": "THJ-007-MTC-30G",
+    "options": {"weight": "30g Tin"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+    "name": "50 Gram Tin",
+    "sku": "THJ-007-MTC-50G",
+    "options": {"weight": "50g Tin"},
+    "price_adjustment": 115000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+    "name": "100 Gram Tin",
+    "sku": "THJ-007-MTC-100G",
+    "options": {"weight": "100g Tin"},
+    "price_adjustment": 280000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "kopi-sachet-exresso-3-in-1-original",
+    "name": "Pack 6 Sachet",
+    "sku": "KPI-011-3IN-6S",
+    "options": {"pack": "6 Sachet"},
+    "price_adjustment": 0,
+    "stock_quantity": 95
+  },
+  {
+    "product_slug": "kopi-sachet-exresso-3-in-1-original",
+    "name": "Pack 12 Sachet",
+    "sku": "KPI-011-3IN-12S",
+    "options": {"pack": "12 Sachet"},
+    "price_adjustment": 24000,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "kopi-sachet-exresso-3-in-1-original",
+    "name": "Pack 24 Sachet",
+    "sku": "KPI-011-3IN-24S",
+    "options": {"pack": "24 Sachet"},
+    "price_adjustment": 45000,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "teh-tarik-malaysian-style-powder-mix",
+    "name": "Pack 140 Gram (10 Servings)",
+    "sku": "THJ-008-TTR-140G",
+    "options": {"pack": "140g (10 Servings)"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "teh-tarik-malaysian-style-powder-mix",
+    "name": "Pack 280 Gram (20 Servings)",
+    "sku": "THJ-008-TTR-280G",
+    "options": {"pack": "280g (20 Servings)"},
+    "price_adjustment": 34000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "kopi-arabica-papua-wamena-organic-certified",
+    "name": "100 Gram",
+    "sku": "KPI-012-PAP-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kopi-arabica-papua-wamena-organic-certified",
+    "name": "250 Gram",
+    "sku": "KPI-012-PAP-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 105000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "kopi-arabica-papua-wamena-organic-certified",
+    "name": "500 Gram",
+    "sku": "KPI-012-PAP-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 235000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "teh-putih-white-tea-silver-needle-premium",
+    "name": "25 Gram",
+    "sku": "THJ-009-WTN-25G",
+    "options": {"weight": "25g"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "teh-putih-white-tea-silver-needle-premium",
+    "name": "50 Gram",
+    "sku": "THJ-009-WTN-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 175000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+    "name": "Box 10 Capsules",
+    "sku": "KPI-013-CAP-10C",
+    "options": {"pack": "10 Capsules"},
+    "price_adjustment": 0,
+    "stock_quantity": 75
+  },
+  {
+    "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+    "name": "Box 20 Capsules",
+    "sku": "KPI-013-CAP-20C",
+    "options": {"pack": "20 Capsules"},
+    "price_adjustment": 80000,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+    "name": "Box 50 Capsules",
+    "sku": "KPI-013-CAP-50C",
+    "options": {"pack": "50 Capsules"},
+    "price_adjustment": 185000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+    "name": "50 Gram",
+    "sku": "THJ-010-ROO-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+    "name": "100 Gram",
+    "sku": "THJ-010-ROO-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 58000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+    "name": "100 Gram",
+    "sku": "KPI-014-SDK-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+    "name": "250 Gram",
+    "sku": "KPI-014-SDK-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 80000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+    "name": "500 Gram",
+    "sku": "KPI-014-SDK-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 185000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "kopi-decaf-swiss-water-process-ground",
+    "name": "100 Gram",
+    "sku": "KPI-015-DCF-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kopi-decaf-swiss-water-process-ground",
+    "name": "200 Gram",
+    "sku": "KPI-015-DCF-200G",
+    "options": {"weight": "200g"},
+    "price_adjustment": 60000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "teh-chamomile-calming-sleep-aid-herbal",
+    "name": "Pack 15 Tea Bags",
+    "sku": "THJ-011-CHM-15TB",
+    "options": {"pack": "15 Tea Bags"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "teh-chamomile-calming-sleep-aid-herbal",
+    "name": "Pack 30 Tea Bags",
+    "sku": "THJ-011-CHM-30TB",
+    "options": {"pack": "30 Tea Bags"},
+    "price_adjustment": 35000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "thai-milk-tea-powder-cha-yen-authentic",
+    "name": "Pack 160 Gram (10 Servings)",
+    "sku": "THJ-012-TMT-160G",
+    "options": {"pack": "160g (10 Servings)"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "thai-milk-tea-powder-cha-yen-authentic",
+    "name": "Pack 320 Gram (20 Servings)",
+    "sku": "THJ-012-TMT-320G",
+    "options": {"pack": "320g (20 Servings)"},
+    "price_adjustment": 36000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+    "name": "100 Gram",
+    "sku": "KPI-016-HSB-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+    "name": "200 Gram",
+    "sku": "KPI-016-HSB-200G",
+    "options": {"weight": "200g"},
+    "price_adjustment": 55000,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+    "name": "500 Gram",
+    "sku": "KPI-016-HSB-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 148000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+    "name": "Pack 10 Tea Bags",
+    "sku": "THJ-013-TLM-10TB",
+    "options": {"pack": "10 Tea Bags"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+    "name": "Pack 25 Tea Bags",
+    "sku": "THJ-013-TLM-25TB",
+    "options": {"pack": "25 Tea Bags"},
+    "price_adjustment": 28000,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "kopi-arabica-ethiopia-yirgacheffe-light-roast",
+    "name": "100 Gram",
+    "sku": "KPI-017-ETH-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kopi-arabica-ethiopia-yirgacheffe-light-roast",
+    "name": "200 Gram",
+    "sku": "KPI-017-ETH-200G",
+    "options": {"weight": "200g"},
+    "price_adjustment": 90000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "teh-darjeeling-first-flush-black-tea",
+    "name": "25 Gram",
+    "sku": "THJ-014-DAR-25G",
+    "options": {"weight": "25g"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "teh-darjeeling-first-flush-black-tea",
+    "name": "50 Gram",
+    "sku": "THJ-014-DAR-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 185000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "kopi-v60-drip-bag-single-serve-filter",
+    "name": "Box 5 Drip Bags",
+    "sku": "KPI-018-DRB-5DB",
+    "options": {"pack": "5 Drip Bags"},
+    "price_adjustment": 0,
+    "stock_quantity": 88
+  },
+  {
+    "product_slug": "kopi-v60-drip-bag-single-serve-filter",
+    "name": "Box 10 Drip Bags",
+    "sku": "KPI-018-DRB-10DB",
+    "options": {"pack": "10 Drip Bags"},
+    "price_adjustment": 16000,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "kopi-v60-drip-bag-single-serve-filter",
+    "name": "Box 20 Drip Bags",
+    "sku": "KPI-018-DRB-20DB",
+    "options": {"pack": "20 Drip Bags"},
+    "price_adjustment": 30000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "teh-chai-masala-indian-spiced-milk-tea",
+    "name": "50 Gram",
+    "sku": "THJ-015-CHM-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "teh-chai-masala-indian-spiced-milk-tea",
+    "name": "100 Gram",
+    "sku": "THJ-015-CHM-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 52000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+    "name": "100 Gram",
+    "sku": "KPI-019-KRC-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+    "name": "250 Gram",
+    "sku": "KPI-019-KRC-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 88000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+    "name": "500 Gram",
+    "sku": "KPI-019-KRC-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 200000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "kopi-latte-art-kit-barista-home-starter",
+    "name": "Starter Kit Complete",
+    "sku": "KPI-020-LAK-KIT",
+    "options": {"variant": "Complete Kit"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "teh-green-tea-matcha-latte-powder-blend",
+    "name": "Pack 120 Gram (10 Cups)",
+    "sku": "THJ-016-MLB-120G",
+    "options": {"pack": "120g (10 Cups)"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "teh-green-tea-matcha-latte-powder-blend",
+    "name": "Pack 240 Gram (20 Cups)",
+    "sku": "THJ-016-MLB-240G",
+    "options": {"pack": "240g (20 Cups)"},
+    "price_adjustment": 38000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "teh-fruit-infusion-mixed-berries-vitamin",
+    "name": "Pack 15 Tea Bags",
+    "sku": "THJ-017-MBR-15TB",
+    "options": {"pack": "15 Tea Bags"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "teh-fruit-infusion-mixed-berries-vitamin",
+    "name": "Pack 30 Tea Bags",
+    "sku": "THJ-017-MBR-30TB",
+    "options": {"pack": "30 Tea Bags"},
+    "price_adjustment": 33000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kopi-bubuk-instan-tanpa-gula-sugar-free",
+    "name": "Jar 50 Gram",
+    "sku": "KPI-021-SGF-50G",
+    "options": {"weight": "50g Jar"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "kopi-bubuk-instan-tanpa-gula-sugar-free",
+    "name": "Jar 100 Gram",
+    "sku": "KPI-021-SGF-100G",
+    "options": {"weight": "100g Jar"},
+    "price_adjustment": 35000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "teh-celup-ekonomis-family-pack-value",
+    "name": "Pack 25 Tea Bags",
+    "sku": "THJ-018-TCP-25TB",
+    "options": {"pack": "25 Tea Bags"},
+    "price_adjustment": 0,
+    "stock_quantity": 95
+  },
+  {
+    "product_slug": "teh-celup-ekonomis-family-pack-value",
+    "name": "Pack 50 Tea Bags",
+    "sku": "THJ-018-TCP-50TB",
+    "options": {"pack": "50 Tea Bags"},
+    "price_adjustment": 18000,
+    "stock_quantity": 75
+  },
+  {
+    "product_slug": "teh-celup-ekonomis-family-pack-value",
+    "name": "Pack 100 Tea Bags",
+    "sku": "THJ-018-TCP-100TB",
+    "options": {"pack": "100 Tea Bags"},
+    "price_adjustment": 33000,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kopi-arabica-colombia-supremo-reserve",
+    "name": "250 Gram",
+    "sku": "KPI-022-COL-250G",
+    "options": {"weight": "250g"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kopi-arabica-colombia-supremo-reserve",
+    "name": "500 Gram",
+    "sku": "KPI-022-COL-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 105000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "kopi-arabica-colombia-supremo-reserve",
+    "name": "1 Kg",
+    "sku": "KPI-022-COL-1KG",
+    "options": {"weight": "1kg"},
+    "price_adjustment": 245000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "teh-english-breakfast-full-bodied-strong",
+    "name": "50 Gram",
+    "sku": "THJ-019-EBT-50G",
+    "options": {"weight": "50g"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "teh-english-breakfast-full-bodied-strong",
+    "name": "100 Gram",
+    "sku": "THJ-019-EBT-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 52000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "kopi-sachet-kopi-hitam-strong-extra-bold",
+    "name": "Pack 5 Sachet",
+    "sku": "KPI-023-KHB-5S",
+    "options": {"pack": "5 Sachet"},
+    "price_adjustment": 0,
+    "stock_quantity": 88
+  },
+  {
+    "product_slug": "kopi-sachet-kopi-hitam-strong-extra-bold",
+    "name": "Pack 10 Sachet",
+    "sku": "KPI-023-KHB-10S",
+    "options": {"pack": "10 Sachet"},
+    "price_adjustment": 18000,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "kopi-sachet-kopi-hitam-strong-extra-bold",
+    "name": "Pack 20 Sachet",
+    "sku": "KPI-023-KHB-20S",
+    "options": {"pack": "20 Sachet"},
+    "price_adjustment": 34000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "teh-ginseng-panax-energy-boosting-herbal",
+    "name": "Pack 40 Gram",
+    "sku": "THJ-020-GNS-40G",
+    "options": {"pack": "40g"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "teh-ginseng-panax-energy-boosting-herbal",
+    "name": "Pack 80 Gram",
+    "sku": "THJ-020-GNS-80G",
+    "options": {"pack": "80g"},
+    "price_adjustment": 75000,
+    "stock_quantity": 24
+  }
+]

@@ -1,0 +1,2002 @@
+[
+  {
+    "product_slug": "celana-jeans-slim-fit-dark-indigo-stretch",
+    "name": "Waist 28",
+    "sku": "PNT-001-SLD-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-jeans-slim-fit-dark-indigo-stretch",
+    "name": "Waist 30",
+    "sku": "PNT-001-SLD-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-jeans-slim-fit-dark-indigo-stretch",
+    "name": "Waist 32",
+    "sku": "PNT-001-SLD-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "celana-jeans-slim-fit-dark-indigo-stretch",
+    "name": "Waist 34",
+    "sku": "PNT-001-SLD-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "celana-jeans-slim-fit-dark-indigo-stretch",
+    "name": "Waist 36",
+    "sku": "PNT-001-SLD-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-jeans-straight-leg-classic-blue-medium-wash",
+    "name": "Waist 28",
+    "sku": "PNT-002-STC-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-jeans-straight-leg-classic-blue-medium-wash",
+    "name": "Waist 30",
+    "sku": "PNT-002-STC-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-jeans-straight-leg-classic-blue-medium-wash",
+    "name": "Waist 32",
+    "sku": "PNT-002-STC-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "celana-jeans-straight-leg-classic-blue-medium-wash",
+    "name": "Waist 34",
+    "sku": "PNT-002-STC-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-jeans-straight-leg-classic-blue-medium-wash",
+    "name": "Waist 36",
+    "sku": "PNT-002-STC-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-jeans-relaxed-fit-light-blue-casual-comfort",
+    "name": "Waist 28",
+    "sku": "PNT-003-RLL-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-jeans-relaxed-fit-light-blue-casual-comfort",
+    "name": "Waist 30",
+    "sku": "PNT-003-RLL-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "celana-jeans-relaxed-fit-light-blue-casual-comfort",
+    "name": "Waist 32",
+    "sku": "PNT-003-RLL-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "celana-jeans-relaxed-fit-light-blue-casual-comfort",
+    "name": "Waist 34",
+    "sku": "PNT-003-RLL-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "celana-jeans-relaxed-fit-light-blue-casual-comfort",
+    "name": "Waist 36",
+    "sku": "PNT-003-RLL-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-khaki-classic-essential",
+    "name": "Waist 28",
+    "sku": "PNT-004-CKS-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-khaki-classic-essential",
+    "name": "Waist 30",
+    "sku": "PNT-004-CKS-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-khaki-classic-essential",
+    "name": "Waist 32",
+    "sku": "PNT-004-CKS-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-khaki-classic-essential",
+    "name": "Waist 34",
+    "sku": "PNT-004-CKS-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-khaki-classic-essential",
+    "name": "Waist 36",
+    "sku": "PNT-004-CKS-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-navy-smart-casual",
+    "name": "Waist 28",
+    "sku": "PNT-005-CRN-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 33
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-navy-smart-casual",
+    "name": "Waist 30",
+    "sku": "PNT-005-CRN-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-navy-smart-casual",
+    "name": "Waist 32",
+    "sku": "PNT-005-CRN-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-navy-smart-casual",
+    "name": "Waist 34",
+    "sku": "PNT-005-CRN-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-navy-smart-casual",
+    "name": "Waist 36",
+    "sku": "PNT-005-CRN-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-black-sleek-monochrome",
+    "name": "Waist 28",
+    "sku": "PNT-006-CBK-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-black-sleek-monochrome",
+    "name": "Waist 30",
+    "sku": "PNT-006-CBK-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-black-sleek-monochrome",
+    "name": "Waist 32",
+    "sku": "PNT-006-CBK-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-black-sleek-monochrome",
+    "name": "Waist 34",
+    "sku": "PNT-006-CBK-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-black-sleek-monochrome",
+    "name": "Waist 36",
+    "sku": "PNT-006-CBK-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-wool-blend-charcoal-grey-executive",
+    "name": "Waist 28",
+    "sku": "PNT-007-FWC-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-wool-blend-charcoal-grey-executive",
+    "name": "Waist 30",
+    "sku": "PNT-007-FWC-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-formal-wool-blend-charcoal-grey-executive",
+    "name": "Waist 32",
+    "sku": "PNT-007-FWC-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-formal-wool-blend-charcoal-grey-executive",
+    "name": "Waist 34",
+    "sku": "PNT-007-FWC-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-formal-wool-blend-charcoal-grey-executive",
+    "name": "Waist 36",
+    "sku": "PNT-007-FWC-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-formal-navy-blue-business-professional",
+    "name": "Waist 28",
+    "sku": "PNT-008-FNV-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-formal-navy-blue-business-professional",
+    "name": "Waist 30",
+    "sku": "PNT-008-FNV-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-formal-navy-blue-business-professional",
+    "name": "Waist 32",
+    "sku": "PNT-008-FNV-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-formal-navy-blue-business-professional",
+    "name": "Waist 34",
+    "sku": "PNT-008-FNV-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-formal-navy-blue-business-professional",
+    "name": "Waist 36",
+    "sku": "PNT-008-FNV-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-formal-black-tuxedo-wedding-gala-event",
+    "name": "Waist 28",
+    "sku": "PNT-009-FTX-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-formal-black-tuxedo-wedding-gala-event",
+    "name": "Waist 30",
+    "sku": "PNT-009-FTX-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-formal-black-tuxedo-wedding-gala-event",
+    "name": "Waist 32",
+    "sku": "PNT-009-FTX-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-formal-black-tuxedo-wedding-gala-event",
+    "name": "Waist 34",
+    "sku": "PNT-009-FTX-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-black-tuxedo-wedding-gala-event",
+    "name": "Waist 36",
+    "sku": "PNT-009-FTX-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "celana-cargo-olive-green-outdoor-adventure-utility",
+    "name": "Waist 28",
+    "sku": "PNT-010-CGO-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-cargo-olive-green-outdoor-adventure-utility",
+    "name": "Waist 30",
+    "sku": "PNT-010-CGO-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-cargo-olive-green-outdoor-adventure-utility",
+    "name": "Waist 32",
+    "sku": "PNT-010-CGO-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-cargo-olive-green-outdoor-adventure-utility",
+    "name": "Waist 34",
+    "sku": "PNT-010-CGO-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-cargo-olive-green-outdoor-adventure-utility",
+    "name": "Waist 36",
+    "sku": "PNT-010-CGO-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-cargo-hitam-tactical-street-wear-urban",
+    "name": "Waist 28",
+    "sku": "PNT-011-CGB-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-cargo-hitam-tactical-street-wear-urban",
+    "name": "Waist 30",
+    "sku": "PNT-011-CGB-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "celana-cargo-hitam-tactical-street-wear-urban",
+    "name": "Waist 32",
+    "sku": "PNT-011-CGB-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "celana-cargo-hitam-tactical-street-wear-urban",
+    "name": "Waist 34",
+    "sku": "PNT-011-CGB-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-cargo-hitam-tactical-street-wear-urban",
+    "name": "Waist 36",
+    "sku": "PNT-011-CGB-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-jeans-skinny-fit-black-denim-edgy",
+    "name": "Waist 28",
+    "sku": "PNT-012-SKB-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-jeans-skinny-fit-black-denim-edgy",
+    "name": "Waist 30",
+    "sku": "PNT-012-SKB-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-jeans-skinny-fit-black-denim-edgy",
+    "name": "Waist 32",
+    "sku": "PNT-012-SKB-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "celana-jeans-skinny-fit-black-denim-edgy",
+    "name": "Waist 34",
+    "sku": "PNT-012-SKB-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "celana-jeans-skinny-fit-black-denim-edgy",
+    "name": "Waist 36",
+    "sku": "PNT-012-SKB-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-jeans-bootcut-medium-blue-vintage-retro",
+    "name": "Waist 28",
+    "sku": "PNT-013-BCT-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-jeans-bootcut-medium-blue-vintage-retro",
+    "name": "Waist 30",
+    "sku": "PNT-013-BCT-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-jeans-bootcut-medium-blue-vintage-retro",
+    "name": "Waist 32",
+    "sku": "PNT-013-BCT-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-jeans-bootcut-medium-blue-vintage-retro",
+    "name": "Waist 34",
+    "sku": "PNT-013-BCT-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-jeans-bootcut-medium-blue-vintage-retro",
+    "name": "Waist 36",
+    "sku": "PNT-013-BCT-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-beige-warm-neutral-everyday",
+    "name": "Waist 28",
+    "sku": "PNT-014-CBE-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-beige-warm-neutral-everyday",
+    "name": "Waist 30",
+    "sku": "PNT-014-CBE-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-beige-warm-neutral-everyday",
+    "name": "Waist 32",
+    "sku": "PNT-014-CBE-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-beige-warm-neutral-everyday",
+    "name": "Waist 34",
+    "sku": "PNT-014-CBE-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-beige-warm-neutral-everyday",
+    "name": "Waist 36",
+    "sku": "PNT-014-CBE-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-olive-earth-tone-outdoor",
+    "name": "Waist 28",
+    "sku": "PNT-015-COL-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-olive-earth-tone-outdoor",
+    "name": "Waist 30",
+    "sku": "PNT-015-COL-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-olive-earth-tone-outdoor",
+    "name": "Waist 32",
+    "sku": "PNT-015-COL-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-olive-earth-tone-outdoor",
+    "name": "Waist 34",
+    "sku": "PNT-015-COL-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-olive-earth-tone-outdoor",
+    "name": "Waist 36",
+    "sku": "PNT-015-COL-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-grey-melange-modern-business-casual",
+    "name": "Waist 28",
+    "sku": "PNT-016-FGM-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-formal-grey-melange-modern-business-casual",
+    "name": "Waist 30",
+    "sku": "PNT-016-FGM-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-formal-grey-melange-modern-business-casual",
+    "name": "Waist 32",
+    "sku": "PNT-016-FGM-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "celana-formal-grey-melange-modern-business-casual",
+    "name": "Waist 34",
+    "sku": "PNT-016-FGM-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-formal-grey-melange-modern-business-casual",
+    "name": "Waist 36",
+    "sku": "PNT-016-FGM-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-formal-brown-tan-classic-gentleman-style",
+    "name": "Waist 28",
+    "sku": "PNT-017-FBT-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-brown-tan-classic-gentleman-style",
+    "name": "Waist 30",
+    "sku": "PNT-017-FBT-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-formal-brown-tan-classic-gentleman-style",
+    "name": "Waist 32",
+    "sku": "PNT-017-FBT-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-formal-brown-tan-classic-gentleman-style",
+    "name": "Waist 34",
+    "sku": "PNT-017-FBT-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-formal-brown-tan-classic-gentleman-style",
+    "name": "Waist 36",
+    "sku": "PNT-017-FBT-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "celana-cargo-abu-abu-tactical-grey-street-utility",
+    "name": "Waist 28",
+    "sku": "PNT-018-CGA-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-cargo-abu-abu-tactical-grey-street-utility",
+    "name": "Waist 30",
+    "sku": "PNT-018-CGA-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-cargo-abu-abu-tactical-grey-street-utility",
+    "name": "Waist 32",
+    "sku": "PNT-018-CGA-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-cargo-abu-abu-tactical-grey-street-utility",
+    "name": "Waist 34",
+    "sku": "PNT-018-CGA-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-cargo-abu-abu-tactical-grey-street-utility",
+    "name": "Waist 36",
+    "sku": "PNT-018-CGA-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-jogger-pants-hitam-cotton-fleece-comfort",
+    "name": "Waist 28",
+    "sku": "PNT-019-JGH-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-jogger-pants-hitam-cotton-fleece-comfort",
+    "name": "Waist 30",
+    "sku": "PNT-019-JGH-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "celana-jogger-pants-hitam-cotton-fleece-comfort",
+    "name": "Waist 32",
+    "sku": "PNT-019-JGH-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "celana-jogger-pants-hitam-cotton-fleece-comfort",
+    "name": "Waist 34",
+    "sku": "PNT-019-JGH-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-jogger-pants-hitam-cotton-fleece-comfort",
+    "name": "Waist 36",
+    "sku": "PNT-019-JGH-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-jeans-tapered-fit-raw-denim-selvedge-premium",
+    "name": "Waist 28",
+    "sku": "PNT-020-SLV-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-jeans-tapered-fit-raw-denim-selvedge-premium",
+    "name": "Waist 30",
+    "sku": "PNT-020-SLV-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-jeans-tapered-fit-raw-denim-selvedge-premium",
+    "name": "Waist 32",
+    "sku": "PNT-020-SLV-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-jeans-tapered-fit-raw-denim-selvedge-premium",
+    "name": "Waist 34",
+    "sku": "PNT-020-SLV-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-jeans-tapered-fit-raw-denim-selvedge-premium",
+    "name": "Waist 36",
+    "sku": "PNT-020-SLV-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "celana-jeans-ripped-distressed-slim-blue-trendy",
+    "name": "Waist 28",
+    "sku": "PNT-021-RPP-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-jeans-ripped-distressed-slim-blue-trendy",
+    "name": "Waist 30",
+    "sku": "PNT-021-RPP-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-jeans-ripped-distressed-slim-blue-trendy",
+    "name": "Waist 32",
+    "sku": "PNT-021-RPP-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-jeans-ripped-distressed-slim-blue-trendy",
+    "name": "Waist 34",
+    "sku": "PNT-021-RPP-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-jeans-ripped-distressed-slim-blue-trendy",
+    "name": "Waist 36",
+    "sku": "PNT-021-RPP-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-stone-grey-contemporary-clean",
+    "name": "Waist 28",
+    "sku": "PNT-022-CSG-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-stone-grey-contemporary-clean",
+    "name": "Waist 30",
+    "sku": "PNT-022-CSG-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-stone-grey-contemporary-clean",
+    "name": "Waist 32",
+    "sku": "PNT-022-CSG-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-stone-grey-contemporary-clean",
+    "name": "Waist 34",
+    "sku": "PNT-022-CSG-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-stone-grey-contemporary-clean",
+    "name": "Waist 36",
+    "sku": "PNT-022-CSG-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-burgundy-wine-bold-accent",
+    "name": "Waist 28",
+    "sku": "PNT-023-CBG-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-burgundy-wine-bold-accent",
+    "name": "Waist 30",
+    "sku": "PNT-023-CBG-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-burgundy-wine-bold-accent",
+    "name": "Waist 32",
+    "sku": "PNT-023-CBG-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-burgundy-wine-bold-accent",
+    "name": "Waist 34",
+    "sku": "PNT-023-CBG-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-chino-regular-fit-burgundy-wine-bold-accent",
+    "name": "Waist 36",
+    "sku": "PNT-023-CBG-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-formal-navy-pinstripe-power-suit-bottom",
+    "name": "Waist 28",
+    "sku": "PNT-024-FPS-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-formal-navy-pinstripe-power-suit-bottom",
+    "name": "Waist 30",
+    "sku": "PNT-024-FPS-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-formal-navy-pinstripe-power-suit-bottom",
+    "name": "Waist 32",
+    "sku": "PNT-024-FPS-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-formal-navy-pinstripe-power-suit-bottom",
+    "name": "Waist 34",
+    "sku": "PNT-024-FPS-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-navy-pinstripe-power-suit-bottom",
+    "name": "Waist 36",
+    "sku": "PNT-024-FPS-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "celana-formal-light-grey-summer-weight-tropical",
+    "name": "Waist 28",
+    "sku": "PNT-025-FLG-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-light-grey-summer-weight-tropical",
+    "name": "Waist 30",
+    "sku": "PNT-025-FLG-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-formal-light-grey-summer-weight-tropical",
+    "name": "Waist 32",
+    "sku": "PNT-025-FLG-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-formal-light-grey-summer-weight-tropical",
+    "name": "Waist 34",
+    "sku": "PNT-025-FLG-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-formal-light-grey-summer-weight-tropical",
+    "name": "Waist 36",
+    "sku": "PNT-025-FLG-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "celana-cargo-coklat-khaki-field-explorer-multi-pocket",
+    "name": "Waist 28",
+    "sku": "PNT-026-CCK-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-cargo-coklat-khaki-field-explorer-multi-pocket",
+    "name": "Waist 30",
+    "sku": "PNT-026-CCK-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "celana-cargo-coklat-khaki-field-explorer-multi-pocket",
+    "name": "Waist 32",
+    "sku": "PNT-026-CCK-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "celana-cargo-coklat-khaki-field-explorer-multi-pocket",
+    "name": "Waist 34",
+    "sku": "PNT-026-CCK-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-cargo-coklat-khaki-field-explorer-multi-pocket",
+    "name": "Waist 36",
+    "sku": "PNT-026-CCK-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-jogger-pants-navy-tech-fleece-athletic",
+    "name": "Waist 28",
+    "sku": "PNT-027-JGN-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "celana-jogger-pants-navy-tech-fleece-athletic",
+    "name": "Waist 30",
+    "sku": "PNT-027-JGN-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 54
+  },
+  {
+    "product_slug": "celana-jogger-pants-navy-tech-fleece-athletic",
+    "name": "Waist 32",
+    "sku": "PNT-027-JGN-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "celana-jogger-pants-navy-tech-fleece-athletic",
+    "name": "Waist 34",
+    "sku": "PNT-027-JGN-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-jogger-pants-navy-tech-fleece-athletic",
+    "name": "Waist 36",
+    "sku": "PNT-027-JGN-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-linen-putih-beach-resort-summer-holiday",
+    "name": "Waist 28",
+    "sku": "PNT-028-LNP-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-linen-putih-beach-resort-summer-holiday",
+    "name": "Waist 30",
+    "sku": "PNT-028-LNP-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-linen-putih-beach-resort-summer-holiday",
+    "name": "Waist 32",
+    "sku": "PNT-028-LNP-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-linen-putih-beach-resort-summer-holiday",
+    "name": "Waist 34",
+    "sku": "PNT-028-LNP-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-linen-putih-beach-resort-summer-holiday",
+    "name": "Waist 36",
+    "sku": "PNT-028-LNP-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "celana-linen-blend-beige-smart-casual-vacation",
+    "name": "Waist 28",
+    "sku": "PNT-029-LNB-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-linen-blend-beige-smart-casual-vacation",
+    "name": "Waist 30",
+    "sku": "PNT-029-LNB-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-linen-blend-beige-smart-casual-vacation",
+    "name": "Waist 32",
+    "sku": "PNT-029-LNB-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-linen-blend-beige-smart-casual-vacation",
+    "name": "Waist 34",
+    "sku": "PNT-029-LNB-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-linen-blend-beige-smart-casual-vacation",
+    "name": "Waist 36",
+    "sku": "PNT-029-LNB-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "celana-linen-olive-green-outdoor-nature-friendly",
+    "name": "Waist 28",
+    "sku": "PNT-030-LNO-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-linen-olive-green-outdoor-nature-friendly",
+    "name": "Waist 30",
+    "sku": "PNT-030-LNO-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-linen-olive-green-outdoor-nature-friendly",
+    "name": "Waist 32",
+    "sku": "PNT-030-LNO-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-linen-olive-green-outdoor-nature-friendly",
+    "name": "Waist 34",
+    "sku": "PNT-030-LNO-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-linen-olive-green-outdoor-nature-friendly",
+    "name": "Waist 36",
+    "sku": "PNT-030-LNO-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "celana-jeans-high-waisted-vintage-50s-style-blue",
+    "name": "Waist 28",
+    "sku": "PNT-031-HWV-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-jeans-high-waisted-vintage-50s-style-blue",
+    "name": "Waist 30",
+    "sku": "PNT-031-HWV-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-jeans-high-waisted-vintage-50s-style-blue",
+    "name": "Waist 32",
+    "sku": "PNT-031-HWV-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-jeans-high-waisted-vintage-50s-style-blue",
+    "name": "Waist 34",
+    "sku": "PNT-031-HWV-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-jeans-high-waisted-vintage-50s-style-blue",
+    "name": "Waist 36",
+    "sku": "PNT-031-HWV-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "celana-jeans-carpenter-workwear-blue-heavy-duty",
+    "name": "Waist 28",
+    "sku": "PNT-032-CRP-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-jeans-carpenter-workwear-blue-heavy-duty",
+    "name": "Waist 30",
+    "sku": "PNT-032-CRP-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-jeans-carpenter-workwear-blue-heavy-duty",
+    "name": "Waist 32",
+    "sku": "PNT-032-CRP-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-jeans-carpenter-workwear-blue-heavy-duty",
+    "name": "Waist 34",
+    "sku": "PNT-032-CRP-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-jeans-carpenter-workwear-blue-heavy-duty",
+    "name": "Waist 36",
+    "sku": "PNT-032-CRP-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-chino-tapered-fit-white-preppy-clean-look",
+    "name": "Waist 28",
+    "sku": "PNT-033-CPW-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-chino-tapered-fit-white-preppy-clean-look",
+    "name": "Waist 30",
+    "sku": "PNT-033-CPW-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-chino-tapered-fit-white-preppy-clean-look",
+    "name": "Waist 32",
+    "sku": "PNT-033-CPW-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "celana-chino-tapered-fit-white-preppy-clean-look",
+    "name": "Waist 34",
+    "sku": "PNT-033-CPW-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-chino-tapered-fit-white-preppy-clean-look",
+    "name": "Waist 36",
+    "sku": "PNT-033-CPW-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-forest-green-outdoorsy-fresh",
+    "name": "Waist 28",
+    "sku": "PNT-034-CFG-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-forest-green-outdoorsy-fresh",
+    "name": "Waist 30",
+    "sku": "PNT-034-CFG-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-forest-green-outdoorsy-fresh",
+    "name": "Waist 32",
+    "sku": "PNT-034-CFG-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-forest-green-outdoorsy-fresh",
+    "name": "Waist 34",
+    "sku": "PNT-034-CFG-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-forest-green-outdoorsy-fresh",
+    "name": "Waist 36",
+    "sku": "PNT-034-CFG-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-formal-cream-off-white-summer-wedding-guest",
+    "name": "Waist 28",
+    "sku": "PNT-035-FCR-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-formal-cream-off-white-summer-wedding-guest",
+    "name": "Waist 30",
+    "sku": "PNT-035-FCR-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-formal-cream-off-white-summer-wedding-guest",
+    "name": "Waist 32",
+    "sku": "PNT-035-FCR-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-formal-cream-off-white-summer-wedding-guest",
+    "name": "Waist 34",
+    "sku": "PNT-035-FCR-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-formal-cream-off-white-summer-wedding-guest",
+    "name": "Waist 36",
+    "sku": "PNT-035-FCR-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "celana-formal-black-slim-fit-modern-executive-travel",
+    "name": "Waist 28",
+    "sku": "PNT-036-FBS-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-formal-black-slim-fit-modern-executive-travel",
+    "name": "Waist 30",
+    "sku": "PNT-036-FBS-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-formal-black-slim-fit-modern-executive-travel",
+    "name": "Waist 32",
+    "sku": "PNT-036-FBS-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-formal-black-slim-fit-modern-executive-travel",
+    "name": "Waist 34",
+    "sku": "PNT-036-FBS-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-black-slim-fit-modern-executive-travel",
+    "name": "Waist 36",
+    "sku": "PNT-036-FBS-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "celana-cargo-hijau-army-military-inspired-combat",
+    "name": "Waist 28",
+    "sku": "PNT-037-CMA-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-cargo-hijau-army-military-inspired-combat",
+    "name": "Waist 30",
+    "sku": "PNT-037-CMA-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-cargo-hijau-army-military-inspired-combat",
+    "name": "Waist 32",
+    "sku": "PNT-037-CMA-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-cargo-hijau-army-military-inspired-combat",
+    "name": "Waist 34",
+    "sku": "PNT-037-CMA-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-cargo-hijau-army-military-inspired-combat",
+    "name": "Waist 36",
+    "sku": "PNT-037-CMA-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-jogger-pants-grey-marled-french-terry-lounge",
+    "name": "Waist 28",
+    "sku": "PNT-038-JGM-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-jogger-pants-grey-marled-french-terry-lounge",
+    "name": "Waist 30",
+    "sku": "PNT-038-JGM-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 56
+  },
+  {
+    "product_slug": "celana-jogger-pants-grey-marled-french-terry-lounge",
+    "name": "Waist 32",
+    "sku": "PNT-038-JGM-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 64
+  },
+  {
+    "product_slug": "celana-jogger-pants-grey-marled-french-terry-lounge",
+    "name": "Waist 34",
+    "sku": "PNT-038-JGM-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "celana-jogger-pants-grey-marled-french-terry-lounge",
+    "name": "Waist 36",
+    "sku": "PNT-038-JGM-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-linen-coklat-tan-earthy-natural-living",
+    "name": "Waist 28",
+    "sku": "PNT-039-LNT-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-linen-coklat-tan-earthy-natural-living",
+    "name": "Waist 30",
+    "sku": "PNT-039-LNT-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-linen-coklat-tan-earthy-natural-living",
+    "name": "Waist 32",
+    "sku": "PNT-039-LNT-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-linen-coklat-tan-earthy-natural-living",
+    "name": "Waist 34",
+    "sku": "PNT-039-LNT-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-linen-coklat-tan-earthy-natural-living",
+    "name": "Waist 36",
+    "sku": "PNT-039-LNT-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "celana-linen-stripe-navy-blue-nautical-summer",
+    "name": "Waist 28",
+    "sku": "PNT-040-LNS-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-linen-stripe-navy-blue-nautical-summer",
+    "name": "Waist 30",
+    "sku": "PNT-040-LNS-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-linen-stripe-navy-blue-nautical-summer",
+    "name": "Waist 32",
+    "sku": "PNT-040-LNS-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-linen-stripe-navy-blue-nautical-summer",
+    "name": "Waist 34",
+    "sku": "PNT-040-LNS-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-linen-stripe-navy-blue-nautical-summer",
+    "name": "Waist 36",
+    "sku": "PNT-040-LNS-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "celana-jeans-wide-leg-baggy-90s-hip-hop-blue",
+    "name": "Waist 28",
+    "sku": "PNT-041-WLB-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-jeans-wide-leg-baggy-90s-hip-hop-blue",
+    "name": "Waist 30",
+    "sku": "PNT-041-WLB-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-jeans-wide-leg-baggy-90s-hip-hop-blue",
+    "name": "Waist 32",
+    "sku": "PNT-041-WLB-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-jeans-wide-leg-baggy-90s-hip-hop-blue",
+    "name": "Waist 34",
+    "sku": "PNT-041-WLB-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-jeans-wide-leg-baggy-90s-hip-hop-blue",
+    "name": "Waist 36",
+    "sku": "PNT-041-WLB-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-jeans-mom-fit-tapered-retro-comfort-blue",
+    "name": "Waist 28",
+    "sku": "PNT-042-MMT-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-jeans-mom-fit-tapered-retro-comfort-blue",
+    "name": "Waist 30",
+    "sku": "PNT-042-MMT-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-jeans-mom-fit-tapered-retro-comfort-blue",
+    "name": "Waist 32",
+    "sku": "PNT-042-MMT-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-jeans-mom-fit-tapered-retro-comfort-blue",
+    "name": "Waist 34",
+    "sku": "PNT-042-MMT-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-jeans-mom-fit-tapered-retro-comfort-blue",
+    "name": "Waist 36",
+    "sku": "PNT-042-MMT-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-chino-wide-leg-flowy-contemporary-fashion",
+    "name": "Waist 28",
+    "sku": "PNT-043-CWL-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-chino-wide-leg-flowy-contemporary-fashion",
+    "name": "Waist 30",
+    "sku": "PNT-043-CWL-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "celana-chino-wide-leg-flowy-contemporary-fashion",
+    "name": "Waist 32",
+    "sku": "PNT-043-CWL-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "celana-chino-wide-leg-flowy-contemporary-fashion",
+    "name": "Waist 34",
+    "sku": "PNT-043-CWL-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-chino-wide-leg-flowy-contemporary-fashion",
+    "name": "Waist 36",
+    "sku": "PNT-043-CWL-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-dusty-rose-color-trend-bold",
+    "name": "Waist 28",
+    "sku": "PNT-044-CDR-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-dusty-rose-color-trend-bold",
+    "name": "Waist 30",
+    "sku": "PNT-044-CDR-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-dusty-rose-color-trend-bold",
+    "name": "Waist 32",
+    "sku": "PNT-044-CDR-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-dusty-rose-color-trend-bold",
+    "name": "Waist 34",
+    "sku": "PNT-044-CDR-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-chino-slim-fit-dusty-rose-color-trend-bold",
+    "name": "Waist 36",
+    "sku": "PNT-044-CDR-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-formal-plaid-check-brown-autumn-winter-classic",
+    "name": "Waist 28",
+    "sku": "PNT-045-FPC-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-formal-plaid-check-brown-autumn-winter-classic",
+    "name": "Waist 30",
+    "sku": "PNT-045-FPC-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-formal-plaid-check-brown-autumn-winter-classic",
+    "name": "Waist 32",
+    "sku": "PNT-045-FPC-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-formal-plaid-check-brown-autumn-winter-classic",
+    "name": "Waist 34",
+    "sku": "PNT-045-FPC-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "celana-formal-plaid-check-brown-autumn-winter-classic",
+    "name": "Waist 36",
+    "sku": "PNT-045-FPC-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "celana-formal-windowpane-grey-light-pattern-modern",
+    "name": "Waist 28",
+    "sku": "PNT-046-FWP-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "celana-formal-windowpane-grey-light-pattern-modern",
+    "name": "Waist 30",
+    "sku": "PNT-046-FWP-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "celana-formal-windowpane-grey-light-pattern-modern",
+    "name": "Waist 32",
+    "sku": "PNT-046-FWP-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-formal-windowpane-grey-light-pattern-modern",
+    "name": "Waist 34",
+    "sku": "PNT-046-FWP-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-formal-windowpane-grey-light-pattern-modern",
+    "name": "Waist 36",
+    "sku": "PNT-046-FWP-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "celana-cargo-slim-fit-technical-hiking-trail-ready",
+    "name": "Waist 28",
+    "sku": "PNT-047-CHT-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-cargo-slim-fit-technical-hiking-trail-ready",
+    "name": "Waist 30",
+    "sku": "PNT-047-CHT-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-cargo-slim-fit-technical-hiking-trail-ready",
+    "name": "Waist 32",
+    "sku": "PNT-047-CHT-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-cargo-slim-fit-technical-hiking-trail-ready",
+    "name": "Waist 34",
+    "sku": "PNT-047-CHT-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-cargo-slim-fit-technical-hiking-trail-ready",
+    "name": "Waist 36",
+    "sku": "PNT-047-CHT-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "celana-jogger-tech-knit-performance-all-day-active",
+    "name": "Waist 28",
+    "sku": "PNT-048-JTK-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-jogger-tech-knit-performance-all-day-active",
+    "name": "Waist 30",
+    "sku": "PNT-048-JTK-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "celana-jogger-tech-knit-performance-all-day-active",
+    "name": "Waist 32",
+    "sku": "PNT-048-JTK-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "celana-jogger-tech-knit-performance-all-day-active",
+    "name": "Waist 34",
+    "sku": "PNT-048-JTK-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "celana-jogger-tech-knit-performance-all-day-active",
+    "name": "Waist 36",
+    "sku": "PNT-048-JTK-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-linen-black-dress-linen-evening-sophisticated",
+    "name": "Waist 28",
+    "sku": "PNT-049-LNBK-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "celana-linen-black-dress-linen-evening-sophisticated",
+    "name": "Waist 30",
+    "sku": "PNT-049-LNBK-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "celana-linen-black-dress-linen-evening-sophisticated",
+    "name": "Waist 32",
+    "sku": "PNT-049-LNBK-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "celana-linen-black-dress-linen-evening-sophisticated",
+    "name": "Waist 34",
+    "sku": "PNT-049-LNBK-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-linen-black-dress-linen-evening-sophisticated",
+    "name": "Waist 36",
+    "sku": "PNT-049-LNBK-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "celana-linen-blend-charcoal-grey-smart-linen-hybrid",
+    "name": "Waist 28",
+    "sku": "PNT-050-LNC-28",
+    "options": {"waist_size": "28"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "celana-linen-blend-charcoal-grey-smart-linen-hybrid",
+    "name": "Waist 30",
+    "sku": "PNT-050-LNC-30",
+    "options": {"waist_size": "30"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-linen-blend-charcoal-grey-smart-linen-hybrid",
+    "name": "Waist 32",
+    "sku": "PNT-050-LNC-32",
+    "options": {"waist_size": "32"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-linen-blend-charcoal-grey-smart-linen-hybrid",
+    "name": "Waist 34",
+    "sku": "PNT-050-LNC-34",
+    "options": {"waist_size": "34"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "celana-linen-blend-charcoal-grey-smart-linen-hybrid",
+    "name": "Waist 36",
+    "sku": "PNT-050-LNC-36",
+    "options": {"waist_size": "36"},
+    "price_adjustment": 25000,
+    "stock_quantity": 12
+  }
+]

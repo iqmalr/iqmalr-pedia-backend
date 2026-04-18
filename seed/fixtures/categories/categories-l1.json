@@ -1,0 +1,274 @@
+[
+  {
+    "name": "Smartphones",
+    "slug": "smartphones",
+    "description": "Mobile phones and accessories",
+    "parent_slug": "electronics",
+    "level": 1,
+    "sort_order": 1
+  },
+  {
+    "name": "Laptops",
+    "slug": "laptops",
+    "description": "Laptops and notebooks",
+    "parent_slug": "electronics",
+    "level": 1,
+    "sort_order": 2
+  },
+  {
+    "name": "Audio & Headphones",
+    "slug": "audio-headphones",
+    "description": "Speakers, headphones, and audio equipment",
+    "parent_slug": "electronics",
+    "level": 1,
+    "sort_order": 3
+  },
+  {
+    "name": "Cameras & Photography",
+    "slug": "cameras-photography",
+    "description": "DSLR, mirrorless, action cameras, lenses",
+    "parent_slug": "electronics",
+    "level": 1,
+    "sort_order": 4
+  },
+  {
+    "name": "Wearables & Smartwatches",
+    "slug": "wearables-smartwatches",
+    "description": "Apple Watch, Galaxy Watch, fitness trackers",
+    "parent_slug": "electronics",
+    "level": 1,
+    "sort_order": 5
+  },
+  {
+    "name": "Gaming & Consoles",
+    "slug": "gaming-consoles",
+    "description": "PlayStation, Xbox, Nintendo, gaming accessories",
+    "parent_slug": "electronics",
+    "level": 1,
+    "sort_order": 6
+  },
+  {
+    "name": "TV & Entertainment",
+    "slug": "tv-entertainment",
+    "description": "Smart TVs, streaming devices, projectors",
+    "parent_slug": "electronics",
+    "level": 1,
+    "sort_order": 7
+  },
+  {
+    "name": "Men's Clothing",
+    "slug": "mens-clothing",
+    "description": "Men's shirts, pants, and outerwear",
+    "parent_slug": "fashion",
+    "level": 1,
+    "sort_order": 1
+  },
+  {
+    "name": "Women's Clothing",
+    "slug": "womens-clothing",
+    "description": "Women's dresses, tops, and outerwear",
+    "parent_slug": "fashion",
+    "level": 1,
+    "sort_order": 2
+  },
+  {
+    "name": "Shoes",
+    "slug": "shoes",
+    "description": "Sneakers, sandals, and formal shoes",
+    "parent_slug": "fashion",
+    "level": 1,
+    "sort_order": 3
+  },
+  {
+    "name": "Accessories",
+    "slug": "accessories",
+    "description": "Bags, watches, hats, and jewelry",
+    "parent_slug": "fashion",
+    "level": 1,
+    "sort_order": 4
+  },
+  {
+    "name": "Kids & Baby Fashion",
+    "slug": "kids-baby-fashion",
+    "description": "Clothing and accessories for children and babies",
+    "parent_slug": "fashion",
+    "level": 1,
+    "sort_order": 5
+  },
+  {
+    "name": "Kitchen",
+    "slug": "kitchen",
+    "description": "Cookware, utensils, and kitchen appliances",
+    "parent_slug": "home-living",
+    "level": 1,
+    "sort_order": 1
+  },
+  {
+    "name": "Furniture",
+    "slug": "furniture",
+    "description": "Sofas, beds, tables, chairs, storage",
+    "parent_slug": "home-living",
+    "level": 1,
+    "sort_order": 2
+  },
+  {
+    "name": "Bedding & Bath",
+    "slug": "bedding-bath",
+    "description": "Sheets, towels, pillows, bath mats",
+    "parent_slug": "home-living",
+    "level": 1,
+    "sort_order": 3
+  },
+  {
+    "name": "Home Decor",
+    "slug": "home-decor",
+    "description": "Wall art, vases, candles, decorative items",
+    "parent_slug": "home-living",
+    "level": 1,
+    "sort_order": 4
+  },
+  {
+    "name": "Lighting",
+    "slug": "lighting",
+    "description": "Lamps, chandeliers, LED strips, bulbs",
+    "parent_slug": "home-living",
+    "level": 1,
+    "sort_order": 5
+  },
+  {
+    "name": "Coffee & Tea",
+    "slug": "coffee-tea",
+    "description": "Coffee beans, ground coffee, tea bags, instant",
+    "parent_slug": "food-beverages",
+    "level": 1,
+    "sort_order": 1
+  },
+  {
+    "name": "Snacks & Confectionery",
+    "slug": "snacks-confectionery",
+    "description": "Chips, cookies, candies, nuts, dried fruit",
+    "parent_slug": "food-beverages",
+    "level": 1,
+    "sort_order": 2
+  },
+  {
+    "name": "Beverages & Drinks",
+    "slug": "beverages-drinks",
+    "description": "Soft drinks, juice, milk, energy drinks",
+    "parent_slug": "food-beverages",
+    "level": 1,
+    "sort_order": 3
+  },
+  {
+    "name": "Food Staples",
+    "slug": "food-staples",
+    "description": "Rice, cooking oil, flour, spices, sauces",
+    "parent_slug": "food-beverages",
+    "level": 1,
+    "sort_order": 4
+  },
+  {
+    "name": "Health Food & Organic",
+    "slug": "health-food-organic",
+    "description": "Organic products, superfoods, diet supplements",
+    "parent_slug": "food-beverages",
+    "level": 1,
+    "sort_order": 5
+  },
+  {
+    "name": "Sportswear & Activewear",
+    "slug": "sportswear-activewear",
+    "description": "Gym clothes, compression wear, sports bras",
+    "parent_slug": "sports-outdoors",
+    "level": 1,
+    "sort_order": 1
+  },
+  {
+    "name": "Fitness Equipment",
+    "slug": "fitness-equipment",
+    "description": "Dumbbells, resistance bands, yoga mats",
+    "parent_slug": "sports-outdoors",
+    "level": 1,
+    "sort_order": 2
+  },
+  {
+    "name": "Team Sports",
+    "slug": "team-sports",
+    "description": "Football, basketball, badminton equipment",
+    "parent_slug": "sports-outdoors",
+    "level": 1,
+    "sort_order": 3
+  },
+  {
+    "name": "Cycling",
+    "slug": "cycling",
+    "description": "Bicycles, helmets, bike accessories",
+    "parent_slug": "sports-outdoors",
+    "level": 1,
+    "sort_order": 4
+  },
+  {
+    "name": "Camping & Hiking",
+    "slug": "camping-hiking",
+    "description": "Tents, sleeping bags, backpacks, outdoor gear",
+    "parent_slug": "sports-outdoors",
+    "level": 1,
+    "sort_order": 5
+  },
+  {
+    "name": "Water Sports",
+    "slug": "water-sports",
+    "description": "Swimming, diving, surfing equipment",
+    "parent_slug": "sports-outdoors",
+    "level": 1,
+    "sort_order": 6
+  },
+  {
+    "name": "Skincare",
+    "slug": "skincare",
+    "description": "Facial cleanser, moisturizer, serum, sunscreen",
+    "parent_slug": "health-beauty",
+    "level": 1,
+    "sort_order": 1
+  },
+  {
+    "name": "Makeup",
+    "slug": "makeup",
+    "description": "Foundation, lipstick, eyeshadow, makeup tools",
+    "parent_slug": "health-beauty",
+    "level": 1,
+    "sort_order": 2
+  },
+  {
+    "name": "Hair Care",
+    "slug": "hair-care",
+    "description": "Shampoo, conditioner, hair treatment, styling",
+    "parent_slug": "health-beauty",
+    "level": 1,
+    "sort_order": 3
+  },
+  {
+    "name": "Body Care & Personal Hygiene",
+    "slug": "body-care-hygiene",
+    "description": "Body lotion, soap, deodorant, oral care",
+    "parent_slug": "health-beauty",
+    "level": 1,
+    "sort_order": 4
+  },
+  {
+    "name": "Supplements & Vitamins",
+    "slug": "supplements-vitamins",
+    "description": "Multivitamins, protein, wellness supplements",
+    "parent_slug": "health-beauty",
+    "level": 1,
+    "sort_order": 5
+  },
+  {
+    "name": "Fragrances",
+    "slug": "fragrances",
+    "description": "Perfume, cologne, body mist",
+    "parent_slug": "health-beauty",
+    "level": 1,
+    "sort_order": 6
+  }
+]

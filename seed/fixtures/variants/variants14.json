@@ -1,0 +1,482 @@
+[
+  {
+    "product_slug": "tefal-unlimited-black-ih-frypan-24cm",
+    "name": "24cm",
+    "sku": "TFL-UNB24-001-24",
+    "options": {"size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "tefal-unlimited-black-ih-frypan-28cm",
+    "name": "28cm",
+    "sku": "TFL-UNB28-002-28",
+    "options": {"size": "28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "tefal-ingenio-expertise-non-stick-set-5pcs",
+    "name": "Set 5pcs Complete",
+    "sku": "TFL-IGEX5-003-FULL",
+    "options": {"variant": "Complete Set"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "tefal-so-chef-wok-30cm-anti-lengket",
+    "name": "30cm",
+    "sku": "TFL-SCW30-004-30",
+    "options": {"size": "30cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "oxone-ox-28-frypan-marble-coating-24cm",
+    "name": "24cm Black",
+    "sku": "OXN-OX2824-005-BLK24",
+    "options": {"color": "Black", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "oxone-ox-28-frypan-marble-coating-28cm",
+    "name": "28cm Black",
+    "sku": "OXN-OX2828-006-BLK28",
+    "options": {"color": "Black", "size": "28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "oxone-ox-73-cookware-set-12pcs-granite",
+    "name": "Set 12pcs Grey Granite",
+    "sku": "OXN-OX7312-007-GRY",
+    "options": {"color": "Grey Granite"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "maxim-valentino-frypan-granite-20cm",
+    "name": "20cm Black Granite",
+    "sku": "MXM-VFG20-008-BLK20",
+    "options": {"color": "Black Granite", "size": "20cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "maxim-valentino-frypan-granite-20cm",
+    "name": "20cm Red Granite",
+    "sku": "MXM-VFG20-008-RED20",
+    "options": {"color": "Red Granite", "size": "20cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "maxim-valentino-frypan-granite-24cm",
+    "name": "24cm Black Granite",
+    "sku": "MXM-VFG24-009-BLK24",
+    "options": {"color": "Black Granite", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "maxim-valentino-frypan-granite-24cm",
+    "name": "24cm Pink Granite",
+    "sku": "MXM-VFG24-009-PNK24",
+    "options": {"color": "Pink Granite", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "maxim-valentino-wajan-teflon-32cm-jumbo",
+    "name": "32cm Black",
+    "sku": "MXM-VWT32-010-BLK32",
+    "options": {"color": "Black", "size": "32cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "vicenza-vcp-20-ceramic-pan-20cm",
+    "name": "20cm White Ceramic",
+    "sku": "VCZ-VCP20-011-WHT20",
+    "options": {"color": "White Ceramic", "size": "20cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "vicenza-vcp-20-ceramic-pan-20cm",
+    "name": "20cm Green Ceramic",
+    "sku": "VCZ-VCP20-011-GRN20",
+    "options": {"color": "Green Ceramic", "size": "20cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "vicenza-vcp-24-ceramic-pan-24cm",
+    "name": "24cm White Ceramic",
+    "sku": "VCZ-VCP24-012-WHT24",
+    "options": {"color": "White Ceramic", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "vicenza-vcp-24-ceramic-pan-24cm",
+    "name": "24cm Blue Ceramic",
+    "sku": "VCZ-VCP24-012-BLU24",
+    "options": {"color": "Blue Ceramic", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "vicenza-stock-pot-aluminium-24cm-7l",
+    "name": "24cm 7L Silver",
+    "sku": "VCZ-SP247-013-SLV24",
+    "options": {"color": "Silver", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kirin-kfp-200s-stainless-steel-frypan-20cm",
+    "name": "20cm Mirror Polish",
+    "sku": "KRN-KFP20S-014-MP20",
+    "options": {"finish": "Mirror Polish", "size": "20cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "kirin-ksp-240s-saucepan-stainless-18cm-35l",
+    "name": "18cm 3.5L Mirror Polish",
+    "sku": "KRN-KSP18S-015-MP18",
+    "options": {"finish": "Mirror Polish", "size": "18cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "philips-premium-hd-frying-pan-24cm",
+    "name": "24cm Black",
+    "sku": "PHP-PHD24-016-BLK24",
+    "options": {"color": "Black", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "philips-avance-collection-wok-30cm",
+    "name": "30cm Black",
+    "sku": "PHP-ACW30-017-BLK30",
+    "options": {"color": "Black", "size": "30cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "cosmos-cwp-24-wajan-anti-lengket-24cm",
+    "name": "24cm Black",
+    "sku": "CSM-CWP24-018-BLK24",
+    "options": {"color": "Black", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "cosmos-csp-20-panci-teflon-20cm-dengan-tutup",
+    "name": "20cm with Glass Lid",
+    "sku": "CSM-CSP20-019-GL20",
+    "options": {"variant": "With Glass Lid", "size": "20cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "maspion-exona-frypan-24cm-anti-lengket",
+    "name": "24cm Classic Black",
+    "sku": "MSP-EX24-020-CLB24",
+    "options": {"color": "Classic Black", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 75
+  },
+  {
+    "product_slug": "maspion-exona-frypan-28cm-anti-lengket",
+    "name": "28cm Classic Black",
+    "sku": "MSP-EX28-021-CLB28",
+    "options": {"color": "Classic Black", "size": "28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "maspion-panggangan-grill-pan-26x26cm",
+    "name": "26x26cm Black",
+    "sku": "MSP-GP26-022-BLK26",
+    "options": {"color": "Black", "size": "26x26cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "supra-gold-frypan-splatter-guard-24cm",
+    "name": "24cm Black",
+    "sku": "SUP-SGF24-023-BLK24",
+    "options": {"color": "Black", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "supra-gold-saucepan-18cm-dengan-tutup-kaca",
+    "name": "18cm with Glass Lid",
+    "sku": "SUP-SGS18-024-GL18",
+    "options": {"variant": "With Glass Lid", "size": "18cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "yoshikawa-grill-pan-square-24cm-marble",
+    "name": "24cm Black Marble",
+    "sku": "YSK-GPS24-025-BLM24",
+    "options": {"color": "Black Marble", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "yoshikawa-wok-marble-30cm-dengan-tutup",
+    "name": "30cm with Glass Lid",
+    "sku": "YSK-WM30-026-GL30",
+    "options": {"variant": "With Glass Lid", "size": "30cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "ikea-hemlagad-frying-pan-28cm",
+    "name": "28cm Black",
+    "sku": "IKA-HLG28-027-BLK28",
+    "options": {"color": "Black", "size": "28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "ikea-vardagen-saucepan-with-lid-3l",
+    "name": "3L Stainless Steel",
+    "sku": "IKA-VDG3L-028-SS3L",
+    "options": {"material": "Stainless Steel", "capacity": "3L"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "ikea-senfskal-baking-sheet-large",
+    "name": "Large 40x28cm",
+    "sku": "IKA-SNK-029-LRG",
+    "options": {"size": "Large 40x28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "locknlock-ceramic-frypan-24cm",
+    "name": "24cm White Ceramic",
+    "sku": "LNK-LCF24-030-WHT24",
+    "options": {"color": "White Ceramic", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "locknlock-ceramic-frypan-24cm",
+    "name": "24cm Grey Ceramic",
+    "sku": "LNK-LCF24-030-GRY24",
+    "options": {"color": "Grey Ceramic", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "locknlock-hard-anodized-wok-30cm",
+    "name": "30cm Dark Grey",
+    "sku": "LNK-LHA30-031-DGY30",
+    "options": {"color": "Dark Grey", "size": "30cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "oxo-good-grips-non-stick-pro-frypan-24cm",
+    "name": "24cm Black",
+    "sku": "OXO-GGP24-032-BLK24",
+    "options": {"color": "Black", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "oxo-good-grips-stock-pot-6qt-with-lid",
+    "name": "6QT with Strainer Lid",
+    "sku": "OXO-GG6Q-033-ST6Q",
+    "options": {"variant": "Strainer Lid", "capacity": "6QT"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "scanpan-professional-frypan-24cm",
+    "name": "24cm Black",
+    "sku": "SCP-PRO24-034-BLK24",
+    "options": {"color": "Black", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "scanpan-techniq-wok-32cm",
+    "name": "32cm Black",
+    "sku": "SCP-TQ32-035-BLK32",
+    "options": {"color": "Black", "size": "32cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "tefal-resource-saucepan-set-3pcs-with-lids",
+    "name": "Set 3pcs 16+18+20cm",
+    "sku": "TFL-RSS3-036-SET3",
+    "options": {"variant": "3pc Set"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "oxone-ox-96-frypan-granite-22cm",
+    "name": "22cm Grey Granite",
+    "sku": "OXN-OX9622-037-GRY22",
+    "options": {"color": "Grey Granite", "size": "22cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "oxone-ox-96-frypan-granite-22cm",
+    "name": "22cm Black Granite",
+    "sku": "OXN-OX9622-037-BLK22",
+    "options": {"color": "Black Granite", "size": "22cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "maxim-valentino-saucepan-granite-18cm-with-lid",
+    "name": "18cm Red Granite with Lid",
+    "sku": "MXM-VSG18-038-RGD18",
+    "options": {"color": "Red Granite", "size": "18cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "maxim-valentino-saucepan-granite-18cm-with-lid",
+    "name": "18cm Blue Granite with Lid",
+    "sku": "MXM-VSG18-038-BLU18",
+    "options": {"color": "Blue Granite", "size": "18cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "vicenza-wok-granite-30cm-with-glass-lid",
+    "name": "30cm Black Granite with Lid",
+    "sku": "VCZ-WG30-039-BLK30",
+    "options": {"color": "Black Granite", "size": "30cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kirin-kdp-300s-deep-pot-stainless-24cm-8l",
+    "name": "24cm 8L Mirror Polish",
+    "sku": "KRN-KDP24S-040-MP24",
+    "options": {"finish": "Mirror Polish", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "philips-daily-collection-saucepan-16cm",
+    "name": "16cm Black",
+    "sku": "PHP-DSC16-041-BLK16",
+    "options": {"color": "Black", "size": "16cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "cosmos-cwg-28-wajan-goreng-besar-28cm",
+    "name": "28cm Black",
+    "sku": "CSM-CWG28-042-BLK28",
+    "options": {"color": "Black", "size": "28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "maspion-grid-iron-grill-pan-26cm",
+    "name": "26cm Black",
+    "sku": "MSP-GI26-043-BLK26",
+    "options": {"color": "Black", "size": "26cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "supra-gold-stockpot-22cm-5l-with-lid",
+    "name": "22cm 5L with Glass Lid",
+    "sku": "SUP-SGP22-044-GL22",
+    "options": {"variant": "Glass Lid", "size": "22cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "yoshikawa-saucepan-marble-16cm-with-lid",
+    "name": "16cm Brown Marble with Lid",
+    "sku": "YSK-SM16-045-BRM16",
+    "options": {"color": "Brown Marble", "size": "16cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "locknlock-ceramic-grill-pan-26cm",
+    "name": "26cm White Ceramic",
+    "sku": "LNK-LCG26-046-WHT26",
+    "options": {"color": "White Ceramic", "size": "26cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "locknlock-ceramic-grill-pan-26cm",
+    "name": "26cm Black Ceramic",
+    "sku": "LNK-LCG26-046-BLK26",
+    "options": {"color": "Black Ceramic", "size": "26cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "tefal-extra-crispy-electric-frypan-25cm",
+    "name": "25cm Electric Black",
+    "sku": "TFL-ECF25-047-ELC25",
+    "options": {"color": "Black", "size": "25cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "oxone-ox-90-frypan-copper-24cm",
+    "name": "24cm Copper Look",
+    "sku": "OXN-OX9024-048-CPR24",
+    "options": {"color": "Copper Look", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "maxim-valentino-grill-pan-marble-24cm",
+    "name": "24cm Black Marble",
+    "sku": "MXM-VGM24-049-BLM24",
+    "options": {"color": "Black Marble", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "maxim-valentino-grill-pan-marble-24cm",
+    "name": "24cm Red Marble",
+    "sku": "MXM-VGM24-049-RDM24",
+    "options": {"color": "Red Marble", "size": "24cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "vicenza-frypan-ceramic-28cm-jumbo",
+    "name": "28cm White Ceramic",
+    "sku": "VCZ-FC28-050-WHT28",
+    "options": {"color": "White Ceramic", "size": "28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "vicenza-frypan-ceramic-28cm-jumbo",
+    "name": "28cm Beige Ceramic",
+    "sku": "VCZ-FC28-050-BGE28",
+    "options": {"color": "Beige Ceramic", "size": "28cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  }
+]
