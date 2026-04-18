@@ -63,6 +63,20 @@ type PromotionService interface {
 	Delete(ctx context.Context, id uuid.UUID) error
 }
 
+// VendorVoucherService defines all business operations for vendor voucher management.
+type VendorVoucherService interface {
+	Create(ctx context.Context, vendorID uuid.UUID, req *dto.CreateVendorVoucherRequest) (*dto.VendorVoucherResponse, error)
+	List(ctx context.Context, vendorID uuid.UUID, q *dto.ListVendorVouchersQuery) (*dto.VendorVoucherListResponse, error)
+	GetByID(ctx context.Context, vendorID, voucherID uuid.UUID) (*dto.VendorVoucherResponse, error)
+	Update(ctx context.Context, vendorID, voucherID uuid.UUID, req *dto.UpdateVendorVoucherRequest) (*dto.VendorVoucherResponse, error)
+	Delete(ctx context.Context, vendorID, voucherID uuid.UUID) error
+	GetStatistics(ctx context.Context, vendorID, voucherID uuid.UUID) (*dto.VendorVoucherStatisticsResponse, error)
+	ListPublic(ctx context.Context, vendorID uuid.UUID, page, limit int) ([]dto.VendorVoucherPublicResponse, int64, error)
+	Validate(ctx context.Context, req *dto.ValidateVendorVoucherRequest) (*dto.ValidateVendorVoucherResponse, error)
+	Apply(ctx context.Context, req *dto.ApplyVendorVoucherRequest) (*dto.ApplyVendorVoucherResponse, error)
+	Revert(ctx context.Context, req *dto.RevertVendorVoucherRequest) (*dto.RevertVendorVoucherResponse, error)
+}
+
 // ListPromotionsFilter is the input filter for PromotionService.List.
 type ListPromotionsFilter struct {
 	Page     int

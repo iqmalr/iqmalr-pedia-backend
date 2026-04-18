@@ -94,6 +94,8 @@ func main() {
 	bannerRepo := repository.NewBannerRepository(db)
 	voucherRepo := repository.NewVoucherRepository(db)
 	loyaltyRepo := repository.NewLoyaltyRepository(db)
+	vendorVoucherRepo := repository.NewVendorVoucherRepository(db)
+	vendorVoucherUsageRepo := repository.NewVendorVoucherUsageRepository(db)
 
 	// --- Services ---
 	couponSvc := service.NewCouponService(couponRepo, couponUsageRepo, pub, zl)
@@ -101,6 +103,7 @@ func main() {
 	voucherSvc := service.NewVoucherService(voucherRepo, pub, zl)
 	loyaltySvc := service.NewLoyaltyService(loyaltyRepo, pub, zl)
 	bannerSvc := service.NewBannerService(bannerRepo, zl)
+	vendorVoucherSvc := service.NewVendorVoucherService(vendorVoucherRepo, vendorVoucherUsageRepo, pub, zl)
 	_ = promotionRepo // campaign CRUD wired when promotion_handler is needed
 
 	// --- Handlers ---
@@ -109,6 +112,7 @@ func main() {
 	voucherH := handler.NewVoucherHandler(voucherSvc, appCache)
 	loyaltyH := handler.NewLoyaltyHandler(loyaltySvc, appCache)
 	bannerH := handler.NewBannerHandler(bannerSvc)
+	vendorVoucherH := handler.NewVendorVoucherHandler(vendorVoucherSvc, appCache)
 
 	// --- Router ---
 	router := gin.New()
@@ -116,13 +120,14 @@ func main() {
 	router.Use(metrics.GinMiddleware())
 
 	handler.RegisterRoutes(router, handler.RouteConfig{
-		CouponHandler:    couponH,
-		FlashSaleHandler: flashSaleH,
-		VoucherHandler:   voucherH,
-		LoyaltyHandler:   loyaltyH,
-		BannerHandler:    bannerH,
-		JWTSecret:        cfg.JWT.AccessSecret,
-		InternalToken:    cfg.Internal.APIToken,
+		CouponHandler:        couponH,
+		FlashSaleHandler:     flashSaleH,
+		VoucherHandler:       voucherH,
+		LoyaltyHandler:       loyaltyH,
+		BannerHandler:        bannerH,
+		VendorVoucherHandler: vendorVoucherH,
+		JWTSecret:            cfg.JWT.AccessSecret,
+		InternalToken:        cfg.Internal.APIToken,
 	})
 
 	// --- Server ---

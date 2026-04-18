@@ -1,0 +1,11 @@
+DROP TRIGGER IF EXISTS trigger_vendor_voucher_usage_revert ON vendor_voucher_usages;
+DROP FUNCTION IF EXISTS revert_vendor_voucher_usage_count;
+DROP TRIGGER IF EXISTS trigger_vendor_voucher_usage_count ON vendor_voucher_usages;
+DROP FUNCTION IF EXISTS update_vendor_voucher_usage_count;
+DROP TRIGGER IF EXISTS trigger_vendor_vouchers_updated_at ON vendor_vouchers;
+DROP TABLE IF EXISTS vendor_voucher_usages;
+DROP TABLE IF EXISTS vendor_voucher_products;
+DROP TABLE IF EXISTS vendor_vouchers;
+DROP TYPE IF EXISTS vendor_voucher_status;
+DROP TYPE IF EXISTS vendor_voucher_applicable;
+DROP TYPE IF EXISTS vendor_voucher_type;

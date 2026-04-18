@@ -31,6 +31,27 @@ const (
 	ErrCodeInsufficientStock     = "PROMO_013"
 	ErrCodeFlashSaleUserLimit    = "PROMO_014"
 	ErrCodeInsufficientPoints    = "PROMO_015"
+
+	// Vendor Voucher error codes (VVCH_001 – VVCH_012).
+	ErrCodeVVInvalidRequest      = "VVCH_001"
+	ErrCodeVVCodeExists          = "VVCH_002"
+	ErrCodeVVProductsRequired    = "VVCH_003"
+	ErrCodeVVProductNotOwned     = "VVCH_004"
+	ErrCodeVVPercentageRange     = "VVCH_005"
+	ErrCodeVVMaxDiscountRequired = "VVCH_006"
+	ErrCodeVVInvalidDates        = "VVCH_007"
+	ErrCodeVVNotOwner            = "VVCH_008"
+	ErrCodeVVNotFound            = "VVCH_009"
+	ErrCodeVVCannotUpdate        = "VVCH_010"
+	ErrCodeVVImmutableField      = "VVCH_011"
+	ErrCodeVVEndDatePast         = "VVCH_012"
+	ErrCodeVVUsageLimit          = "VVCH_013"
+	ErrCodeVVUserLimit           = "VVCH_014"
+	ErrCodeVVMinOrderNotMet      = "VVCH_015"
+	ErrCodeVVNoApplicableItems   = "VVCH_016"
+	ErrCodeVVExpired             = "VVCH_017"
+	ErrCodeVVDisabled            = "VVCH_018"
+	ErrCodeVVNotStarted          = "VVCH_019"
 )
 
 func newPromoError(code, message string, details ...map[string]any) *PromoError {

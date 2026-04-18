@@ -11,11 +11,12 @@ import (
 
 // RouteConfig holds all dependencies required to register HTTP routes.
 type RouteConfig struct {
-	CouponHandler    *CouponHandler
-	FlashSaleHandler *FlashSaleHandler
-	VoucherHandler   *VoucherHandler
-	LoyaltyHandler   *LoyaltyHandler
-	BannerHandler    *BannerHandler
+	CouponHandler        *CouponHandler
+	FlashSaleHandler     *FlashSaleHandler
+	VoucherHandler       *VoucherHandler
+	LoyaltyHandler       *LoyaltyHandler
+	BannerHandler        *BannerHandler
+	VendorVoucherHandler *VendorVoucherHandler
 
 	JWTSecret     string
 	InternalToken string
@@ -37,6 +38,8 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 		internal.POST("/promotions/revert", cfg.CouponHandler.RevertCoupon)
 		internal.GET("/coupons/usage-aggregate", cfg.CouponHandler.UsageAggregate)
 		internal.POST("/loyalty/earn", cfg.LoyaltyHandler.EarnPoints)
+		internal.POST("/vendor-vouchers/apply", cfg.VendorVoucherHandler.ApplyVendorVoucher)
+		internal.POST("/vendor-vouchers/revert", cfg.VendorVoucherHandler.RevertVendorVoucher)
 	}
 
 	// ---------------------------------------------------------------------------
@@ -80,6 +83,29 @@ func RegisterRoutes(r *gin.Engine, cfg RouteConfig) {
 	{
 		loyalty.POST("/redeem", middleware.RequireRole("customer"), cfg.LoyaltyHandler.RedeemPoints)
 		loyalty.GET("/balance", middleware.RequireRole("customer"), cfg.LoyaltyHandler.GetBalance)
+	}
+
+	// --- Vendor Voucher endpoints ---
+	vendorVouchers := api.Group("/vendors/:vendorId/vouchers")
+	{
+		vendorVouchers.POST("", middleware.RequireRole("vendor"), cfg.VendorVoucherHandler.CreateVendorVoucher)
+		vendorVouchers.GET("", middleware.RequireRole("vendor"), cfg.VendorVoucherHandler.ListVendorVouchers)
+		vendorVouchers.GET("/:id", middleware.RequireRole("vendor"), cfg.VendorVoucherHandler.GetVendorVoucher)
+		vendorVouchers.PUT("/:id", middleware.RequireRole("vendor"), cfg.VendorVoucherHandler.UpdateVendorVoucher)
+		vendorVouchers.DELETE("/:id", middleware.RequireRole("vendor"), cfg.VendorVoucherHandler.DeleteVendorVoucher)
+		vendorVouchers.GET("/:id/statistics", middleware.RequireRole("vendor"), cfg.VendorVoucherHandler.GetVendorVoucherStatistics)
+	}
+
+	// --- Store public vouchers (customer visible) ---
+	stores := api.Group("/stores")
+	{
+		stores.GET("/:vendorId/vouchers", cfg.VendorVoucherHandler.ListStoreVouchers)
+	}
+
+	// --- Vendor voucher validation (customer) ---
+	vvPublic := api.Group("/vendor-vouchers")
+	{
+		vvPublic.POST("/validate", middleware.RequireRole("customer"), cfg.VendorVoucherHandler.ValidateVendorVoucher)
 	}
 
 	// --- Banner endpoints ---
