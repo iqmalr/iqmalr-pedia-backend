@@ -45,17 +45,20 @@ See [docs/setup-guide.md](docs/setup-guide.md) for detailed instructions.
 # 1. Clone
 git clone <repo-url> && cd iqmalr-pedia
 
-# 2. Start all services
-docker compose up -d --build
+# 2. Start services (partial — hemat resource)
+bash run.sh core          # infra + auth + user
+bash run.sh catalog       # + vendor, product, search, media
+bash run.sh transaction   # + transaction, shipping, promotion
+bash run.sh full          # everything + monitoring
 
-# 3. Wait until healthy
-docker compose ps
+# 3. Seed data (242 vendors, 1600+ products)
+bash run.sh seed
 
-# 4. Seed data (242 vendors, 1600+ products)
-bash seed/run.sh
-
-# 5. Test
+# 4. Test
 curl http://localhost:8000/api/v1/products?limit=3
+
+# 5. Stop
+bash run.sh down
 ```
 
 ## API Access

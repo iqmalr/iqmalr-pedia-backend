@@ -18,19 +18,28 @@ cd iqmalr-pedia
 
 ## Step 2: Start Docker Compose
 
+Gunakan `run.sh` untuk start secara **partial** (hemat resource):
+
+```bash
+# Pilih salah satu level — setiap level include yang sebelumnya:
+
+bash run.sh infra          # Postgres, Redis, RabbitMQ, Elasticsearch saja
+bash run.sh core           # + Kong, Auth, User
+bash run.sh catalog        # + Vendor, Product, Search, Media
+bash run.sh transaction    # + Transaction, Shipping, Promotion  ← cukup untuk seed
+bash run.sh full           # + Notification, Admin, Monitoring, Swagger
+```
+
+**Rekomendasi untuk development:**
+- **Testing auth/user saja** → `bash run.sh core`
+- **Browsing produk** → `bash run.sh catalog`
+- **Checkout flow + seed data** → `bash run.sh transaction`
+- **Demo full** → `bash run.sh full`
+
+Atau kalau mau start semua langsung:
 ```bash
 docker compose up -d --build
 ```
-
-Ini akan build dan start semua service:
-- 11 Go microservices
-- PostgreSQL (multi-database: auth_db, user_db, vendor_db, product_db, dll)
-- Redis (cache)
-- RabbitMQ (message broker)
-- Elasticsearch (search engine)
-- Kong (API gateway)
-- Prometheus + Grafana (monitoring)
-- Swagger UI (API docs)
 
 **Pertama kali build bisa memakan waktu 5-10 menit** tergantung internet dan mesin.
 
@@ -38,6 +47,9 @@ Ini akan build dan start semua service:
 
 ```bash
 # Cek semua container running
+bash run.sh status
+
+# Atau langsung
 docker compose ps
 
 # Cek gateway
@@ -70,6 +82,8 @@ docker compose logs -f
 Setelah semua service healthy:
 
 ```bash
+bash run.sh seed
+# atau langsung:
 bash seed/run.sh
 ```
 
@@ -93,10 +107,10 @@ Kalau seed terputus atau mau skip step yang sudah selesai:
 
 ```bash
 # Mulai dari step 4 (products) — skip categories, users, vendors
-bash seed/run.sh 4
+bash run.sh seed 4
 
 # Hanya verifikasi
-bash seed/run.sh 7
+bash run.sh seed 7
 ```
 
 ### Data yang Di-seed
@@ -161,10 +175,10 @@ Buka http://localhost:3000 (login: admin/admin). Dashboard RED metrics dan log e
 
 ```bash
 # Stop semua
-docker compose down
+bash run.sh down
 
 # Stop dan hapus data (reset total)
-docker compose down -v
+bash run.sh reset
 
 # Rebuild satu service
 docker compose up -d --build product-service
