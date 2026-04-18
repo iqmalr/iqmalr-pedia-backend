@@ -1,0 +1,3322 @@
+[
+  {
+    "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+    "name": "S",
+    "sku": "ERG-DJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+    "name": "M",
+    "sku": "ERG-DJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+    "name": "L",
+    "sku": "ERG-DJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+    "name": "XL",
+    "sku": "ERG-DJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+    "name": "XXL",
+    "sku": "ERG-DJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+    "name": "S",
+    "sku": "ERG-BJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+    "name": "M",
+    "sku": "ERG-BJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+    "name": "L",
+    "sku": "ERG-BJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+    "name": "XL",
+    "sku": "ERG-BJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+    "name": "XXL",
+    "sku": "ERG-BJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "name": "S",
+    "sku": "ERG-HZ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "name": "M",
+    "sku": "ERG-HZ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "name": "L",
+    "sku": "ERG-HZ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "name": "XL",
+    "sku": "ERG-HZ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "name": "XXL",
+    "sku": "ERG-HZ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+    "name": "S",
+    "sku": "ERG-LJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+    "name": "M",
+    "sku": "ERG-LJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+    "name": "L",
+    "sku": "ERG-LJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+    "name": "XL",
+    "sku": "ERG-LJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+    "name": "XXL",
+    "sku": "ERG-LJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "erigo-parka-winter-jacket-tebal-hijau-army",
+    "name": "S",
+    "sku": "ERG-PK01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "erigo-parka-winter-jacket-tebal-hijau-army",
+    "name": "M",
+    "sku": "ERG-PK01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "erigo-parka-winter-jacket-tebal-hijau-army",
+    "name": "L",
+    "sku": "ERG-PK01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "erigo-parka-winter-jacket-tebal-hijau-army",
+    "name": "XL",
+    "sku": "ERG-PK01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "erigo-parka-winter-jacket-tebal-hijau-army",
+    "name": "XXL",
+    "sku": "ERG-PK01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "erigo-windbreaker-lightweight-navy-sporty",
+    "name": "S",
+    "sku": "ERG-WB01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "erigo-windbreaker-lightweight-navy-sporty",
+    "name": "M",
+    "sku": "ERG-WB01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "erigo-windbreaker-lightweight-navy-sporty",
+    "name": "L",
+    "sku": "ERG-WB01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "erigo-windbreaker-lightweight-navy-sporty",
+    "name": "XL",
+    "sku": "ERG-WB01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "erigo-windbreaker-lightweight-navy-sporty",
+    "name": "XXL",
+    "sku": "ERG-WB01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-blazer-slim-fit-formal-hitam-polos",
+    "name": "S",
+    "sku": "ERG-BZ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "erigo-blazer-slim-fit-formal-hitam-polos",
+    "name": "M",
+    "sku": "ERG-BZ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "erigo-blazer-slim-fit-formal-hitam-polos",
+    "name": "L",
+    "sku": "ERG-BZ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "erigo-blazer-slim-fit-formal-hitam-polos",
+    "name": "XL",
+    "sku": "ERG-BZ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "erigo-blazer-slim-fit-formal-hitam-polos",
+    "name": "XXL",
+    "sku": "ERG-BZ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "name": "S",
+    "sku": "ERG-PF01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "name": "M",
+    "sku": "ERG-PF01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "name": "L",
+    "sku": "ERG-PF01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "name": "XL",
+    "sku": "ERG-PF01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "name": "XXL",
+    "sku": "ERG-PF01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+    "name": "S",
+    "sku": "ERG-CJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+    "name": "M",
+    "sku": "ERG-CJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+    "name": "L",
+    "sku": "ERG-CJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+    "name": "XL",
+    "sku": "ERG-CJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+    "name": "XXL",
+    "sku": "ERG-CJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+    "name": "S",
+    "sku": "ERG-VT01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+    "name": "M",
+    "sku": "ERG-VT01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+    "name": "L",
+    "sku": "ERG-VT01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+    "name": "XL",
+    "sku": "ERG-VT01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+    "name": "XXL",
+    "sku": "ERG-VT01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+    "name": "S",
+    "sku": "DNI-TJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+    "name": "M",
+    "sku": "DNI-TJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+    "name": "L",
+    "sku": "DNI-TJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+    "name": "XL",
+    "sku": "DNI-TJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+    "name": "XXL",
+    "sku": "DNI-TJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+    "name": "S",
+    "sku": "DNI-SJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+    "name": "M",
+    "sku": "DNI-SJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+    "name": "L",
+    "sku": "DNI-SJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+    "name": "XL",
+    "sku": "DNI-SJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+    "name": "XXL",
+    "sku": "DNI-SJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+    "name": "S",
+    "sku": "DNI-OJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+    "name": "M",
+    "sku": "DNI-OJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+    "name": "L",
+    "sku": "DNI-OJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+    "name": "XL",
+    "sku": "DNI-OJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+    "name": "XXL",
+    "sku": "DNI-OJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "denim-industries-patchwork-denim-jacket-unique-design",
+    "name": "S",
+    "sku": "DNI-PJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "denim-industries-patchwork-denim-jacket-unique-design",
+    "name": "M",
+    "sku": "DNI-PJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "denim-industries-patchwork-denim-jacket-unique-design",
+    "name": "L",
+    "sku": "DNI-PJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "denim-industries-patchwork-denim-jacket-unique-design",
+    "name": "XL",
+    "sku": "DNI-PJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "denim-industries-patchwork-denim-jacket-unique-design",
+    "name": "XXL",
+    "sku": "DNI-PJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 60000,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+    "name": "S",
+    "sku": "DNI-BDJ1-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+    "name": "M",
+    "sku": "DNI-BDJ1-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+    "name": "L",
+    "sku": "DNI-BDJ1-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+    "name": "XL",
+    "sku": "DNI-BDJ1-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+    "name": "XXL",
+    "sku": "DNI-BDJ1-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+    "name": "S",
+    "sku": "UTM-MJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+    "name": "M",
+    "sku": "UTM-MJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+    "name": "L",
+    "sku": "UTM-MJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+    "name": "XL",
+    "sku": "UTM-MJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 22000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+    "name": "XXL",
+    "sku": "UTM-MJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 45000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+    "name": "S",
+    "sku": "UTM-HJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+    "name": "M",
+    "sku": "UTM-HJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+    "name": "L",
+    "sku": "UTM-HJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+    "name": "XL",
+    "sku": "UTM-HJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+    "name": "XXL",
+    "sku": "UTM-HJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+    "name": "S",
+    "sku": "UTM-AJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+    "name": "M",
+    "sku": "UTM-AJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+    "name": "L",
+    "sku": "UTM-AJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+    "name": "XL",
+    "sku": "UTM-AJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+    "name": "XXL",
+    "sku": "UTM-AJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+    "name": "S",
+    "sku": "UTM-CJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+    "name": "M",
+    "sku": "UTM-CJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+    "name": "L",
+    "sku": "UTM-CJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+    "name": "XL",
+    "sku": "UTM-CJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+    "name": "XXL",
+    "sku": "UTM-CJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "name": "S",
+    "sku": "UTM-UJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "name": "M",
+    "sku": "UTM-UJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "name": "L",
+    "sku": "UTM-UJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "name": "XL",
+    "sku": "UTM-UJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 22000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "name": "XXL",
+    "sku": "UTM-UJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 44000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+    "name": "S",
+    "sku": "UTM-LB01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+    "name": "M",
+    "sku": "UTM-LB01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+    "name": "L",
+    "sku": "UTM-LB01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+    "name": "XL",
+    "sku": "UTM-LB01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+    "name": "XXL",
+    "sku": "UTM-LB01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+    "name": "S",
+    "sku": "CMC-WO01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+    "name": "M",
+    "sku": "CMC-WO01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+    "name": "L",
+    "sku": "CMC-WO01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+    "name": "XL",
+    "sku": "CMC-WO01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 35000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+    "name": "XXL",
+    "sku": "CMC-WO01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 70000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "classic-man-trench-coat-double-breasted-camel",
+    "name": "S",
+    "sku": "CMC-TC01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-trench-coat-double-breasted-camel",
+    "name": "M",
+    "sku": "CMC-TC01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "classic-man-trench-coat-double-breasted-camel",
+    "name": "L",
+    "sku": "CMC-TC01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "classic-man-trench-coat-double-breasted-camel",
+    "name": "XL",
+    "sku": "CMC-TC01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "classic-man-trench-coat-double-breasted-camel",
+    "name": "XXL",
+    "sku": "CMC-TC01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 60000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "name": "S",
+    "sku": "CMC-PC01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "name": "M",
+    "sku": "CMC-PC01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "name": "L",
+    "sku": "CMC-PC01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "name": "XL",
+    "sku": "CMC-PC01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 32000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "name": "XXL",
+    "sku": "CMC-PC01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 65000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+    "name": "S",
+    "sku": "CMC-CC01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+    "name": "M",
+    "sku": "CMC-CC01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+    "name": "L",
+    "sku": "CMC-CC01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+    "name": "XL",
+    "sku": "CMC-CC01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+    "name": "XXL",
+    "sku": "CMC-CC01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 80000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+    "name": "S",
+    "sku": "CMC-TB01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+    "name": "M",
+    "sku": "CMC-TB01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+    "name": "L",
+    "sku": "CMC-TB01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+    "name": "XL",
+    "sku": "CMC-TB01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 28000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+    "name": "XXL",
+    "sku": "CMC-TB01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 56000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+    "name": "S",
+    "sku": "JKG-HJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+    "name": "M",
+    "sku": "JKG-HJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+    "name": "L",
+    "sku": "JKG-HJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+    "name": "XL",
+    "sku": "JKG-HJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+    "name": "XXL",
+    "sku": "JKG-HJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "name": "S",
+    "sku": "JKG-PJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "name": "M",
+    "sku": "JKG-PJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 70
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "name": "L",
+    "sku": "JKG-PJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 80
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "name": "XL",
+    "sku": "JKG-PJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 12000,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "name": "XXL",
+    "sku": "JKG-PJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+    "name": "S",
+    "sku": "JKG-PK01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+    "name": "M",
+    "sku": "JKG-PK01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+    "name": "L",
+    "sku": "JKG-PK01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+    "name": "XL",
+    "sku": "JKG-PK01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+    "name": "XXL",
+    "sku": "JKG-PK01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+    "name": "S",
+    "sku": "JKG-BJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+    "name": "M",
+    "sku": "JKG-BJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+    "name": "L",
+    "sku": "JKG-BJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+    "name": "XL",
+    "sku": "JKG-BJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+    "name": "XXL",
+    "sku": "JKG-BJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+    "name": "S",
+    "sku": "JKG-VJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+    "name": "M",
+    "sku": "JKG-VJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+    "name": "L",
+    "sku": "JKG-VJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+    "name": "XL",
+    "sku": "JKG-VJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+    "name": "XXL",
+    "sku": "JKG-VJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "premium-outer-genuine-leather-biker-black-cowhide",
+    "name": "S",
+    "sku": "PMO-GL01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "premium-outer-genuine-leather-biker-black-cowhide",
+    "name": "M",
+    "sku": "PMO-GL01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "premium-outer-genuine-leather-biker-black-cowhide",
+    "name": "L",
+    "sku": "PMO-GL01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "premium-outer-genuine-leather-biker-black-cowhide",
+    "name": "XL",
+    "sku": "PMO-GL01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "premium-outer-genuine-leather-biker-black-cowhide",
+    "name": "XXL",
+    "sku": "PMO-GL01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 100000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+    "name": "S",
+    "sku": "PMO-DJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+    "name": "M",
+    "sku": "PMO-DJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+    "name": "L",
+    "sku": "PMO-DJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+    "name": "XL",
+    "sku": "PMO-DJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 45000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+    "name": "XXL",
+    "sku": "PMO-DJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 90000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "name": "S",
+    "sku": "PMO-GT01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "name": "M",
+    "sku": "PMO-GT01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "name": "L",
+    "sku": "PMO-GT01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "name": "XL",
+    "sku": "PMO-GT01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 60000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "name": "XXL",
+    "sku": "PMO-GT01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 120000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+    "name": "S",
+    "sku": "PMO-CO01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 3
+  },
+  {
+    "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+    "name": "M",
+    "sku": "PMO-CO01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+    "name": "L",
+    "sku": "PMO-CO01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+    "name": "XL",
+    "sku": "PMO-CO01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 75000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+    "name": "XXL",
+    "sku": "PMO-CO01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 150000,
+    "stock_quantity": 2
+  },
+  {
+    "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+    "name": "S",
+    "sku": "PMO-SJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+    "name": "M",
+    "sku": "PMO-SJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+    "name": "L",
+    "sku": "PMO-SJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+    "name": "XL",
+    "sku": "PMO-SJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 65000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+    "name": "XXL",
+    "sku": "PMO-SJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 130000,
+    "stock_quantity": 3
+  },
+  {
+    "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+    "name": "S",
+    "sku": "ERG-TJ02-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+    "name": "M",
+    "sku": "ERG-TJ02-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+    "name": "L",
+    "sku": "ERG-TJ02-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+    "name": "XL",
+    "sku": "ERG-TJ02-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+    "name": "XXL",
+    "sku": "ERG-TJ02-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+    "name": "S",
+    "sku": "ERG-FJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+    "name": "M",
+    "sku": "ERG-FJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+    "name": "L",
+    "sku": "ERG-FJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+    "name": "XL",
+    "sku": "ERG-FJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+    "name": "XXL",
+    "sku": "ERG-FJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+    "name": "S",
+    "sku": "ERG-FJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+    "name": "M",
+    "sku": "ERG-FJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+    "name": "L",
+    "sku": "ERG-FJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+    "name": "XL",
+    "sku": "ERG-FJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+    "name": "XXL",
+    "sku": "ERG-FJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+    "name": "S",
+    "sku": "ERG-RJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+    "name": "M",
+    "sku": "ERG-RJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+    "name": "L",
+    "sku": "ERG-RJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+    "name": "XL",
+    "sku": "ERG-RJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 12000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+    "name": "XXL",
+    "sku": "ERG-RJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "name": "S",
+    "sku": "ERG-QJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "name": "M",
+    "sku": "ERG-QJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "name": "L",
+    "sku": "ERG-QJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "name": "XL",
+    "sku": "ERG-QJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "name": "XXL",
+    "sku": "ERG-QJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "denim-industries-western-pearl-snap-jacket-indigo",
+    "name": "S",
+    "sku": "DNI-WJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "denim-industries-western-pearl-snap-jacket-indigo",
+    "name": "M",
+    "sku": "DNI-WJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "denim-industries-western-pearl-snap-jacket-indigo",
+    "name": "L",
+    "sku": "DNI-WJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "denim-industries-western-pearl-snap-jacket-indigo",
+    "name": "XL",
+    "sku": "DNI-WJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 22000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "denim-industries-western-pearl-snap-jacket-indigo",
+    "name": "XXL",
+    "sku": "DNI-WJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 44000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+    "name": "S",
+    "sku": "DNI-RJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+    "name": "M",
+    "sku": "DNI-RJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+    "name": "L",
+    "sku": "DNI-RJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+    "name": "XL",
+    "sku": "DNI-RJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+    "name": "XXL",
+    "sku": "DNI-RJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+    "name": "S",
+    "sku": "DNI-WD01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+    "name": "M",
+    "sku": "DNI-WD01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+    "name": "L",
+    "sku": "DNI-WD01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+    "name": "XL",
+    "sku": "DNI-WD01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+    "name": "XXL",
+    "sku": "DNI-WD01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+    "name": "S",
+    "sku": "UTM-TF01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+    "name": "M",
+    "sku": "UTM-TF01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+    "name": "L",
+    "sku": "UTM-TF01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+    "name": "XL",
+    "sku": "UTM-TF01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+    "name": "XXL",
+    "sku": "UTM-TF01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "name": "S",
+    "sku": "UTM-WR01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "name": "M",
+    "sku": "UTM-WR01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "name": "L",
+    "sku": "UTM-WR01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "name": "XL",
+    "sku": "UTM-WR01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 16000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "name": "XXL",
+    "sku": "UTM-WR01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 32000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+    "name": "S",
+    "sku": "UTM-BW01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+    "name": "M",
+    "sku": "UTM-BW01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+    "name": "L",
+    "sku": "UTM-BW01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+    "name": "XL",
+    "sku": "UTM-BW01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+    "name": "XXL",
+    "sku": "UTM-BW01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+    "name": "S",
+    "sku": "UTM-SJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+    "name": "M",
+    "sku": "UTM-SJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+    "name": "L",
+    "sku": "UTM-SJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+    "name": "XL",
+    "sku": "UTM-SJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 22000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+    "name": "XXL",
+    "sku": "UTM-SJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 44000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-car-coat-single-breasted-navy-compact",
+    "name": "S",
+    "sku": "CMC-CC01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-car-coat-single-breasted-navy-compact",
+    "name": "M",
+    "sku": "CMC-CC01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "classic-man-car-coat-single-breasted-navy-compact",
+    "name": "L",
+    "sku": "CMC-CC01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "classic-man-car-coat-single-breasted-navy-compact",
+    "name": "XL",
+    "sku": "CMC-CC01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 32000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "classic-man-car-coat-single-breasted-navy-compact",
+    "name": "XXL",
+    "sku": "CMC-CC01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 65000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+    "name": "S",
+    "sku": "CMC-NJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+    "name": "M",
+    "sku": "CMC-NJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+    "name": "L",
+    "sku": "CMC-NJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+    "name": "XL",
+    "sku": "CMC-NJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 35000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+    "name": "XXL",
+    "sku": "CMC-NJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 70000,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+    "name": "S",
+    "sku": "CMC-DJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+    "name": "M",
+    "sku": "CMC-DJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+    "name": "L",
+    "sku": "CMC-DJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+    "name": "XL",
+    "sku": "CMC-DJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 45000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+    "name": "XXL",
+    "sku": "CMC-DJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 90000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+    "name": "S",
+    "sku": "JKG-HZ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+    "name": "M",
+    "sku": "JKG-HZ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+    "name": "L",
+    "sku": "JKG-HZ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+    "name": "XL",
+    "sku": "JKG-HZ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+    "name": "XXL",
+    "sku": "JKG-HZ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+    "name": "S",
+    "sku": "JKG-RH01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+    "name": "M",
+    "sku": "JKG-RH01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+    "name": "L",
+    "sku": "JKG-RH01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+    "name": "XL",
+    "sku": "JKG-RH01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 12000,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+    "name": "XXL",
+    "sku": "JKG-RH01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "name": "S",
+    "sku": "JKG-JS01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "name": "M",
+    "sku": "JKG-JS01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 75
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "name": "L",
+    "sku": "JKG-JS01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 85
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "name": "XL",
+    "sku": "JKG-JS01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 12000,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "name": "XXL",
+    "sku": "JKG-JS01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "name": "S",
+    "sku": "JKG-SR01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "name": "M",
+    "sku": "JKG-SR01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "name": "L",
+    "sku": "JKG-SR01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "name": "XL",
+    "sku": "JKG-SR01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 12000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "name": "XXL",
+    "sku": "JKG-SR01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+    "name": "S",
+    "sku": "JKG-CR01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+    "name": "M",
+    "sku": "JKG-CR01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+    "name": "L",
+    "sku": "JKG-CR01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+    "name": "XL",
+    "sku": "JKG-CR01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 14000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+    "name": "XXL",
+    "sku": "JKG-CR01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 28000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+    "name": "S",
+    "sku": "PMO-PF01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+    "name": "M",
+    "sku": "PMO-PF01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+    "name": "L",
+    "sku": "PMO-PF01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+    "name": "XL",
+    "sku": "PMO-PF01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+    "name": "XXL",
+    "sku": "PMO-PF01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 80000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+    "name": "S",
+    "sku": "PMO-IH01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+    "name": "M",
+    "sku": "PMO-IH01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+    "name": "L",
+    "sku": "PMO-IH01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+    "name": "XL",
+    "sku": "PMO-IH01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+    "name": "XXL",
+    "sku": "PMO-IH01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 100000,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "name": "S",
+    "sku": "PMO-WB01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "name": "M",
+    "sku": "PMO-WB01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "name": "L",
+    "sku": "PMO-WB01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "name": "XL",
+    "sku": "PMO-WB01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 55000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "name": "XXL",
+    "sku": "PMO-WB01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 110000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+    "name": "S",
+    "sku": "ERG-JJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+    "name": "M",
+    "sku": "ERG-JJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+    "name": "L",
+    "sku": "ERG-JJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+    "name": "XL",
+    "sku": "ERG-JJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+    "name": "XXL",
+    "sku": "ERG-JJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+    "name": "S",
+    "sku": "ERG-CJ02-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+    "name": "M",
+    "sku": "ERG-CJ02-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+    "name": "L",
+    "sku": "ERG-CJ02-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+    "name": "XL",
+    "sku": "ERG-CJ02-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+    "name": "XXL",
+    "sku": "ERG-CJ02-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+    "name": "S",
+    "sku": "ERG-CK01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+    "name": "M",
+    "sku": "ERG-CK01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+    "name": "L",
+    "sku": "ERG-CK01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+    "name": "XL",
+    "sku": "ERG-CK01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+    "name": "XXL",
+    "sku": "ERG-CK01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "name": "S",
+    "sku": "DNI-SV01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "name": "M",
+    "sku": "DNI-SV01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "name": "L",
+    "sku": "DNI-SV01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "name": "XL",
+    "sku": "DNI-SV01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "name": "XXL",
+    "sku": "DNI-SV01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "name": "S",
+    "sku": "DNI-AJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "name": "M",
+    "sku": "DNI-AJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "name": "L",
+    "sku": "DNI-AJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "name": "XL",
+    "sku": "DNI-AJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "name": "XXL",
+    "sku": "DNI-AJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 48000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+    "name": "S",
+    "sku": "UTM-VB01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+    "name": "M",
+    "sku": "UTM-VB01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+    "name": "L",
+    "sku": "UTM-VB01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+    "name": "XL",
+    "sku": "UTM-VB01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 28000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+    "name": "XXL",
+    "sku": "UTM-VB01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 56000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+    "name": "S",
+    "sku": "UTM-CF01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+    "name": "M",
+    "sku": "UTM-CF01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+    "name": "L",
+    "sku": "UTM-CF01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+    "name": "XL",
+    "sku": "UTM-CF01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 22000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+    "name": "XXL",
+    "sku": "UTM-CF01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 44000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+    "name": "S",
+    "sku": "UTM-BJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+    "name": "M",
+    "sku": "UTM-BJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+    "name": "L",
+    "sku": "UTM-BJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+    "name": "XL",
+    "sku": "UTM-BJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 25000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+    "name": "XXL",
+    "sku": "UTM-BJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 50000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+    "name": "S",
+    "sku": "CMC-IC01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 3
+  },
+  {
+    "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+    "name": "M",
+    "sku": "CMC-IC01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+    "name": "L",
+    "sku": "CMC-IC01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+    "name": "XL",
+    "sku": "CMC-IC01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 60000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+    "name": "XXL",
+    "sku": "CMC-IC01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 120000,
+    "stock_quantity": 2
+  },
+  {
+    "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+    "name": "S",
+    "sku": "CMC-DC01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+    "name": "M",
+    "sku": "CMC-DC01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+    "name": "L",
+    "sku": "CMC-DC01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+    "name": "XL",
+    "sku": "CMC-DC01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 32000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+    "name": "XXL",
+    "sku": "CMC-DC01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 65000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "jaket-grosir-parka-anak-remaja-trendy-hitam-simple",
+    "name": "S",
+    "sku": "JKG-PA01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "jaket-grosir-parka-anak-remaja-trendy-hitam-simple",
+    "name": "M",
+    "sku": "JKG-PA01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "jaket-grosir-parka-anak-remaja-trendy-hitam-simple",
+    "name": "L",
+    "sku": "JKG-PA01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "jaket-grosir-parka-anak-remaja-trendy-hitam-simple",
+    "name": "XL",
+    "sku": "JKG-PA01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 12000,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "jaket-grosir-parka-anak-remaja-trendy-hitam-simple",
+    "name": "XXL",
+    "sku": "JKG-PA01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-baseball-varsity-maroon-gold",
+    "name": "S",
+    "sku": "JKG-BV01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-baseball-varsity-maroon-gold",
+    "name": "M",
+    "sku": "JKG-BV01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-baseball-varsity-maroon-gold",
+    "name": "L",
+    "sku": "JKG-BV01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-baseball-varsity-maroon-gold",
+    "name": "XL",
+    "sku": "JKG-BV01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-baseball-varsity-maroon-gold",
+    "name": "XXL",
+    "sku": "JKG-BV01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+    "name": "S",
+    "sku": "JKG-WR01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+    "name": "M",
+    "sku": "JKG-WR01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+    "name": "L",
+    "sku": "JKG-WR01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 60
+  },
+  {
+    "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+    "name": "XL",
+    "sku": "JKG-WR01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 12000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+    "name": "XXL",
+    "sku": "JKG-WR01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 24000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "name": "S",
+    "sku": "PMO-RV01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "name": "M",
+    "sku": "PMO-RV01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "name": "L",
+    "sku": "PMO-RV01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "name": "XL",
+    "sku": "PMO-RV01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 35000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "name": "XXL",
+    "sku": "PMO-RV01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 70000,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "name": "S",
+    "sku": "PMO-MC01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "name": "M",
+    "sku": "PMO-MC01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "name": "L",
+    "sku": "PMO-MC01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "name": "XL",
+    "sku": "PMO-MC01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 42000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "name": "XXL",
+    "sku": "PMO-MC01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 85000,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+    "name": "S",
+    "sku": "ERG-SK01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+    "name": "M",
+    "sku": "ERG-SK01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+    "name": "L",
+    "sku": "ERG-SK01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+    "name": "XL",
+    "sku": "ERG-SK01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+    "name": "XXL",
+    "sku": "ERG-SK01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+    "name": "S",
+    "sku": "ERG-PV01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+    "name": "M",
+    "sku": "ERG-PV01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+    "name": "L",
+    "sku": "ERG-PV01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+    "name": "XL",
+    "sku": "ERG-PV01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+    "name": "XXL",
+    "sku": "ERG-PV01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "name": "S",
+    "sku": "DNI-CD01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "name": "M",
+    "sku": "DNI-CD01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "name": "L",
+    "sku": "DNI-CD01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "name": "XL",
+    "sku": "DNI-CD01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 22000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "name": "XXL",
+    "sku": "DNI-CD01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 44000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+    "name": "S",
+    "sku": "UTM-HW01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+    "name": "M",
+    "sku": "UTM-HW01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+    "name": "L",
+    "sku": "UTM-HW01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+    "name": "XL",
+    "sku": "UTM-HW01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 28000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+    "name": "XXL",
+    "sku": "UTM-HW01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 56000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "urban-threads-tech-jacket-multi-pocket-functional-black",
+    "name": "S",
+    "sku": "UTM-TJ01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "urban-threads-tech-jacket-multi-pocket-functional-black",
+    "name": "M",
+    "sku": "UTM-TJ01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "urban-threads-tech-jacket-multi-pocket-functional-black",
+    "name": "L",
+    "sku": "UTM-TJ01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "urban-threads-tech-jacket-multi-pocket-functional-black",
+    "name": "XL",
+    "sku": "UTM-TJ01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "urban-threads-tech-jacket-multi-pocket-functional-black",
+    "name": "XXL",
+    "sku": "UTM-TJ01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 60000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+    "name": "S",
+    "sku": "CMC-CR01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+    "name": "M",
+    "sku": "CMC-CR01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+    "name": "L",
+    "sku": "CMC-CR01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+    "name": "XL",
+    "sku": "CMC-CR01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 38000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+    "name": "XXL",
+    "sku": "CMC-CR01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 76000,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+    "name": "S",
+    "sku": "JKG-HO01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+    "name": "M",
+    "sku": "JKG-HO01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+    "name": "L",
+    "sku": "JKG-HO01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+    "name": "XL",
+    "sku": "JKG-HO01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 15000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+    "name": "XXL",
+    "sku": "JKG-HO01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 30000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "name": "S",
+    "sku": "JKG-MT01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "name": "M",
+    "sku": "JKG-MT01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "name": "L",
+    "sku": "JKG-MT01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "name": "XL",
+    "sku": "JKG-MT01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 18000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "name": "XXL",
+    "sku": "JKG-MT01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 36000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "premium-outer-linen-safari-jacket-neutral-stone-explorer",
+    "name": "S",
+    "sku": "PMO-LS01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "premium-outer-linen-safari-jacket-neutral-stone-explorer",
+    "name": "M",
+    "sku": "PMO-LS01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "premium-outer-linen-safari-jacket-neutral-stone-explorer",
+    "name": "L",
+    "sku": "PMO-LS01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "premium-outer-linen-safari-jacket-neutral-stone-explorer",
+    "name": "XL",
+    "sku": "PMO-LS01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 35000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "premium-outer-linen-safari-jacket-neutral-stone-explorer",
+    "name": "XXL",
+    "sku": "PMO-LS01-XXL",
+    "options": {"size": "XXL"},
+    "price_adjustment": 70000,
+    "stock_quantity": 6
+  }
+]
