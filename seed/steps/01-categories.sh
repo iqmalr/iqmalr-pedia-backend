@@ -17,39 +17,36 @@ insert_level() {
 
   local values=""
   while IFS= read -r line; do
-    name=$(echo "$line" | grep -o '"name":"[^"]*"' | cut -d'"' -f4)
-    slug=$(echo "$line" | grep -o '"slug":"[^"]*"' | cut -d'"' -f4)
-    desc=$(echo "$line" | grep -o '"description":"[^"]*"' | cut -d'"' -f4)
-    parent=$(echo "$line" | grep -o '"parent_slug":"[^"]*"' | cut -d'"' -f4)
-    sort=$(echo "$line" | grep -o '"sort_order":[0-9]*' | cut -d':' -f2)
+    local name slug descr parent sort_val
+    name=$(echo "$line" | grep -o '"name": *"[^"]*"' | sed 's/.*: *"\([^"]*\)"/\1/')
+    slug=$(echo "$line" | grep -o '"slug": *"[^"]*"' | sed 's/.*: *"\([^"]*\)"/\1/')
+    descr=$(echo "$line" | grep -o '"description": *"[^"]*"' | sed 's/.*: *"\([^"]*\)"/\1/')
+    parent=$(echo "$line" | grep -o '"parent_slug": *"[^"]*"' | sed 's/.*: *"\([^"]*\)"/\1/')
+    sort_val=$(echo "$line" | grep -o '"sort_order": *[0-9]*' | grep -o '[0-9]*')
     [ -z "$name" ] && continue
-    name="${name//\'/\'\'}"
-    desc="${desc//\'/\'\'}"
-    if [ -z "$values" ]; then
-      values="('$name','$slug','$desc','${parent:-}',${sort:-0})"
-    else
-      values="$values,('$name','$slug','$desc','${parent:-}',${sort:-0})"
-    fi
-  done < <(cat "$file" | tr -d '\n' | sed 's/},{/}\n{/g' | sed 's/^\[{/{/' | sed 's/}]$/}/')
+    name=$(echo "$name" | sed "s/'/''/g")
+    descr=$(echo "$descr" | sed "s/'/''/g")
+    values="${values:+$values,}('$name','$slug','$descr','${parent:-}',${sort_val:-0})"
+  done < <(json_lines "$file")
 
   [ -z "$values" ] && return
 
+  local sql
   if [ "$level" -eq 0 ]; then
-    docker exec iqmalr-pedia-postgres-1 psql -U postgres -d product_db -c "
-      INSERT INTO categories (id, name, slug, description, level, sort_order, is_active, created_at, updated_at)
-      SELECT gen_random_uuid(), v.name, v.slug, v.desc, $level, v.sort, true, now(), now()
-      FROM (VALUES $values) AS v(name, slug, desc, parent, sort)
-      WHERE NOT EXISTS (SELECT 1 FROM categories WHERE slug = v.slug);
-    " > /dev/null 2>&1
+    sql="INSERT INTO categories (name, slug, description, level, position, is_active, created_at, updated_at)
+      SELECT v.name, v.slug, v.descr, $level, v.pos, true, now(), now()
+      FROM (VALUES $values) AS v(name, slug, descr, parent, pos)
+      WHERE NOT EXISTS (SELECT 1 FROM categories WHERE slug = v.slug);"
   else
-    docker exec iqmalr-pedia-postgres-1 psql -U postgres -d product_db -c "
-      INSERT INTO categories (id, name, slug, description, parent_id, level, sort_order, is_active, created_at, updated_at)
-      SELECT gen_random_uuid(), v.name, v.slug, v.desc, p.id, $level, v.sort, true, now(), now()
-      FROM (VALUES $values) AS v(name, slug, desc, parent, sort)
+    sql="INSERT INTO categories (name, slug, description, parent_id, level, position, is_active, created_at, updated_at)
+      SELECT v.name, v.slug, v.descr, p.id, $level, v.pos, true, now(), now()
+      FROM (VALUES $values) AS v(name, slug, descr, parent, pos)
       JOIN categories p ON p.slug = v.parent
-      WHERE NOT EXISTS (SELECT 1 FROM categories WHERE slug = v.slug);
-    " > /dev/null 2>&1
+      WHERE NOT EXISTS (SELECT 1 FROM categories WHERE slug = v.slug);"
   fi
+
+  # Pipe SQL through stdin to avoid shell variable expansion issues
+  echo "$sql" | docker exec -i iqmalr-pedia-postgres-1 psql -U postgres -d product_db > /dev/null 2>&1
 }
 
 insert_level "$CAT_DIR/categories-l0.json" 0

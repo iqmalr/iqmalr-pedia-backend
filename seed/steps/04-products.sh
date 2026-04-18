@@ -4,11 +4,11 @@
 PRODUCTS_DIR="$SEED_DIR/fixtures/products"
 VARIANTS_DIR="$SEED_DIR/fixtures/variants"
 
-# Get category IDs from DB
-declare -A CATEGORY_IDS
+# Get category IDs from DB (CATEGORY_IDS declared in run.sh)
 while IFS='|' read -r slug cat_id; do
   slug=$(echo "$slug" | tr -d ' ')
   cat_id=$(echo "$cat_id" | tr -d ' ')
+  [ -z "$slug" ] && continue
   CATEGORY_IDS["$slug"]="$cat_id"
 done < <(docker exec iqmalr-pedia-postgres-1 psql -U postgres -d product_db -t -c \
   "SELECT slug, id FROM categories;" 2>/dev/null)
@@ -77,7 +77,7 @@ for products_file in "$PRODUCTS_DIR"/products*.json; do
         published=$((published + 1))
       fi
     fi
-  done < <(cat "$products_file" | tr -d '\n' | sed 's/},{/}\n{/g' | sed 's/^\[{/{/' | sed 's/}]$/}/')
+  done < <(json_lines "$products_file")
 
   echo "  Processed $(basename "$products_file")"
 done
@@ -129,7 +129,7 @@ for variants_file in "$VARIANTS_DIR"/variants*.json; do
     if [ -n "$ok_flag" ]; then
       variant_count=$((variant_count + 1))
     fi
-  done < <(cat "$variants_file" | tr -d '\n' | sed 's/},{/}\n{/g' | sed 's/^\[{/{/' | sed 's/}]$/}/')
+  done < <(json_lines "$variants_file")
 
   echo "  Processed $(basename "$variants_file")"
 done

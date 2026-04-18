@@ -10,7 +10,8 @@
 #   bash seed/run.sh               # run all steps
 #   bash seed/run.sh 4             # run from step 4 onwards
 # =============================================================================
-set -euo pipefail
+# Intentionally not using set -e — step scripts handle errors individually
+set +e
 
 SEED_DIR="$(cd "$(dirname "$0")" && pwd)"
 BASE_URL="${BASE_URL:-http://localhost:8000}"
@@ -40,6 +41,15 @@ ok()   { echo -e "  ${GREEN}✓${NC} $*"; }
 warn() { echo -e "  ${YELLOW}⚠${NC} $*"; }
 fail() { echo -e "  ${RED}✗${NC} $*"; }
 info() { echo -e "  ${BLUE}ℹ${NC} $*"; }
+
+# json_lines <file> — flatten JSON array to one object per line
+# Handles both compact and pretty-printed JSON.
+json_lines() {
+  local content
+  content=$(cat "$1" | tr -d '\n\r' | tr -s ' ')
+  # Replace },{ with }NEWLINE{ using awk to ensure real newlines
+  echo "$content" | awk '{gsub(/\}, *\{/, "}\n{"); gsub(/^\[ *\{/, "{"); gsub(/\} *\]$/, "}"); print}'
+}
 
 # api_post <token> <path> <json_body>
 api_post() {
@@ -74,12 +84,12 @@ register_and_login() {
   # Register (ignore errors — user may already exist)
   curl -s -X POST "${BASE_URL}/api/v1/auth/register" \
     -H "Content-Type: application/json" \
-    -d "{\"email\":\"$email\",\"password\":\"$password\",\"name\":\"$name\"}" \
+    -d "{\"email\":\"$email\",\"password\":\"$password\",\"confirm_password\":\"$password\",\"full_name\":\"$name\"}" \
     > /dev/null 2>&1 || true
 
   # Verify email directly in DB (skip email verification flow)
   docker exec iqmalr-pedia-postgres-1 psql -U postgres -d auth_db -c \
-    "UPDATE users SET email_verified = true, email_verified_at = NOW() WHERE email = '$email' AND email_verified = false;" \
+    "UPDATE users SET is_verified = true WHERE email = '$email' AND is_verified = false;" \
     > /dev/null 2>&1 || true
 
   # Login

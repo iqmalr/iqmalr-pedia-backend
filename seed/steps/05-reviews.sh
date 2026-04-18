@@ -27,6 +27,6 @@ while IFS= read -r line; do
   if [ -n "$review_ok" ]; then
     count=$((count + 1))
   fi
-done < <(cat "$REVIEWS_JSON" | tr -d '\n' | sed 's/},{/}\n{/g' | sed 's/^\[{/{/' | sed 's/}]$/}/')
+done < <(json_lines "$REVIEWS_JSON")
 
 ok "Reviews added ($count/$total)"

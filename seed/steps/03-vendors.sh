@@ -12,7 +12,6 @@ while IFS= read -r line; do
   slug=$(echo "$line" | grep -o '"slug": *"[^"]*"' | sed 's/.*"\([^"]*\)"$/\1/')
   desc=$(echo "$line" | grep -o '"description": *"[^"]*"' | sed 's/.*"\([^"]*\)"$/\1/')
   city=$(echo "$line" | grep -o '"city": *"[^"]*"' | sed 's/.*"\([^"]*\)"$/\1/')
-  province=$(echo "$line" | grep -o '"province": *"[^"]*"' | sed 's/.*"\([^"]*\)"$/\1/')
 
   [ -z "$slug" ] && continue
 
@@ -22,17 +21,18 @@ while IFS= read -r line; do
     continue
   fi
 
+  # API expects: name (required), contact_email (required), description, city
   resp=$(api_post "$token" "/api/v1/vendors" \
-    "{\"store_name\":\"$store_name\",\"slug\":\"$slug\",\"description\":\"$desc\",\"city\":\"$city\",\"province\":\"$province\"}")
+    "{\"name\":\"$store_name\",\"contact_email\":\"$email\",\"description\":\"$desc\",\"city\":\"$city\"}")
 
-  vendor_id=$(echo "$resp" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+  vendor_id=$(echo "$resp" | grep -o '"id": *"[^"]*"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/')
   if [ -n "$vendor_id" ]; then
     VENDOR_IDS["$slug"]="$vendor_id"
     count=$((count + 1))
   else
-    # Maybe already exists — try to get it
-    list_resp=$(api_get "$token" "/api/v1/vendors/slug/$slug")
-    vendor_id=$(echo "$list_resp" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+    # Maybe already exists — try listing
+    list_resp=$(api_get "$token" "/api/v1/vendors")
+    vendor_id=$(echo "$list_resp" | grep -o '"id": *"[^"]*"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/')
     if [ -n "$vendor_id" ]; then
       VENDOR_IDS["$slug"]="$vendor_id"
       count=$((count + 1))
@@ -40,6 +40,6 @@ while IFS= read -r line; do
       warn "Failed to create vendor $store_name"
     fi
   fi
-done < <(cat "$VENDORS_JSON" | tr -d '\n' | sed 's/},{/}\n{/g' | sed 's/^\[{/{/' | sed 's/}]$/}/')
+done < <(json_lines "$VENDORS_JSON")
 
 ok "Vendor stores created ($count/$total)"
