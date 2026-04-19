@@ -102,37 +102,9 @@ EOF
 echo "      Wrote $TOTAL vendors to $OUTPUT_VENDORS"
 
 # ---------------------------------------------------------------------------
-# 4. Generate users.json
+# 4. Skip users.json — managed manually (contains customers + vendors)
 # ---------------------------------------------------------------------------
-echo "[3/3] Generating $OUTPUT_USERS ..."
-
-{
-  cat <<'HEADER'
-[
-  {"email": "admin@iqmalrpedia.com", "name": "Admin IqmalrPedia", "role": "admin"},
-  {"email": "budi@example.com", "name": "Budi Santoso", "role": "customer"},
-  {"email": "siti@example.com", "name": "Siti Rahayu", "role": "customer"},
-  {"email": "andi@example.com", "name": "Andi Pratama", "role": "customer"},
-  {"email": "dewi@example.com", "name": "Dewi Lestari", "role": "customer"},
-  {"email": "riko@example.com", "name": "Riko Firmansyah", "role": "customer"},
-HEADER
-
-  for idx in "${!SLUG_ARRAY[@]}"; do
-    slug="${SLUG_ARRAY[$idx]}"
-    [ -z "$slug" ] && continue
-    email=$(slug_to_email "$slug")
-    store_name=$(slug_to_name "$slug")
-    comma=","
-    if [ "$idx" -eq $((TOTAL - 1)) ]; then
-      comma=""
-    fi
-    echo "  {\"email\": \"$email\", \"name\": \"$store_name\", \"role\": \"vendor\"}$comma"
-  done
-  echo "]"
-} > "$OUTPUT_USERS"
-
-total_users=$((TOTAL + 6))
-echo "      Wrote $total_users users ($TOTAL vendor owners + 6 base users)"
+echo "[3/3] Skipping users.json (managed manually)"
 
 # ---------------------------------------------------------------------------
 # Summary
@@ -140,10 +112,5 @@ echo "      Wrote $total_users users ($TOTAL vendor owners + 6 base users)"
 echo ""
 echo "=== Done ==="
 echo "  Vendors:  $OUTPUT_VENDORS ($TOTAL entries)"
-echo "  Users:    $OUTPUT_USERS ($total_users entries)"
 echo ""
-echo "Next steps:"
-echo "  1. Review generated files"
-echo "  2. Update seed/steps/02-users.sh to read from users.json"
-echo "  3. Update seed/steps/03-vendors.sh to read from vendors.json"
-echo "  4. Update seed/steps/04-products.sh to loop products/*.json files"
+echo "Note: users.json is managed manually. Add vendor emails there if needed."

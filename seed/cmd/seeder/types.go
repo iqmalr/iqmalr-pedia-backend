@@ -93,3 +93,45 @@ type Banner struct {
 	StartDate string `json:"start_date"`
 	EndDate   string `json:"end_date"`
 }
+
+type VendorVoucher struct {
+	VendorSlug    string   `json:"vendor_slug"`
+	Code          string   `json:"code"`
+	Name          string   `json:"name"`
+	Description   string   `json:"description"`
+	Type          string   `json:"type"`
+	Value         float64  `json:"value"`
+	MaxDiscount   *float64 `json:"max_discount"`
+	MinOrderValue float64  `json:"min_order_value"`
+	ApplicableTo  string   `json:"applicable_to"`
+	ProductSlugs  []string `json:"product_slugs"`
+	UsageLimit    int      `json:"usage_limit"`
+	UsagePerUser  int      `json:"usage_per_user"`
+	StartDate     string   `json:"start_date"`
+	EndDate       string   `json:"end_date"`
+	IsPublic      bool     `json:"is_public"`
+}
+
+type Transaction struct {
+	CustomerEmail   string          `json:"customer_email"`
+	Items           []TransactionItem `json:"items"`
+	ShippingAddress ShippingAddress  `json:"shipping_address"`
+	PaymentMethod   string          `json:"payment_method"`
+	Notes           string          `json:"notes"`
+}
+
+type TransactionItem struct {
+	ProductSlug string  `json:"product_slug"`
+	VariantName string  `json:"variant_name"`
+	Quantity    int     `json:"quantity"`
+	Price       float64 `json:"price"`
+}
+
+type ShippingAddress struct {
+	RecipientName string `json:"recipient_name"`
+	Phone         string `json:"phone"`
+	AddressLine1  string `json:"address_line1"`
+	City          string `json:"city"`
+	Province      string `json:"province"`
+	PostalCode    string `json:"postal_code"`
+}
