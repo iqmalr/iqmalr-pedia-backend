@@ -74,3 +74,9 @@ coverage.out
 
 # Windows
 Thumbs.db
+
+############
+# Seed Data
+############
+
+seed/fixtures/
