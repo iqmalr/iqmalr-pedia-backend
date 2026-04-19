@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-04-19T11:42:53.3325347Z",
+  "base_url": "http://localhost:8000",
+  "duration_ms": 119062,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Categories",
+      "total": 72,
+      "success": 72,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 114,
+      "status": "pass"
+    },
+    {
+      "step": 2,
+      "name": "Users",
+      "total": 2943,
+      "success": 2943,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 73257,
+      "status": "pass"
+    },
+    {
+      "step": 3,
+      "name": "Vendors",
+      "total": 242,
+      "success": 242,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 511,
+      "status": "pass"
+    },
+    {
+      "step": 4,
+      "name": "Products",
+      "total": 1358,
+      "success": 1217,
+      "failed": 141,
+      "skipped": 0,
+      "duration_ms": 7042,
+      "status": "partial"
+    },
+    {
+      "step": 5,
+      "name": "Variants",
+      "total": 5204,
+      "success": 3848,
+      "failed": 1356,
+      "skipped": 0,
+      "duration_ms": 8790,
+      "status": "partial"
+    },
+    {
+      "step": 6,
+      "name": "Promotions",
+      "total": 5,
+      "success": 0,
+      "failed": 5,
+      "skipped": 0,
+      "duration_ms": 11,
+      "status": "fail"
+    },
+    {
+      "step": 7,
+      "name": "Vendor Vouchers",
+      "total": 84,
+      "success": 0,
+      "failed": 84,
+      "skipped": 0,
+      "duration_ms": 13,
+      "status": "fail"
+    },
+    {
+      "step": 8,
+      "name": "Transactions",
+      "total": 3530,
+      "success": 2378,
+      "failed": 0,
+      "skipped": 1152,
+      "duration_ms": 28991,
+      "status": "partial"
+    },
+    {
+      "step": 9,
+      "name": "Reviews",
+      "total": 3010,
+      "success": 0,
+      "failed": 3010,
+      "skipped": 0,
+      "duration_ms": 329,
+      "status": "fail"
+    }
+  ],
+  "summary": {
+    "total_steps": 9,
+    "passed": 3,
+    "partial": 3,
+    "failed": 3,
+    "skipped": 0,
+    "overall_status": "FAIL"
+  }
+}

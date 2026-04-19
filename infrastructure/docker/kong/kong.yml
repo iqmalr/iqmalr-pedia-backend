@@ -219,6 +219,22 @@ services:
           - /api/v1/banners
         strip_path: false
         regex_priority: 50
+      # Vendor voucher routes (priority > vendor-service prefix)
+      - name: vendor-voucher-route
+        paths:
+          - ~/api/v1/vendors/[^/]+/vouchers
+        strip_path: false
+        regex_priority: 100
+      - name: store-voucher-route
+        paths:
+          - ~/api/v1/stores/[^/]+/vouchers
+        strip_path: false
+        regex_priority: 100
+      - name: vendor-voucher-validate-route
+        paths:
+          - /api/v1/vendor-vouchers
+        strip_path: false
+        regex_priority: 50
 
   # Shipping service :8087. Placeholder with hardcoded rates.
   # JWT validation handled internally by shipping-service.

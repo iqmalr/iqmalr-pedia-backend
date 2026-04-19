@@ -23,13 +23,12 @@ func NewAPIClient(baseURL string) *APIClient {
 			Transport: &http.Transport{
 				MaxIdleConns:        100,
 				MaxIdleConnsPerHost: 100,
-				IdleConnTimeout:    90 * time.Second,
+				IdleConnTimeout:     90 * time.Second,
 			},
 		},
 	}
 }
 
-// apiResponse is the generic API response wrapper.
 type apiResponse struct {
 	Success bool            `json:"success"`
 	Message string          `json:"message"`
@@ -42,22 +41,23 @@ type apiError struct {
 	Message string `json:"message"`
 }
 
-// Post sends a POST request with JSON body and optional Bearer token.
 func (c *APIClient) Post(path, token string, body interface{}) (*apiResponse, error) {
-	return c.do(http.MethodPost, path, token, body)
+	return c.do(http.MethodPost, path, token, nil, body)
 }
 
-// Put sends a PUT request with JSON body and optional Bearer token.
+func (c *APIClient) PostWithHeaders(path, token string, headers map[string]string, body interface{}) (*apiResponse, error) {
+	return c.do(http.MethodPost, path, token, headers, body)
+}
+
 func (c *APIClient) Put(path, token string, body interface{}) (*apiResponse, error) {
-	return c.do(http.MethodPut, path, token, body)
+	return c.do(http.MethodPut, path, token, nil, body)
 }
 
-// Get sends a GET request with optional Bearer token.
 func (c *APIClient) Get(path, token string) (*apiResponse, error) {
-	return c.do(http.MethodGet, path, token, nil)
+	return c.do(http.MethodGet, path, token, nil, nil)
 }
 
-func (c *APIClient) do(method, path, token string, body interface{}) (*apiResponse, error) {
+func (c *APIClient) do(method, path, token string, headers map[string]string, body interface{}) (*apiResponse, error) {
 	var bodyReader io.Reader
 	if body != nil {
 		b, err := json.Marshal(body)
@@ -74,6 +74,9 @@ func (c *APIClient) do(method, path, token string, body interface{}) (*apiRespon
 	req.Header.Set("Content-Type", "application/json")
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	for k, v := range headers {
+		req.Header.Set(k, v)
 	}
 
 	resp, err := c.http.Do(req)

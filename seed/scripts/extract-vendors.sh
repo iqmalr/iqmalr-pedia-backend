@@ -34,16 +34,9 @@ echo "      Found $TOTAL unique vendor slugs."
 # ---------------------------------------------------------------------------
 slug_to_name() {
   local slug="$1"
-  local clean
-  clean=$(echo "$slug" \
-    | sed -E 's/-(indonesia|official|store|id)$//g' \
-    | sed -E 's/-(indonesia|official|store|id)$//g')
+  # Use full slug as name to avoid collisions (e.g., apple-id vs apple-indonesia)
   local name
-  name=$(echo "$clean" | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1')
-  # Ensure name is at least 3 chars (API min validation)
-  if [ ${#name} -lt 3 ]; then
-    name=$(echo "$slug" | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1')
-  fi
+  name=$(echo "$slug" | tr '-' ' ' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2))}1')
   echo "$name"
 }
 

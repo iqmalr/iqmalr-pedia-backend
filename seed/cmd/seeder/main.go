@@ -739,6 +739,16 @@ func seedTransactions(client *APIClient, fixtures string, tokens, productIDs, ve
 func seedReviews(client *APIClient, fixtures string, numWorkers int, tokens, productIDs *sync.Map) *StepResult {
 	r := &StepResult{}
 
+	// Build email → user_id map from DB
+	emailToUID := map[string]string{}
+	rows, _ := queryRows("auth_db", "SELECT email, id FROM users WHERE email LIKE 'customer%@example.com';", "|")
+	for _, row := range rows {
+		if len(row) >= 2 {
+			emailToUID[row[0]] = row[1]
+		}
+	}
+	fmt.Printf("  Loaded %d customer user IDs\n", len(emailToUID))
+
 	reviewDir := filepath.Join(fixtures, "reviews")
 	files, _ := filepath.Glob(filepath.Join(reviewDir, "reviews*.json"))
 	if len(files) == 0 {
@@ -755,7 +765,7 @@ func seedReviews(client *APIClient, fixtures string, numWorkers int, tokens, pro
 		allReviews = append(allReviews, reviews...)
 	}
 	r.Total = len(allReviews)
-	fmt.Printf("  Loading %d reviews from %d files...\n", len(allReviews), len(files))
+	fmt.Printf("  Creating %d reviews from %d files...\n", len(allReviews), len(files))
 
 	var created int64
 	runConcurrent(numWorkers, allReviews, func(rev Review) {
@@ -767,10 +777,17 @@ func seedReviews(client *APIClient, fixtures string, numWorkers int, tokens, pro
 		if !ok {
 			return
 		}
+		userID := emailToUID[rev.ReviewerEmail]
+		if userID == "" {
+			return
+		}
+
 		body := map[string]any{
 			"rating": rev.Rating, "title": rev.Title, "comment": rev.Comment,
 		}
-		resp, _ := client.Post("/api/v1/products/"+pidVal.(string)+"/reviews", tokenVal.(string), body)
+		// Review handler requires X-User-ID header
+		headers := map[string]string{"X-User-ID": userID}
+		resp, _ := client.PostWithHeaders("/api/v1/products/"+pidVal.(string)+"/reviews", tokenVal.(string), headers, body)
 		if resp != nil && resp.Success {
 			atomic.AddInt64(&created, 1)
 		}
