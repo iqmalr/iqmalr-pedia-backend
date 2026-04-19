@@ -1,5 +1,7 @@
 package main
 
+import "encoding/json"
+
 // JSON fixture types matching seed/fixtures/*.json
 
 type User struct {
@@ -25,17 +27,17 @@ type BankAccount struct {
 }
 
 type Product struct {
-	VendorSlug       string   `json:"vendor_slug"`
-	CategorySlug     string   `json:"category_slug"`
-	AdditionalCats   []string `json:"additional_categories"`
-	Name             string   `json:"name"`
-	Slug             string   `json:"slug"`
-	Price            float64  `json:"price"`
-	Weight           float64  `json:"weight"`
-	Description      string   `json:"description"`
-	ShortDescription string   `json:"short_description"`
-	Condition        string   `json:"condition"`
-	SKU              string   `json:"sku"`
+	VendorSlug       string      `json:"vendor_slug"`
+	CategorySlug     string      `json:"category_slug"`
+	AdditionalCats   []string    `json:"additional_categories"`
+	Name             string      `json:"name"`
+	Slug             string      `json:"slug"`
+	Price            float64     `json:"price"`
+	Weight           json.Number `json:"weight"`
+	Description      string      `json:"description"`
+	ShortDescription string      `json:"short_description"`
+	Condition        string      `json:"condition"`
+	SKU              string      `json:"sku"`
 }
 
 type Variant struct {

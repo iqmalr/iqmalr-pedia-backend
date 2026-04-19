@@ -362,6 +362,7 @@ func seedProducts(client *APIClient, fixtures string, numWorkers int, tokens, ve
 	for _, f := range files {
 		var prods []Product
 		if err := loadJSON(f, &prods); err != nil {
+			fmt.Printf("  ⚠ Failed to load %s: %v\n", filepath.Base(f), err)
 			continue
 		}
 		allProducts = append(allProducts, prods...)
@@ -384,7 +385,7 @@ func seedProducts(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		body := map[string]any{
 			"name": p.Name, "slug": p.Slug,
 			"description": p.Description, "short_description": p.ShortDescription,
-			"price": p.Price, "weight": p.Weight,
+			"price": p.Price, "weight": toFloat(p.Weight),
 			"condition": p.Condition, "sku": p.SKU,
 			"vendor_id": vidVal.(string),
 		}
@@ -801,6 +802,11 @@ func seedReviews(client *APIClient, fixtures string, numWorkers int, tokens, pro
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+func toFloat(n json.Number) float64 {
+	f, _ := n.Float64()
+	return f
+}
 
 func loadJSON(path string, dest any) error {
 	data, err := os.ReadFile(path)
