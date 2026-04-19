@@ -18,51 +18,54 @@ import (
 )
 
 var vvTypeToDBMap = map[string]string{
-	"PERCENTAGE":    "percentage",
-	"FIXED_AMOUNT":  "fixed_amount",
-	"FREE_SHIPPING": "free_shipping",
+	"percentage":    "percentage",
+	"fixed_amount":  "fixed_amount",
+	"free_shipping": "free_shipping",
 }
 
 var vvTypeFromDBMap = map[string]string{
-	"percentage":    "PERCENTAGE",
-	"fixed_amount":  "FIXED_AMOUNT",
-	"free_shipping": "FREE_SHIPPING",
+	"percentage":    "percentage",
+	"fixed_amount":  "fixed_amount",
+	"free_shipping": "free_shipping",
 }
 
 var vvApplicableToDBMap = map[string]string{
-	"ALL_PRODUCTS":      "all_products",
-	"SPECIFIC_PRODUCTS": "specific_products",
+	"all_products":      "all_products",
+	"specific_products": "specific_products",
 }
 
 var vvApplicableFromDBMap = map[string]string{
-	"all_products":      "ALL_PRODUCTS",
-	"specific_products": "SPECIFIC_PRODUCTS",
+	"all_products":      "all_products",
+	"specific_products": "specific_products",
 }
 
 var vvStatusFromDBMap = map[string]string{
-	"active":   "ACTIVE",
-	"disabled": "DISABLED",
-	"expired":  "EXPIRED",
+	"active":   "active",
+	"disabled": "disabled",
+	"expired":  "expired",
 }
 
 type vendorVoucherService struct {
-	repo      repository.VendorVoucherRepository
-	usageRepo repository.VendorVoucherUsageRepository
-	publisher event.Publisher
-	logger    *zap.Logger
+	repo       repository.VendorVoucherRepository
+	usageRepo  repository.VendorVoucherUsageRepository
+	couponRepo repository.CouponRepository
+	publisher  event.Publisher
+	logger     *zap.Logger
 }
 
 func NewVendorVoucherService(
 	repo repository.VendorVoucherRepository,
 	usageRepo repository.VendorVoucherUsageRepository,
+	couponRepo repository.CouponRepository,
 	publisher event.Publisher,
 	logger *zap.Logger,
 ) VendorVoucherService {
 	return &vendorVoucherService{
-		repo:      repo,
-		usageRepo: usageRepo,
-		publisher: publisher,
-		logger:    logger,
+		repo:       repo,
+		usageRepo:  usageRepo,
+		couponRepo: couponRepo,
+		publisher:  publisher,
+		logger:     logger,
 	}
 }
 
@@ -75,12 +78,12 @@ func (s *vendorVoucherService) Create(ctx context.Context, vendorID uuid.UUID, r
 	}
 
 	// Validate percentage range
-	if req.Type == "PERCENTAGE" {
+	if req.Type == "percentage" {
 		if req.Value < 1 || req.Value > 99 {
 			return nil, newPromoError(ErrCodeVVPercentageRange, "percentage must be between 1 and 99")
 		}
 		if req.MaxDiscount == nil {
-			return nil, newPromoError(ErrCodeVVMaxDiscountRequired, "maxDiscount is required for percentage type")
+			return nil, newPromoError(ErrCodeVVMaxDiscountRequired, "max_discount is required for percentage type")
 		}
 	}
 
@@ -92,10 +95,10 @@ func (s *vendorVoucherService) Create(ctx context.Context, vendorID uuid.UUID, r
 	// Validate specific products
 	dbApplicable, ok := vvApplicableToDBMap[req.ApplicableTo]
 	if !ok {
-		return nil, newPromoError(ErrCodeVVInvalidRequest, "invalid applicableTo value")
+		return nil, newPromoError(ErrCodeVVInvalidRequest, "invalid applicable_to value")
 	}
-	if req.ApplicableTo == "SPECIFIC_PRODUCTS" && len(req.ProductIDs) == 0 {
-		return nil, newPromoError(ErrCodeVVProductsRequired, "productIds required for SPECIFIC_PRODUCTS")
+	if req.ApplicableTo == "specific_products" && len(req.ProductIDs) == 0 {
+		return nil, newPromoError(ErrCodeVVProductsRequired, "product_ids required for specific_products")
 	}
 
 	// Generate code if empty
@@ -108,13 +111,23 @@ func (s *vendorVoucherService) Create(ctx context.Context, vendorID uuid.UUID, r
 		}
 	}
 
-	// Check code uniqueness
+	// Check code uniqueness across vendor_vouchers table
 	existing, err := s.repo.FindByCode(ctx, code)
 	if err != nil {
-		s.logger.Error("find by code", zap.Error(err))
+		s.logger.Error("find by code in vendor_vouchers", zap.Error(err))
 		return nil, err
 	}
 	if existing != nil {
+		return nil, newPromoError(ErrCodeVVCodeExists, "voucher code already exists")
+	}
+
+	// Check code uniqueness across coupons table (globally unique)
+	existingCoupon, err := s.couponRepo.FindByCode(ctx, code)
+	if err != nil {
+		s.logger.Error("find by code in coupons", zap.Error(err))
+		return nil, err
+	}
+	if existingCoupon != nil {
 		return nil, newPromoError(ErrCodeVVCodeExists, "voucher code already exists")
 	}
 
@@ -160,7 +173,7 @@ func (s *vendorVoucherService) Create(ctx context.Context, vendorID uuid.UUID, r
 	}
 
 	// Save product associations
-	if req.ApplicableTo == "SPECIFIC_PRODUCTS" && len(req.ProductIDs) > 0 {
+	if req.ApplicableTo == "specific_products" && len(req.ProductIDs) > 0 {
 		if err := s.repo.ReplaceProducts(ctx, v.ID, req.ProductIDs); err != nil {
 			s.logger.Error("save voucher products", zap.Error(err))
 			return nil, err
@@ -421,7 +434,7 @@ func (s *vendorVoucherService) ListPublic(ctx context.Context, vendorID uuid.UUI
 
 // --- Validate ---
 
-func (s *vendorVoucherService) Validate(ctx context.Context, req *dto.ValidateVendorVoucherRequest) (*dto.ValidateVendorVoucherResponse, error) {
+func (s *vendorVoucherService) Validate(ctx context.Context, userID uuid.UUID, req *dto.ValidateVendorVoucherRequest) (*dto.ValidateVendorVoucherResponse, error) {
 	v, err := s.repo.FindByCode(ctx, strings.ToUpper(strings.TrimSpace(req.Code)))
 	if err != nil {
 		return nil, err
@@ -450,6 +463,15 @@ func (s *vendorVoucherService) Validate(ctx context.Context, req *dto.ValidateVe
 	}
 	if v.UsageLimit != nil && v.UsageCount >= *v.UsageLimit {
 		return &dto.ValidateVendorVoucherResponse{Valid: false, Reason: "VOUCHER_LIMIT_REACHED", Message: "Kuota voucher sudah habis"}, nil
+	}
+
+	// Check per-user usage limit
+	userCount, err := s.usageRepo.CountByUserAndVoucher(ctx, userID, v.ID)
+	if err != nil {
+		return nil, err
+	}
+	if int(userCount) >= v.UsagePerUser {
+		return &dto.ValidateVendorVoucherResponse{Valid: false, Reason: "VOUCHER_USER_LIMIT", Message: "User sudah pakai voucher ini sebanyak batas"}, nil
 	}
 
 	// Calculate applicable subtotal

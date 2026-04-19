@@ -83,3 +83,57 @@ type CartItemSnapshot struct {
 	Weight        *string  `json:"weight"`
 	IsDigital     bool     `json:"is_digital"`
 }
+
+// --- Vendor Voucher extension DTOs ---
+
+// ApplyVendorVoucherRequest binds POST .../apply-vendor-voucher.
+type ApplyVendorVoucherRequest struct {
+	Code string `json:"code" binding:"required"`
+}
+
+// AppliedPromo represents a single applied promotion/voucher on a checkout.
+type AppliedPromo struct {
+	Type               string  `json:"type"`
+	Code               string  `json:"code"`
+	VendorID           string  `json:"vendor_id"`
+	VendorName         string  `json:"vendor_name"`
+	DiscountAmount     float64 `json:"discount_amount"`
+	ApplicableSubtotal float64 `json:"applicable_subtotal"`
+}
+
+// VendorVoucherCheckoutResponse is returned when applying/removing vendor vouchers.
+type VendorVoucherCheckoutResponse struct {
+	CheckoutID    string         `json:"checkout_id"`
+	AppliedPromos []AppliedPromo `json:"applied_promos"`
+	PromoCount    int            `json:"promo_count"`
+	MaxPromos     int            `json:"max_promos"`
+	TotalDiscount float64        `json:"total_discount"`
+	GrandTotal    float64        `json:"grand_total"`
+}
+
+// AvailableVendorVoucher is a single voucher option for a vendor.
+type AvailableVendorVoucher struct {
+	ID                string  `json:"id"`
+	Code              string  `json:"code"`
+	Name              string  `json:"name"`
+	Type              string  `json:"type"`
+	Value             float64 `json:"value"`
+	MaxDiscount       *float64 `json:"max_discount,omitempty"`
+	MinOrderValue     float64 `json:"min_order_value"`
+	PotentialDiscount float64 `json:"potential_discount"`
+	IsApplicable      bool    `json:"is_applicable"`
+	EndDate           string  `json:"end_date"`
+}
+
+// VendorVoucherGroup groups vouchers by vendor for the available-vouchers endpoint.
+type VendorVoucherGroup struct {
+	VendorID        string                   `json:"vendor_id"`
+	VendorName      string                   `json:"vendor_name"`
+	VendorSubtotal  float64                  `json:"vendor_subtotal"`
+	Vouchers        []AvailableVendorVoucher `json:"vouchers"`
+}
+
+// AvailableVouchersResponse is returned by GET .../available-vouchers.
+type AvailableVouchersResponse struct {
+	VendorVouchers []VendorVoucherGroup `json:"vendor_vouchers"`
+}

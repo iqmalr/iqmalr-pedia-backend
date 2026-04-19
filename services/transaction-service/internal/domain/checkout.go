@@ -34,10 +34,22 @@ type CheckoutSession struct {
 	ShippingCost    decimal.Decimal `gorm:"type:decimal(15,2);not null;default:0" json:"shipping_cost"`
 	PromoCode       *string         `gorm:"size:50" json:"promo_code"`
 	DiscountAmount  decimal.Decimal `gorm:"type:decimal(15,2);not null;default:0" json:"discount_amount"`
+	VendorVouchers  datatypes.JSON  `gorm:"type:jsonb;default:'[]'" json:"vendor_vouchers"`
 	Status          CheckoutStatus  `gorm:"size:50;not null;default:active;index" json:"status"`
 	ExpiresAt       time.Time       `gorm:"not null;index" json:"expires_at"`
 	CreatedAt       time.Time       `json:"created_at"`
 	UpdatedAt       time.Time       `json:"updated_at"`
+}
+
+// AppliedVendorVoucher holds vendor voucher state within a checkout session.
+type AppliedVendorVoucher struct {
+	VoucherID          string  `json:"voucher_id"`
+	Code               string  `json:"code"`
+	VendorID           string  `json:"vendor_id"`
+	VendorName         string  `json:"vendor_name"`
+	Type               string  `json:"type"`
+	DiscountAmount     float64 `json:"discount_amount"`
+	ApplicableSubtotal float64 `json:"applicable_subtotal"`
 }
 
 // BeforeCreate assigns UUID v7 when ID is zero.

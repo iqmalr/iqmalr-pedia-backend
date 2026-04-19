@@ -95,6 +95,9 @@ func RegisterRoutes(r *gin.Engine, cart *CartHandler, order *OrderHandler, payme
 		ch.PUT("/:id/shipping", checkout.SetShippingMethod)
 		ch.POST("/:id/apply-promo", checkout.ApplyPromo)
 		ch.DELETE("/:id/promo", checkout.RemovePromo)
+		ch.POST("/:id/apply-vendor-voucher", checkout.ApplyVendorVoucher)
+		ch.DELETE("/:id/vendor-voucher", checkout.RemoveVendorVoucher)
+		ch.GET("/:id/available-vouchers", checkout.GetAvailableVouchers)
 		ch.POST("/:id/pay", appmw.Idempotency(rdb), checkout.ProcessPayment)
 	}
 

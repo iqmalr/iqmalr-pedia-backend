@@ -30,6 +30,9 @@ type CheckoutService interface {
 	RemovePromo(ctx context.Context, userID string, sessionID string) error
 	ProcessPayment(ctx context.Context, userID string, sessionID string, req dto.ProcessCheckoutPaymentRequest) (*dto.ProcessPaymentResponse, error)
 	ExpireSession(ctx context.Context, sessionID string) error
+	ApplyVendorVoucher(ctx context.Context, userID string, sessionID string, req dto.ApplyVendorVoucherRequest) (*dto.VendorVoucherCheckoutResponse, error)
+	RemoveVendorVoucher(ctx context.Context, userID string, sessionID string, code string) (*dto.VendorVoucherCheckoutResponse, error)
+	GetAvailableVouchers(ctx context.Context, userID string, sessionID string) (*dto.AvailableVouchersResponse, error)
 }
 
 type checkoutService struct {
@@ -572,4 +575,286 @@ func (s *checkoutService) ProcessPayment(ctx context.Context, userID string, ses
 		s.log.Warn("mark checkout converted", zap.Error(err))
 	}
 	return payResp, nil
+}
+
+const maxPromos = 2
+
+func parseVendorVouchers(raw datatypes.JSON) ([]domain.AppliedVendorVoucher, error) {
+	if len(raw) == 0 {
+		return nil, nil
+	}
+	var vv []domain.AppliedVendorVoucher
+	if err := json.Unmarshal(raw, &vv); err != nil {
+		return nil, err
+	}
+	return vv, nil
+}
+
+func vendorVouchersToJSON(vv []domain.AppliedVendorVoucher) (datatypes.JSON, error) {
+	if vv == nil {
+		vv = []domain.AppliedVendorVoucher{}
+	}
+	b, err := json.Marshal(vv)
+	if err != nil {
+		return nil, err
+	}
+	return datatypes.JSON(b), nil
+}
+
+func totalVoucherDiscount(vv []domain.AppliedVendorVoucher) decimal.Decimal {
+	total := decimal.Zero
+	for _, v := range vv {
+		total = total.Add(decimal.NewFromFloat(v.DiscountAmount))
+	}
+	return total
+}
+
+func (s *checkoutService) buildVendorVoucherResponse(sess *domain.CheckoutSession, vouchers []domain.AppliedVendorVoucher) (*dto.VendorVoucherCheckoutResponse, error) {
+	items, _, err := parseCartSnapshot(sess.CartSnapshot)
+	if err != nil {
+		return nil, err
+	}
+	subtotal := decimal.Zero
+	for _, it := range items {
+		subtotal = subtotal.Add(it.Subtotal)
+	}
+
+	promoCount := len(vouchers)
+	if sess.PromoCode != nil && *sess.PromoCode != "" {
+		promoCount++
+	}
+
+	voucherDiscount := totalVoucherDiscount(vouchers)
+	totalDiscount := voucherDiscount.Add(sess.DiscountAmount)
+	grand := subtotal.Sub(totalDiscount).Add(sess.ShippingCost)
+	if grand.IsNegative() {
+		grand = decimal.Zero
+	}
+
+	applied := make([]dto.AppliedPromo, 0, len(vouchers))
+	for _, v := range vouchers {
+		applied = append(applied, dto.AppliedPromo{
+			Type:               "vendor_voucher",
+			Code:               v.Code,
+			VendorID:           v.VendorID,
+			VendorName:         v.VendorName,
+			DiscountAmount:     v.DiscountAmount,
+			ApplicableSubtotal: v.ApplicableSubtotal,
+		})
+	}
+
+	totalDiscF, _ := totalDiscount.Float64()
+	grandF, _ := grand.Float64()
+
+	return &dto.VendorVoucherCheckoutResponse{
+		CheckoutID:    sess.ID.String(),
+		AppliedPromos: applied,
+		PromoCount:    promoCount,
+		MaxPromos:     maxPromos,
+		TotalDiscount: totalDiscF,
+		GrandTotal:    grandF,
+	}, nil
+}
+
+func (s *checkoutService) ApplyVendorVoucher(ctx context.Context, userID string, sessionID string, req dto.ApplyVendorVoucherRequest) (*dto.VendorVoucherCheckoutResponse, error) {
+	sess, err := s.sessionForUser(ctx, userID, sessionID)
+	if err != nil {
+		return nil, err
+	}
+
+	existing, err := parseVendorVouchers(sess.VendorVouchers)
+	if err != nil {
+		return nil, err
+	}
+
+	promoCount := len(existing)
+	if sess.PromoCode != nil && *sess.PromoCode != "" {
+		promoCount++
+	}
+	if promoCount >= maxPromos {
+		return nil, checkoutBiz("CHECKOUT_PROMO_LIMIT", "already 2 promos applied")
+	}
+
+	// Check if this code is already applied
+	code := strings.TrimSpace(req.Code)
+	for _, v := range existing {
+		if strings.EqualFold(v.Code, code) {
+			return nil, checkoutBiz("CHECKOUT_VOUCHER_INVALID", "voucher already applied")
+		}
+	}
+
+	items, _, err := parseCartSnapshot(sess.CartSnapshot)
+	if err != nil {
+		return nil, err
+	}
+
+	// Group items by vendor to find which vendor this voucher applies to
+	vendorItems := make(map[string][]client.CartItem)
+	for _, it := range items {
+		price, _ := it.Price.Float64()
+		ci := client.CartItem{
+			ProductID: it.ProductID.String(),
+			Quantity:  it.Quantity,
+			Price:     price,
+		}
+		if it.VariantID != nil {
+			vid := it.VariantID.String()
+			ci.VariantID = &vid
+		}
+		vendorItems[it.VendorID.String()] = append(vendorItems[it.VendorID.String()], ci)
+	}
+
+	// Try validating against each vendor's items
+	var result *client.VendorVoucherValidationResult
+	var matchedVendorID string
+	for vendorID, vItems := range vendorItems {
+		res, err := s.promo.ValidateVendorVoucher(ctx, code, vendorID, userID, vItems)
+		if err != nil {
+			s.log.Warn("vendor voucher validation error", zap.Error(err))
+			continue
+		}
+		if res != nil && res.Valid {
+			result = res
+			matchedVendorID = vendorID
+			break
+		}
+		if res != nil && !res.Valid {
+			result = res
+		}
+	}
+
+	if result == nil {
+		return nil, checkoutBiz("CHECKOUT_VOUCHER_INVALID", "voucher validation failed")
+	}
+	if !result.Valid {
+		return nil, checkoutBiz("CHECKOUT_VOUCHER_INVALID", result.Message)
+	}
+
+	applied := domain.AppliedVendorVoucher{
+		VoucherID:          result.VoucherID,
+		Code:               result.Code,
+		VendorID:           matchedVendorID,
+		VendorName:         "",
+		Type:               result.Type,
+		DiscountAmount:     result.DiscountAmount,
+		ApplicableSubtotal: result.ApplicableSubtotal,
+	}
+	existing = append(existing, applied)
+
+	vJSON, err := vendorVouchersToJSON(existing)
+	if err != nil {
+		return nil, err
+	}
+
+	voucherDiscount := totalVoucherDiscount(existing)
+	if err := s.checkout.UpdateVendorVouchers(ctx, sessionID, vJSON, voucherDiscount); err != nil {
+		return nil, err
+	}
+
+	// Re-read session for accurate response
+	sess, err = s.checkout.FindByID(ctx, sessionID)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.buildVendorVoucherResponse(sess, existing)
+}
+
+func (s *checkoutService) RemoveVendorVoucher(ctx context.Context, userID string, sessionID string, code string) (*dto.VendorVoucherCheckoutResponse, error) {
+	sess, err := s.sessionForUser(ctx, userID, sessionID)
+	if err != nil {
+		return nil, err
+	}
+
+	existing, err := parseVendorVouchers(sess.VendorVouchers)
+	if err != nil {
+		return nil, err
+	}
+
+	found := false
+	filtered := make([]domain.AppliedVendorVoucher, 0, len(existing))
+	for _, v := range existing {
+		if strings.EqualFold(v.Code, strings.TrimSpace(code)) {
+			found = true
+			continue
+		}
+		filtered = append(filtered, v)
+	}
+
+	if !found {
+		return nil, checkoutBiz("CHECKOUT_VOUCHER_INVALID", "voucher not applied")
+	}
+
+	vJSON, err := vendorVouchersToJSON(filtered)
+	if err != nil {
+		return nil, err
+	}
+
+	voucherDiscount := totalVoucherDiscount(filtered)
+	if err := s.checkout.UpdateVendorVouchers(ctx, sessionID, vJSON, voucherDiscount); err != nil {
+		return nil, err
+	}
+
+	sess, err = s.checkout.FindByID(ctx, sessionID)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.buildVendorVoucherResponse(sess, filtered)
+}
+
+func (s *checkoutService) GetAvailableVouchers(ctx context.Context, userID string, sessionID string) (*dto.AvailableVouchersResponse, error) {
+	sess, err := s.sessionForUser(ctx, userID, sessionID)
+	if err != nil {
+		return nil, err
+	}
+
+	items, _, err := parseCartSnapshot(sess.CartSnapshot)
+	if err != nil {
+		return nil, err
+	}
+
+	// Group items by vendor
+	type vendorGroup struct {
+		items    []client.CartItem
+		subtotal decimal.Decimal
+	}
+	groups := make(map[string]*vendorGroup)
+	for _, it := range items {
+		vid := it.VendorID.String()
+		g, ok := groups[vid]
+		if !ok {
+			g = &vendorGroup{}
+			groups[vid] = g
+		}
+		price, _ := it.Price.Float64()
+		ci := client.CartItem{
+			ProductID: it.ProductID.String(),
+			Quantity:  it.Quantity,
+			Price:     price,
+		}
+		if it.VariantID != nil {
+			v := it.VariantID.String()
+			ci.VariantID = &v
+		}
+		g.items = append(g.items, ci)
+		g.subtotal = g.subtotal.Add(it.Subtotal)
+	}
+
+	// For now, return empty vendor voucher groups.
+	// A full implementation would call promotion-service to list available vouchers per vendor.
+	vendorVoucherGroups := make([]dto.VendorVoucherGroup, 0, len(groups))
+	for vendorID, g := range groups {
+		subF, _ := g.subtotal.Float64()
+		vendorVoucherGroups = append(vendorVoucherGroups, dto.VendorVoucherGroup{
+			VendorID:       vendorID,
+			VendorName:     "",
+			VendorSubtotal: subF,
+			Vouchers:       []dto.AvailableVendorVoucher{},
+		})
+	}
+
+	return &dto.AvailableVouchersResponse{
+		VendorVouchers: vendorVoucherGroups,
+	}, nil
 }

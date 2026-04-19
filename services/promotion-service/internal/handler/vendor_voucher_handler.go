@@ -200,13 +200,15 @@ func (h *VendorVoucherHandler) ListStoreVouchers(c *gin.Context) {
 
 // ValidateVendorVoucher handles POST /api/v1/vendor-vouchers/validate.
 func (h *VendorVoucherHandler) ValidateVendorVoucher(c *gin.Context) {
+	userID := c.MustGet("user_id").(uuid.UUID)
+
 	var req dto.ValidateVendorVoucherRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
 		return
 	}
 
-	resp, err := h.svc.Validate(c.Request.Context(), &req)
+	resp, err := h.svc.Validate(c.Request.Context(), userID, &req)
 	if err != nil {
 		h.handleError(c, err)
 		return
@@ -252,7 +254,14 @@ func (h *VendorVoucherHandler) RevertVendorVoucher(c *gin.Context) {
 func (h *VendorVoucherHandler) handleError(c *gin.Context, err error) {
 	var promoErr *service.PromoError
 	if errors.As(err, &promoErr) {
-		ErrorResponse(c, http.StatusBadRequest, promoErr.Code, promoErr.Message)
+		status := http.StatusBadRequest
+		switch promoErr.Code {
+		case service.ErrCodeVVNotOwner: // VVCH_008 — Not vendor owner
+			status = http.StatusForbidden
+		case service.ErrCodeVVNotFound: // VVCH_009 — Vendor/voucher not found
+			status = http.StatusNotFound
+		}
+		ErrorResponse(c, status, promoErr.Code, promoErr.Message)
 		return
 	}
 	ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", "an unexpected error occurred")

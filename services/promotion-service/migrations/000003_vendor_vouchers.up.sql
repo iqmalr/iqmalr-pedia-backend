@@ -124,3 +124,42 @@ CREATE TRIGGER trigger_vendor_voucher_usage_revert
     AFTER DELETE ON vendor_voucher_usages
     FOR EACH ROW
     EXECUTE FUNCTION revert_vendor_voucher_usage_count();
+
+-- Auto-expire active vendor vouchers past end_date
+CREATE OR REPLACE FUNCTION update_vendor_voucher_status()
+RETURNS void AS $$
+BEGIN
+    UPDATE vendor_vouchers
+    SET status = 'expired',
+        updated_at = NOW()
+    WHERE status = 'active'
+      AND end_date <= NOW()
+      AND deleted_at IS NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Generate vendor voucher code with cross-table uniqueness check
+CREATE OR REPLACE FUNCTION generate_vendor_voucher_code(
+    p_prefix VARCHAR DEFAULT 'VCH'
+)
+RETURNS VARCHAR AS $$
+DECLARE
+    v_code VARCHAR;
+    v_exists BOOLEAN;
+BEGIN
+    LOOP
+        v_code := p_prefix || '-' || UPPER(SUBSTRING(MD5(RANDOM()::TEXT) FROM 1 FOR 8));
+
+        -- Check uniqueness across vendor_vouchers AND coupons
+        SELECT EXISTS(
+            SELECT 1 FROM vendor_vouchers WHERE code = v_code
+            UNION ALL
+            SELECT 1 FROM coupons WHERE code = v_code
+        ) INTO v_exists;
+
+        IF NOT v_exists THEN
+            RETURN v_code;
+        END IF;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;

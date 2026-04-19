@@ -166,6 +166,61 @@ func (h *CheckoutHandler) RemovePromo(c *gin.Context) {
 	appresp.OK(c, "Promo removed", nil)
 }
 
+// ApplyVendorVoucher handles POST /api/v1/checkout/:id/apply-vendor-voucher.
+func (h *CheckoutHandler) ApplyVendorVoucher(c *gin.Context) {
+	uid, ok := checkoutUserID(c)
+	if !ok {
+		appresp.Error(c, http.StatusUnauthorized, "UNAUTHORIZED", "authentication required", nil)
+		return
+	}
+	var req dto.ApplyVendorVoucherRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		appresp.Error(c, http.StatusBadRequest, "INVALID_BODY", err.Error(), nil)
+		return
+	}
+	data, err := h.svc.ApplyVendorVoucher(c.Request.Context(), uid.String(), c.Param("id"), req)
+	if err != nil {
+		writeCheckoutError(c, err)
+		return
+	}
+	appresp.OK(c, "Vendor voucher applied", data)
+}
+
+// RemoveVendorVoucher handles DELETE /api/v1/checkout/:id/vendor-voucher.
+func (h *CheckoutHandler) RemoveVendorVoucher(c *gin.Context) {
+	uid, ok := checkoutUserID(c)
+	if !ok {
+		appresp.Error(c, http.StatusUnauthorized, "UNAUTHORIZED", "authentication required", nil)
+		return
+	}
+	code := c.Query("code")
+	if code == "" {
+		appresp.Error(c, http.StatusBadRequest, "INVALID_BODY", "code query parameter is required", nil)
+		return
+	}
+	data, err := h.svc.RemoveVendorVoucher(c.Request.Context(), uid.String(), c.Param("id"), code)
+	if err != nil {
+		writeCheckoutError(c, err)
+		return
+	}
+	appresp.OK(c, "Vendor voucher removed", data)
+}
+
+// GetAvailableVouchers handles GET /api/v1/checkout/:id/available-vouchers.
+func (h *CheckoutHandler) GetAvailableVouchers(c *gin.Context) {
+	uid, ok := checkoutUserID(c)
+	if !ok {
+		appresp.Error(c, http.StatusUnauthorized, "UNAUTHORIZED", "authentication required", nil)
+		return
+	}
+	data, err := h.svc.GetAvailableVouchers(c.Request.Context(), uid.String(), c.Param("id"))
+	if err != nil {
+		writeCheckoutError(c, err)
+		return
+	}
+	appresp.OK(c, "Available vouchers retrieved", data)
+}
+
 // ProcessPayment handles POST /api/v1/checkout/:id/pay.
 func (h *CheckoutHandler) ProcessPayment(c *gin.Context) {
 	uid, ok := checkoutUserID(c)

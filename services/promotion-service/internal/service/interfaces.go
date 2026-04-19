@@ -72,7 +72,7 @@ type VendorVoucherService interface {
 	Delete(ctx context.Context, vendorID, voucherID uuid.UUID) error
 	GetStatistics(ctx context.Context, vendorID, voucherID uuid.UUID) (*dto.VendorVoucherStatisticsResponse, error)
 	ListPublic(ctx context.Context, vendorID uuid.UUID, page, limit int) ([]dto.VendorVoucherPublicResponse, int64, error)
-	Validate(ctx context.Context, req *dto.ValidateVendorVoucherRequest) (*dto.ValidateVendorVoucherResponse, error)
+	Validate(ctx context.Context, userID uuid.UUID, req *dto.ValidateVendorVoucherRequest) (*dto.ValidateVendorVoucherResponse, error)
 	Apply(ctx context.Context, req *dto.ApplyVendorVoucherRequest) (*dto.ApplyVendorVoucherResponse, error)
 	Revert(ctx context.Context, req *dto.RevertVendorVoucherRequest) (*dto.RevertVendorVoucherResponse, error)
 }

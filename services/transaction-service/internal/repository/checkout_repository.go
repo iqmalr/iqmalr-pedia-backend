@@ -23,6 +23,7 @@ type CheckoutRepository interface {
 	UpdateShippingMethod(ctx context.Context, id string, method string, cost decimal.Decimal) error
 	UpdatePromo(ctx context.Context, id string, code string, discount decimal.Decimal) error
 	RemovePromo(ctx context.Context, id string) error
+	UpdateVendorVouchers(ctx context.Context, id string, vouchers datatypes.JSON, totalDiscount decimal.Decimal) error
 	MarkAsConverted(ctx context.Context, id string) error
 	MarkAsExpired(ctx context.Context, id string) error
 }
@@ -122,6 +123,20 @@ func (r *checkoutGormRepo) RemovePromo(ctx context.Context, id string) error {
 		Updates(map[string]interface{}{
 			"promo_code":      nil,
 			"discount_amount": decimal.Zero,
+			"updated_at":      time.Now().UTC(),
+		}).Error
+}
+
+func (r *checkoutGormRepo) UpdateVendorVouchers(ctx context.Context, id string, vouchers datatypes.JSON, totalDiscount decimal.Decimal) error {
+	uid, err := parseUUID(id)
+	if err != nil {
+		return err
+	}
+	return r.db.WithContext(ctx).Model(&domain.CheckoutSession{}).
+		Where("id = ?", uid).
+		Updates(map[string]interface{}{
+			"vendor_vouchers": vouchers,
+			"discount_amount": totalDiscount,
 			"updated_at":      time.Now().UTC(),
 		}).Error
 }

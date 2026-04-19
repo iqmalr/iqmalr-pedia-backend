@@ -1,3 +1,5 @@
+DROP FUNCTION IF EXISTS generate_vendor_voucher_code;
+DROP FUNCTION IF EXISTS update_vendor_voucher_status;
 DROP TRIGGER IF EXISTS trigger_vendor_voucher_usage_revert ON vendor_voucher_usages;
 DROP FUNCTION IF EXISTS revert_vendor_voucher_usage_count;
 DROP TRIGGER IF EXISTS trigger_vendor_voucher_usage_count ON vendor_voucher_usages;

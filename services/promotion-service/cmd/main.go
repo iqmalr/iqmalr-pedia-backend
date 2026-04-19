@@ -103,7 +103,7 @@ func main() {
 	voucherSvc := service.NewVoucherService(voucherRepo, pub, zl)
 	loyaltySvc := service.NewLoyaltyService(loyaltyRepo, pub, zl)
 	bannerSvc := service.NewBannerService(bannerRepo, zl)
-	vendorVoucherSvc := service.NewVendorVoucherService(vendorVoucherRepo, vendorVoucherUsageRepo, pub, zl)
+	vendorVoucherSvc := service.NewVendorVoucherService(vendorVoucherRepo, vendorVoucherUsageRepo, couponRepo, pub, zl)
 	_ = promotionRepo // campaign CRUD wired when promotion_handler is needed
 
 	// --- Handlers ---
