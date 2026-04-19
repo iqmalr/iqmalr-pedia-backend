@@ -1,0 +1,5543 @@
+[
+  {
+    "customer_email": "customer1@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-pro-max-256gb-black-titanium",
+        "variant_name": "256GB Black Titanium",
+        "quantity": 1,
+        "price": 21999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Budi Santoso",
+      "phone": "081234567890",
+      "address_line1": "Jl. Sudirman No. 45 RT 05/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya, jangan sampai lecet"
+  },
+  {
+    "customer_email": "customer2@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-s24-ultra-256gb-titanium-gray",
+        "variant_name": "256GB Titanium Gray",
+        "quantity": 1,
+        "price": 19999000
+      },
+      {
+        "product_slug": "samsung-galaxy-buds2-pro-graphite",
+        "variant_name": "Graphite",
+        "quantity": 1,
+        "price": 2799000
+      },
+      {
+        "product_slug": "samsung-45w-fast-charger-type-c",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Siti Rahayu",
+      "phone": "082345678901",
+      "address_line1": "Jl. Asia Afrika No. 123 Blok A No. 5",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer3@example.com",
+    "items": [
+      {
+        "product_slug": "xiaomi-14-pro-512gb-black",
+        "variant_name": "512GB Black",
+        "quantity": 1,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ahmad Hidayat",
+      "phone": "083456789012",
+      "address_line1": "Jl. Tunjungan No. 67 Lantai 2",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim hari ini jika bisa, butuh segera untuk meeting besok"
+  },
+  {
+    "customer_email": "customer101@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-lightening-day-cream-30ml",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 85000
+      },
+      {
+        "product_slug": "wardah-cleansing-micellar-water-200ml",
+        "variant_name": "200ml",
+        "quantity": 1,
+        "price": 55000
+      },
+      {
+        "product_slug": "wardah-sunscreen-spf30-pa-40ml",
+        "variant_name": "40ml",
+        "quantity": 2,
+        "price": 48000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Rizal Ramadhan",
+      "phone": "084567890123",
+      "address_line1": "Jl. Malioboro No. 89 RT 08/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer102@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-classic-navy-size-l",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 189000
+      },
+      {
+        "product_slug": "celana-chino-khaki-size-32",
+        "variant_name": "Size 32",
+        "quantity": 1,
+        "price": 275000
+      },
+      {
+        "product_slug": "tas-ransel-pria-hitam-waterproof",
+        "variant_name": "Hitam Waterproof",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "ikat-pinggang-kulit-sintetis-coklat",
+        "variant_name": "Coklat Size L",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dewi Anggraeni",
+      "phone": "085678901234",
+      "address_line1": "Jl. Gatot Subroto No. 156 Komplek Perumahan Griya Asri Blok C12",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Mohon kirim ke kantor jam 9 pagi - 5 sore"
+  },
+  {
+    "customer_email": "customer103@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-goreng-special-pack-40pcs",
+        "variant_name": "40 pcs",
+        "quantity": 1,
+        "price": 120000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Hendra Wijaya",
+      "phone": "086789012345",
+      "address_line1": "Jl. Pandanaran No. 234 Ruko Niaga Blok B5",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50133"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer104@example.com",
+    "items": [
+      {
+        "product_slug": "asus-rog-strix-g16-rtx4060-16gb-512gb",
+        "variant_name": "RTX 4060 16GB RAM 512GB SSD",
+        "quantity": 1,
+        "price": 24599000
+      },
+      {
+        "product_slug": "asus-rog-mouse-pad-large-extended",
+        "variant_name": "Large Extended Black RGB",
+        "quantity": 1,
+        "price": 450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yuliana Sari",
+      "phone": "087890123456",
+      "address_line1": "Jl. Diponegoro No. 78 Lantai 1 Toko Maju Jaya",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pastikan garansi resmi ASUS Indonesia, cek serial number"
+  },
+  {
+    "customer_email": "customer105@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-whitening-body-lotion-300ml-freshy",
+        "variant_name": "300ml Freshy",
+        "quantity": 3,
+        "price": 125000
+      },
+      {
+        "product_slug": "scarlett-acne-serum-30ml",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 150000
+      },
+      {
+        "product_slug": "scarlett-brightly-ever-after-serum-20ml",
+        "variant_name": "20ml",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Agus Setiawan",
+      "phone": "088901234567",
+      "address_line1": "Jl. Raya Kuta No. 99 Kuta Beach Shopping Center",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer106@example.com",
+    "items": [
+      {
+        "product_slug": "sepatu-running-nike-air-max-42-hitam",
+        "variant_name": "Size 42 Hitam",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Rina Susanti",
+      "phone": "089012345678",
+      "address_line1": "Jl. Ijen No. 145 Perumahan Elite Garden Blok D7",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65115"
+    },
+    "payment_method": "cod",
+    "notes": "Cek ukuran sebelum kirim ya, tukar jika tidak cocok"
+  },
+  {
+    "customer_email": "customer107@example.com",
+    "items": [
+      {
+        "product_slug": "tefal-frypan-anti-lengket-24cm-premium",
+        "variant_name": "24cm Premium Non-Stick",
+        "quantity": 1,
+        "price": 289000
+      },
+      {
+        "product_slug": "tefal-electric-kettle-17l-stainless-steel",
+        "variant_name": "1.7L Stainless Steel",
+        "quantity": 1,
+        "price": 325000
+      },
+      {
+        "product_slug": "tefal-spatula-silikon-heat-resistant",
+        "variant_name": "Heat Resistant Silicone",
+        "quantity": 2,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Bambang Supriadi",
+      "phone": "081112223333",
+      "address_line1": "Jl. Jenderal Sudirman No. 267 Plaza Palembang Indah Lt. Dasar",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30126"
+    },
+    "payment_method": "bank_transfer",
+    "notes": null
+  },
+  {
+    "customer_email": "customer108@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-toraja-250g-medium-roast",
+        "variant_name": "Medium Roast Whole Bean",
+        "quantity": 2,
+        "price": 135000
+      },
+      {
+        "product_slug": "french-press-glass-600ml-clear-premium",
+        "variant_name": "Clear Glass Premium",
+        "quantity": 1,
+        "price": 175000
+      },
+      {
+        "product_slug": "coffee-grinder-manual-ceramic-burr",
+        "variant_name": "Manual Ceramic Burr Black",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sri Mulyani",
+      "phone": "082223334444",
+      "address_line1": "Jl. Ahmad Yani No. 38 Ruko Sentosa Bisnis Center Blok A10",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "12430"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kopi biji utuh jangan digiling, biar saya yang giling sendiri"
+  },
+  {
+    "customer_email": "customer109@example.com",
+    "items": [
+      {
+        "product_slug": "logitech-mx-master-3s-graphite-wireless",
+        "variant_name": "Graphite Wireless",
+        "quantity": 1,
+        "price": 1499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Eko Prasetyo",
+      "phone": "083334445555",
+      "address_line1": "Jl. Braga No. 101 Heritage Building",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": null
+  },
+  {
+    "customer_email": "customer110@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-billy-bookcase-white-160x202x28cm",
+        "variant_name": "160x202x28 cm White",
+        "quantity": 1,
+        "price": 1499000
+      },
+      {
+        "product_slug": "ikea-markus-office-chair-black-glose",
+        "variant_name": "Glose Black Mesh Back",
+        "quantity": 1,
+        "price": 2999000
+      },
+      {
+        "product_slug": "ikea-alex-drawer-unit-white-14x69cm",
+        "variant_name": "White 14x69 cm 5 Drawers",
+        "quantity": 2,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Fitri Handayani",
+      "phone": "084445556666",
+      "address_line1": "Jl. Pahlawan No. 212 Surabaya Town Square Lt. 2",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60274"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Hubungi dulu untuk penjadwalan pengiriman furniture, perlu bongkar pasang"
+  },
+  {
+    "customer_email": "customer111@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-low-ph-cleanser-120ml-gentle",
+        "variant_name": "120ml Gentle Formula",
+        "quantity": 1,
+        "price": 115000
+      },
+      {
+        "product_slug": "somethinc-niacinamide-serum-30ml-brightening",
+        "variant_name": "30ml Brightening Booster",
+        "quantity": 1,
+        "price": 165000
+      },
+      {
+        "product_slug": "somethinc-sunscreen-spf50-pa-40ml-matte",
+        "variant_name": "40ml Matte Finish",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "somethinc-retinol-night-cream-20gr",
+        "variant_name": "20gr Anti-Aging",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Andi Saputra",
+      "phone": "085556667777",
+      "address_line1": "Jl. Magelang No. 55 Jogja Mall Lt. 1",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer112@example.com",
+    "items": [
+      {
+        "product_slug": "oppo-find-x6-pro-256gb-brown-leather",
+        "variant_name": "256GB Brown Vegan Leather",
+        "quantity": 1,
+        "price": 15999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Linda Permata",
+      "phone": "086667778888",
+      "address_line1": "Jl. Sisingamangaraja No. 88 Sun Plaza Medan",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20152"
+    },
+    "payment_method": "credit_card",
+    "notes": "Free giftnya jangan lupa ya, case dan tempered glass"
+  },
+  {
+    "customer_email": "customer113@example.com",
+    "items": [
+      {
+        "product_slug": "dumbbell-set-rubber-10kg-pair-adjustable",
+        "variant_name": "10kg Pair Adjustable Rubber Coated",
+        "quantity": 1,
+        "price": 450000
+      },
+      {
+        "product_slug": "yoga-mat-premium-thickness-10mm-purple",
+        "variant_name": "10mm Purple TPE Eco-Friendly",
+        "quantity": 1,
+        "price": 195000
+      },
+      {
+        "product_slug": "resistance-band-set-full-body-workout",
+        "variant_name": "Full Set 5 Levels with Door Anchor",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Fajar Nugroho",
+      "phone": "087778889999",
+      "address_line1": "Jl. Sultan Hasanuddin No. 167 Makassar Trade Center",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90235"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer114@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-chunky-bar-65g-mix-almond",
+        "variant_name": "Mix Almond Premium Chocolate",
+        "quantity": 4,
+        "price": 28000
+      },
+      {
+        "product_slug": "silverqueen-chunky-bar-65g-fruit-nuts",
+        "variant_name": "Fruit & Nuts Variant",
+        "quantity": 4,
+        "price": 28000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Wulan Dari",
+      "phone": "088889990000",
+      "address_line1": "Jl. Hayam Wuruk No. 299 Denpasar Market",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80229"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Cokelatnya jangan sampai meleleh, packing dengan ice gel jika perlu"
+  },
+  {
+    "customer_email": "customer115@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-v30-pro-256gb-blue-ocean",
+        "variant_name": "256GB Blue Ocean Color",
+        "quantity": 1,
+        "price": 8999000
+      },
+      {
+        "product_slug": "vivo-tws-3e-white-wireless-earbuds",
+        "variant_name": "White Active Noise Cancellation",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Rudi Hartono",
+      "phone": "081199001122",
+      "address_line1": "Jl. Legian No. 178 Bali Collection Store",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "bank_transfer",
+    "notes": null
+  },
+  {
+    "customer_email": "customer116@example.com",
+    "items": [
+      {
+        "product_slug": "razer-deathadder-v3-black-wireless-gaming",
+        "variant_name": "Black Wireless Optical Gaming Mouse",
+        "quantity": 1,
+        "price": 1699000
+      },
+      {
+        "product_slug": "razer-huntsman-mini-analog-optical-keyboard",
+        "variant_name": "Analog Optical Switch Green RGB",
+        "quantity": 1,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nia Kurniasari",
+      "phone": "082200113344",
+      "address_line1": "Jl. Dieng No. 44 Malang Cyber Park",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65121"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Cek dulu stoknya, gaming gear harus original"
+  },
+  {
+    "customer_email": "customer117@example.com",
+    "items": [
+      {
+        "product_slug": "maspion-rice-cooker-18-liter-silver-automatic",
+        "variant_name": "1.8 Liter Silver Automatic Warm",
+        "quantity": 1,
+        "price": 245000
+      },
+      {
+        "product_slug": "maspion-blender-plastic-15liter-2-speed",
+        "variant_name": "1.5 Liter Plastic Jar 2 Speed",
+        "quantity": 1,
+        "price": 189000
+      },
+      {
+        "product_slug": "maspion-electric-frypan-24cm-non-stick",
+        "variant_name": "24cm Non-Stick Electric Frypan",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Tono Suryadi",
+      "phone": "083300224455",
+      "address_line1": "Jl. Merdeka No. 310 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30137"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer118@example.com",
+    "items": [
+      {
+        "product_slug": "garmin-forerunner-255-black-gps-running-watch",
+        "variant_name": "Black GPS Multisport Watch",
+        "quantity": 1,
+        "price": 5499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Maya Sari",
+      "phone": "084400335566",
+      "address_line1": "Jl. Thamrin No. 72 Grand Indonesia Lt. 3",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10310"
+    },
+    "payment_method": "credit_card",
+    "notes": "Untuk hadiah ulang tahun, bungkus kado premium ya"
+  },
+  {
+    "customer_email": "customer119@example.com",
+    "items": [
+      {
+        "product_slug": "emina-loose-powder-02-natural-beige",
+        "variant_name": "02 Natural Beige 25gr",
+        "quantity": 2,
+        "price": 65000
+      },
+      {
+        "product_slug": "emina-lip-cream-06-coral-pop-matte",
+        "variant_name": "06 Coral Pop Matte Finish",
+        "quantity": 1,
+        "price": 55000
+      },
+      {
+        "product_slug": "emina-blush-on-cream-peach-please",
+        "variant_name": "Peach Please Cream Blush",
+        "quantity": 1,
+        "price": 48000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dedi Irawan",
+      "phone": "085500446677",
+      "address_line1": "Jl. Cihampelas No. 133 Paris Van Java Mall",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40171"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer120@example.com",
+    "items": [
+      {
+        "product_slug": "realme-gt-5-pro-256gb-white-racing",
+        "variant_name": "256GB White Racing Edition",
+        "quantity": 1,
+        "price": 9999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ratna Dewi",
+      "phone": "086600557788",
+      "address_line1": "Jl. Basuki Rachmat No. 201 Tunjungan Plaza Surabaya",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60273"
+    },
+    "payment_method": "bank_transfer",
+    "notes": null
+  },
+  {
+    "customer_email": "customer121@example.com",
+    "items": [
+      {
+        "product_slug": "locknlock-rectangle-container-1l-transparent-set-3pcs",
+        "variant_name": "Transparent Set of 3 (500ml+750ml+1L)",
+        "quantity": 2,
+        "price": 225000
+      },
+      {
+        "product_slug": "locknlock-round-container-500ml-pink-cutie",
+        "variant_name": "Pink Cutie Design",
+        "quantity": 3,
+        "price": 55000
+      },
+      {
+        "product_slug": "locknlock-water-bottle-750ml-stainless-steel",
+        "variant_name": "750ml Stainless Steel Vacuum Flask",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Gilang Ramadhan",
+      "phone": "087700668899",
+      "address_line1": "Jl. Affandi No. 64 Jogjatronik Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Packing yang aman supaya tidak pecah, bubble wrap double layer"
+  },
+  {
+    "customer_email": "customer122@example.com",
+    "items": [
+      {
+        "product_slug": "jbl-flip-6-portable-speaker-blue-waterproof",
+        "variant_name": "Blue IP67 Waterproof Portable Bluetooth Speaker",
+        "quantity": 1,
+        "price": 1799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Putri Ayu Lestari",
+      "phone": "088800779900",
+      "address_line1": "Jl. Balai Kota No. 95 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20119"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer123@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-polos-combed-30s-putih-size-m-premium",
+        "variant_name": "Putih Size M Premium Cotton Combed 30s",
+        "quantity": 3,
+        "price": 85000
+      },
+      {
+        "product_slug": "kaos-polos-combed-30s-hitam-size-m-premium",
+        "variant_name": "Hitam Size M Premium Cotton Combed 30s",
+        "quantity": 2,
+        "price": 85000
+      },
+      {
+        "product_slug": "kaos-polos-combed-30s-abu-abu-size-l-premium",
+        "variant_name": "Abu-abu Size L Premium Cotton Combed 30s",
+        "quantity": 2,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Hendro Santoso",
+      "phone": "081111880221",
+      "address_line1": "Jl. Pettarani No. 158 Makassar Town Square",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90222"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer124@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-fish-oil-1000mg-400capsules-omega3",
+        "variant_name": "400 Capsules Omega-3 Triple Strength",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "blackmores-vitamin-c-500mg-150tablets-low-acid",
+        "variant_name": "150 Tablets Low Acid Formula",
+        "quantity": 1,
+        "price": 175000
+      },
+      {
+        "product_slug": "blackmores-multivitamin-for-men-120tablets",
+        "variant_name": "120 Tablets Daily Men's Health",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sinta Maharani",
+      "phone": "082222991332",
+      "address_line1": "Jl. Imam Bonjol No. 290 Beachwalk Shopping Center",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tanggal kadaluarsa masih lama kan? Min 1 tahun dari sekarang"
+  },
+  {
+    "customer_email": "customer125@example.com",
+    "items": [
+      {
+        "product_slug": "modena-gas-cooker-bo-2505-5tungku-stainless-steel",
+        "variant_name": "5 Tungku Stainless Steel Premium Safety Valve",
+        "quantity": 1,
+        "price": 2150000
+      },
+      {
+        "product_slug": "modena-range-hood-piatto-90cm-stainless",
+        "variant_name": "90cm Stainless Steel Chimney Hood",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yusuf Hidayat",
+      "phone": "083333002443",
+      "address_line1": "Jl. MT Haryono No. 117 Paragon City Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50246"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kompor gas harus dipasang oleh teknisi resmi Modena"
+  },
+  {
+    "customer_email": "customer126@example.com",
+    "items": [
+      {
+        "product_slug": "chitato-sour-cream-onion-136g-large-pack-family",
+        "variant_name": "Large Pack Family Size 136g",
+        "quantity": 5,
+        "price": 14000
+      },
+      {
+        "product_slug": "chitato-barbecue-flavor-136g-large-pack",
+        "variant_name": "Barbecue Flavor Large Pack 136g",
+        "quantity": 5,
+        "price": 14000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dina Fitriani",
+      "phone": "084400113554",
+      "address_line1": "Jl. Ijen Raya No. 82 Malang Olympic Garden Mall",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Snack buat arisan kantor, jangan remuk ya"
+  },
+  {
+    "customer_email": "customer127@example.com",
+    "items": [
+      {
+        "product_slug": "steelseries-arctis-nova-pro-wireless-black-gaming-headset",
+        "variant_name": "Black Wireless Gaming Headset with DAC",
+        "quantity": 1,
+        "price": 4299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Arief Rahman",
+      "phone": "085500224665",
+      "address_line1": "Jl. Jendral Sudirman No. 356 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30139"
+    },
+    "payment_method": "bank_transfer",
+    "notes": null
+  },
+  {
+    "customer_email": "customer128@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-128gb-blue-aluminum",
+        "variant_name": "128GB Blue Aluminum",
+        "quantity": 1,
+        "price": 17999000
+      },
+      {
+        "product_slug": "apple-magsafe-clear-case-with-magsafe",
+        "variant_name": "Clear Case Compatible with MagSafe",
+        "quantity": 1,
+        "price": 799000
+      },
+      {
+        "product_slug": "apple-lightning-to-usb-c-cable-1m-original",
+        "variant_name": "1 Meter Braided Cable Original Apple",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Vera Oktaviani",
+      "phone": "086600335776",
+      "address_line1": "Jl. Kuningan Raya No. 49 Kota Kasablanka Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "12940"
+    },
+    "payment_method": "credit_card",
+    "notes": "IMEI harus terdaftar resmi di database Apple Indonesia"
+  },
+  {
+    "customer_email": "customer129@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-cream-original-20gr-day-cream-whitening",
+        "variant_name": "20gr Day Cream Whitening Series",
+        "quantity": 1,
+        "price": 180000
+      },
+      {
+        "product_slug": "ms-glow-toner-brightening-100ml-alcohol-free",
+        "variant_name": "100ml Alcohol-Free Brightening Toner",
+        "quantity": 1,
+        "price": 145000
+      },
+      {
+        "product_slug": "ms-glow-serum-vitamin-c-30ml-brightening",
+        "variant_name": "30ml Vitamin C Serum Brightening",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Benny Kurniawan",
+      "phone": "087700446887",
+      "address_line1": "Jl. Riau No. 164 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40151"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer130@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-deluxe-70x140cm-coklat-premium",
+        "variant_name": "70x140cm Coklat Premium Cotton 500gsm",
+        "quantity": 2,
+        "price": 165000
+      },
+      {
+        "product_slug": "terry-palmer-handuk-kecil-35x70cm-putih-2pcs-set",
+        "variant_name": "Putih 35x70cm 2 pcs Set Face Towel",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yuni Astuti",
+      "phone": "088800557998",
+      "address_line1": "Jl. Ahmad Yani No. 228 Galaxy Mall Surabaya",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60234"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer131@example.com",
+    "items": [
+      {
+        "product_slug": "sony-wh-1000xm5-noise-canceling-headphones-silver",
+        "variant_name": "Silver Industry Leading Noise Canceling",
+        "quantity": 1,
+        "price": 5299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Cahyo Purnomo",
+      "phone": "081111668119",
+      "address_line1": "Jl. Malioboro No. 103 Malioboro Mall Yogyakarta",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Headphone original Sony Indonesia ya, bukan BM"
+  },
+  {
+    "customer_email": "customer132@example.com",
+    "items": [
+      {
+        "product_slug": "kapal-api-special-165g-sachet-premium-coffee",
+        "variant_name": "165g Sachet Premium Ground Coffee",
+        "quantity": 3,
+        "price": 15500
+      },
+      {
+        "product_slug": "abc-saus-tomat-275ml-botol-practical-cap",
+        "variant_name": "Botol Practical Cap 275ml",
+        "quantity": 2,
+        "price": 22000
+      },
+      {
+        "product_slug": "abc-sambal-extra-pedas-335ml-botol",
+        "variant_name": "Extra Pedas Botol 335ml",
+        "quantity": 1,
+        "price": 18500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Indah Pelangi",
+      "phone": "082222779220",
+      "address_line1": "Jl. Sisingamangaraja Km 5 No. 57 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20148"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer133@example.com",
+    "items": [
+      {
+        "product_slug": "premium-denim-slim-fit-dark-blue-size-31-stretch",
+        "variant_name": "Size 31 Dark Blue Stretch Slim Fit",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "kemeja-flanel-hitam-size-l-long-sleeve",
+        "variant_name": "Hitam Size L Long Sleeve Flannel Checkered",
+        "quantity": 1,
+        "price": 245000
+      },
+      {
+        "product_slug": "belt-kulit-asli-coklat-tua-size-85cm",
+        "variant_name": "Coklat Tua Genuine Leather 85cm",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Doni Prasetya",
+      "phone": "08333088331",
+      "address_line1": "Jl. Sam Ratulangi No. 181 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90117"
+    },
+    "payment_method": "credit_card",
+    "notes": null
+  },
+  {
+    "customer_email": "customer134@example.com",
+    "items": [
+      {
+        "product_slug": "oxone-pressure-cooker-8liter-ox2008-aluminum",
+        "variant_name": "OX-2008 8 Liter Aluminum Pressure Cooker",
+        "quantity": 1,
+        "price": 685000
+      },
+      {
+        "product_slug": "oxone-steamer-insert-2tier-pressure-cooker",
+        "variant_name": "2 Tier Steamer Insert for Pressure Cooker",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Rina Wulandari",
+      "phone": "08444099442",
+      "address_line1": "Jl. Pulau Serangan No. 74 Discovery Shopping Mall",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80229"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Cek kelengkapan paket: pressure cooker + steamer + manual book"
+  },
+  {
+    "customer_email": "customer135@example.com",
+    "items": [
+      {
+        "product_slug": "nabati-cheese-wafer-225g-cheese-flavor-crunchy",
+        "variant_name": "Cheese Flavor Crunchy Wafer 225g Family Pack",
+        "quantity": 4,
+        "price": 18500
+      },
+      {
+        "product_slug": "nabati-cheese-wafer-225g-chocolate-flavor",
+        "variant_name": "Chocolate Flavor Wafer 225g",
+        "quantity": 4,
+        "price": 18500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Firman Syah",
+      "phone": "08555000553",
+      "address_line1": "Jl. Pandanaran Lama No. 196 Paragon Mall Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50124"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer136@example.com",
+    "items": [
+      {
+        "product_slug": "corsair-vengeance-rgb-ram-16gb-ddr4-3200mhz",
+        "variant_name": "DDR4 3200MHz CL16 RGB Lighting",
+        "quantity": 2,
+        "price": 1250000
+      },
+      {
+        "product_slug": "corsair-mp600-pro-1tb-nvme-m2-ssd-gen4",
+        "variant_name": "1TB NVMe PCIe Gen4 x4 NVMe SSD",
+        "quantity": 1,
+        "price": 2450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sari Indah Pertiwi",
+      "phone": "08660011664",
+      "address_line1": "Jl. Borobudur No. 41 Malang Town Square",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65112"
+    },
+    "payment_method": "credit_card",
+    "notes": "RAM untuk upgrade PC gaming high-end, pastikan compatible dengan motherboard Z690"
+  },
+  {
+    "customer_email": "customer137@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-perfect-hydration-toner-100ml-alcohol-free",
+        "variant_name": "100ml Alcohol-Free Hydrating Toner",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "avoskin-retinol-night-cream-20gr-anti-aging",
+        "variant_name": "20gr Retinol Night Cream Anti-Aging",
+        "quantity": 1,
+        "price": 195000
+      },
+      {
+        "product_slug": "avoskin-vitamin-c-serum-20ml-brightening-booster",
+        "variant_name": "20ml Vitamin C Serum Brightening Booster",
+        "quantity": 1,
+        "price": 155000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Galih Rakasiwi",
+      "phone": "08770022775",
+      "address_line1": "Jl. Merdeka Barat No. 188 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30136"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer138@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-kallax-shelf-unit-white-147x182cm-modular",
+        "variant_name": "147x182 cm White Modular Shelving Unit",
+        "quantity": 1,
+        "price": 999000
+      },
+      {
+        "product_slug": "ikea-kallax-box-insert-set-of-2-white",
+        "variant_name": "Set of 2 White Storage Boxes with Front Panels",
+        "quantity": 4,
+        "price": 149000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nadia Safitri",
+      "phone": "08880033886",
+      "address_line1": "Jl. Gajah Mada No. 27 Mangga Dua Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "11240"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Pengiriman furniture harus dijadwalkan, hubungi 1 hari sebelum pengiriman"
+  },
+  {
+    "customer_email": "customer139@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-parfume-oud-royal-100ml-edp-unisex",
+        "variant_name": "100ml EDP Unisex Oud Royal Luxury",
+        "quantity": 1,
+        "price": 350000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ivan Gunawan",
+      "phone": "08111144997",
+      "address_line1": "Jl. Riau No. 98 Factory Outlet Bandung",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40118"
+    },
+    "payment_method": "credit_card",
+    "notes": "Parfum untuk kado spesial, bungkus premium box"
+  },
+  {
+    "customer_email": "customer140@example.com",
+    "items": [
+      {
+        "product_slug": "dell-xps-15-oled-i7-32gb-512gb-rtx4060-creator",
+        "variant_name": "Intel i7 32GB RAM 512GB SSD OLED Touch RTX 4060 Creator Laptop",
+        "quantity": 1,
+        "price": 28999000
+      },
+      {
+        "product_slug": "dell-premier-5-mouse-wireless-leather-palm-rest",
+        "variant_name": "Wireless Leather Palm Rest Black",
+        "quantity": 1,
+        "price": 1499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Olla Ramlan",
+      "phone": "08222255008",
+      "address_line1": "Jl. Pemuda No. 89 Galaxy Mall Surabaya",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60265"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Laptop untuk content creator professional, butuh cepat untuk project deadline"
+  },
+  {
+    "customer_email": "customer141@example.com",
+    "items": [
+      {
+        "product_slug": "motion-sportswear-legging-highwaist-black-size-l",
+        "variant_name": "Black High Waist Compression Size L",
+        "quantity": 2,
+        "price": 225000
+      },
+      {
+        "product_slug": "motion-sportswear-sports-bra-grey-medium-support",
+        "variant_name": "Grey Medium Support Moisture-Wicking",
+        "quantity": 1,
+        "price": 175000
+      },
+      {
+        "product_slug": "motion-sportswear-yoga-block-set-2pcs-eva-foam",
+        "variant_name": "2 pcs EVA Foam Yoga Block Set",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Joko Widodo",
+      "phone": "08333016348",
+      "address_line1": "Jl. Mataram No. 75 Galeria Mall Jogja",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer142@example.com",
+    "items": [
+      {
+        "product_slug": "bike-zone-id-sepeda-mtb-275-alloy-frame-black-hardtail",
+        "variant_name": "27.5 Inch Alloy Frame Black Hardtail Mountain Bike",
+        "quantity": 1,
+        "price": 4500000
+      },
+      {
+        "product_slug": "bike-zone-id-helmet-mtb-certified-adjustable-visor",
+        "variant_name": "MTB Helmet Certified Adjustable Visor Matte Black",
+        "quantity": 1,
+        "price": 650000
+      },
+      {
+        "product_slug": "bike-zone-id-bike-lock-u-lock-heavy-duty-anti-theft",
+        "variant_name": "U-Lock Heavy Duty Anti-Theft with Cable",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Megawati Soekarnoputri",
+      "phone": "08444029459",
+      "address_line1": "Jl. Sutomo No. 134 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "credit_card",
+    "notes": "Sepeda harus dirakit dulu sebelum dikirim, cek semua komponen"
+  },
+  {
+    "customer_email": "customer143@example.com",
+    "items": [
+      {
+        "product_slug": "premium-ladies-co-dress-elegan-maroon-xl-maxi",
+        "variant_name": "Maroon Maxi Dress Elegant XL Brocade Fabric",
+        "quantity": 1,
+        "price": 485000
+      },
+      {
+        "product_slug": "premium-ladies-co-tas-elegant-kulit-coklat-tua",
+        "variant_name": "Coklat Tua Genuine Leather Structured Handbag",
+        "quantity": 1,
+        "price": 375000
+      },
+      {
+        "product_slug": "premium-ladies-co-highheels-suede-hitam-8cm",
+        "variant_name": "Hitam Suede Stiletto Heels 8cm",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Prabowo Subianto",
+      "phone": "08555037070",
+      "address_line1": "Jl. Hertasning No. 72 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90143"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Untuk kondangan minggu depan, harap dikirim cepat"
+  },
+  {
+    "customer_email": "customer144@example.com",
+    "items": [
+      {
+        "product_slug": "scanpan-professional-26cm-frypan-induction-compatible",
+        "variant_name": "26cm Professional Stratanium Non-Stick Induction",
+        "quantity": 1,
+        "price": 1250000
+      },
+      {
+        "product_slug": "scanpan-sauce-pan-18cm-with-lid-professional",
+        "variant_name": "18cm Sauce Pan with Lid Professional Series",
+        "quantity": 1,
+        "price": 895000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Anies Baswedan",
+      "phone": "08660071881",
+      "address_line1": "Jl. Nusa Dua No. 95 Beachwalk Mall Kuta",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80363"
+    },
+    "payment_method": "credit_card",
+    "notes": "Panci anti lengket premium Scanpan Denmark quality"
+  },
+  {
+    "customer_email": "customer145@example.com",
+    "items": [
+      {
+        "product_slug": "dua-kelinci-kacang-kulit-original-250g-classic",
+        "variant_name": "Original Classic 250g Peanuts Skin",
+        "quantity": 3,
+        "price": 18500
+      },
+      {
+        "product_slug": "dua-kelinci-kacang-kulit-bawang-250g-garlic",
+        "variant_name": "Garlic Flavor 250g Peanuts Skin",
+        "quantity": 3,
+        "price": 18500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ganjar Pranowo",
+      "phone": "08780082992",
+      "address_line1": "Jl. Sriwijaya No. 207 Java Supermall Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50139"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer146@example.com",
+    "items": [
+      {
+        "product_slug": "olympia-sports-resistance-band-full-set-5-levels",
+        "variant_name": "Full Set 5 Levels Natural Latex with Door Anchor",
+        "quantity": 1,
+        "price": 165000
+      },
+      {
+        "product_slug": "olympia-sports-yoga-block-set-2pcs-foam-high-density",
+        "variant_name": "2 pcs High Density EVA Foam Block Set",
+        "quantity": 1,
+        "price": 75000
+      },
+      {
+        "product_slug": "olympia-sports-jump-rope-adjustable-speed-bearing",
+        "variant_name": "Adjustable Speed Rope Ball Bearing PVC",
+        "quantity": 1,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Puan Maharani",
+      "phone": "08880094103",
+      "address_line1": "Jl. Ternate No. 58 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer147@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-home-bedcover-set-king-size-180x200-polycotton-grey",
+        "variant_name": "King Size 180x200 Soft Grey Microfiber Polycotton",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "bonita-home-curtain-set-2panels-230cm-grey-linen-look",
+        "variant_name": "2 Panels Grey Linen Look Eyelet Top 230cm Drop",
+        "quantity": 1,
+        "price": 275000
+      },
+      {
+        "product_slug": "bonita-home-cushion-cover-set-4pcs-45x45cm-geometric",
+        "variant_name": "4 pcs Cushion Cover 45x45cm Geometric Pattern Grey",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sandiaga Uno",
+      "phone": "08111105214",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Set kamar tidur baru, renovasi kamar tamu"
+  },
+  {
+    "customer_email": "customer148@example.com",
+    "items": [
+      {
+        "product_slug": "acer-nitro-5-amd-ryzen-7-rtx3060-16gb-512gb-gaming",
+        "variant_name": "AMD Ryzen 7 RTX 3060 16GB RAM 512GB SSD 144Hz Gaming Laptop",
+        "quantity": 1,
+        "price": 15999000
+      },
+      {
+        "product_slug": "acer-gaming-mouse-predator-certos-700-dpi-rgb",
+        "variant_name": "Predator Certos 700 DPI RGB Gaming Mouse",
+        "quantity": 1,
+        "price": 649000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sri Mulyani Indrawati",
+      "phone": "08222226325",
+      "address_line1": "Jl. Sudirman No. 88 Plaza Indonesia Lt. 4",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Laptop gaming mid-range untuk kerja dan main game"
+  },
+  {
+    "customer_email": "customer149@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-essential-oil-lavender-15ml-pure-therapeutic-grade",
+        "variant_name": "Pure Lavender 15ml Therapeutic Grade Aromatherapy",
+        "quantity": 2,
+        "price": 95000
+      },
+      {
+        "product_slug": "escentica-aromatherapy-diffuser-wood-grain-500ml-ultrasonic",
+        "variant_name": "Wood Grain 500ml Ultrasonic Cool Mist Diffuser LED Light",
+        "quantity": 1,
+        "price": 235000
+      },
+      {
+        "product_slug": "escentica-carrier-oil-jojoba-100ml-cold-pressed",
+        "variant_name": "100ml Cold Pressed Jojoba Carrier Oil Golden",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Luhut Binsar Pandjaitan",
+      "phone": "08333027436",
+      "address_line1": "Jl. Dago Pojok No. 79 Dago Bandung",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40135"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Aromaterapi untuk relaksasi spa rumahan"
+  },
+  {
+    "customer_email": "customer150@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-y28-128gb-crystal-purple-smartphone-entry-level",
+        "variant_name": "128GB Crystal Purple Entry Level Smartphone",
+        "quantity": 1,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Retno Marsudi",
+      "phone": "08444030547",
+      "address_line1": "Jl. Basuki Rachmat No. 54 Tunjungan Plaza Surabaya",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60116"
+    },
+    "payment_method": "cod",
+    "notes": "HP untuk adik yang baru kuliah"
+  },
+  {
+    "customer_email": "customer151@example.com",
+    "items": [
+      {
+        "product_slug": "formal-wear-id-blazer-formal-hitam-size-l-wool-blend",
+        "variant_name": "Hitam Size L Wool Blend Single Breasted Formal Blazer",
+        "quantity": 1,
+        "price": 525000
+      },
+      {
+        "product_slug": "formal-wear-id-celana-formal-abu-abu-size-32-slim-fit",
+        "variant_name": "Abu-abu Size 32 Slim Fit Formal Dress Pants",
+        "quantity": 1,
+        "price": 315000
+      },
+      {
+        "product_slug": "formal-wear-id-kemeja-formal-putih-size-l-oxford",
+        "variant_name": "Putih Size L Oxford Cotton Long Sleeve Formal Shirt",
+        "quantity": 2,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Maudy Ayunda",
+      "phone": "08555048658",
+      "address_line1": "Jl. Pemuda No. 168 Galaxy Mall Surabaya",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Setelan formal untuk wawancara kerja dan meeting penting"
+  },
+  {
+    "customer_email": "customer152@example.com",
+    "items": [
+      {
+        "product_slug": "cycle-gear-pro-bike-lock-u-lock-heavy-duty-anti-theft",
+        "variant_name": "U-Lock Heavy Duty 16mm Shackle with Cable Mount Bracket",
+        "quantity": 1,
+        "price": 275000
+      },
+      {
+        "product_slug": "cycle-gear-pro-waterproof-pannier-bags-20l-rear-rack",
+        "variant_name": "20L Waterproof Pair Black Rear Rack Pannier Bags",
+        "quantity": 1,
+        "price": 345000
+      },
+      {
+        "product_slug": "cycle-gear-pro-bike-light-set-front-rear-usb-rechargeable",
+        "variant_name": "USB Rechargeable Front Rear LED Light Set IPX6 Waterproof",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nicholas Saputra",
+      "phone": "08660060793",
+      "address_line1": "Jl. Magelang No. 93 Jogja Town Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Aksesoris sepeda untuk commuting ke kantor setiap hari"
+  },
+  {
+    "customer_email": "customer153@example.com",
+    "items": [
+      {
+        "product_slug": "philips-kitchen-blender-hr2056-stainless-steel-400w",
+        "variant_name": "Stainless Steel 1.5 Liter 400W ProBlend Technology",
+        "quantity": 1,
+        "price": 425000
+      },
+      {
+        "product_slug": "philips-kitchen-toaster-hd2581-metal-body-2-slice",
+        "variant_name": "Metal Body 2 Slice 8 Settings High Lift Lever",
+        "quantity": 1,
+        "price": 525000
+      },
+      {
+        "product_slug": "philips-kitchen-electric-kettle-hd9318-17l-stainless",
+        "variant_name": "1.7L Stainless Steel Cordless Rapid Boil",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dian Sastrowardoyo",
+      "phone": "08770071904",
+      "address_line1": "Jl. Sisingamangaraja No. 152 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20148"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Perlengkapan sarapan lengkap Philips premium"
+  },
+  {
+    "customer_email": "customer154@example.com",
+    "items": [
+      {
+        "product_slug": "xena-parmana-totebag-premium-leather-tan-large",
+        "variant_name": "Tan Genuine Leather Large Tote Bag Structured Design",
+        "quantity": 1,
+        "price": 685000
+      },
+      {
+        "product_slug": "xena-parmana-dompet-kulit-synchron-tan-match-set",
+        "variant_name": "Tan Leather Wallet Matching Set Card Holder Zip Pocket",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Rio Dewanto",
+      "phone": "08880083015",
+      "address_line1": "Jl. Hertasning No. 117 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90132"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tas kulit premium untuk hadiah anniversary"
+  },
+  {
+    "customer_email": "customer155@example.com",
+    "items": [
+      {
+        "product_slug": "active-gear-id-fitness-watch-heart-rate-monitor-gps-black",
+        "variant_name": "Black Silicone Band IP68 Waterproof GPS Heart Rate SpO2 Sleep Tracker",
+        "quantity": 1,
+        "price": 475000
+      },
+      {
+        "product_slug": "active-gear-id-smart-scale-body-composition-bluetooth-white",
+        "variant_name": "White Glass Surface Bluetooth Body Fat Muscle Bone Water Weight Scale",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Atiqah Hasiholan",
+      "phone": "08111194126",
+      "address_line1": "Jl. Legian No. 176 Kuta Beach Shopping Center",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Fitness tracker set untuk program diet dan olahraga"
+  },
+  {
+    "customer_email": "customer156@example.com",
+    "items": [
+      {
+        "product_slug": "yoshikawa-knife-set-stainless-5pcs-block-holder",
+        "variant_name": "5 Pieces Stainless Steel Knife Set with Wooden Block Holder",
+        "quantity": 1,
+        "price": 325000
+      },
+      {
+        "product_slug": "yoshikawa-cutting-board-bamboo-large-40x30cm",
+        "variant_name": "Large Bamboo Cutting Board 40x30cm Anti-Bacterial",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Joe Taslim",
+      "phone": "08222205237",
+      "address_line1": "Jl. Pandanaran No. 142 Paragon City Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50132"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Pisau dapur berkualitas untuk chef rumahan"
+  },
+  {
+    "customer_email": "customer157@example.com",
+    "items": [
+      {
+        "product_slug": "sport-gear-pro-treadmill-electric-2hp-motorized-folding",
+        "variant_name": "Electric 2HP Motorized Folding Treadmill with Incline 12 Programs",
+        "quantity": 1,
+        "price": 5500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Iko Uwais",
+      "phone": "08333038524",
+      "address_line1": "Jl. Ijen Raya No. 147 Malang Town Square",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Treadmill untuk olahraga rumahan, harus dipasang teknisi"
+  },
+  {
+    "customer_email": "customer158@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-home-bedcover-set-queen-size-160x200-floral-pink",
+        "variant_name": "Queen Size 160x200 Floral Pink Microfiber Soft Touch",
+        "quantity": 1,
+        "price": 345000
+      },
+      {
+        "product_slug": "bonita-home-curtain-lace-panel-2pcs-230cm-white-sheer",
+        "variant_name": "2 pcs White Lace Sheer Curtain Panel 230cm Drop Rod Pocket",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Chelsea Islan",
+      "phone": "08444041635",
+      "address_line1": "Jl. Jenderal Sudirman No. 264 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30127"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Set kamar tidur baru yang cozy dan aesthetic"
+  },
+  {
+    "customer_email": "customer159@example.com",
+    "items": [
+      {
+        "product_slug": "lenovo-thinkpad-x1-carbon-gen-11-intel-i7-16gb-512gb",
+        "variant_name": "Intel i7 13th Gen 16GB RAM 512GB SSD 14'' 2.8K OLED Business Laptop",
+        "quantity": 1,
+        "price": 24999000
+      },
+      {
+        "product_slug": "lenovo-thinkpad-x1-carbon-gen-11-original-charger-65w",
+        "variant_name": "Original USB-C 65W Power Adapter with Cable",
+        "quantity": 1,
+        "price": 450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Reza Rahadian",
+      "phone": "08555059682",
+      "address_line1": "Jl. Thamrin No. 57 Grand Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10350"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Laptop bisnis premium untuk executive, butuh invoice perusahaan"
+  },
+  {
+    "customer_email": "customer160@example.com",
+    "items": [
+      {
+        "product_slug": "nescafe-gold-instant-jar-100g-premium-arabica-robusta-blend",
+        "variant_name": "100g Jar Premium Arabica Robusta Blend Instant Coffee",
+        "quantity": 2,
+        "price": 45000
+      },
+      {
+        "product_slug": "nestle-kitkat-chocolate-bar-4finger-milk-41g",
+        "variant_name": "4 Finger Original Milk Chocolate Wafer Bar 41g",
+        "quantity": 6,
+        "price": 18000
+      },
+      {
+        "product_slug": "nestle-milo-activ-go-powder-tin-400g-chocolate-malt",
+        "variant_name": "400g Tin Chocolate Malt Drink Powder Activ-Go Formula",
+        "quantity": 1,
+        "price": 55000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Luna Maya",
+      "phone": "08660071881",
+      "address_line1": "Jl. Riau No. 131 Factory Outlet Bandung",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40115"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer161@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-syahrini-parfume-floral-musk-50ml-edt-women",
+        "variant_name": "50ml EDT Women Floral Musk Long Lasting Fragrance",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Raffi Ahmad",
+      "phone": "08780082992",
+      "address_line1": "Jl. Pemuda No. 192 Galaxy Mall Surabaya",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60276"
+    },
+    "payment_method": "credit_card",
+    "notes": "Parfum untuk kado ulang tahun istri"
+  },
+  {
+    "customer_email": "customer162@example.com",
+    "items": [
+      {
+        "product_slug": "hp-omen-16-intel-core-i7-rtx4070-16gb-1tb-gaming-laptop",
+        "variant_name": "Intel Core i7 RTX 4070 16GB RAM 1TB SSD 165Hz QHD Gaming Laptop",
+        "quantity": 1,
+        "price": 22999000
+      },
+      {
+        "product_slug": "hp-omen-mouse-800-dpi-rgb-wireless-gaming",
+        "variant_name": "Wireless RGB Gaming Mouse 800 DPI Lightweight",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nagita Slavina",
+      "phone": "08880094103",
+      "address_line1": "Jl. Mataram No. 75 Galeria Mall Jogja",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Laptop gaming high-end untuk suami yang suka main game"
+  },
+  {
+    "customer_email": "customer163@example.com",
+    "items": [
+      {
+        "product_slug": "informa-decorative-pillow-cover-set-3pcs-beige-45x45cm",
+        "variant_name": "Beige 45x45 cm Linen Look Cushion Cover Set of 3 Hidden Zipper",
+        "quantity": 2,
+        "price": 145000
+      },
+      {
+        "product_slug": "informa-table-runner-cotton-180cm-natural-linen-texture",
+        "variant_name": "Natural Linen Texture Cotton Table Runner 180x33cm Machine Washable",
+        "quantity": 1,
+        "price": 185000
+      },
+      {
+        "product_slug": "informa-vase-ceramic-white-medium-20cm-height",
+        "variant_name": "White Ceramic Vase Medium 20cm Height Modern Minimalist Design",
+        "quantity": 2,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ayushita",
+      "phone": "08111105214",
+      "address_line1": "Jl. Sutomo No. 134 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Dekorasi ruang tamu baru yang minimalis dan elegan"
+  },
+  {
+    "customer_email": "customer164@example.com",
+    "items": [
+      {
+        "product_slug": "galih-rakasiwi-helmet-pro-racing-fullface-matte-black-size-l",
+        "variant_name": "Full Face Matte Black Size L DOT Certified Racing Helmet",
+        "quantity": 1,
+        "price": 850000
+      },
+      {
+        "product_slug": "galih-rakasiwi-cycling-gloves-pro-touch-screen-compatible-size-m",
+        "variant_name": "Touch Screen Compatible Size M Gel Padded Breathable Cycling Gloves",
+        "quantity": 2,
+        "price": 125000
+      },
+      {
+        "product_slug": "galih-rakasiwi-cycling-jacket-windproof-waterproof-black-size-l",
+        "variant_name": "Black Size L Windproof Waterproof Reflective Cycling Jacket",
+        "quantity": 1,
+        "price": 485000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dipha Barus",
+      "phone": "08222226325",
+      "address_line1": "Jl. Hertasning No. 138 Makassar Town Square",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90138"
+    },
+    "payment_method": "credit_card",
+    "notes": "Gear safety lengkap untuk touring jarak jauh"
+  },
+  {
+    "customer_email": "customer165@example.com",
+    "items": [
+      {
+        "product_slug": "qori-amalia-skincare-complete-set-5-items-normal-skin",
+        "variant_name": "Complete Routine Set 5 Items Normal Skin: Cleanser Toner Serum Moisturizer Sunscreen",
+        "quantity": 1,
+        "price": 495000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Isyana Sarasvati",
+      "phone": "08333027436",
+      "address_line1": "Jl. Teuku Umar No. 148 Discovery Mall Denpasar",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Skincare routine set pemula yang lengkap"
+  },
+  {
+    "customer_email": "customer166@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-health-entrovit-g-30capsules-multivitamin-energy-booster",
+        "variant_name": "30 Capsules Multivitamin Mineral Energy Booster Complete A-Z",
+        "quantity": 2,
+        "price": 65000
+      },
+      {
+        "product_slug": "kalbe-health-fatigon-jelly-lemon-10sachets-energy-drink-supplement",
+        "variant_name": "Lemon Flavor 10 Sachets Energy Drink Supplement Vitamin B Complex",
+        "quantity": 3,
+        "price": 48000
+      },
+      {
+        "product_slug": "kalbe-health-promun-syrup-120ml-immunity-booster-kids-adult",
+        "variant_name": "120ml Syrup Immunity Booster Honey Lemon for Kids and Adult",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Tulus",
+      "phone": "08444030547",
+      "address_line1": "Jl. Pandanaran Lama No. 198 Java Supermall Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50132"
+    },
+    "payment_method": "cod",
+    "notes": "Vitamin dan suplemen untuk stamina harian bekerja"
+  },
+  {
+    "customer_email": "customer167@example.com",
+    "items": [
+      {
+        "product_slug": "realme-buds-air-5-pro-noise-canceling-black-active-anc",
+        "variant_name": "Black Active Noise Cancellation 50dB Battery Life 40 Hours",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "GAC (Gamaliél Audrey Cantika)",
+      "phone": "08555037070",
+      "address_line1": "Jl. Borobudur No. 184 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65116"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Earbuds ANC untuk fokus kerja dan mendengarkan musik"
+  },
+  {
+    "customer_email": "customer168@example.com",
+    "items": [
+      {
+        "product_slug": "vino-gaming-keyboard-mechanical-rgb-blue-switch-full-size",
+        "variant_name": "RGB Backlit Blue Switch Full Size N-Key Rollover Aluminum Frame",
+        "quantity": 1,
+        "price": 695000
+      },
+      {
+        "product_slug": "vino-gaming-mouse-pad-extra-large-xxl-900x400mm-stitched-edge",
+        "variant_name": "XXL 900x400mm Stitched Edge Non-Slip Rubber Base Black Mouse Pad",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "vino-gaming-headset-surround-71-led-rgb-with-mic",
+        "variant_name": "Surround 7.1 LED RGB Gaming Headset with Noise Cancelling Mic",
+        "quantity": 1,
+        "price": 395000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sheila on 7",
+      "phone": "08660060793",
+      "address_line1": "Jl. Merdeka No. 211 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30134"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Setup gaming keyboard mouse pad headset lengkap"
+  },
+  {
+    "customer_email": "customer169@example.com",
+    "items": [
+      {
+        "product_slug": "dian-pelangi-songket-modern-mini-bag-multicolor-handwoven",
+        "variant_name": "Multicolor Handwoven Songket Modern Mini Bag Chain Strap Authentic Indonesian Craft",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Noah (Peterpan)",
+      "phone": "08770071904",
+      "address_line1": "Jl. Sudirman No. 212 Plaza Indonesia Lt. 3",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tas songket etnik modern untuk acara formal budaya"
+  },
+  {
+    "customer_email": "customer170@example.com",
+    "items": [
+      {
+        "product_slug": "wanda-kalimantan-tas-anyaman-pandan-natural-eco-friendly",
+        "variant_name": "Natural Eco-Friendly Handwoven Pandan Bag Traditional Kalimantan Craft",
+        "quantity": 1,
+        "price": 285000
+      },
+      {
+        "product_slug": "wanda-kalimantan-dompet-lontar-ukiran-traditional-dayak-pattern",
+        "variant_name": "Traditional Dayak Pattern Carved Lontar Wallet Small Compact",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "ViValen",
+      "phone": "08880083015",
+      "address_line1": "Jl. Ahmad Yani No. 38 Balikpapan Plaza",
+      "city": "Balikpapan",
+      "province": "Kalimantan Timur",
+      "postal_code": "76112"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Produk etnik Kalimantan untuk oleh-oleh dan koleksi"
+  },
+  {
+    "customer_email": "customer171@example.com",
+    "items": [
+      {
+        "product_slug": "raisa-andriana-skincare-glowing-set-3-items-radiant-skin",
+        "variant_name": "Glowing Set 3 Items: Vitamin C Serum, Hyaluronic Acid Moisturizer, SPF50 Sunscreen",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Raisa Andriana",
+      "phone": "08111194126",
+      "address_line1": "Jl. Pemuda No. 89 Samarinda Central Plaza",
+      "city": "Samarinda",
+      "province": "Kalimantan Timur",
+      "postal_code": "75124"
+    },
+    "payment_method": "credit_card",
+    "notes": "Skincare glowing untuk kulit radiant sehari-hari"
+  },
+  {
+    "customer_email": "customer172@example.com",
+    "items": [
+      {
+        "product_slug": "agnes-mo-performance-microphone-wireless-uhf-dual-channel",
+        "variant_name": "UHF Dual Channel Wireless Microphone System Professional Performance Grade",
+        "quantity": 1,
+        "price": 2450000
+      },
+      {
+        "product_slug": "agnes-mo-bluetooth-speaker-portable-party-20w-rgb-light",
+        "variant_name": "Portable Party Speaker 20W RGB Light Show Karaoke Mode Bass Boost",
+        "quantity": 1,
+        "price": 895000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Agnez Mo",
+      "phone": "08222205237",
+      "address_line1": "Jl. Juanda No. 167 Manado Town Square",
+      "city": "Manado",
+      "province": "Sulawesi Utara",
+      "postal_code": "95117"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Peralatan performance untuk show dan recording"
+  },
+  {
+    "customer_email": "customer173@example.com",
+    "items": [
+      {
+        "product_slug": "anggun-c-sasmi-parfume-oriental-oud-rose-100ml-edp-luxury",
+        "variant_name": "100ml EDP Luxury Oriental Oud Rose Long Lasting Unisex Premium Fragrance",
+        "quantity": 1,
+        "price": 750000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Anggun C Sasmi",
+      "phone": "08333016348",
+      "address_line1": "Jl. Sam Ratulangi No. 88 Jayapura Mall Abepura",
+      "city": "Jayapura",
+      "province": "Papua",
+      "postal_code": "99223"
+    },
+    "payment_method": "credit_card",
+    "notes": "Parfum luxury international grade untuk personal collection"
+  },
+  {
+    "customer_email": "customer174@example.com",
+    "items": [
+      {
+        "product_slug": "yura-yunita-acoustic-guitar-beginner-cutaway-natural-spruce-top",
+        "variant_name": "Cutaway Natural Spruce Top Beginner Kit with Bag Tuner Picks Strap Capo",
+        "quantity": 1,
+        "price": 895000
+      },
+      {
+        "product_slug": "yura-yunita-ukulele-concert-23-inch-mahogany-starter-kit",
+        "variant_name": "Concert 23 Inch Mahogany Ukulele Starter Kit with Bag Tuner Strap",
+        "quantity": 1,
+        "price": 495000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yura Yunita",
+      "phone": "08444029459",
+      "address_line1": "Jl. Diponegoro No. 112 Ambon City Center",
+      "city": "Ambon",
+      "province": "Maluku",
+      "postal_code": "97126"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Gitar dan ukulele untuk belajar musik dan content creation"
+  },
+  {
+    "customer_email": "customer175@example.com",
+    "items": [
+      {
+        "product_slug": "titi-dj-fashion-designer-clutch-evening-embellished-crystals-gold",
+        "variant_name": "Gold Evening Clutch Embellished Swarovski Crystals Designer Limited Edition",
+        "quantity": 1,
+        "price": 1250000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Titi DJ",
+      "phone": "08555037070",
+      "address_line1": "Jl. Ahmad Yani No. 99 Pekanbaru Mall",
+      "city": "Pekanbaru",
+      "province": "Riau",
+      "postal_code": "28282"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Clutch designer mewah untuk red carpet event"
+  },
+  {
+    "customer_email": "customer176@example.com",
+    "items": [
+      {
+        "product_slug": "krisdayanti-jewelry-set-necklace-earrings-bracelet-gold-plated",
+        "variant_name": "Gold Plated Jewelry Set Necklace Earrings Bracelet Zirconia Stones Elegant",
+        "quantity": 1,
+        "price": 985000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Krisdayanti",
+      "phone": "08660071881",
+      "address_line1": "Jl. Sudirman No. 78 Batam City Square",
+      "city": "Batam",
+      "province": "Kepulauan Riau",
+      "postal_code": "29444"
+    },
+    "payment_method": "credit_card",
+    "notes": "Set perhiasan emas plated untuk acara spesial keluarga"
+  },
+  {
+    "customer_email": "customer177@example.com",
+    "items": [
+      {
+        "product_slug": "ruth-sahanaya-vocal-coaching-online-package-10-sessions",
+        "variant_name": "Online Vocal Coaching Package 10 Sessions 1 Hour Each Professional Singer Training",
+        "quantity": 1,
+        "price": 3500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ruth Sahanaya",
+      "phone": "08780082992",
+      "address_line1": "Jl. Asia Afrika No. 156 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Pelatihan vokal online untuk meningkatkan kemampuan menyanyi"
+  },
+  {
+    "customer_email": "customer178@example.com",
+    "items": [
+      {
+        "product_slug": "harvey-malaiholo-album-vinyl-record-limited-edition-autographed",
+        "variant_name": "Limited Edition Autographed Vinyl Record Album Collection Classic Hits Remastered",
+        "quantity": 1,
+        "price": 750000
+      },
+      {
+        "product_slug": "harvey-malaiholo-concert-ticket-vip-front-row-1pc",
+        "variant_name": "VIP Front Row Concert Ticket Meet & Greet Soundcheck Party Access",
+        "quantity": 2,
+        "price": 2500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Harvey Malaiholo",
+      "phone": "08880094103",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "credit_card",
+    "notes": "Vinyl record dan tiket konser VIP untuk fan experience"
+  },
+  {
+    "customer_email": "customer179@example.com",
+    "items": [
+      {
+        "product_slug": "glenn-fredly-legacy-concert-dvd-collector-edition-documentary",
+        "variant_name": "Collector Edition DVD Concert Documentary Behind The Scenes Photo Book",
+        "quantity": 1,
+        "price": 450000
+      },
+      {
+        "product_slug": "glenn-fredly-merchandise-tshirt-organic-cotton-limited-print",
+        "variant_name": "Organic Cotton Limited Print T-Shirt Official Merchandise Size L",
+        "quantity": 2,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Glenn Fredly Legacy",
+      "phone": "08111105214",
+      "address_line1": "Jl. Malioboro No. 67 Yogyakarta Malioboro Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Merchandise resmi Glenn Fredly untuk koleksi pribadi"
+  },
+  {
+    "customer_email": "customer180@example.com",
+    "items": [
+      {
+        "product_slug": "melly-goeslaw-songwriting-masterclass-online-8-modules",
+        "variant_name": "Online Masterclass 8 Modules Songwriting Music Production Composition Arrangement",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Melly Goeslaw",
+      "phone": "08222226325",
+      "address_line1": "Jl. Gatot Subroto No. 189 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Masterclass songwriting online untuk belajar menciptakan lagu"
+  },
+  {
+    "customer_email": "customer181@example.com",
+    "items": [
+      {
+        "product_slug": "ari-lasso-best-of-album-cd-boxset-5cd-remastered",
+        "variant_name": "Best Of Album CD Boxset 5CD Remastered High Quality Audio Lyrics Booklet",
+        "quantity": 1,
+        "price": 550000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ari Lasso",
+      "phone": "08333027436",
+      "address_line1": "Jl. Ahmad Yani No. 145 Makassar Town Square",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Boxset album terbaik untuk koleksi musik Indonesia"
+  },
+  {
+    "customer_email": "customer182@example.com",
+    "items": [
+      {
+        "product_slug": "once-mekel-solo-album-vinyl-lp-180gram-audiophile-grade",
+        "variant_name": "Solo Album Vinyl LP 180 Gram Audiophile Gatefold Sleeve Numbered Edition",
+        "quantity": 1,
+        "price": 650000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Once Mekel",
+      "phone": "08444030547",
+      "address_line1": "Jl. Legian No. 98 Kuta Beach Bali",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Vinyl audiophile grade untuk audio enthusiast"
+  },
+  {
+    "customer_email": "customer183@example.com",
+    "items": [
+      {
+        "product_slug": "ahmad-dhani-music-production-software-suite-professional-license",
+        "variant_name": "Professional License Music Production Software Suite DAW Plugins Virtual Instruments",
+        "quantity": 1,
+        "price": 4200000
+      },
+      {
+        "product_slug": "ahmad-dhani-midi-keyboard-controller-49-keys-usb-powered",
+        "variant_name": "49 Keys USB Powered MIDI Keyboard Controller Velocity Sensitive Pads Knobs Faders",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ahmad Dhani",
+      "phone": "08555048658",
+      "address_line1": "Jl. Pandanaran No. 178 Semarang Paragon City",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50133"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Software produksi musik profesional dan MIDI controller untuk studio"
+  },
+  {
+    "customer_email": "customer184@example.com",
+    "items": [
+      {
+        "product_slug": "maia-estianty-beauty-brand-cosmetics-full-makeup-set-12-items",
+        "variant_name": "Full Makeup Set 12 Items: Foundation Concealer Blush Eyeshadow Palette Lipstick Mascara etc.",
+        "quantity": 1,
+        "price": 1450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Maia Estianty",
+      "phone": "08660060793",
+      "address_line1": "Jl. Ijen Raya No. 134 Malang Town Square",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65115"
+    },
+    "payment_method": "credit_card",
+    "notes": "Set makeup lengkap brand kosmetik sendiri untuk beauty influencer"
+  },
+  {
+    "customer_email": "customer185@example.com",
+    "items": [
+      {
+        "product_slug": "mulan-jameela-fitness-apparel-set-leggings-sports-bra-jacket",
+        "variant_name": "Fitness Apparel Set: High Waist Leggings Medium Support Sports Bra Zip-Up Jacket Matching Color",
+        "quantity": 1,
+        "price": 685000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Mulan Jameela",
+      "phone": "08770071904",
+      "address_line1": "Jl. Demak No. 199 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30137"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Set fitness apparel matching untuk workout dan ootd"
+  },
+  {
+    "customer_email": "customer186@example.com",
+    "items": [
+      {
+        "product_slug": "syahrini-luxury-handbag-imported-italian-leather-limited-edition",
+        "variant_name": "Imported Italian Leather Limited Edition Handbag Gold Hardware Serial Number Certificate",
+        "quantity": 1,
+        "price": 8500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Syahrini",
+      "phone": "08880083015",
+      "address_line1": "Jl. Thamrin No. 88 Grand Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10310"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tas mewah limited edition Italian leather untuk koleksi luxury"
+  },
+  {
+    "customer_email": "customer187@example.com",
+    "items": [
+      {
+        "product_slug": "inul-daratista-dangdut-costume-stage-performance-outfit-sparkling",
+        "variant_name": "Stage Performance Outfit Sparkling Sequins Custom Made Dangdut Style Dress Accessories",
+        "quantity": 1,
+        "price": 2250000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Inul Daratista",
+      "phone": "08111194126",
+      "address_line1": "Jl. Dago No. 134 Bandung Paris Van Java",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40161"
+    },
+    "payment_method": "credit_card",
+    "notes": "Costume panggung dangdut custom made sparkling sequins"
+  },
+  {
+    "customer_email": "customer188@example.com",
+    "items": [
+      {
+        "product_slug": "dewi-persik-traditional-jewelry-set-gold-22k-kebaya-accessories",
+        "variant_name": "Traditional Jewelry Set Gold 22K Kebaya Accessories: Headpiece Earrings Necklace Bracelet Ring",
+        "quantity": 1,
+        "price": 3500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dewi Persik",
+      "phone": "08222205237",
+      "address_line1": "Jl. Pahlawan No. 212 Surabaya Galaxy Mall",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60274"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Set perhiasan tradisional emas 22k untuk kebaya akad nikah"
+  },
+  {
+    "customer_email": "customer189@example.com",
+    "items": [
+      {
+        "product_slug": "ayu-ting-ting-modest-fashion-collection-abaya-modern-elegant-black",
+        "variant_name": "Modern Elegant Black Abaya Premium Fabric Embroidered Detail Modest Fashion",
+        "quantity": 1,
+        "price": 785000
+      },
+      {
+        "product_slug": "ayu-ting-ting-hijab-pashmina-import-silk-soft-pastel-colors-3pcs",
+        "variant_name": "Import Silk Soft Pastel Colors 3 pcs Set: Baby Pink Mint Green Lavender",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ayu Ting Ting",
+      "phone": "08333016348",
+      "address_line1": "Jl. Mataram No. 75 Jogja Galeria Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Koleksi modest fashion modern dan hijab import silk"
+  },
+  {
+    "customer_email": "customer190@example.com",
+    "items": [
+      {
+        "product_slug": "via-vallen-koplo-music-album-vinyl-special-edition-colored",
+        "variant_name": "Special Edition Colored Vinyl Koplo Music Album Remix Chart Hits Autographed",
+        "quantity": 1,
+        "price": 485000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Via Vallen",
+      "phone": "08444029459",
+      "address_line1": "Jl. Sutomo No. 99 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Vinyl special edition colored koplo music album autographed"
+  },
+  {
+    "customer_email": "customer191@example.com",
+    "items": [
+      {
+        "product_slug": "nella-kharisma-jaranan-traditional-dance-costume-full-set",
+        "variant_name": "Full Set Traditional Jaranan Dance Costume: Headpiece Dress Shawl Accessories Jewelry",
+        "quantity": 1,
+        "price": 1650000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nella Kharisma",
+      "phone": "08555037070",
+      "address_line1": "Jl. Hertasning No. 167 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90143"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Costumen tradisional tari jaranan full set untuk pertunjukan budaya"
+  },
+  {
+    "customer_email": "customer192@example.com",
+    "items": [
+      {
+        "product_slug": "jihan-audy-souvenir-shop-merchandise-official-tshirt-cap-keychain",
+        "variant_name": "Official Merchandise Bundle: T-Shirt Baseball Cap Keychain Sticker Poster Signed Photo",
+        "quantity": 1,
+        "price": 375000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Jihan Audy",
+      "phone": "08660071881",
+      "address_line1": "Jl. Teuku Umar No. 134 Denpasar Discovery Mall",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80232"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Bundle merchandise official untuk fans collection"
+  },
+  {
+    "customer_email": "customer193@example.com",
+    "items": [
+      {
+        "product_slug": "siti-badriah-beauty-influencer-collaboration-makeup-palette-custom",
+        "variant_name": "Custom Makeup Palette Collaboration 18 Colors Eyeshadow Highlighter Blush Bronzer",
+        "quantity": 1,
+        "price": 425000
+      },
+      {
+        "product_slug": "siti-badriah-lip-matte-liquid-3pcs-set-bold-colors",
+        "variant_name": "Bold Colors Lip Matte Liquid 3 pcs Set Long Lasting Transfer Proof",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Siti Badriah",
+      "phone": "08780082992",
+      "address_line1": "Jl. Sriwijaya No. 207 Java Supermall Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50139"
+    },
+    "payment_method": "credit_card",
+    "notes": "Collaboration makeup palette custom dan lip matte bold colors"
+  },
+  {
+    "customer_email": "customer194@example.com",
+    "items": [
+      {
+        "product_slug": "zaskia-gotik-itik-pedia-merchandise-plush-toy-character-limited",
+        "variant_name": "Limited Edition Plush Toy Character Itik Pedia Official Merchandise 30cm Soft Toy",
+        "quantity": 2,
+        "price": 185000
+      },
+      {
+        "product_slug": "zaskia-gotik-tshirt-graphic-print-cotton-combed-oversized",
+        "variant_name": "Oversized Graphic Print Cotton Combed T-Shirt Itik Pedia Character Design",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Zaskia Gotik",
+      "phone": "08880094103",
+      "address_line1": "Jl. Ternate No. 58 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Merchandise official Itik Pedia plush toy dan tshirt graphic"
+  },
+  {
+    "customer_email": "customer195@example.com",
+    "items": [
+      {
+        "product_slug": "roro-fitria-swimwear-collection-bikini-two-piece-high-waist",
+        "variant_name": "Two Piece Bikini High Waist Bottom Triangle Top Tropical Print Premium Swimwear Fabric",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "roro-fitria-cover-up-beach-dress-sarong-kaftan-flowy",
+        "variant_name": "Flowy Kaftan Sarong Cover Up Beach Dress Chiffon Material One Size Fits All",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Roro Fitria",
+      "phone": "08111105214",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "cod",
+    "notes": "Swimwear collection bikini two piece dan cover up beach dress"
+  },
+  {
+    "customer_email": "customer196@example.com",
+    "items": [
+      {
+        "product_slug": "nikita-mirzani-personal-brand-perfume-unisex-bold-confident-100ml",
+        "variant_name": "Unisex Bold Confident Personal Brand Perfume 100ml EDT Woody Floral Musk Notes",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nikita Mirzani",
+      "phone": "08222226325",
+      "address_line1": "Jl. Sudirman No. 88 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "credit_card",
+    "notes": "Personal brand perfume unisex bold confident fragrance"
+  },
+  {
+    "customer_email": "customer197@example.com",
+    "items": [
+      {
+        "product_slug": "julia-perez-legacy-charity-merchandise-totebag-organic-cotton",
+        "variant_name": "Legacy Charity Merchandise Organic Cotton Tote Bag Printed Quote Donation Proceeds",
+        "quantity": 3,
+        "price": 150000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Julia Perez Legacy Foundation",
+      "phone": "08333027436",
+      "address_line1": "Jl. Riau No. 98 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40118"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Charity merchandise totebag organic cotton proceeds to foundation"
+  },
+  {
+    "customer_email": "customer198@example.com",
+    "items": [
+      {
+        "product_slug": "sarah-sechan-healthy-meal-prep-container-set-glass-10pcs",
+        "variant_name": "Glass Meal Prep Container Set 10pcs Airtight Lid Microwave Safe BPA Free Portion Control",
+        "quantity": 1,
+        "price": 365000
+      },
+      {
+        "product_slug": "sarah-sechan-insulated-lunch-bag-cooler-thermal-large",
+        "variant_name": "Large Insulated Lunch Bag Cooler Thermal Leakproof Adjustable Strap Pocket",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sarah Sechan",
+      "phone": "08444030547",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60273"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Healthy meal prep container set glass dan insulated lunch bag untuk diet sehat"
+  },
+  {
+    "customer_email": "customer199@example.com",
+    "items": [
+      {
+        "product_slug": "cindy-carolina-sneakers-platform-white-chunky-sole-size-38-trendy",
+        "variant_name": "White Platform Chunky Sole Size 38 Trendy Fashion Sneakers Breathable Mesh Upper",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Cindy Carolina",
+      "phone": "08555048658",
+      "address_line1": "Jl. Magelang No. 93 Jogja Town Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Sneakers platform white chunky sole yang lagi trend"
+  },
+  {
+    "customer_email": "customer200@example.com",
+    "items": [
+      {
+        "product_slug": "usman-jafar-powerbank-20000mah-fast-charging-pd20w-compact-black",
+        "variant_name": "20000mAh PD 20W Fast Charging Compact Black Digital Display Dual USB-A USB-C Port",
+        "quantity": 2,
+        "price": 175000
+      },
+      {
+        "product_slug": "usman-jafar-charging-cable-usb-c-to-lightning-2m-braided-mfi-certified",
+        "variant_name": "2 Meter Braided Nylon MFI Certified USB-C to Lightning Fast Charge Data Sync Cable",
+        "quantity": 3,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Usman Ja'far",
+      "phone": "08660060793",
+      "address_line1": "Jl. Sisingamangaraja No. 152 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20148"
+    },
+    "payment_method": "cod",
+    "notes": "Powerbank kapasitas besar fast charging dan kabel data braided"
+  },
+  {
+    "customer_email": "customer201@example.com",
+    "items": [
+      {
+        "product_slug": "dian-pelangi-songket-modern-mini-bag-multicolor-handwoven-authentic",
+        "variant_name": "Multicolor Handwoven Songket Modern Mini Bag Chain Strap Authentic Indonesian Craft Premium Quality",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dian Pelangi",
+      "phone": "08770071904",
+      "address_line1": "Jl. Hertasning No. 117 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90132"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tas songket etnik modern premium authentic Indonesian craft"
+  },
+  {
+    "customer_email": "customer202@example.com",
+    "items": [
+      {
+        "product_slug": "vino-gaming-keyboard-mechanical-rgb-blue-switch-full-size-premium",
+        "variant_name": "RGB Backlit Blue Switch Full Size N-Key Rollover Aluminum Frame Premium Build Quality",
+        "quantity": 1,
+        "price": 695000
+      },
+      {
+        "product_slug": "vino-gaming-mouse-pad-extra-large-xxl-900x400mm-stitched-edge-thick",
+        "variant_name": "XXL 900x400mm Stitched Edge Thick 4mm Non-Slip Rubber Base Extended Mouse Pad Black",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Vino G Bastian",
+      "phone": "08880083015",
+      "address_line1": "Jl. Legian No. 176 Kuta Beach Bali",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Setup gaming keyboard mouse pad premium quality"
+  },
+  {
+    "customer_email": "customer203@example.com",
+    "items": [
+      {
+        "product_slug": "donny-kesuma-wireless-charging-pad-15w-fast-charge-slim-white-minimalist",
+        "variant_name": "15W Fast Charge Ultra Slim White Minimalist Design Compatible All Qi Devices LED Indicator",
+        "quantity": 2,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Donny Kesuma",
+      "phone": "08111194126",
+      "address_line1": "Jl. Pandanaran No. 142 Paragon City Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50146"
+    },
+    "payment_method": "cod",
+    "notes": "Wireless charger slim minimalist white fast charging 15W"
+  },
+  {
+    "customer_email": "customer204@example.com",
+    "items": [
+      {
+        "product_slug": "maudy-ayunda-acoustic-guitar-beginner-cutaway-natural-spruce-top-kit",
+        "variant_name": "Cutaway Natural Spruce Top Beginner Kit with Bag Tuner Picks Strap Capo Extra Strings Set",
+        "quantity": 1,
+        "price": 895000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Maudy Ayunda",
+      "phone": "08222205237",
+      "address_line1": "Jl. Borobudur No. 184 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65116"
+    },
+    "payment_method": "credit_card",
+    "notes": "Gitar akustik pemula cutaway natural spruce top lengkap dengan aksesoris"
+  },
+  {
+    "customer_email": "customer205@example.com",
+    "items": [
+      {
+        "product_slug": "ernest-prakasa-projector-portable-mini-led-1080p-home-theater-cinema",
+        "variant_name": "Portable Mini LED 1080P HD Home Theater Cinema Built-in Speaker Keystone Correction HDMI USB VGA",
+        "quantity": 1,
+        "price": 2450000
+      },
+      {
+        "product_slug": "ernest-prakasa-projector-screen-motorized-100-inch-169-aspect-ratio",
+        "variant_name": "Motorized 100 Inch 16:9 Aspect Ratio Projector Screen Remote Control White Casing",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ernest Prakasa",
+      "phone": "08333016348",
+      "address_line1": "Jl. Merdeka No. 211 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30134"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Proyektor mini portable home theater cinema dan layar motorized 100 inch"
+  },
+  {
+    "customer_email": "customer206@example.com",
+    "items": [
+      {
+        "product_slug": "nabila-syakieb-skirt-maxi-floral-print-chiffon-long-flowy-elegant",
+        "variant_name": "Floral Print Chiffon Maxi Long Skirt Flowy Elastic Waist Elegant Bohemian Style",
+        "quantity": 1,
+        "price": 235000
+      },
+      {
+        "product_slug": "nabila-syakieb-blouse-lace-detail-white-elegant-office-wear",
+        "variant_name": "White Lace Detail Elegant Blouse Size M Office Wear Semi Formal Puff Sleeve",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nabila Syakieb",
+      "phone": "08444030547",
+      "address_line1": "Jl. Sudirman No. 212 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Setelan blouse putih lace detail dan rok maxi floral print chiffon elegant"
+  },
+  {
+    "customer_email": "customer207@example.com",
+    "items": [
+      {
+        "product_slug": "ussy-sulistiawaty-mom-baby-diaper-bag-large-capacity-waterproof",
+        "variant_name": "Large Capacity Waterproof Diaper Bag Multi-Pocket Insulated Bottle Holder Stroller Straps",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "ussy-sulistiawaty-baby-swaddle-wrap-organic-cotton-set-3pcs",
+        "variant_name": "Organic Cotton Swaddle Wrap Set 3 pcs Soft Breathable Newborn Baby Gift Set",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ussy Sulistiawaty",
+      "phone": "08555037070",
+      "address_line1": "Jl. Ahmad Yani No. 99 Pekanbaru Mall",
+      "city": "Pekanbaru",
+      "province": "Riau",
+      "postal_code": "28282"
+    },
+    "payment_method": "credit_card",
+    "notes": "Diaper bag waterproof large capacity dan swaddle wrap organic cotton set untuk baby"
+  },
+  {
+    "customer_email": "customer208@example.com",
+    "items": [
+      {
+        "product_slug": "andhara-early-skincare-pregnancy-safe-set-5-items-gentle-formula",
+        "variant_name": "Pregnancy Safe Set 5 Items Gentle Formula: Cleanser Toner Moisturizer Sunscreen Belly Cream",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Andhara Early",
+      "phone": "08660071881",
+      "address_line1": "Jl. Sudirman No. 78 Batam City Square",
+      "city": "Batam",
+      "province": "Kepulauan Riau",
+      "postal_code": "29444"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Skincare pregnancy safe set gentle formula untuk ibu hamil"
+  },
+  {
+    "customer_email": "customer209@example.com",
+    "items": [
+      {
+        "product_slug": "mona-ratuliu-kids-educational-tablet-7-inch-android-learning-apps-preloaded",
+        "variant_name": "7 Inch Android Kids Tablet Learning Apps Preloaded Parental Control Shockproof Case Stylus Pen",
+        "quantity": 1,
+        "price": 1450000
+      },
+      {
+        "product_slug": "mona-ratuliu-wooden-puzzle-blocks-set-100pcs-educational-toys",
+        "variant_name": "100 pcs Wooden Puzzle Blocks Set Educational Toys Colorful Shapes Numbers Letters Storage Box",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Mona Ratuliu",
+      "phone": "08780082992",
+      "address_line1": "Jl. Asia Afrika No. 156 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tablet edukasi anak android dan puzzle blocks wooden educational toys"
+  },
+  {
+    "customer_email": "customer210@example.com",
+    "items": [
+      {
+        "product_slug": "tya-arifin-stationery-set-premium-notebook-pen-highlighter-sticky-notes",
+        "variant_name": "Premium Stationery Set: A5 Notebook 200 Pages Gel Pens 6 Colors Highlighters Sticky Notes Planner Stickers",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Tya Arifin",
+      "phone": "08880094103",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Stationery set premium notebook pen highlighter sticky notes untuk kuliah dan kerja"
+  },
+  {
+    "customer_email": "customer211@example.com",
+    "items": [
+      {
+        "product_slug": "meisya-saregar-home-decor-wall-art-canvas-print-abstract-modern-3pcs-set",
+        "variant_name": "Abstract Modern Wall Art Canvas Print 3 pcs Set Ready to Hang Living Room Bedroom Office Decor",
+        "quantity": 1,
+        "price": 485000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Meisya Saregar",
+      "phone": "08111105214",
+      "address_line1": "Jl. Malioboro No. 67 Yogyakarta Malioboro Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Wall art canvas print abstract modern 3 pcs set untuk dekorasi ruangan"
+  },
+  {
+    "customer_email": "customer212@example.com",
+    "items": [
+      {
+        "product_slug": "marissa-anita-cookbook-signature-indonesian-cuisine-recipes-hardcover",
+        "variant_name": "Signature Indonesian Cuisine Recipes Hardcover Cookbook 200+ Photos Step by Step Instructions",
+        "quantity": 1,
+        "price": 345000
+      },
+      {
+        "product_slug": "marissa-anita-kitchen-utensil-set-stainless-steel-10pcs-professional-grade",
+        "variant_name": "Stainless Steel Kitchen Utensil Set 10 pcs Professional Grade Spatula Ladle Turner Whisk Tongs etc.",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Marissa Anita",
+      "phone": "08222226325",
+      "address_line1": "Jl. Gatot Subroto No. 189 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Cookbook signature Indonesian cuisine dan kitchen utensil set stainless steel professional"
+  },
+  {
+    "customer_email": "customer213@example.com",
+    "items": [
+      {
+        "product_slug": "asri-welas-comedy-dvd-collection-special-edition-behind-scenes-footage",
+        "variant_name": "Special Edition DVD Collection Behind The Scenes Footage Bloopers Commentary Track Photo Gallery",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Asri Welas",
+      "phone": "08333027436",
+      "address_line1": "Jl. Ahmad Yani No. 145 Makassar Town Square",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90114"
+    },
+    "payment_method": "cod",
+    "notes": "Comedy DVD collection special edition behind scenes footage"
+  },
+  {
+    "customer_email": "customer214@example.com",
+    "items": [
+      {
+        "product_slug": "enzy-storia-skincare-routine-simple-3-steps-cleanser-moisturizer-sunscreen",
+        "variant_name": "Simple 3 Steps Routine: Gentle Cleanser Lightweight Moisturizer Broad Spectrum SPF50 Sunscreen Travel Friendly",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Enzy Storia",
+      "phone": "08444030547",
+      "address_line1": "Jl. Legian No. 98 Kuta Beach Bali",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Skincare routine simple 3 steps cleanser moisturizer sunscreen travel friendly"
+  },
+  {
+    "customer_email": "customer215@example.com",
+    "items": [
+      {
+        "product_slug": "gista-putri-fashion-accessories-set-scarf-belt-hat-crossbody-bag",
+        "variant_name": "Fashion Accessories Set: Silk Scarf Leather Belt Fedora Hat Mini Crossbody Bag Matching Colors",
+        "quantity": 1,
+        "price": 585000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Gista Putri",
+      "phone": "08555048658",
+      "address_line1": "Jl. Pandanaran No. 178 Semarang Paragon City",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50133"
+    },
+    "payment_method": "credit_card",
+    "notes": "Fashion accessories set scarf belt hat crossbody bag matching colors"
+  },
+  {
+    "customer_email": "customer216@example.com",
+    "items": [
+      {
+        "product_slug": "sissy-prescillia-music-production-headphones-studio-monitoring-closed-back",
+        "variant_name": "Studio Monitoring Closed Back Headphones 50mm Drivers Wide Soundstage Comfortable Ear Pads",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sissy Prescillia",
+      "phone": "08660060793",
+      "address_line1": "Jl. Ijen Raya No. 134 Malang Town Square",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65115"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Headphones studio monitoring closed back untuk music production professional"
+  },
+  {
+    "customer_email": "customer217@example.com",
+    "items": [
+      {
+        "product_slug": "vanessa-angel-beauty-vlogger-kit-ring-light-phone-holder-microphone",
+        "variant_name": "Beauty Vlogger Kit: 10\" Ring Light with Tripod Phone Holder Clip Mini Microphone Carry Bag",
+        "quantity": 1,
+        "price": 685000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Vanessa Angel",
+      "phone": "08770071904",
+      "address_line1": "Jl. Demak No. 199 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30137"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Beauty vlogger kit ring light phone holder microphone untuk content creation"
+  },
+  {
+    "customer_email": "customer218@example.com",
+    "items": [
+      {
+        "product_slug": "jane-shalimar-parenting-book-guide-positive-discipline-children-hardcover",
+        "variant_name": "Parenting Book Guide Positive Discipline Children Hardcover Bestseller Author Signed Copy",
+        "quantity": 1,
+        "price": 195000
+      },
+      {
+        "product_slug": "jane-shalimar-educational-toys-wooden-shape-sorter-clock-learning-colors-time",
+        "variant_name": "Wooden Shape Sorter Clock Learning Toy Colors Time Recognition Montessori Educational",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Jane Shalimar",
+      "phone": "08880083015",
+      "address_line1": "Jl. Thamrin No. 88 Grand Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10310"
+    },
+    "payment_method": "credit_card",
+    "notes": "Parenting book positive discipline dan educational toys wooden shape sorter clock"
+  },
+  {
+    "customer_email": "customer219@example.com",
+    "items": [
+      {
+        "product_slug": "deswita-maharani-traditional-batik-fabric-meter-premium-handmade-prima-quality",
+        "variant_name": "Premium Handmade Prima Quality Batik Fabric per Meter Traditional Motif Parang Kawung Natural Dyes",
+        "quantity": 3,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Deswita Maharani",
+      "phone": "08111194126",
+      "address_line1": "Jl. Dago No. 134 Bandung Paris Van Java",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40161"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kain batik tradisional handmade prima quality motif Parang Kawung per meter"
+  },
+  {
+    "customer_email": "customer220@example.com",
+    "items": [
+      {
+        "product_slug": "nirina-zubir-fitness-supplement-stack-whey-protein-isolate-creatine-bcaa",
+        "variant_name": "Fitness Supplement Stack: Whey Protein Isolate 2lbs Creatine Monohydrate 300g BCAA 200 Capsules Shaker Bottle",
+        "quantity": 1,
+        "price": 1250000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nirina Zubir",
+      "phone": "08222205237",
+      "address_line1": "Jl. Pahlawan No. 212 Surabaya Galaxy Mall",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60274"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Fitness supplement stack whey protein isolate creatine bcaa untuk gym workout"
+  },
+  {
+    "customer_email": "customer221@example.com",
+    "items": [
+      {
+        "product_slug": "luna-maya-luxury-skincare-set-gold-infused-anti-aging-complete-routine",
+        "variant_name": "Gold Infused Anti-Aging Complete Routine Set 6 Items: Gold Essence Eye Cream Serum Day Night Cream Mask SPF50",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Luna Maya",
+      "phone": "08333016348",
+      "address_line1": "Jl. Mataram No. 75 Jogja Galeria Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Luxury skincare set gold infused anti-aging complete routine premium quality"
+  },
+  {
+    "customer_email": "customer222@example.com",
+    "items": [
+      {
+        "product_slug": "tyas-mirasih-party-dress-maxi-sequin-sparkling-black-elegant-evening-gown",
+        "variant_name": "Black Sequin Sparkling Maxi Dress Elegant Evening Gown Floor Length Backless Design Formal Party",
+        "quantity": 1,
+        "price": 985000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Tyas Mirasih",
+      "phone": "08444029459",
+      "address_line1": "Jl. Sutomo No. 99 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Party dress maxi sequin sparkling black elegant evening gown formal event"
+  },
+  {
+    "customer_email": "customer223@example.com",
+    "items": [
+      {
+        "product_slug": "ashanty-family-matching-outfits-set-4pcs-mom-dad-daughter-son-coordinate",
+        "variant_name": "Family Matching Outfits Set 4 pcs Mom Dad Daughter Son Coordinate Casual Summer Beach Vacation Photoshoot",
+        "quantity": 1,
+        "price": 1450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ashanty",
+      "phone": "08555037070",
+      "address_line1": "Jl. Hertasning No. 167 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90143"
+    },
+    "payment_method": "credit_card",
+    "notes": "Family matching outfits set 4 pcs mom dad daughter son coordinate casual vacation"
+  },
+  {
+    "customer_email": "customer224@example.com",
+    "items": [
+      {
+        "product_slug": "krisdayanti-concert-ticket-vip-box-meet-greet-soundcheck-afterparty",
+        "variant_name": "VIP Box Seat Concert Ticket Meet & Greet Soundcheck Access Afterparty Invitation Autographed Merchandise",
+        "quantity": 2,
+        "price": 3500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Krisdayanti",
+      "phone": "08660071881",
+      "address_line1": "Jl. Teuku Umar No. 134 Denpasar Discovery Mall",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80232"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Concert ticket VIP box meet greet soundcheck afterparty experience package"
+  },
+  {
+    "customer_email": "customer225@example.com",
+    "items": [
+      {
+        "product_slug": "yuni-shara-classic-song-album-vinyl-record-reissue-remastered-audiophile",
+        "variant_name": "Classic Song Album Vinyl Record Reissue Remastered Audiophile 180 Gram Gatefold Sleeve Lyrics Insert",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yuni Shara",
+      "phone": "08780082992",
+      "address_line1": "Jl. Sriwijaya No. 207 Java Supermall Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50139"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Classic song album vinyl record reissue remastered audiophile grade"
+  },
+  {
+    "customer_email": "customer226@example.com",
+    "items": [
+      {
+        "product_slug": "iis-dahlia-dangdut-legend-album-cd-collectors-edition-24bit-remaster",
+        "variant_name": "Dangdut Legend Album CD Collectors Edition 24 Bit Remaster Bonus Tracks Live Recording Photo Booklet",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Iis Dahlia",
+      "phone": "08880094103",
+      "address_line1": "Jl. Ternate No. 58 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Dangdut legend album CD collectors edition 24 bit remaster bonus tracks"
+  },
+  {
+    "customer_email": "customer227@example.com",
+    "items": [
+      {
+        "product_slug": "elvy-sukaesih-queen-of-Dangdut-merchandise-tshirt-poster-pin-badge-set",
+        "variant_name": "Queen of Dangdut Official Merchandise Set: Graphic T-Shirt Poster Pin Badge Keychain Lanyard",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Elvy Sukaesih",
+      "phone": "08111105214",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "credit_card",
+    "notes": "Queen of Dangdut merchandise official set tshirt poster pin badge lanyard"
+  },
+  {
+    "customer_email": "customer228@example.com",
+    "items": [
+      {
+        "product_slug": "rita-sugiarto-classic-album-boxset-3cd-original-recording-never-released",
+        "variant_name": "Classic Album Boxset 3CD Original Recording Never Released Before Live Studio Sessions Interviews",
+        "quantity": 1,
+        "price": 485000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Rita Sugiarto",
+      "phone": "08222226325",
+      "address_line1": "Jl. Sudirman No. 88 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Classic album boxset 3CD original recording never released before live studio sessions"
+  },
+  {
+    "customer_email": "customer229@example.com",
+    "items": [
+      {
+        "product_slug": "evie-tamala-legendary-performance-dvd-full-concert-documentary-interviews",
+        "variant_name": "Legendary Performance DVD Full Concert Documentary Interviews Behind Scenes Music Video Collection",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Evie Tamala",
+      "phone": "08333027436",
+      "address_line1": "Jl. Riau No. 98 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40118"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Legendary performance DVD full concert documentary interviews behind scenes"
+  },
+  {
+    "customer_email": "customer230@example.com",
+    "items": [
+      {
+        "product_slug": "camelia-malik-action-heroine-movie-poster-signed-limited-edition-print",
+        "variant_name": "Action Heroine Movie Poster Signed Limited Edition Print Numbered Certificate Authenticity Framed",
+        "quantity": 1,
+        "price": 750000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Camelia Malik",
+      "phone": "08444030547",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60273"
+    },
+    "payment_method": "credit_card",
+    "notes": "Action heroine movie poster signed limited edition print framed certificate authenticity"
+  },
+  {
+    "customer_email": "customer231@example.com",
+    "items": [
+      {
+        "product_slug": "anne-avantie-high-fashion-designer-kebaya-modern-premium-silk-handmade",
+        "variant_name": "High Fashion Designer Kebaya Modern Premium Silk Handmade Embroidered Beaded Custom Tailored",
+        "quantity": 1,
+        "price": 4500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Anne Avantie",
+      "phone": "08555048658",
+      "address_line1": "Jl. Magelang No. 93 Jogja Town Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "High fashion designer kebaya modern premium silk handmade embroidered beaded custom tailored"
+  },
+  {
+    "customer_email": "customer232@example.com",
+    "items": [
+      {
+        "product_slug": "obin-suwito-men-fashion-suit-three-piece-wool-blend-custom-tailored",
+        "variant_name": "Three Piece Wool Blend Suit Custom Tailored Slim Fit Notch Lapel Vest Trousers Jacket Premium Fabric",
+        "quantity": 1,
+        "price": 3500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Obin Suwito",
+      "phone": "08660060793",
+      "address_line1": "Jl. Sutomo No. 134 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "credit_card",
+    "notes": "Men fashion suit three piece wool blend custom tailored slim fit premium fabric"
+  },
+  {
+    "customer_email": "customer233@example.com",
+    "items": [
+      {
+        "product_slug": "itang-yunasz-celebrity-style-sunglasses-collection-polarized-uv400-3pcs",
+        "variant_name": "Celebrity Style Polarized UV400 Sunglasses Collection 3 pcs Aviator Wayfarer Cat Eye Metal Frames",
+        "quantity": 1,
+        "price": 685000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Itang Yunasz",
+      "phone": "08770071904",
+      "address_line1": "Jl. Hertasning No. 117 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90132"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Celebrity style sunglasses collection polarized UV400 3 pcs aviator wayfarer cat eye"
+  },
+  {
+    "customer_email": "customer234@example.com",
+    "items": [
+      {
+        "product_slug": "oka-antara-action-star-workout-supplement-stack-pre-workout-protein-shaker",
+        "variant_name": "Action Star Workout Supplement Stack Pre-Workout Powder Whey Protein 2lbs Shaker Bottle Gym Towel",
+        "quantity": 1,
+        "price": 1150000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Oka Antara",
+      "phone": "08880083015",
+      "address_line1": "Jl. Legian No. 176 Kuta Beach Bali",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "credit_card",
+    "notes": "Workout supplement stack pre-workout protein shaker bottle gym towel action star fitness"
+  },
+  {
+    "customer_email": "customer235@example.com",
+    "items": [
+      {
+        "product_slug": "tora-sudiro-comedy-special-netflix-dvd-autographed-copy-behind-scenes",
+        "variant_name": "Comedy Special Netflix DVD Autographed Copy Behind Scenes Footage Bloopers Commentary Track",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Tora Sudiro",
+      "phone": "08111194126",
+      "address_line1": "Jl. Pandanaran No. 142 Paragon City Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50146"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Comedy special Netflix DVD autographed copy behind scenes bloopers commentary track"
+  },
+  {
+    "customer_email": "customer236@example.com",
+    "items": [
+      {
+        "product_slug": "lukman-sardi-method-acting-masterclass-online-12-modules-certificate",
+        "variant_name": "Method Acting Masterclass Online 12 Modules Video Lessons Exercises Assignments Feedback Certificate Completion",
+        "quantity": 1,
+        "price": 2500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Lukman Sardi",
+      "phone": "08222205237",
+      "address_line1": "Jl. Borobudur No. 184 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65116"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Method acting masterclass online 12 modules certificate completion professional training"
+  },
+  {
+    "customer_email": "customer237@example.com",
+    "items": [
+      {
+        "product_slug": "donny-alamyah-marital-arts-training-equipment-set-focus-mitts-punching-bag-gloves",
+        "variant_name": "Marital Arts Training Equipment Set: Focus Mitts Heavy Punching Bag Boxing Gloves Speed Jump Rope Hand Wraps",
+        "quantity": 1,
+        "price": 1650000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Donny Alamsyah",
+      "phone": "08333016348",
+      "address_line1": "Jl. Merdeka No. 211 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30134"
+    },
+    "payment_method": "credit_card",
+    "notes": "Marital arts training equipment set focus mitts punching bag gloves speed rope"
+  },
+  {
+    "customer_email": "customer238@example.com",
+    "items": [
+      {
+        "product_slug": "yayan-ruhian-pencak-silat-traditional-weapon-training-set-keris-parang-toya",
+        "variant_name": "Traditional Weapon Training Set: Keris Blade Parang Machete Toya Staff Practice Wooden Dummies Instructional DVD",
+        "quantity": 1,
+        "price": 2250000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yayan Ruhian",
+      "phone": "08444029459",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pencak silat traditional weapon training set keris parang toya staff wooden dummies"
+  },
+  {
+    "customer_email": "customer239@example.com",
+    "items": [
+      {
+        "product_slug": "cecep-arif-rahman-silat-harimau-training-manual-book-dvd-combo-pack",
+        "variant_name": "Silat Harimau Training Manual Book DVD Combo Pack History Techniques Forms Applications Self Defense",
+        "quantity": 1,
+        "price": 485000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Cecep Arif Rahman",
+      "phone": "08555037070",
+      "address_line1": "Jl. Sudirman No. 212 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "cod",
+    "notes": "Silat Harimau training manual book DVD combo pack history techniques forms applications"
+  },
+  {
+    "customer_email": "customer240@example.com",
+    "items": [
+      {
+        "product_slug": "yuda-kapor-acrobatic-training-equipment-set-balance-beam-mats-spotting-belt",
+        "variant_name": "Acrobatic Training Equipment Set: Balance Beam Gymnastic Mats Spotting Belt Foam Blocks Spring Board Safety Harness",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yuda Kapor",
+      "phone": "08660071881",
+      "address_line1": "Jl. Ahmad Yani No. 99 Pekanbaru Mall",
+      "city": "Pekanbaru",
+      "province": "Riau",
+      "postal_code": "28282"
+    },
+    "payment_method": "credit_card",
+    "notes": "Acrobatic training equipment set balance beam mats spotting belt foam blocks spring board"
+  },
+  {
+    "customer_email": "customer241@example.com",
+    "items": [
+      {
+        "product_slug": "gareth-evans-film-making-masterclass-online-directing-cinematography-editing",
+        "variant_name": "Film Making Masterclass Online Directing Cinematography Editing Screenwriting Production Design 20 Modules",
+        "quantity": 1,
+        "price": 3200000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Gareth Evans",
+      "phone": "08780082992",
+      "address_line1": "Jl. Sudirman No. 78 Batam City Square",
+      "city": "Batam",
+      "province": "Kepulauan Riau",
+      "postal_code": "29444"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Film making masterclass online directing cinematography editing screenwriting production design"
+  },
+  {
+    "customer_email": "customer242@example.com",
+    "items": [
+      {
+        "product_slug": "timothy-tjahjanto-camera-equipment-cinema-package-4k-camera-lens-lighting-audio",
+        "variant_name": "Cinema Camera Equipment Package: 4K Cinema Camera Prime Lens Set LED Lighting Kit Shotgun Microphone Monitor Rig",
+        "quantity": 1,
+        "price": 85000000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Timothy Tjahjanto",
+      "phone": "08880094103",
+      "address_line1": "Jl. Asia Afrika No. 156 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Cinema camera equipment package 4K camera lens lighting audio monitor rig professional filmmaking"
+  },
+  {
+    "customer_email": "customer243@example.com",
+    "items": [
+      {
+        "product_slug": "joko-anwar-screenwriting-software-license-final-draft-professional-subscription-annual",
+        "variant_name": "Final Draft Professional Screenwriting Software License Annual Subscription Industry Standard Format Templates Collaboration Tools",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Joko Anwar",
+      "phone": "08111105214",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Screenwriting software license final draft professional annual subscription industry standard"
+  },
+  {
+    "customer_email": "customer244@example.com",
+    "items": [
+      {
+        "product_slug": "mouly-surya-independent-film-production-kit-lightweight-equipment-travel-friendly",
+        "variant_name": "Independent Film Production Kit Lightweight Equipment Travel Friendly: Mirrorless Camera Gimbal Portable Light Panel Recorder Microphone",
+        "quantity": 1,
+        "price": 28000000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Mouly Surya",
+      "phone": "08222226325",
+      "address_line1": "Jl. Malioboro No. 67 Yogyakarta Malioboro Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Independent film production kit lightweight equipment travel friendly mirrorless camera gimbal"
+  },
+  {
+    "customer_email": "customer245@example.com",
+    "items": [
+      {
+        "product_slug": "kamila-andini-art-house-film-dvd-collector-edition-with-director-commentary-booklet",
+        "variant_name": "Art House Film Collector Edition DVD Director Commentary Behind Scenes Interview Cast Crew Photo Booklet Subtitles",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Kamila Andini",
+      "phone": "08333027436",
+      "address_line1": "Jl. Gatot Subroto No. 189 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Art house film collector edition DVD director commentary behind scenes interview booklet"
+  },
+  {
+    "customer_email": "customer246@example.com",
+    "items": [
+      {
+        "product_slug": "angga-dwimas-sasongko-social-media-content-creation-kit-smartphone-gimbal-mic-light",
+        "variant_name": "Social Media Content Creation Kit: Smartphone Gimbal Stabilizer Wireless Mic LED Ring Light Tripod Stand Memory Card Reader",
+        "quantity": 1,
+        "price": 1650000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Angga Dwimas Sasongko",
+      "phone": "08444030547",
+      "address_line1": "Jl. Ahmad Yani No. 145 Makassar Town Square",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Social media content creation kit smartphone gimbal mic ring light tripod stand memory card"
+  },
+  {
+    "customer_email": "customer247@example.com",
+    "items": [
+      {
+        "product_slug": "kunto-aji-musician-guitar-acoustic-electric-hybrid-premium-solid-top",
+        "variant_name": "Acoustic Electric Hybrid Guitar Premium Solid Spruce Top Fishman Pickup Tuner Built-in Hard Case Included",
+        "quantity": 1,
+        "price": 4850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Kunto Aji",
+      "phone": "08555048658",
+      "address_line1": "Jl. Legian No. 98 Kuta Beach Bali",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "credit_card",
+    "notes": "Musician guitar acoustic electric hybrid premium solid spruce top fishman pickup built-in"
+  },
+  {
+    "customer_email": "customer248@example.com",
+    "items": [
+      {
+        "product_slug": "fourtwnty-band-merchandise-bundle-tshirt-vinyl-poster-sticker-signed-photo",
+        "variant_name": "Official Merchandise Bundle: Graphic T-Shirt Vinyl Record Poster Sticker Pack Signed Photo Lanyard Guitar Pick Set",
+        "quantity": 1,
+        "price": 565000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Fourtwnty Band",
+      "phone": "08660060793",
+      "address_line1": "Jl. Pandanaran No. 178 Semarang Paragon City",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50133"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Official merchandise bundle tshirt vinyl poster sticker signed photo lanyard guitar pick"
+  },
+  {
+    "customer_email": "customer249@example.com",
+    "items": [
+      {
+        "product_slug": "hivi-band-pop-album-deluxe-edition-cd-lyrics-booklet-postcards-bonus-track",
+        "variant_name": "Pop Album Deluxe Edition CD Lyrics Booklet Postcards Bonus Track Acoustic Versions Music Video DVD",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Hivi! Band",
+      "phone": "08770071904",
+      "address_line1": "Jl. Ijen Raya No. 134 Malang Town Square",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65115"
+    },
+    "payment_method": "cod",
+    "notes": "Pop album deluxe edition CD lyrics booklet postcards bonus track acoustic versions"
+  },
+  {
+    "customer_email": "customer250@example.com",
+    "items": [
+      {
+        "product_slug": "sheila-on-7-legendary-rock-album-vinyl-lp-180gram-gatefold-numbered",
+        "variant_name": "Legendary Rock Album Vinyl LP 180 Gram Gatefold Sleeve Numbered Edition Certificate Authenticity Lyric Sheet Inner Sleeve",
+        "quantity": 1,
+        "price": 525000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sheila on 7",
+      "phone": "08880083015",
+      "address_line1": "Jl. Demak No. 199 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30137"
+    },
+    "payment_method": "credit_card",
+    "notes": "Legendary rock album vinyl LP 180 gram gatefold sleeve numbered edition certificate authenticity"
+  },
+  {
+    "customer_email": "customer251@example.com",
+    "items": [
+      {
+        "product_slug": "padi-band-rock-alternative-boxset-4cd-remastered-live-unreleased-tracks",
+        "variant_name": "Rock Alternative Boxset 4CD Remastered Live Unreleased Tracks Demo Recordings Photo Essay Band Biography",
+        "quantity": 1,
+        "price": 650000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Padi Band",
+      "phone": "08111194126",
+      "address_line1": "Jl. Thamrin No. 88 Grand Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10310"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Rock alternative boxset 4CD remastered live unreleased tracks demo recordings photo essay"
+  },
+  {
+    "customer_email": "customer252@example.com",
+    "items": [
+      {
+        "product_slug": "dewa-19-iconic-pop-rock-album-vinyl-reissue-colored-translucent-blue",
+        "variant_name": "Iconic Pop Rock Album Vinyl Reissue Colored Translucent Blue 180 Gram Limited Edition 500 Copies Only",
+        "quantity": 1,
+        "price": 575000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dewa 19",
+      "phone": "08222205237",
+      "address_line1": "Jl. Dago No. 134 Bandung Paris Van Java",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40161"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Iconic pop rock album vinyl reissue colored translucent blue limited edition 500 copies only"
+  },
+  {
+    "customer_email": "customer253@example.com",
+    "items": [
+      {
+        "product_slug": "slank-punk-rock-merchandise-complete-set-jacket-tshirt-patch-pin-flag",
+        "variant_name": "Complete Punk Rock Merchandise Set: Denim Jacket Patched Graphic T-Shirt Enamel Pin Set Woven Patch Iron-On Flag Banner",
+        "quantity": 1,
+        "price": 725000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Slank",
+      "phone": "08333016348",
+      "address_line1": "Jl. Pahlawan No. 212 Surabaya Galaxy Mall",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60274"
+    },
+    "payment_method": "credit_card",
+    "notes": "Complete punk rock merchandise set denim jacket patched tshirt pin patch flag banner"
+  },
+  {
+    "customer_email": "customer254@example.com",
+    "items": [
+      {
+        "product_slug": "boomerang-band-alternative-rock-cassette-tape-limited-edition-analog-warmth",
+        "variant_name": "Alternative Rock Cassette Tape Limited Edition Analog Warmth Sound Artwork J-Card Printed Lyrics Insert",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Boomerang Band",
+      "phone": "08444029459",
+      "address_line1": "Jl. Mataram No. 75 Jogja Galeria Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Alternative rock cassette tape limited edition analog warmth sound artwork j-card printed"
+  },
+  {
+    "customer_email": "customer255@example.com",
+    "items": [
+      {
+        "product_slug": "gigi-band-pop-rock-best-hits-double-vinyl-lp-gatefold-poster-included",
+        "variant_name": "Pop Rock Best Hits Double Vinyl LP Gatefold Sleeve Poster Included 180 Gram Heavyweight Vinyl",
+        "quantity": 1,
+        "price": 625000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Gigi Band",
+      "phone": "08555037070",
+      "address_line1": "Jl. Sutomo No. 99 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "cod",
+    "notes": "Pop rock best hits double vinyl LP gatefold sleeve poster included 180 gram heavyweight"
+  },
+  {
+    "customer_email": "customer256@example.com",
+    "items": [
+      {
+        "product_slug": "naif-band-indie-pop-album-cd-special-edition-with-acoustic-demos-b-sides",
+        "variant_name": "Indie Pop Album CD Special Edition Acoustic Demos B-Sides Remixes Photo Gallery Liner Notes Enhanced CD-ROM Content",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Naif Band",
+      "phone": "08660071881",
+      "address_line1": "Jl. Hertasning No. 167 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90143"
+    },
+    "payment_method": "credit_card",
+    "notes": "Indie pop album CD special edition acoustic demos b-sides remixes photo gallery liner notes"
+  },
+  {
+    "customer_email": "customer257@example.com",
+    "items": [
+      {
+        "product_slug": "peterpan-noah-band-transformation-era-album-boxset-5cd-complete-collection",
+        "variant_name": "Transformation Era Album Boxset 5CD Complete Collection All Albums Singles Live Tracks Documentary DVD Booklet",
+        "quantity": 1,
+        "price": 895000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Peterpan (Noah)",
+      "phone": "08780082992",
+      "address_line1": "Jl. Teuku Umar No. 134 Denpasar Discovery Mall",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80232"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Transformation era album boxset 5CD complete collection all albums singles live tracks documentary"
+  },
+  {
+    "customer_email": "customer258@example.com",
+    "items": [
+      {
+        "product_slug": "st12-band-pop-melayu-merchandise-concert-tshirt-official-tour-2024",
+        "variant_name": "Official Concert Tour 2024 T-Shirt Black Cotton Regular Fit Back Print Tour Dates List Band Logo Front",
+        "quantity": 2,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "ST12 Band",
+      "phone": "08880094103",
+      "address_line1": "Jl. Sriwijaya No. 207 Java Supermall Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50139"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop Melayu merchandise concert t-shirt official tour 2024 black cotton regular fit back print"
+  },
+  {
+    "customer_email": "customer259@example.com",
+    "items": [
+      {
+        "product_slug": "ungu-band-religious-pop-album-spiritual-collection-cd-gift-pack-prayer-card",
+        "variant_name": "Religious Pop Spiritual Collection CD Gift Pack Prayer Card Bookmark Sticker Set Lyrics Translation Indonesian English",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ungu Band",
+      "phone": "08111105214",
+      "address_line1": "Jl. Ternate No. 58 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Religious pop spiritual collection CD gift pack prayer card bookmark sticker set lyrics translation"
+  },
+  {
+    "customer_email": "customer260@example.com",
+    "items": [
+      {
+        "product_slug": "dmasiv-band-pop-rock-album-vinyl-lp-colored-marble-effect-limited-200-copies",
+        "variant_name": "Pop Rock Album Vinyl LP Colored Marble Effect Limited 200 Copies Numbered Certificate Authenticity Download Card",
+        "quantity": 1,
+        "price": 485000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "D'Masiv Band",
+      "phone": "08222226325",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop rock album vinyl LP colored marble effect limited 200 copies numbered certificate authenticity"
+  },
+  {
+    "customer_email": "customer261@example.com",
+    "items": [
+      {
+        "product_slug": "setia-band-pop-malay-album-digipak-with-lyrics-booklet-photo-gallery-enhanced",
+        "variant_name": "Pop Malay Album Digipak Premium Packaging Lyrics Booklet Photo Gallery Enhanced CD-ROM Video Content",
+        "quantity": 1,
+        "price": 215000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Setia Band",
+      "phone": "08333027436",
+      "address_line1": "Jl. Sudirman No. 88 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop Malay album digipak premium packaging lyrics booklet photo gallery enhanced CD-ROM video"
+  },
+  {
+    "customer_email": "customer262@example.com",
+    "items": [
+      {
+        "product_slug": "wali-band-pop-melayu-comedy-merchandise-totebag-cap-keychain-funny-quotes",
+        "variant_name": "Comedy Merchandise Bundle: Canvas Totebag Baseball Cap Metal Keychain Funny Quotes Sticker Pack Lanyard",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Wali Band",
+      "phone": "08444030547",
+      "address_line1": "Jl. Riau No. 98 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40118"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Pop Melayu comedy merchandise totebag cap keychain funny quotes sticker pack lanyard bundle"
+  },
+  {
+    "customer_email": "customer263@example.com",
+    "items": [
+      {
+        "product_slug": "armada-band-asiknya-bersama-album-cd-collectors-edition-signed-by-all-members",
+        "variant_name": "Asiknya Bersama Album CD Collectors Edition Signed by All Members Numbered Certificate Photo Card Set",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Armada Band",
+      "phone": "08555048658",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60273"
+    },
+    "payment_method": "credit_card",
+    "notes": "Asiknya Bersama album CD collectors edition signed by all members numbered certificate photo card"
+  },
+  {
+    "customer_email": "customer264@example.com",
+    "items": [
+      {
+        "product_slug": "repvblik-band-pop-rock-album-vinyl-lp-picture-disc-artwork-printed-on-record-surface",
+        "variant_name": "Pop Rock Album Vinyl LP Picture Disc Artwork Printed on Record Surface Limited Edition 150 Copies Gatefold",
+        "quantity": 1,
+        "price": 565000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Repvblik Band",
+      "phone": "08660060793",
+      "address_line1": "Jl. Magelang No. 93 Jogja Town Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop rock album vinyl LP picture disc artwork printed on record surface limited edition 150 copies"
+  },
+  {
+    "customer_email": "customer265@example.com",
+    "items": [
+      {
+        "product_slug": "geisha-band-pop-alternative-merchandise-hoodie-zipper-jacket-band-logo-embroidered",
+        "variant_name": "Zipper Hoodie Jacket Band Logo Embroidered Premium Cotton Fleece Lined Kangaroo Pocket Drawstrings",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Geisha Band",
+      "phone": "08770071904",
+      "address_line1": "Jl. Sutomo No. 134 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "cod",
+    "notes": "Pop alternative merchandise hoodie zipper jacket band logo embroidered premium cotton fleece lined"
+  },
+  {
+    "customer_email": "customer266@example.com",
+    "items": [
+      {
+        "product_slug": "zivilia-band-pop-melayu-acoustic-album-unplugged-session-live-recording-cd",
+        "variant_name": "Acoustic Unplugged Session Live Recording CD Intimate Studio Setting Audience Interaction Raw Emotion",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Zivilia Band",
+      "phone": "08880083015",
+      "address_line1": "Jl. Hertasning No. 117 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90132"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop Melayu acoustic unplugged session live recording CD intimate studio setting raw emotion"
+  },
+  {
+    "customer_email": "customer267@example.com",
+    "items": [
+      {
+        "product_slug": "kotak-band-hard-rock-album-double-vinyl-lp-etched-d-side-bonus-track-instrumentals",
+        "variant_name": "Hard Rock Album Double Vinyl LP Etched D-Side Bonus Track Instrumentals Gatefold Poster Included",
+        "quantity": 1,
+        "price": 685000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Kotak Band",
+      "phone": "08111194126",
+      "address_line1": "Jl. Legian No. 176 Kuta Beach Bali",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Hard rock album double vinyl LP etched D-side bonus track instrumentals gatefold poster"
+  },
+  {
+    "customer_email": "customer268@example.com",
+    "items": [
+      {
+        "product_slug": "samsons-band-pop-rock-ballad-album-cd-deluxe-edition-with-piano-versions",
+        "variant_name": "Pop Rock Ballad Album CD Deluxe Edition Piano Versions Orchestra Arrangements Bonus DVD Music Videos Making Of",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Samsons Band",
+      "phone": "08222205237",
+      "address_line1": "Jl. Pandanaran No. 142 Paragon City Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50146"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop rock ballad album CD deluxe edition piano versions orchestra arrangements bonus DVD videos"
+  },
+  {
+    "customer_email": "customer269@example.com",
+    "items": [
+      {
+        "product_slug": "nidji-band-pop-rock-breakthrough-album-vinyl-lp-reissue-anniversary-transparent-green",
+        "variant_name": "Breakthrough Album Vinyl LP Reissue Anniversary Transparent Green 15 Year Anniversary Limited 250 Copies",
+        "quantity": 1,
+        "price": 495000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nidji Band",
+      "phone": "08333016348",
+      "address_line1": "Jl. Borobudur No. 184 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65116"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop rock breakthrough album vinyl LP reissue anniversary transparent green limited 250 copies"
+  },
+  {
+    "customer_email": "customer270@example.com",
+    "items": [
+      {
+        "product_slug": "drive-band-pop-alternative-merchandise-guitar-pick-set-6pcs-different-thickness",
+        "variant_name": "Guitar Pick Set 6 pcs Different Thickness Custom Printed Band Logo Celluloid Material Tin Case Included",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Drive Band",
+      "phone": "08444029459",
+      "address_line1": "Jl. Merdeka No. 211 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30134"
+    },
+    "payment_method": "cod",
+    "notes": "Pop alternative merchandise guitar pick set 6 pcs different thickness custom printed band logo tin case"
+  },
+  {
+    "customer_email": "customer271@example.com",
+    "items": [
+      {
+        "product_slug": "dbagindas-pop-acoustic-album-cd-with-unplugged-session-and-interview-footage",
+        "variant_name": "Pop Acoustic Album CD Unplugged Session Interview Footage Photo Gallery Enhanced CD-ROM Content Lyrics Chords",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "D'Bagindas",
+      "phone": "08555037070",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop acoustic album CD unplugged session interview footage photo gallery lyrics chords included"
+  },
+  {
+    "customer_email": "customer272@example.com",
+    "items": [
+      {
+        "product_slug": "hijau-daun-band-alternative-rock-album-vinyl-lp-half-speed-mastered-audiophile-quality",
+        "variant_name": "Alternative Rock Album Vinyl LP Half-Speed Mastered Audiophile Quality 200 Gram Virgin Vinyl Quiet Grooves",
+        "quantity": 1,
+        "price": 545000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Hijau Daun Band",
+      "phone": "08660071881",
+      "address_line1": "Jl. Sudirman No. 212 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Alternative rock album vinyl LP half-speed mastered audiophile quality 200 gram virgin vinyl"
+  },
+  {
+    "customer_email": "customer273@example.com",
+    "items": [
+      {
+        "product_slug": "five-minutes-band-pop-rock-merchandise-longsleeve-tshirt-band-artwork-print",
+        "variant_name": "Longsleeve T-Shirt Band Artwork Print Premium Cotton Double Needle Stitching Ribbed Cuffs Hem",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Five Minutes Band",
+      "phone": "08780082992",
+      "address_line1": "Jl. Ahmad Yani No. 99 Pekanbaru Mall",
+      "city": "Pekanbaru",
+      "province": "Riau",
+      "postal_code": "28282"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop rock merchandise longsleeve t-shirt band artwork print premium cotton double needle stitching"
+  },
+  {
+    "customer_email": "customer274@example.com",
+    "items": [
+      {
+        "product_slug": "utopia-band-pop-rock-album-cd-collectors-edition-with-demo-tracks-and-early-recordings",
+        "variant_name": "Collectors Edition CD Demo Tracks Early Recordings Band History Timeline Rare Photos Interview Transcript",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Utopia Band",
+      "phone": "08880094103",
+      "address_line1": "Jl. Sudirman No. 78 Batam City Square",
+      "city": "Batam",
+      "province": "Kepulauan Riau",
+      "postal_code": "29444"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop rock album CD collectors edition demo tracks early recordings band history timeline rare photos"
+  },
+  {
+    "customer_email": "customer275@example.com",
+    "items": [
+      {
+        "product_slug": "pee-wee-gaskins-punk-rock-album-vinyl-lp-colored-split-red-white-blue-tri-color",
+        "variant_name": "Punk Rock Album Vinyl LP Colored Split Red White Blue Tri-Color Pressing Limited 100 Copies Numbered",
+        "quantity": 1,
+        "price": 625000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Pee Wee Gaskins",
+      "phone": "08111105214",
+      "address_line1": "Jl. Asia Afrika No. 156 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Punk rock album vinyl LP colored split red white blue tri-color pressing limited 100 copies numbered"
+  },
+  {
+    "customer_email": "customer276@example.com",
+    "items": [
+      {
+        "product_slug": "rocket-rockers-punk-rock-album-cd-with-live-concert-recording-bonus-disc",
+        "variant_name": "Punk Rock Album CD Live Concert Recording Bonus Disc Crowd Energy Stage Banter Between Songs Photo Gallery",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Rocket Rockers",
+      "phone": "08222226325",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "credit_card",
+    "notes": "Punk rock album CD live concert recording bonus disc crowd energy stage banter photo gallery"
+  },
+  {
+    "customer_email": "customer277@example.com",
+    "items": [
+      {
+        "product_slug": "superman-is-dead-hardcore-punk-album-vinyl-lp-black-180gram-heavyweight-insert",
+        "variant_name": "Hardcore Punk Album Vinyl LP Black 180g Heavyweight Insert Lyric Sheet Band Photo Download Code",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Superman Is Dead",
+      "phone": "08333027436",
+      "address_line1": "Jl. Malioboro No. 67 Yogyakarta Malioboro Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Hardcore punk album vinyl LP black 180g heavyweight insert lyric sheet band photo download code"
+  },
+  {
+    "customer_email": "customer278@example.com",
+    "items": [
+      {
+        "product_slug": "slank-rock-legends-merchandise-denim-vest-patched-back-logo-print-front",
+        "variant_name": "Denim Vest Patched Back Logo Print Front Button Closure Multiple Pockets Adjustable Side Straps",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Slank Band",
+      "phone": "08444030547",
+      "address_line1": "Jl. Gatot Subroto No. 189 Medan Mall",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Rock legends merchandise denim vest patched back logo print front button closure multiple pockets"
+  },
+  {
+    "customer_email": "customer279@example.com",
+    "items": [
+      {
+        "product_slug": "peterpan-noah-transformation-album-boxset-6cd-complete-discography-remastered",
+        "variant_name": "Complete Discography Remastered Boxset 6CD All Studio Albums Singles EPs Live Tracks Documentary DVD Hardcover Book",
+        "quantity": 1,
+        "price": 1250000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Noah (Peterpan)",
+      "phone": "08555048658",
+      "address_line1": "Jl. Ahmad Yani No. 145 Makassar Town Square",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Complete discography remastered boxset 6CD all studio albums singles EPs live tracks documentary DVD"
+  },
+  {
+    "customer_email": "customer280@example.com",
+    "items": [
+      {
+        "product_slug": "sheila-on-7-platinum-hits-album-double-vinyl-lp-gold-foil-stamping-numbered",
+        "variant_name": "Platinum Hits Album Double Vinyl LP Gold Foil Stamping Cover Numbered Edition 500 Copies Poster Insert",
+        "quantity": 1,
+        "price": 725000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Sheila on 7",
+      "phone": "08660060793",
+      "address_line1": "Jl. Legian No. 98 Kuta Beach Bali",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80361"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Platinum hits album double vinyl LP gold foil stamping cover numbered edition 500 copies poster insert"
+  },
+  {
+    "customer_email": "customer281@example.com",
+    "items": [
+      {
+        "product_slug": "dewa-19-iconic-albums-vinyl-boxset-5lp-complete-studio-albums-collection",
+        "variant_name": "Complete Studio Albums Collection Vinyl Boxset 5LP 180 Gram Heavyweight Book Style Packaging Essay Photos",
+        "quantity": 1,
+        "price": 1450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dewa 19",
+      "phone": "08770071904",
+      "address_line1": "Jl. Pandanaran No. 178 Semarang Paragon City",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50133"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Iconic albums vinyl boxset 5LP complete studio albums collection book style packaging essay photos"
+  },
+  {
+    "customer_email": "customer282@example.com",
+    "items": [
+      {
+        "product_slug": "padi-band-alternative-rock-cd-anthology-3cd-best-of-plus-rare-tracks-unreleased",
+        "variant_name": "Anthology 3CD Best Of Plus Rare Tracks Unreleased Demos Live Radio Sessions Band Commentary Track",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Padi Band",
+      "phone": "08880083015",
+      "address_line1": "Jl. Ijen Raya No. 134 Malang Town Square",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65115"
+    },
+    "payment_method": "credit_card",
+    "notes": "Alternative rock CD anthology 3CD best of plus rare tracks unreleased demos live radio sessions commentary"
+  },
+  {
+    "customer_email": "customer283@example.com",
+    "items": [
+      {
+        "product_slug": "gigi-band-rock-alternative-vinyl-lp-clear-translucent-pressing-limited-edition",
+        "variant_name": "Clear Translucent Vinyl LP Limited Edition 200 Copies Gatefold Sleeve Inner Lyric Sheet Download Card",
+        "quantity": 1,
+        "price": 465000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Gigi Band",
+      "phone": "08111194126",
+      "address_line1": "Jl. Merdeka No. 211 Palembang Icon Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30134"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Rock alternative vinyl LP clear translucent pressing limited edition 200 copies gatefold sleeve inner lyric sheet"
+  },
+  {
+    "customer_email": "customer284@example.com",
+    "items": [
+      {
+        "product_slug": "boomerang-band-rock-alternative-cd-deluxe-edition-with-orchestral-versions",
+        "variant_name": "Deluxe Edition CD Orchestral Versions String Arrangement Reimagined Classics Bonus DVD Music Videos",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Boomerang Band",
+      "phone": "08222205237",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "cod",
+    "notes": "Rock alternative CD deluxe edition orchestral versions string arrangement reimagined classics bonus DVD"
+  },
+  {
+    "customer_email": "customer285@example.com",
+    "items": [
+      {
+        "product_slug": "naif-band-indie-pop-vinyl-lp-pastel-yellow-colored-vinyl-limited-150-copies",
+        "variant_name": "Pastel Yellow Colored Vinyl LP Limited 150 Copies Numbered Obi Strip Postcard Insert Download Code",
+        "quantity": 1,
+        "price": 435000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Naif Band",
+      "phone": "08333016348",
+      "address_line1": "Jl. Sudirman No. 212 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "credit_card",
+    "notes": "Indie pop vinyl LP pastel yellow colored vinyl limited 150 copies numbered obi strip postcard insert"
+  },
+  {
+    "customer_email": "customer286@example.com",
+    "items": [
+      {
+        "product_slug": "slank-punk-rock-merchandise-backpack-denim-patches-band-logos-pins-laptop-sleeve",
+        "variant_name": "Denim Backpack Patches Band Logos Pins Laptop Sleeve Pocket Water Resistant Adjustable Straps",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Slank Band",
+      "phone": "08444029459",
+      "address_line1": "Jl. Riau No. 98 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40118"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Punk rock merchandise backpack denim patches band logos pins laptop sleeve pocket water resistant"
+  },
+  {
+    "customer_email": "customer287@example.com",
+    "items": [
+      {
+        "product_slug": "ungu-band-pop-religious-album-cd-special-gift-pack-with-prayer-book-and-rosary",
+        "variant_name": "Special Gift Pack CD Prayer Book Mini Rosary Bookmark Sticker Set Lyrics Translation Indonesian Arabic",
+        "quantity": 1,
+        "price": 215000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Ungu Band",
+      "phone": "08555037070",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Pop religious album CD special gift pack prayer book rosary bookmark sticker set lyrics translation"
+  },
+  {
+    "customer_email": "customer288@example.com",
+    "items": [
+      {
+        "product_slug": "st12-band-pop-melayu-vinyl-lp-red-marbled-effect-limited-175-copies-numbered",
+        "variant_name": "Red Marbled Effect Vinyl LP Limited 175 Copies Numbered Gatefold Sleeve Lyric Insert Poster",
+        "quantity": 1,
+        "price": 475000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "ST12 Band",
+      "phone": "08660071881",
+      "address_line1": "Jl. Magelang No. 93 Jogja Town Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop Melayu vinyl LP red marbled effect limited 175 copies numbered gatefold sleeve lyric insert poster"
+  },
+  {
+    "customer_email": "customer289@example.com",
+    "items": [
+      {
+        "product_slug": "dmasiv-band-pop-rock-cd-collectors-edition-with-acoustic-renditions-and-remixes",
+        "variant_name": "Collectors Edition CD Acoustic Renditions Electronic Remixes Dance Versions Bonus DVD Behind Scenes",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "D'Masiv Band",
+      "phone": "08780082992",
+      "address_line1": "Jl. Sutomo No. 99 Medan Fair Plaza",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop rock CD collectors edition acoustic renditions electronic remixes dance versions bonus DVD behind scenes"
+  },
+  {
+    "customer_email": "customer290@example.com",
+    "items": [
+      {
+        "product_slug": "setia-band-pop-malay-merchandise-baseball-cap-embroidered-logo-adjustable-strap",
+        "variant_name": "Baseball Cap Embroidered Logo Adjustable Strap Curved Brim Metal Buckle Breathable Eyelets",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Setia Band",
+      "phone": "08880094103",
+      "address_line1": "Jl. Hertasning No. 167 Makassar Grand Mall",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90143"
+    },
+    "payment_method": "cod",
+    "notes": "Pop Malay merchandise baseball cap embroidered logo adjustable strap curved brim metal buckle"
+  },
+  {
+    "customer_email": "customer291@example.com",
+    "items": [
+      {
+        "product_slug": "wali-band-pop-comedy-album-cd-with-sketches-and-dialogue-between-songs",
+        "variant_name": "Album CD Sketches Dialogue Between Songs Comedy Bits Band Members Talking Humor Integrated Into Music",
+        "quantity": 1,
+        "price": 205000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Wali Band",
+      "phone": "08111105214",
+      "address_line1": "Jl. Teuku Umar No. 134 Denpasar Discovery Mall",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80232"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop comedy album CD sketches dialogue between songs comedy bits humor integrated into music"
+  },
+  {
+    "customer_email": "customer292@example.com",
+    "items": [
+      {
+        "product_slug": "armada-band-pop-rock-vinyl-lp-blue-splash-color-effect-limited-125-copies",
+        "variant_name": "Blue Splash Color Effect Vinyl LP Limited 125 Copies Numbered Certificate Authenticity Obi Strip",
+        "quantity": 1,
+        "price": 515000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Armada Band",
+      "phone": "08222226325",
+      "address_line1": "Jl. Sriwijaya No. 207 Java Supermall Semarang",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50139"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Pop rock vinyl LP blue splash color effect limited 125 copies numbered certificate authenticity obi strip"
+  },
+  {
+    "customer_email": "customer293@example.com",
+    "items": [
+      {
+        "product_slug": "repvblik-band-pop-rock-merchandise-phone-case-iphone-15-pro-max-band-artwork",
+        "variant_name": "iPhone 15 Pro Max Phone Case TPU Silicone Band Artwork Design Shockproof Raised Edges Precise Cutouts",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Repvblik Band",
+      "phone": "08333027436",
+      "address_line1": "Jl. Ternate No. 58 Malang Olympic Garden",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Pop rock merchandise phone case iPhone 15 Pro Max band artwork design shockproof raised edges"
+  },
+  {
+    "customer_email": "customer294@example.com",
+    "items": [
+      {
+        "product_slug": "geisha-band-pop-alternative-album-cd-with-full-band-interview-and-track-by-track-commentary",
+        "variant_name": "Album CD Full Band Interview Track by Track Commentary Songwriting Stories Recording Process Anecdotes",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Geisha Band",
+      "phone": "08444030547",
+      "address_line1": "Jl. Demak No. 256 Palembang Square Mall",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop alternative album CD full band interview track by track commentary songwriting stories anecdotes"
+  },
+  {
+    "customer_email": "customer295@example.com",
+    "items": [
+      {
+        "product_slug": "kotak-band-hard-rock-vinyl-lp-black-with-white-splatter-effect-limited-100-copies",
+        "variant_name": "Black With White Splatter Effect Vinyl LP Limited 100 Copies Numbered Heavy 180 Gram Vinyl",
+        "quantity": 1,
+        "price": 585000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Kotak Band",
+      "phone": "08555048658",
+      "address_line1": "Jl. Sudirman No. 88 Plaza Indonesia Jakarta",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10210"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Hard rock vinyl LP black with white splatter effect limited 100 copies numbered heavy 180 gram vinyl"
+  },
+  {
+    "customer_email": "customer296@example.com",
+    "items": [
+      {
+        "product_slug": "samsons-band-pop-ballad-merchandise-enamel-pin-set-4pcs-band-member-portraits",
+        "variant_name": "Enamel Pin Set 4 pcs Band Member Portrait Designs Soft Enamel Metal Clutch Back Rubber Pin Backing",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Samsons Band",
+      "phone": "08660060793",
+      "address_line1": "Jl. Ahmad Yani No. 99 Pekanbaru Mall",
+      "city": "Pekanbaru",
+      "province": "Riau",
+      "postal_code": "28282"
+    },
+    "payment_method": "cod",
+    "notes": "Pop ballad merchandise enamel pin set 4 pcs band member portrait designs soft enamel metal clutch back"
+  },
+  {
+    "customer_email": "customer297@example.com",
+    "items": [
+      {
+        "product_slug": "nidji-band-pop-rock-album-cd-anniversary-edition-20-years-with-documentary-dvd",
+        "variant_name": "Anniversary Edition 20 Years CD Documentary DVD Career Retrospective Rare Photos Fan Messages Band Message",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nidji Band",
+      "phone": "08770071904",
+      "address_line1": "Jl. Sudirman No. 78 Batam City Square",
+      "city": "Batam",
+      "province": "Kepulauan Riau",
+      "postal_code": "29444"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop rock album CD anniversary edition 20 years documentary DVD career retrospective rare photos fan messages"
+  },
+  {
+    "customer_email": "customer298@example.com",
+    "items": [
+      {
+        "product_slug": "drive-band-pop-alternative-vinyl-lp-orange-translucent-limited-180-copies-numbered",
+        "variant_name": "Orange Translucent Vinyl LP Limited 180 Copies Numbered Gatefold Sleeve Lyric Sheet Download Card Poster",
+        "quantity": 1,
+        "price": 445000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Drive Band",
+      "phone": "08880083015",
+      "address_line1": "Jl. Asia Afrika No. 156 Bandung Trade Centre",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Pop alternative vinyl LP orange translucent limited 180 copies numbered gatefold sleeve lyric sheet download card"
+  },
+  {
+    "customer_email": "customer299@example.com",
+    "items": [
+      {
+        "product_slug": "fourtwnty-indie-pop-album-cd-with-illustrated-lyric-booklet-and-guitar-chord-chart",
+        "variant_name": "Album CD Illustrated Lyric Booklet Guitar Chord Chart Band Doodles Handwritten Notes Thank You List",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Fourtwnty Band",
+      "phone": "08111194126",
+      "address_line1": "Jl. Pemuda No. 201 Surabaya Tunjungan Plaza",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Indie pop album CD illustrated lyric booklet guitar chord chart band doodles handwritten notes thank you list"
+  },
+  {
+    "customer_email": "customer300@example.com",
+    "items": [
+      {
+        "product_slug": "hivi-band-pop-alternative-merchandise-totebag-canvas-band-logo-embroidered-large-size",
+        "variant_name": "Canvas Tote Bag Large Size Band Logo Embroidered Interior Zip Pocket Reinforced Handles 38cm Width 42cm Height",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Hivi! Band",
+      "phone": "08222205237",
+      "address_line1": "Jl. Magelang No. 93 Jogja Town Mall",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Pop alternative merchandise totebag canvas band logo embroidered large size interior zip pocket reinforced handles"
+  },
+  {
+    "customer_email": "customer1@example.com",
+    "items": [
+      {
+        "product_slug": "macbook-air-15-inch-m3-chip-16gb-512gb-midnight",
+        "variant_name": "Midnight Apple M3 Chip 16GB RAM 512GB SSD 15.3\" Liquid Retina Display",
+        "quantity": 1,
+        "price": 22999000
+      },
+      {
+        "product_slug": "apple-magic-keyboard-touch-id-for-macbook-air-15-inch-black-keys",
+        "variant_name": "Black Keys with Touch ID Wireless Bluetooth USB-C Connection",
+        "quantity": 1,
+        "price": 1999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Budi Santoso",
+      "phone": "081234567890",
+      "address_line1": "Jl. Sudirman Central Business District Tower A Lt. 15",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Laptop untuk kerja remote, butuh invoice perusahaan untuk reimbursement"
+  },
+  {
+    "customer_email": "customer2@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-tab-s9-ultra-512gb-graphite-wifi-only",
+        "variant_name": "512GB Graphite WiFi Only 14.6\" Dynamic AMOLED 2X S Pen Included",
+        "quantity": 1,
+        "price": 15999000
+      },
+      {
+        "product_slug": "samsung-galaxy-watch-6-classic-47mm-black-stainless-steel",
+        "variant_name": "47mm Black Stainless Steel Rotating Bezel Sapphire Crystal GPS LTE",
+        "quantity": 1,
+        "price": 6999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Siti Rahayu",
+      "phone": "082345678901",
+      "address_line1": "Jl. Asia Afrika Bandung Creative Hub Blok C No. 15",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": null
+  },
+  {
+    "customer_email": "customer5@example.com",
+    "items": [
+      {
+        "product_slug": "sepatu-running-nike-pegasus-40-flyknit-hitam-size-43",
+        "variant_name": "Hitam Size 43 Flyknit Upper React Foam Midsole Zoom Air Unit",
+        "quantity": 1,
+        "price": 2250000
+      },
+      {
+        "product_slug": "nike-running-socks-crew-3-pair-cushioned-moisture-wicking",
+        "variant_name": "Crew Length 3 Pair Cushioned Moisture Wicking Arch Support Black Gray Navy",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Andi Prasetya",
+      "phone": "085678901234",
+      "address_line1": "Jl. Gatot Subroto Medan Business Park Tower B Unit 89",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Sepatu lari untuk marathon training, ukuran harus pas ya"
+  },
+  {
+    "customer_email": "customer10@example.com",
+    "items": [
+      {
+        "product_slug": "tefal-pressure-cooker-8-liter-safe-secure-premium-stainless-steel",
+        "variant_name": "8 Liter Safe Secure Premium Stainless Steel Pressure Cooker Induction Compatible",
+        "quantity": 1,
+        "price": 1850000
+      },
+      {
+        "product_slug": "tefal-non-stick-frying-pan-set-3pcs-20cm-24cm-28cm",
+        "variant_name": "Non-Stick Frying Pan Set 3 pcs 20cm 24cm 28cm Titanium Coating Induction Safe",
+        "quantity": 1,
+        "price": 1450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Maya Putri",
+      "phone": "081112223333",
+      "address_line1": "Jl. Jenderal Sudirman Palembang Trade Center Lt. Dasar Toko 12",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30126"
+    },
+    "payment_method": "credit_card",
+    "notes": "Peralatan masak lengkap untuk dapur baru, kirim dengan packing kayu agar aman"
+  },
+  {
+    "customer_email": "customer15@example.com",
+    "items": [
+      {
+        "product_slug": "oppo-find-x7-ultra-512gb-brown-leather-hasselblad-camera",
+        "variant_name": "512GB Brown Vegan Leather Hasselblad Camera System 1-Inch Sensor Periscope Lens",
+        "quantity": 1,
+        "price": 18999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Iwan Firmansyah",
+      "phone": "086667778888",
+      "address_line1": "Jl. Sisingamangaraja Medan Mall Lantai 1 Counter HP",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20152"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "HP flagship untuk photography enthusiast, gratis case dan tempered glass ya"
+  },
+  {
+    "customer_email": "customer20@example.com",
+    "items": [
+      {
+        "product_slug": "maspion-rice-cooker-digital-18-liter-microcomputer-control-multi-menu",
+        "variant_name": "Digital Microcomputer Control Multi Menu Keep Warm Timer Non-Stick Inner Pot",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "maspion-electric-kettle-17-liter-stainless-steel-auto-shut-off",
+        "variant_name": "1.7 Liter Stainless Steel Auto Shut-Off Boil Dry Protection Cool Touch Handle",
+        "quantity": 1,
+        "price": 225000
+      },
+      {
+        "product_slug": "maspion-blender-glass-jar-15-liter-ice-crushing-function",
+        "variant_name": "Glass Jar 1.5 Liter Ice Crushing Function 2 Speed Pulse Control Dishwasher Safe",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Tuti Wulandari",
+      "phone": "083300224455",
+      "address_line1": "Jl. Merdeka Palembang Icon Mall Lt. 2 Home Appliance Section",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30137"
+    },
+    "payment_method": "cod",
+    "notes": null
+  },
+  {
+    "customer_email": "customer25@example.com",
+    "items": [
+      {
+        "product_slug": "jbl-charge-5-portable-bluetooth-speaker-waterproof-ip67-partyboost",
+        "variant_name": "IP67 Waterproof PartyBoost Up to 100 Speakers 20 Hours Playtime USB Type-C Charging",
+        "quantity": 1,
+        "price": 2299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nur Cholis",
+      "phone": "088800779900",
+      "address_line1": "Jl. Balai Kota Medan Mall Lt. Ground Floor Electronics Store",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Speaker outdoor waterproof untuk camping dan traveling, cek original garansi resmi"
+  },
+  {
+    "customer_email": "customer30@example.com",
+    "items": [
+      {
+        "product_slug": "steelseries-arctis-nova-pro-wireless-xbox-edition-gaming-headset",
+        "variant_name": "Xbox Edition Wireless Gaming Headset Active Noise Cancelling Hi-Fi Drivers GameDAC Gen 2",
+        "quantity": 1,
+        "price": 4999000
+      },
+      {
+        "product_slug": "xbox-elite-series-2-controller-core-wireless-black",
+        "variant_name": "Core Wireless Black Controller Adjustable Trigger Locks Modular Components",
+        "quantity": 1,
+        "price": 1499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Citra Kirana",
+      "phone": "085500224665",
+      "address_line1": "Jl. Jenderal Sudirman Palembang Square Mall Lt. 3 Gaming Zone",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30139"
+    },
+    "payment_method": "credit_card",
+    "notes": "Setup gaming Xbox Series X headset wireless elite controller untuk gaming experience terbaik"
+  },
+  {
+    "customer_email": "customer35@example.com",
+    "items": [
+      {
+        "product_slug": "kapal-api-special-coffee-650g-ground-medium-roast-family-pack",
+        "variant_name": "Ground Medium Roast Family Pack 650g Vacuum Sealed Freshness Valve",
+        "quantity": 2,
+        "price": 52000
+      },
+      {
+        "product_slug": "abc-heinz-tomato-ketchup-570ml-bottle-economy-size",
+        "variant_name": "570ml Bottle Economy Size Rich Thick Tomato Flavor No Artificial Colors Preservatives",
+        "quantity": 1,
+        "price": 38000
+      },
+      {
+        "product_slug": "abc-chili-sauce-extra-hot-335ml-bottle-authentic-indonesian-flavor",
+        "variant_name": "Extra Hot 335ml Bottle Authentic Indonesian Chili Sauce Perfect for Nasi Goreng Mie Goreng",
+        "quantity": 2,
+        "price": 22000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Umar Bakri",
+      "phone": "082222779220",
+      "address_line1": "Jl. Sisingamangaraja Km 5 Medan Fair Plaza Lt. Basement Supermarket",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20148"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Stok dapur bulanan, kopi abc saus tomat sambal untuk masakan sehari-hari"
+  },
+  {
+    "customer_email": "customer40@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-home-duvet-cover-set-king-size-200x200cm-cotton-sateen-solid-grey",
+        "variant_name": "King Size 200x200cm Cotton Sateen Solid Grey Hidden Zipper Closure Corner Ties Machine Washable",
+        "quantity": 1,
+        "price": 425000
+      },
+      {
+        "product_slug": "bonita-home-fitted-sheet-king-size-200x200cm-egyptian-cotton-400-thread-count",
+        "variant_name": "King Size 200x200cm Egyptian Cotton 400 Thread Count Deep Pocket 40cm Fits Mattress Up to 30cm",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "bonita-home-pillowcases-set-2pcs-king-size-egyptian-cotton-envelope-closure",
+        "variant_name": "2 pcs King Size Egyptian Cotton Envelope Closure Pillowcase Matching Grey 50x75cm",
+        "quantity": 2,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nia Ramadhani",
+      "phone": "08444033885",
+      "address_line1": "Jl. Jenderal Sudirman Palembang Icon Mall Lt. 4 Home Textile Store",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30129"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Set sprei king size egyptian cotton premium quality untuk kamar tidur utama yang nyaman"
+  },
+  {
+    "customer_email": "customer45@example.com",
+    "items": [
+      {
+        "product_slug": "bike-zone-id-road-bike-carbon-frame-700c-shimano-105-groupset-complete",
+        "variant_name": "Carbon Frame 700c Shimano 105 Groupset Complete Road Bike Ultegra Upgrade Ready",
+        "quantity": 1,
+        "price": 18500000
+      },
+      {
+        "product_slug": "bike-zone-id-cycling-helmet-aero-road-certified-ventilation-lightweight",
+        "variant_name": "Aero Road Certified Helmet Lightweight Ventilation MIPS Technology Matte Black Size L",
+        "quantity": 1,
+        "price": 1250000
+      },
+      {
+        "product_slug": "bike-zone-id-cycling-shoes-road-lock-pedal-compatible-carbon-sole-size-43",
+        "variant_name": "Road Cycling Shoes Carbon Sole Size 43 BOA Dial Closure Compatible with Look Delta SPD-SL Pedals",
+        "quantity": 1,
+        "price": 2450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Bayu Samudra",
+      "phone": "08555037070",
+      "address_line1": "Jl. Sutomo Medan Mall Lt. 2 Sports Equipment Store",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20156"
+    },
+    "payment_method": "credit_card",
+    "notes": "Sepeda road bike carbon frame professional grade untuk triathlon training, assembly required"
+  },
+  {
+    "customer_email": "customer50@example.com",
+    "items": [
+      {
+        "product_slug": "corsair-vengeance-rgb-ram-ddr5-32gb-5600mhz-dual-channel-kit-2x16gb",
+        "variant_name": "DDR5 5600MHz Dual Channel Kit 2x16GB RGB Lighting Intel XMP 3.0 AMD EXPO Support Black Heatsink",
+        "quantity": 1,
+        "price": 2450000
+      },
+      {
+        "product_slug": "corsair-iue-5000t-2tb-nvme-m2-gen4-ssd-ps5-compatible-heatsink",
+        "variant_name": "2TB NVMe PCIe Gen4 x4 SSD PS5 Compatible Heatsink 7300MB/s Read Speed 6900MB/s Write Speed",
+        "quantity": 1,
+        "price": 1850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Dimas Arya",
+      "phone": "08660011664",
+      "address_line1": "Jl. Borobudur Malang Town Square Lt. 3 Computer Parts Store",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65112"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Upgrade PC gaming high-end DDR5 RAM dan Gen4 SSD untuk performance maksimal"
+  },
+  {
+    "customer_email": "customer55@example.com",
+    "items": [
+      {
+        "product_slug": "cycle-gear-pro-bicycle-repair-tool-kit-complete-18-tools-portable-case",
+        "variant_name": "Complete 18 Tools Portable Case Chain Tool Tire Lever Hex Key Screwdriver Torque Wrench etc.",
+        "quantity": 1,
+        "price": 485000
+      },
+      {
+        "product_slug": "cycle-gear-pro-bike-chain-cleaner-brush-degreaser-kit-maintenance",
+        "variant_name": "Chain Cleaner Brush Degreaser Kit Maintenance Lubricant Rag Scrubber for Bicycle Chain Care",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Mulyadi Pratama",
+      "phone": "08770022775",
+      "address_line1": "Jl. Merdeka Barat Palembang Icon Mall Lt. Basement Bike Shop",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30136"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tool kit lengkap untuk maintenance sepeda sendiri di rumah, hemat biaya service"
+  },
+  {
+    "customer_email": "customer60@example.com",
+    "items": [
+      {
+        "product_slug": "sport-gear-pro-adjustable-dumbbell-set-20kg-pair-weight-plate-system",
+        "variant_name": "20kg Pair Adjustable Dumbbell Weight Plate System Quick Change Knob Compact Storage Home Gym",
+        "quantity": 1,
+        "price": 1650000
+      },
+      {
+        "product_slug": "sport-gear-pro-weight-bench-flat-incline-decline-foldable-multi-position",
+        "variant_name": "Flat Incline Decline Foldable Multi Position Weight Bench Heavy Duty Steel Frame 300kg Capacity",
+        "quantity": 1,
+        "price": 1250000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Zulfikar Akbar",
+      "phone": "08880094103",
+      "address_line1": "Jl. Ternate Malang Olympic Garden Lt. 2 Fitness Equipment Store",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Home gym setup dumbbell adjustable dan weight bench untuk workout di rumah tanpa ke gym"
+  },
+  {
+    "customer_email": "customer65@example.com",
+    "items": [
+      {
+        "product_slug": "olympia-sports-ab-wheel-roller-with-knee-pad-mat-core-workout-abdominal",
+        "variant_name": "Ab Wheel Roller with Knee Pad Mat Core Workout Abdominal Exercise Dual Wheel Wide Stable Base",
+        "quantity": 1,
+        "price": 145000
+      },
+      {
+        "product_slug": "olympia-sports-push-up-bar-stand-calisthenics-chest-press-parallettes",
+        "variant_name": "Push Up Bar Stand Calisthenics Chest Press Parallettes Foam Grip Non-Slip Base Portable",
+        "quantity": 1,
+        "price": 115000
+      },
+      {
+        "product_slug": "olympia-sports-resistance-loop-bands-set-5-levels-latex-exercise-fitness-yoga",
+        "variant_name": "Resistance Loop Bands Set 5 Levels Natural Latex Exercise Fitness Yoga Pilates Physical Therapy",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Xander Kalala",
+      "phone": "08111105214",
+      "address_line1": "Jl. Demak Palembang Square Mall Lt. 2 Sports Store",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30128"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Calisthenics equipment set ab wheel push up bar resistance bands untuk home workout bodyweight"
+  },
+  {
+    "customer_email": "customer70@example.com",
+    "items": [
+      {
+        "product_slug": "toko-suplemen-fit-whey-protein-isolate-2lbs-chocolate-flavor-grass-fed",
+        "variant_name": "Chocolate Flavor Grass Fed Whey Protein Isolate 2lbs 90 Servings Low Carb Low Fat Fast Absorption",
+        "quantity": 1,
+        "price": 685000
+      },
+      {
+        "product_slug": "toko-suplemen-fit-creatine-monohydrate-300g-micronized-unflavored-pure",
+        "variant_name": "Micronized Unflavored Pure Creatine Monohydrate 300g 60 Servings Increases Strength Power Muscle Mass",
+        "quantity": 1,
+        "price": 195000
+      },
+      {
+        "product_slug": "toko-suplemen-fit-multivitamin-for-men-120-tablets-daily-essential-nutrients",
+        "variant_name": "Daily Essential Nutrients Multivitamin for Men 120 Tablets Vitamins Minerals Antioxidants Immune Support",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Yulia Puspitasari",
+      "phone": "08222299551",
+      "address_line1": "Jl. Jenderal Sudirman Palembang Icon Mall Lt. Ground Health Supplement Store",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30127"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Stack suplemen fitness whey protein isolate creatine multivitamin untuk bulking phase gym"
+  },
+  {
+    "customer_email": "customer75@example.com",
+    "items": [
+      {
+        "product_slug": "chandra-liow-ring-light-26cm-led-dimmable-color-temperature-adjustable-with-tripod",
+        "variant_name": "26cm LED Ring Light Dimmable Color Temperature Adjustable 3200K-5600K with Tripod Stand Phone Holder",
+        "quantity": 1,
+        "price": 375000
+      },
+      {
+        "product_slug": "chandra-liow-microphone-shotgun-condenser-for-camera-smartphone-video-recording",
+        "variant_name": "Shotgun Condenser Microphone for Camera Smartphone Video Recording Windscreen Mount Adapter Cable",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Chandra Liow",
+      "phone": "08333006662",
+      "address_line1": "Jl. Thamrin Grand Indonesia Jakarta Lt. 5 Electronics Store",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10310"
+    },
+    "payment_method": "credit_card",
+    "notes": "Content creation kit ring light microphone untuk YouTube TikTok streaming berkualitas tinggi"
+  },
+  {
+    "customer_email": "customer80@example.com",
+    "items": [
+      {
+        "product_slug": "maudy-ayunda-acoustic-guitar-cutaway-electric-eq-preamp-tuner-built-in",
+        "variant_name": "Cutaway Electric EQ Preamp Tuner Built-In Spruce Top Mahogany Back Sides Gloss Finish Gig Bag Included",
+        "quantity": 1,
+        "price": 1250000
+      },
+      {
+        "product_slug": "maudy-ayunda-ukulele-concert-24-inch-mahogany-koaloha-style-beginner-kit",
+        "variant_name": "Concert 24 Inch Mahogany KoAloha Style Beginner Kit with Bag Tuner Strap Picks Instruction Booklet",
+        "quantity": 1,
+        "price": 595000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Maudy Ayunda",
+      "phone": "08444011773",
+      "address_line1": "Jl. Malioboro Yogyakarta Malioboro Mall Lt. 2 Music Store",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Gitar akustik elektrik dan ukulele untuk belajar musik dan content creation cover lagu"
+  },
+  {
+    "customer_email": "customer85@example.com",
+    "items": [
+      {
+        "product_slug": "xander-kalala-action-camera-4k-60fps-waterproof-40m-underwater-housing-included",
+        "variant_name": "4K 60fps Waterproof 40m Underwater Housing Included Image Stabilization Voice Control Wi-Fi Remote",
+        "quantity": 1,
+        "price": 1250000
+      },
+      {
+        "product_slug": "xander-kalala-floating-hand-grip-tripod-waterproof-for-action-camera",
+        "variant_name": "Floating Hand Grip Tripod Waterproof for Action Camera Underwater Photography Selfie Stick Extension Pole",
+        "quantity": 1,
+        "price": 285000
+      },
+      {
+        "product_slug": "xander-kalala-extra-battery-1220mah-rechargeable-for-action-camera-2pcs",
+        "variant_name": "Extra Battery 1220mAh Rechargeable 2 pcs for Action Camera Extended Recording Time Backup Power",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Xander Kalala",
+      "phone": "08555038194",
+      "address_line1": "Jl. Tunjungan Surabaya Tunjungan Plaza Lt. 3 Camera Store",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60275"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Action camera 4K underwater complete kit battery grip tripod untuk diving snorkeling vlog travel"
+  },
+  {
+    "customer_email": "customer90@example.com",
+    "items": [
+      {
+        "product_slug": "inescentica-essential-oils-top-6-set-lavender-peppermint-tea-tree-eucalyptus-lemon-frankincense",
+        "variant_name": "Top 6 Set Lavender Peppermint Tea Tree Eucalyptus Lemon Frankincense 15ml Each Pure Therapeutic Grade",
+        "quantity": 1,
+        "price": 565000
+      },
+      {
+        "product_slug": "escentica-ultrasonic-diffuser-500ml-wood-grain-7-led-color-changing-mist-humidifier",
+        "variant_name": "Wood Grain 500ml Ultrasonic Diffuser 7 LED Color Changing Mist Humidifier Auto Shut-Off Timer Function",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Inneke Koesherawati",
+      "phone": "08660072984",
+      "address_line1": "Jl. Diponegoro Makassar Town Square Lt. 2 Wellness Store",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Essential oils starter kit dan diffuser ultrasonic untuk aromaterapi ruangan relaksasi wellness"
+  },
+  {
+    "customer_email": "customer95@example.com",
+    "items": [
+      {
+        "product_slug": "nature-health-id-organic-quinoa-500g-superfood-gluten-free-high-protein",
+        "variant_name": "Organic Quinoa 500g Superfood Gluten Free High Protein Fiber Rich Iron Magnesium Plant Based Complete Protein",
+        "quantity": 2,
+        "price": 125000
+      },
+      {
+        "product_slug": "nature-health-id-chia-seeds-500g-organic-omega-3-fiber-antioxidants-superfood",
+        "variant_name": "Organic Chia Seeds 500g Omega-3 Fiber Antioxidants Superfood Raw Vegan Keto Paleo Friendly",
+        "quantity": 2,
+        "price": 95000
+      },
+      {
+        "product_slug": "nature-health-id-raw-honey-manuka-umf-15-500g-new-zealand-imported",
+        "variant_name": "Raw Manuka Honey UMF 15+ 500g New Zealand Imported Antibacterial Properties Wound Healing Digestive Health",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Julie Estelle",
+      "phone": "08780084195",
+      "address_line1": "Jl. Legian Denpasar Discovery Mall Lt. Ground Organic Food Store",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80232"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Superfoods organic quinoa chia seeds manuka honey untuk diet sehat clean eating lifestyle"
+  },
+  {
+    "customer_email": "customer100@example.com",
+    "items": [
+      {
+        "product_slug": "wellness-lab-id-massage-gun-deep-tissue-percussion-muscle-massager-6-heads",
+        "variant_name": "Deep Tissue Percussion Muscle Massager 6 Heads 30 Speed Levels LCD Touch Screen Long Battery Life Quiet Motor",
+        "quantity": 1,
+        "price": 685000
+      },
+      {
+        "product_slug": "wellness-lab-id-foam-roller-high-density-muscle-recovery-trigger-point-self-myofascial-release",
+        "variant_name": "High Density Foam Roller Muscle Recovery Trigger Point Self Myofascial Release 60cm Length 15cm Diameter",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Nabila Syakieb",
+      "phone": "08880095306",
+      "address_line1": "Jl. Sriwijaya Semarang Paragon City Lt. 2 Wellness Equipment Store",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50139"
+    },
+    "payment_method": "credit_card",
+    "notes": "Massage gun deep tissue dan foam roller untuk recovery otot setelah workout gym fitness"
+  }
+]

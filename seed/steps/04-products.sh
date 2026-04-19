@@ -40,7 +40,10 @@ for products_file in "$PRODUCTS_DIR"/products*.json; do
     email="vendor.${vendor_slug}@example.com"
     token="${TOKENS[$email]:-}"
     vendor_id="${VENDOR_IDS[$vendor_slug]:-}"
-    category_id="${CATEGORY_IDS[$cat_slug]:-}"
+    category_id=""
+    if [ -n "$cat_slug" ]; then
+      category_id="${CATEGORY_IDS[$cat_slug]:-}"
+    fi
 
     if [ -z "$token" ] || [ -z "$vendor_id" ]; then
       warn "Skipping $name — missing token or vendor_id for $vendor_slug"
@@ -56,6 +59,11 @@ for products_file in "$PRODUCTS_DIR"/products*.json; do
 
     resp=$(api_post "$token" "/api/v1/products" "$body")
     product_id=$(echo "$resp" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+
+    # Log first 3 products for debugging
+    if [ $created -lt 3 ] && [ -z "$product_id" ]; then
+      warn "Product create failed: $name → $(echo "$resp" | head -c 200)"
+    fi
 
     if [ -n "$product_id" ]; then
       PRODUCT_IDS["$slug"]="$product_id"

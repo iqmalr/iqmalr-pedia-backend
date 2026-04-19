@@ -1,6 +1,16 @@
 # IqmalrPedia
 
-Go microservices e-commerce platform with 11 services, Kong API Gateway, and event-driven architecture.
+Go microservices e-commerce platform with **11 services**, **337 API endpoints**, Kong API Gateway, and event-driven architecture.
+
+### At a Glance
+
+| Metric | Count |
+|--------|-------|
+| Microservices | 11 |
+| API Endpoints | 337 |
+| Database Tables | 50+ |
+| RabbitMQ Events | 20+ |
+| Seed Data | 242 vendors, 1,700+ products, 5,000+ variants |
 
 ## Architecture
 
@@ -10,19 +20,19 @@ Client → Kong Gateway (:8000) → Microservices → PostgreSQL / Redis / Rabbi
 
 ### Services
 
-| Service | Port | Database | Description |
-|---------|------|----------|-------------|
-| auth | 8081 | auth_db | Registration, login, JWT, OAuth |
-| user | 8082 | user_db | Profile, addresses, wishlists |
-| vendor | 8083 | vendor_db | Stores, bank accounts, team |
-| product | 8084 | product_db | Products, variants, reviews |
-| search | 8085 | search_db + ES | Full-text search, suggestions |
-| transaction | 8086 | transaction_db | Cart, checkout, orders, payments |
-| shipping | 8087 | shipping_db | Shipping rates, tracking |
-| promotion | 8088 | promotion_db | Coupons, flash sales, vendor vouchers |
-| notification | 8089 | notification_db | Email, push, in-app notifications |
-| admin | 8090 | admin_db | Admin dashboard, moderation |
-| media | 3010 | media_db | Image/video upload, Cloudinary |
+| Service | Port | Endpoints | Database | Description |
+|---------|------|-----------|----------|-------------|
+| auth | 8081 | 14 | auth_db | Registration, login, JWT, OAuth |
+| user | 8082 | 29 | user_db | Profile, addresses, wishlists |
+| vendor | 8083 | 36 | vendor_db | Stores, bank accounts, team |
+| product | 8084 | 39 | product_db | Products, variants, reviews |
+| search | 8085 | 22 | search_db + ES | Full-text search, suggestions |
+| transaction | 8086 | 57 | transaction_db | Cart, checkout, orders, payments |
+| shipping | 8087 | 10 | shipping_db | Shipping rates, tracking |
+| promotion | 8088 | 41 | promotion_db | Coupons, flash sales, vendor vouchers |
+| notification | 8089 | 17 | notification_db | Email, push, in-app notifications |
+| admin | 8090 | 50 | admin_db | Admin dashboard, moderation |
+| media | 3010 | 22 | media_db | Image/video upload, Cloudinary |
 
 ### Infrastructure
 

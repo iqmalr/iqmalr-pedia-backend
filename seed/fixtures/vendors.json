@@ -1132,15 +1132,15 @@
   },
   {
     "owner_email": "vendor.hp-indonesia@example.com",
-    "store_name": "HP Indonesia",
+    "store_name": "Hp Indonesia",
     "slug": "hp-indonesia",
-    "description": "Toko resmi HP Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "description": "Toko resmi Hp Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
     "city": "Depok",
     "province": "Jawa Barat",
     "bank_account": {
       "bank_name": "BSI",
       "account_number": "1000000612",
-      "account_holder": "PT Hp"
+      "account_holder": "PT Hp Indonesia"
     }
   },
   {
