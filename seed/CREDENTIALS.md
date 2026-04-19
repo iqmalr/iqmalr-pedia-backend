@@ -5,62 +5,58 @@ All seeded accounts use the same password: `password123`
 ## How to Run
 
 ```bash
-# 1. Start all services
+# 1. Start services
 docker compose up -d --build
 
-# 2. Wait until healthy, then run seeder
-bash seed/run.sh
+# 2. Run Go seeder
+cd seed/cmd/seeder && go run . -fixtures ../../fixtures
 
-# 3. Or run from a specific step (e.g., skip categories/users)
-bash seed/run.sh 4
+# Or via run.sh
+bash run.sh seed
+
+# Start from specific step (e.g., skip users)
+cd seed/cmd/seeder && go run . -fixtures ../../fixtures -start 4
+
+# With more concurrent workers (default 10)
+cd seed/cmd/seeder && go run . -fixtures ../../fixtures -workers 20
 ```
 
-## Admin
+## Steps
 
-| Email | Password | Role |
-|---|---|---|
-| admin@iqmalrpedia.com | password123 | admin |
+| Step | Description | Data |
+|------|-------------|------|
+| 1 | Categories | 72 (4 levels) |
+| 2 | Users | 2,943 (1 admin + 2,700 customer + 242 vendor) |
+| 3 | Vendors | 242 stores |
+| 4 | Products | ~1,700 products |
+| 5 | Variants | ~5,200 variants |
+| 6 | Promotions | 3 coupons + 2 banners |
+| 7 | Vendor Vouchers | ~168 vouchers |
+| 8 | Transactions | ~3,530 orders |
+| 9 | Reviews | ~3,010 reviews |
 
-## Customers
-
-| Email | Password | Name |
-|---|---|---|
-| budi@example.com | password123 | Budi Santoso |
-| siti@example.com | password123 | Siti Rahayu |
-| andi@example.com | password123 | Andi Pratama |
-| dewi@example.com | password123 | Dewi Lestari |
-| riko@example.com | password123 | Riko Firmansyah |
-
-## Vendors
-
-242 vendor accounts. Email pattern: `vendor.{slug}@example.com`
-
-Examples:
-
-| Email | Store Name |
-|---|---|
-| vendor.apple-indonesia@example.com | Apple |
-| vendor.samsung-indonesia@example.com | Samsung |
-| vendor.fashion-store-id@example.com | Fashion |
-| vendor.wardah-beauty@example.com | Wardah Beauty |
-
-Full list: see `seed/fixtures/vendors.json`
-
-## Quick Login (via API)
+## Generate Fixture Data
 
 ```bash
-# Admin
-curl -s -X POST http://localhost:8000/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@iqmalrpedia.com","password":"password123"}'
+# Regenerate vendors.json from product fixtures
+bash seed/scripts/extract-vendors.sh
 
-# Customer
-curl -s -X POST http://localhost:8000/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"budi@example.com","password":"password123"}'
+# Regenerate product-variant reference files (for AI prompts)
+bash seed/scripts/generate-reference.sh
 
-# Vendor
-curl -s -X POST http://localhost:8000/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"vendor.apple-indonesia@example.com","password":"password123"}'
+# Regenerate transactions from product+variant data
+go run seed/scripts/generate-transactions.go
+
+# Regenerate reviews from product+transaction data
+go run seed/scripts/generate-reviews.go
 ```
+
+## Accounts
+
+| Role | Email Pattern | Count |
+|------|---------------|-------|
+| Admin | admin@iqmalrpedia.com | 1 |
+| Customer | customer{1-2700}@example.com | 2,700 |
+| Vendor | vendor.{slug}@example.com | 242 |
+
+Password: `password123`

@@ -95,9 +95,9 @@ case "${1:-help}" in
     ;;
 
   seed)
-    info "Running seeder..."
+    info "Running Go seeder..."
     echo ""
-    bash seed/run.sh "${2:-1}"
+    cd seed/cmd/seeder && go run . -fixtures ../../fixtures ${2:+-start $2}
     ;;
 
   down)

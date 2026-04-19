@@ -74,7 +74,7 @@ func main() {
 		{6, "Promotions", func() { seedPromotions(client, fixtureDir, tokens) }},
 		{7, "Vendor Vouchers", func() { seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs) }},
 		{8, "Transactions", func() { seedTransactions(client, fixtureDir, tokens, productIDs) }},
-		{9, "Reviews", func() { seedReviews(client, fixtureDir, tokens, productIDs) }},
+		{9, "Reviews", func() { seedReviews(client, fixtureDir, workers, tokens, productIDs) }},
 	}
 
 	// If skipping step 2, we still need tokens — login all users
@@ -504,24 +504,36 @@ func seedVariants(client *APIClient, fixtures string, numWorkers int, tokens, ve
 }
 
 // ---------------------------------------------------------------------------
-// Step 6: Reviews
+// Step 6: Reviews (from reviews/ directory)
 // ---------------------------------------------------------------------------
-func seedReviews(client *APIClient, fixtures string, tokens, productIDs *sync.Map) {
-	var reviews []Review
-	if err := loadJSON(filepath.Join(fixtures, "reviews.json"), &reviews); err != nil {
-		fmt.Printf("  ⚠ Skip reviews: %v\n", err)
-		return
+func seedReviews(client *APIClient, fixtures string, numWorkers int, tokens, productIDs *sync.Map) {
+	reviewDir := filepath.Join(fixtures, "reviews")
+	files, _ := filepath.Glob(filepath.Join(reviewDir, "reviews*.json"))
+	if len(files) == 0 {
+		// Fallback to single file
+		files = []string{filepath.Join(fixtures, "reviews.json")}
 	}
+	sort.Strings(files)
 
-	count := 0
-	for _, r := range reviews {
+	var allReviews []Review
+	for _, f := range files {
+		var reviews []Review
+		if err := loadJSON(f, &reviews); err != nil {
+			continue
+		}
+		allReviews = append(allReviews, reviews...)
+	}
+	fmt.Printf("  Loading %d reviews from %d files...\n", len(allReviews), len(files))
+
+	var created int64
+	runConcurrent(numWorkers, allReviews, func(r Review) {
 		pidVal, ok := productIDs.Load(r.ProductSlug)
 		if !ok {
-			continue
+			return
 		}
 		tokenVal, ok := tokens.Load(r.ReviewerEmail)
 		if !ok {
-			continue
+			return
 		}
 		body := map[string]any{
 			"rating":  r.Rating,
@@ -530,10 +542,10 @@ func seedReviews(client *APIClient, fixtures string, tokens, productIDs *sync.Ma
 		}
 		resp, _ := client.Post("/api/v1/products/"+pidVal.(string)+"/reviews", tokenVal.(string), body)
 		if resp != nil && resp.Success {
-			count++
+			atomic.AddInt64(&created, 1)
 		}
-	}
-	fmt.Printf("  ✓ Reviews: %d/%d\n", count, len(reviews))
+	})
+	fmt.Printf("  ✓ Reviews: %d/%d\n", created, len(allReviews))
 }
 
 // ---------------------------------------------------------------------------
@@ -652,69 +664,91 @@ func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, toke
 }
 
 // ---------------------------------------------------------------------------
-// Step 9: Transactions (create orders via cart → checkout → pay flow)
+// Step 8: Transactions (from transactions/ directory)
 // ---------------------------------------------------------------------------
 func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sync.Map) {
-	var txns []Transaction
-	if err := loadJSON(filepath.Join(fixtures, "transactions.json"), &txns); err != nil {
-		fmt.Printf("  ⚠ Skip transactions: %v\n", err)
-		return
+	txnDir := filepath.Join(fixtures, "transactions")
+	files, _ := filepath.Glob(filepath.Join(txnDir, "transactions*.json"))
+	if len(files) == 0 {
+		// Fallback to single file
+		files = []string{filepath.Join(fixtures, "transactions.json")}
 	}
-	fmt.Printf("  Processing %d transactions...\n", len(txns))
+	sort.Strings(files)
 
-	// Transactions need sequential processing (cart → checkout → pay)
-	// so we don't use concurrency here
-	created := 0
-	for _, txn := range txns {
-		tokenVal, ok := tokens.Load(txn.CustomerEmail)
-		if !ok {
+	var allTxns []Transaction
+	for _, f := range files {
+		var txns []Transaction
+		if err := loadJSON(f, &txns); err != nil {
 			continue
+		}
+		allTxns = append(allTxns, txns...)
+	}
+	fmt.Printf("  Loading %d transactions from %d files...\n", len(allTxns), len(files))
+
+	// Transactions are sequential per customer (cart → checkout)
+	// but different customers can run in parallel
+	// Group by customer first
+	type customerTxns struct {
+		email string
+		txns  []Transaction
+	}
+	byCustomer := map[string][]Transaction{}
+	for _, txn := range allTxns {
+		byCustomer[txn.CustomerEmail] = append(byCustomer[txn.CustomerEmail], txn)
+	}
+	var groups []customerTxns
+	for email, txns := range byCustomer {
+		groups = append(groups, customerTxns{email: email, txns: txns})
+	}
+
+	var created int64
+	var skipped int64
+	runConcurrent(5, groups, func(g customerTxns) {
+		tokenVal, ok := tokens.Load(g.email)
+		if !ok {
+			return
 		}
 		token := tokenVal.(string)
 
-		// 1. Add items to cart
-		cartOK := true
-		for _, item := range txn.Items {
-			pidVal, ok := productIDs.Load(item.ProductSlug)
-			if !ok {
-				cartOK = false
-				break
+		for _, txn := range g.txns {
+			// 1. Add items to cart
+			cartOK := true
+			for _, item := range txn.Items {
+				pidVal, ok := productIDs.Load(item.ProductSlug)
+				if !ok {
+					cartOK = false
+					break
+				}
+				cartBody := map[string]any{
+					"product_id": pidVal.(string),
+					"quantity":   item.Quantity,
+				}
+				resp, _ := client.Post("/api/v1/cart/items", token, cartBody)
+				if resp == nil || !resp.Success {
+					cartOK = false
+					break
+				}
 			}
-			cartBody := map[string]any{
-				"product_id": pidVal.(string),
-				"quantity":   item.Quantity,
+			if !cartOK {
+				atomic.AddInt64(&skipped, 1)
+				continue
 			}
-			resp, _ := client.Post("/api/v1/cart/items", token, cartBody)
-			if resp == nil || !resp.Success {
-				cartOK = false
-				break
+
+			// 2. Create checkout
+			checkoutResp, _ := client.Post("/api/v1/checkout", token, map[string]any{})
+			if checkoutResp == nil || !checkoutResp.Success {
+				atomic.AddInt64(&skipped, 1)
+				continue
 			}
-		}
-		if !cartOK {
-			continue
-		}
 
-		// 2. Create checkout
-		checkoutBody := map[string]any{}
-		checkoutResp, _ := client.Post("/api/v1/checkout", token, checkoutBody)
-		if checkoutResp == nil || !checkoutResp.Success {
-			continue
+			atomic.AddInt64(&created, 1)
 		}
-		var checkoutData struct {
-			ID string `json:"id"`
-		}
-		json.Unmarshal(checkoutResp.Data, &checkoutData)
-		if checkoutData.ID == "" {
-			continue
-		}
+	})
 
-		// 3. Clear cart for next transaction
-		client.Post("/api/v1/cart", token, nil)
-
-		created++
+	if skipped > 0 {
+		fmt.Printf("  ⚠ Skipped: %d transactions\n", skipped)
 	}
-
-	fmt.Printf("  ✓ Transactions: %d/%d orders created\n", created, len(txns))
+	fmt.Printf("  ✓ Transactions: %d/%d orders created\n", created, len(allTxns))
 }
 
 // ---------------------------------------------------------------------------
