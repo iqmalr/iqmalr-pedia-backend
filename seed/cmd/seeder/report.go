@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -19,8 +20,11 @@ type StepResult struct {
 	Skipped  int           `json:"skipped"`
 	Duration time.Duration `json:"-"`
 	DurationMS int64       `json:"duration_ms"`
-	Status   string        `json:"status"` // "pass", "partial", "fail", "skip"
+	Status   string        `json:"status"`
 	Errors   []string      `json:"errors,omitempty"`
+
+	Mu          sync.Mutex     `json:"-"`
+	ErrorCounts map[string]int `json:"-"`
 }
 
 func (r *StepResult) Rate() float64 {
@@ -69,6 +73,16 @@ func (r *StepResult) Finish(duration time.Duration) {
 		r.Status = "fail"
 	default:
 		r.Status = "partial"
+	}
+
+	// Print error summary if any
+	if len(r.ErrorCounts) > 0 {
+		for code, count := range r.ErrorCounts {
+			fmt.Printf("  ⚠ %s: %d failures\n", code, count)
+		}
+	}
+	for _, e := range r.Errors {
+		fmt.Printf("    %s\n", e)
 	}
 }
 

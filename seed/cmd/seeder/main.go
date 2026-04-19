@@ -74,7 +74,7 @@ func main() {
 		{4, "Products", func() *StepResult { return seedProducts(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
 		{5, "Variants", func() *StepResult { return seedVariants(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
 		{6, "Promotions", func() *StepResult { return seedPromotions(client, fixtureDir, tokens) }},
-		{7, "Vendor Vouchers", func() *StepResult { return seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs) }},
+		{7, "Vendor Vouchers", func() *StepResult { return seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
 		{8, "Transactions", func() *StepResult { return seedTransactions(client, fixtureDir, tokens, productIDs, vendorIDs) }},
 		{9, "Reviews", func() *StepResult { return seedReviews(client, fixtureDir, workers, tokens, productIDs) }},
 	}
@@ -479,6 +479,17 @@ func seedVariants(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		resp, _ := client.Post("/api/v1/products/"+pidVal.(string)+"/variants", tokenVal.(string), body)
 		if resp != nil && (resp.Success || (resp.Error != nil && resp.Error.Code == "SKU_CONFLICT")) {
 			atomic.AddInt64(&created, 1)
+		} else if resp != nil && resp.Error != nil {
+			// Log unique error codes
+			r.Mu.Lock()
+			if r.ErrorCounts == nil {
+				r.ErrorCounts = map[string]int{}
+			}
+			r.ErrorCounts[resp.Error.Code]++
+			if r.ErrorCounts[resp.Error.Code] <= 3 {
+				r.Errors = append(r.Errors, fmt.Sprintf("[%s] %s → %s: %s", resp.Error.Code, v.ProductSlug, v.Name, resp.Error.Message))
+			}
+			r.Mu.Unlock()
 		}
 	})
 
@@ -545,7 +556,7 @@ func seedPromotions(client *APIClient, fixtures string, tokens *sync.Map) *StepR
 // ---------------------------------------------------------------------------
 // Step 7: Vendor Vouchers
 // ---------------------------------------------------------------------------
-func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs *sync.Map) *StepResult {
+func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs, productIDs *sync.Map) *StepResult {
 	r := &StepResult{}
 
 	var vouchers []VendorVoucher
@@ -568,10 +579,30 @@ func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, toke
 			return
 		}
 
+		// Fix FREE_SHIPPING value=0 (API rejects 0 as "required")
+		value := v.Value
+		if v.Type == "FREE_SHIPPING" && value == 0 {
+			value = 1
+		}
+
+		// Convert product slugs to UUIDs
+		var productUUIDs []string
+		for _, slug := range v.ProductSlugs {
+			if pidVal, ok := productIDs.Load(slug); ok {
+				productUUIDs = append(productUUIDs, pidVal.(string))
+			}
+		}
+
+		// If SPECIFIC_PRODUCTS but no valid product UUIDs, switch to ALL_PRODUCTS
+		applicableTo := v.ApplicableTo
+		if applicableTo == "SPECIFIC_PRODUCTS" && len(productUUIDs) == 0 {
+			applicableTo = "ALL_PRODUCTS"
+		}
+
 		body := map[string]any{
 			"code": v.Code, "name": v.Name, "description": v.Description,
-			"type": v.Type, "value": v.Value, "minOrderValue": v.MinOrderValue,
-			"applicableTo": v.ApplicableTo, "productIds": v.ProductSlugs,
+			"type": v.Type, "value": value, "minOrderValue": v.MinOrderValue,
+			"applicableTo": applicableTo, "productIds": productUUIDs,
 			"usageLimit": v.UsageLimit, "usagePerUser": v.UsagePerUser,
 			"startDate": v.StartDate, "endDate": v.EndDate, "isPublic": v.IsPublic,
 		}
@@ -582,6 +613,16 @@ func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, toke
 		resp, _ := client.Post("/api/v1/vendors/"+vidVal.(string)+"/vouchers", tokenVal.(string), body)
 		if resp != nil && resp.Success {
 			atomic.AddInt64(&created, 1)
+		} else if resp != nil && resp.Error != nil {
+			r.Mu.Lock()
+			if r.ErrorCounts == nil {
+				r.ErrorCounts = map[string]int{}
+			}
+			r.ErrorCounts[resp.Error.Code]++
+			if r.ErrorCounts[resp.Error.Code] <= 3 {
+				r.Errors = append(r.Errors, fmt.Sprintf("[%s] %s/%s: %s", resp.Error.Code, v.VendorSlug, v.Code, resp.Error.Message))
+			}
+			r.Mu.Unlock()
 		}
 	})
 

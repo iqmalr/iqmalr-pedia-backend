@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-04-19T13:28:02.110484Z",
+  "base_url": "http://localhost:8000",
+  "duration_ms": 229570,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Categories",
+      "total": 72,
+      "success": 72,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 10341,
+      "status": "pass"
+    },
+    {
+      "step": 2,
+      "name": "Users",
+      "total": 2943,
+      "success": 2943,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 147639,
+      "status": "pass"
+    },
+    {
+      "step": 3,
+      "name": "Vendors",
+      "total": 242,
+      "success": 242,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 788,
+      "status": "pass"
+    },
+    {
+      "step": 4,
+      "name": "Products",
+      "total": 1743,
+      "success": 1743,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 9615,
+      "status": "pass"
+    },
+    {
+      "step": 5,
+      "name": "Variants",
+      "total": 4944,
+      "success": 4944,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 14059,
+      "status": "pass"
+    },
+    {
+      "step": 6,
+      "name": "Promotions",
+      "total": 5,
+      "success": 5,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 36,
+      "status": "pass"
+    },
+    {
+      "step": 7,
+      "name": "Vendor Vouchers",
+      "total": 84,
+      "success": 47,
+      "failed": 37,
+      "skipped": 0,
+      "duration_ms": 100,
+      "status": "partial"
+    },
+    {
+      "step": 8,
+      "name": "Transactions",
+      "total": 3478,
+      "success": 3478,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 40826,
+      "status": "pass"
+    },
+    {
+      "step": 9,
+      "name": "Reviews",
+      "total": 2969,
+      "success": 2969,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 6162,
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "total_steps": 9,
+    "passed": 8,
+    "partial": 1,
+    "failed": 0,
+    "skipped": 0,
+    "overall_status": "PARTIAL"
+  }
+}

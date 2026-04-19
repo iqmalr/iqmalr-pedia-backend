@@ -1,75 +1,105 @@
 {
-  "timestamp": "2026-04-19T12:49:04.8074814Z",
+  "timestamp": "2026-04-19T13:35:58.2799501Z",
   "base_url": "http://localhost:8000",
-  "duration_ms": 60669,
+  "duration_ms": 231079,
   "steps": [
+    {
+      "step": 1,
+      "name": "Categories",
+      "total": 72,
+      "success": 72,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 10805,
+      "status": "pass"
+    },
+    {
+      "step": 2,
+      "name": "Users",
+      "total": 2943,
+      "success": 2943,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 148207,
+      "status": "pass"
+    },
+    {
+      "step": 3,
+      "name": "Vendors",
+      "total": 242,
+      "success": 242,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 3760,
+      "status": "pass"
+    },
     {
       "step": 4,
       "name": "Products",
-      "total": 1358,
-      "success": 1217,
-      "failed": 141,
+      "total": 1743,
+      "success": 1743,
+      "failed": 0,
       "skipped": 0,
-      "duration_ms": 7026,
-      "status": "partial"
+      "duration_ms": 7844,
+      "status": "pass"
     },
     {
       "step": 5,
       "name": "Variants",
-      "total": 5204,
-      "success": 3848,
-      "failed": 1356,
+      "total": 4944,
+      "success": 4944,
+      "failed": 0,
       "skipped": 0,
-      "duration_ms": 10719,
-      "status": "partial"
+      "duration_ms": 12982,
+      "status": "pass"
     },
     {
       "step": 6,
       "name": "Promotions",
       "total": 5,
-      "success": 0,
-      "failed": 5,
+      "success": 5,
+      "failed": 0,
       "skipped": 0,
-      "duration_ms": 1867,
-      "status": "fail"
+      "duration_ms": 84,
+      "status": "pass"
     },
     {
       "step": 7,
       "name": "Vendor Vouchers",
       "total": 84,
-      "success": 0,
-      "failed": 84,
+      "success": 84,
+      "failed": 0,
       "skipped": 0,
-      "duration_ms": 1869,
-      "status": "fail"
+      "duration_ms": 124,
+      "status": "pass"
     },
     {
       "step": 8,
       "name": "Transactions",
-      "total": 3530,
-      "success": 2378,
+      "total": 3478,
+      "success": 3478,
       "failed": 0,
-      "skipped": 1152,
-      "duration_ms": 35751,
-      "status": "partial"
+      "skipped": 0,
+      "duration_ms": 41246,
+      "status": "pass"
     },
     {
       "step": 9,
       "name": "Reviews",
-      "total": 3010,
-      "success": 0,
-      "failed": 3010,
+      "total": 2969,
+      "success": 2969,
+      "failed": 0,
       "skipped": 0,
-      "duration_ms": 3436,
-      "status": "fail"
+      "duration_ms": 6023,
+      "status": "pass"
     }
   ],
   "summary": {
-    "total_steps": 6,
-    "passed": 0,
-    "partial": 3,
-    "failed": 3,
+    "total_steps": 9,
+    "passed": 9,
+    "partial": 0,
+    "failed": 0,
     "skipped": 0,
-    "overall_status": "FAIL"
+    "overall_status": "PASS"
   }
 }

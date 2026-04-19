@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-04-19T13:06:17.367197Z",
+  "base_url": "http://localhost:8000",
+  "duration_ms": 237201,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Categories",
+      "total": 72,
+      "success": 72,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 10482,
+      "status": "pass"
+    },
+    {
+      "step": 2,
+      "name": "Users",
+      "total": 2943,
+      "success": 2943,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 147521,
+      "status": "pass"
+    },
+    {
+      "step": 3,
+      "name": "Vendors",
+      "total": 242,
+      "success": 242,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 3720,
+      "status": "pass"
+    },
+    {
+      "step": 4,
+      "name": "Products",
+      "total": 1748,
+      "success": 1748,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 7202,
+      "status": "pass"
+    },
+    {
+      "step": 5,
+      "name": "Variants",
+      "total": 5204,
+      "success": 4943,
+      "failed": 261,
+      "skipped": 0,
+      "duration_ms": 13537,
+      "status": "partial",
+      "errors": [
+        "[INTERNAL_ERROR] erigo-fleece-jacket-full-zip-polar-teal → S: ERROR: duplicate key value violates unique constraint \"uq_product_variants_vendor_sku\" (SQLSTATE 23505)"
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Promotions",
+      "total": 5,
+      "success": 5,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 39,
+      "status": "pass"
+    },
+    {
+      "step": 7,
+      "name": "Vendor Vouchers",
+      "total": 84,
+      "success": 47,
+      "failed": 37,
+      "skipped": 0,
+      "duration_ms": 110,
+      "status": "partial"
+    },
+    {
+      "step": 8,
+      "name": "Transactions",
+      "total": 3530,
+      "success": 3530,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 47835,
+      "status": "pass"
+    },
+    {
+      "step": 9,
+      "name": "Reviews",
+      "total": 3010,
+      "success": 3010,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 6751,
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "total_steps": 9,
+    "passed": 7,
+    "partial": 2,
+    "failed": 0,
+    "skipped": 0,
+    "overall_status": "PARTIAL"
+  }
+}
