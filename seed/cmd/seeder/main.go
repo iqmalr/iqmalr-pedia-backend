@@ -71,10 +71,10 @@ func main() {
 		{3, "Vendors", func() { seedVendors(client, fixtureDir, workers, tokens, vendorIDs) }},
 		{4, "Products", func() { seedProducts(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
 		{5, "Variants", func() { seedVariants(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
-		{6, "Reviews", func() { seedReviews(client, fixtureDir, tokens, productIDs) }},
-		{7, "Promotions", func() { seedPromotions(client, fixtureDir, tokens) }},
-		{8, "Vendor Vouchers", func() { seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs) }},
-		{9, "Transactions", func() { seedTransactions(client, fixtureDir, tokens, productIDs) }},
+		{6, "Promotions", func() { seedPromotions(client, fixtureDir, tokens) }},
+		{7, "Vendor Vouchers", func() { seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs) }},
+		{8, "Transactions", func() { seedTransactions(client, fixtureDir, tokens, productIDs) }},
+		{9, "Reviews", func() { seedReviews(client, fixtureDir, tokens, productIDs) }},
 	}
 
 	// If skipping step 2, we still need tokens — login all users
