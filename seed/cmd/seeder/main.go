@@ -57,27 +57,29 @@ func main() {
 	fmt.Printf("  Start step: %d\n", startStep)
 	fmt.Println()
 
-	tokens := &sync.Map{}     // email → token
-	vendorIDs := &sync.Map{}  // slug → vendor_id
-	productIDs := &sync.Map{} // slug → product_id
+	tokens := &sync.Map{}
+	vendorIDs := &sync.Map{}
+	productIDs := &sync.Map{}
 
-	steps := []struct {
+	type step struct {
 		num  int
 		name string
-		fn   func()
-	}{
-		{1, "Categories", func() { seedCategories(fixtureDir) }},
-		{2, "Users", func() { seedUsers(client, fixtureDir, password, workers, tokens) }},
-		{3, "Vendors", func() { seedVendors(client, fixtureDir, workers, tokens, vendorIDs) }},
-		{4, "Products", func() { seedProducts(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
-		{5, "Variants", func() { seedVariants(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
-		{6, "Promotions", func() { seedPromotions(client, fixtureDir, tokens) }},
-		{7, "Vendor Vouchers", func() { seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs) }},
-		{8, "Transactions", func() { seedTransactions(client, fixtureDir, tokens, productIDs) }},
-		{9, "Reviews", func() { seedReviews(client, fixtureDir, workers, tokens, productIDs) }},
+		fn   func() *StepResult
 	}
 
-	// If skipping step 2, we still need tokens — login all users
+	steps := []step{
+		{1, "Categories", func() *StepResult { return seedCategories(fixtureDir) }},
+		{2, "Users", func() *StepResult { return seedUsers(client, fixtureDir, password, workers, tokens) }},
+		{3, "Vendors", func() *StepResult { return seedVendors(client, fixtureDir, workers, tokens, vendorIDs) }},
+		{4, "Products", func() *StepResult { return seedProducts(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
+		{5, "Variants", func() *StepResult { return seedVariants(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
+		{6, "Promotions", func() *StepResult { return seedPromotions(client, fixtureDir, tokens) }},
+		{7, "Vendor Vouchers", func() *StepResult { return seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs) }},
+		{8, "Transactions", func() *StepResult { return seedTransactions(client, fixtureDir, tokens, productIDs) }},
+		{9, "Reviews", func() *StepResult { return seedReviews(client, fixtureDir, workers, tokens, productIDs) }},
+	}
+
+	// Pre-flight: reload tokens/vendorIDs/productIDs if skipping early steps
 	if startStep > 2 {
 		fmt.Println("━━━ Pre-flight: Login all users ━━━")
 		var users []User
@@ -90,9 +92,7 @@ func main() {
 				return
 			}
 			var data struct {
-				Tokens struct {
-					AccessToken string `json:"access_token"`
-				} `json:"tokens"`
+				Tokens struct{ AccessToken string `json:"access_token"` } `json:"tokens"`
 			}
 			json.Unmarshal(resp.Data, &data)
 			if data.Tokens.AccessToken != "" {
@@ -103,89 +103,93 @@ func main() {
 		fmt.Printf("  ✓ Logged in: %d/%d\n\n", loginCount, len(users))
 	}
 
-	// If skipping step 3, we still need vendor IDs — load from DB
 	if startStep > 3 {
 		fmt.Println("━━━ Pre-flight: Load vendor IDs ━━━")
 		var vendors []Vendor
 		loadJSON(filepath.Join(fixtureDir, "vendors.json"), &vendors)
-
 		emailToUID := map[string]string{}
 		rows, _ := queryRows("auth_db", "SELECT email, id FROM users WHERE email LIKE 'vendor.%@example.com';", "|")
 		for _, r := range rows {
-			if len(r) >= 2 { emailToUID[r[0]] = r[1] }
+			if len(r) >= 2 {
+				emailToUID[r[0]] = r[1]
+			}
 		}
 		uidToVID := map[string]string{}
 		rows2, _ := queryRows("vendor_db", "SELECT owner_id, id FROM vendor_stores WHERE status = 'active';", "|")
 		for _, r := range rows2 {
-			if len(r) >= 2 { uidToVID[r[0]] = r[1] }
+			if len(r) >= 2 {
+				uidToVID[r[0]] = r[1]
+			}
 		}
 		mapped := 0
 		for _, v := range vendors {
 			uid := emailToUID[v.OwnerEmail]
 			vid := uidToVID[uid]
-			if vid != "" { vendorIDs.Store(v.Slug, vid); mapped++ }
+			if vid != "" {
+				vendorIDs.Store(v.Slug, vid)
+				mapped++
+			}
 		}
 		fmt.Printf("  ✓ Loaded: %d vendor IDs\n\n", mapped)
 	}
 
-	// If skipping step 4, load product IDs from DB
 	if startStep > 4 {
 		fmt.Println("━━━ Pre-flight: Load product IDs ━━━")
-		prodDir := filepath.Join(fixtureDir, "products")
-		prodFiles, _ := filepath.Glob(filepath.Join(prodDir, "products*.json"))
-		var allSlugs []string
-		for _, f := range prodFiles {
-			var prods []Product
-			loadJSON(f, &prods)
-			for _, p := range prods {
-				allSlugs = append(allSlugs, p.Slug)
-			}
-		}
 		rows, _ := queryRows("product_db", "SELECT slug, id FROM products WHERE deleted_at IS NULL;", "|")
-		slugToID := map[string]string{}
+		mapped := 0
 		for _, r := range rows {
 			if len(r) >= 2 {
-				slugToID[r[0]] = r[1]
-			}
-		}
-		mapped := 0
-		for _, slug := range allSlugs {
-			if id, ok := slugToID[slug]; ok {
-				productIDs.Store(slug, id)
+				productIDs.Store(r[0], r[1])
 				mapped++
 			}
 		}
 		fmt.Printf("  ✓ Loaded: %d product IDs\n\n", mapped)
 	}
 
-	totalStart := time.Now()
-	for _, step := range steps {
-		if step.num < startStep {
-			continue
-		}
-		fmt.Printf("━━━ Step %d: %s ━━━\n", step.num, step.name)
-		start := time.Now()
-		step.fn()
-		fmt.Printf("  ⏱  %s\n\n", time.Since(start).Round(time.Millisecond))
+	// Run steps and collect results
+	report := &SeedReport{
+		Timestamp: time.Now().UTC(),
+		BaseURL:   baseURL,
 	}
 
-	fmt.Println("=========================================")
-	fmt.Printf("  Seed complete in %s\n", time.Since(totalStart).Round(time.Second))
-	fmt.Println("=========================================")
+	totalStart := time.Now()
+	for _, s := range steps {
+		if s.num < startStep {
+			continue
+		}
+		fmt.Printf("━━━ Step %d: %s ━━━\n", s.num, s.name)
+		start := time.Now()
+		result := s.fn()
+		result.Step = s.num
+		result.Name = s.name
+		result.Finish(time.Since(start))
+		report.Steps = append(report.Steps, *result)
+		fmt.Printf("  ⏱  %s\n\n", formatDuration(result.Duration))
+	}
+
+	report.Duration = time.Since(totalStart)
+
+	// Output report
+	reportsDir := filepath.Join(fixtureDir, "..", "reports")
+	PrintReport(report, reportsDir)
 }
 
 // ---------------------------------------------------------------------------
-// Step 1: Categories (direct SQL via docker exec)
+// Step 1: Categories
 // ---------------------------------------------------------------------------
-func seedCategories(fixtures string) {
+func seedCategories(fixtures string) *StepResult {
+	r := &StepResult{}
+
 	out, _ := execSQL("product_db", "SELECT count(*) FROM categories;")
 	count := strings.TrimSpace(out)
 	if count != "" && count != "0" {
 		n := 0
 		fmt.Sscanf(count, "%d", &n)
 		if n > 10 {
-			fmt.Printf("  ✓ Categories already seeded (%d found)\n", n)
-			return
+			fmt.Printf("  ✓ Already seeded (%d found)\n", n)
+			r.Total = n
+			r.Success = n
+			return r
 		}
 	}
 
@@ -194,9 +198,9 @@ func seedCategories(fixtures string) {
 		file := filepath.Join(catDir, fmt.Sprintf("categories-l%d.json", level))
 		var cats []Category
 		if err := loadJSON(file, &cats); err != nil {
-			fmt.Printf("  ⚠ Skip L%d: %v\n", level, err)
 			continue
 		}
+		r.Total += len(cats)
 
 		for _, cat := range cats {
 			name := strings.ReplaceAll(cat.Name, "'", "''")
@@ -214,31 +218,32 @@ func seedCategories(fixtures string) {
 					AND NOT EXISTS (SELECT 1 FROM categories WHERE slug = '%s');`,
 					name, cat.Slug, desc, level, cat.SortOrder, cat.ParentSlug, cat.Slug)
 			}
-			execSQLSilent("product_db", sql)
+			if err := execSQLSilent("product_db", sql); err == nil {
+				r.Success++
+			}
 		}
 		fmt.Printf("  ✓ L%d: %d categories\n", level, len(cats))
 	}
-
-	out, _ = execSQL("product_db", "SELECT count(*) FROM categories;")
-	fmt.Printf("  ✓ Total: %s categories\n", strings.TrimSpace(out))
+	return r
 }
 
 // ---------------------------------------------------------------------------
-// Step 2: Users (register + verify + set roles + login)
+// Step 2: Users
 // ---------------------------------------------------------------------------
-func seedUsers(client *APIClient, fixtures, pwd string, numWorkers int, tokens *sync.Map) {
+func seedUsers(client *APIClient, fixtures, pwd string, numWorkers int, tokens *sync.Map) *StepResult {
+	r := &StepResult{}
+
 	var users []User
 	loadJSON(filepath.Join(fixtures, "users.json"), &users)
+	r.Total = len(users)
 	fmt.Printf("  Registering %d users...\n", len(users))
 
-	// Phase 1: Register (concurrent)
+	// Phase 1: Register
 	var regCount int64
 	runConcurrent(numWorkers, users, func(u User) {
 		body := map[string]string{
-			"email":            u.Email,
-			"password":         pwd,
-			"confirm_password": pwd,
-			"full_name":        u.Name,
+			"email": u.Email, "password": pwd,
+			"confirm_password": pwd, "full_name": u.Name,
 		}
 		resp, err := client.Post("/api/v1/auth/register", "", body)
 		if err == nil && resp != nil && (resp.Success || (resp.Error != nil && resp.Error.Code == "CONFLICT")) {
@@ -247,27 +252,22 @@ func seedUsers(client *APIClient, fixtures, pwd string, numWorkers int, tokens *
 	})
 	fmt.Printf("  ✓ Registered: %d/%d\n", regCount, len(users))
 
-	// Phase 2: Bulk verify + set roles via SQL
+	// Phase 2: Bulk verify + set roles
 	execSQLSilent("auth_db", "UPDATE users SET is_verified = true WHERE is_verified = false;")
 	execSQLSilent("auth_db", "UPDATE users SET role = 'admin' WHERE email = 'admin@iqmalrpedia.com';")
 	execSQLSilent("auth_db", "UPDATE users SET role = 'vendor' WHERE email LIKE 'vendor.%@example.com';")
 	fmt.Println("  ✓ Verified all + set roles")
 
-	// Phase 3: Login (concurrent)
+	// Phase 3: Login
 	var loginCount int64
 	runConcurrent(numWorkers, users, func(u User) {
-		body := map[string]string{
-			"email":    u.Email,
-			"password": pwd,
-		}
+		body := map[string]string{"email": u.Email, "password": pwd}
 		resp, err := client.Post("/api/v1/auth/login", "", body)
 		if err != nil || resp == nil || !resp.Success {
 			return
 		}
 		var data struct {
-			Tokens struct {
-				AccessToken string `json:"access_token"`
-			} `json:"tokens"`
+			Tokens struct{ AccessToken string `json:"access_token"` } `json:"tokens"`
 		}
 		json.Unmarshal(resp.Data, &data)
 		if data.Tokens.AccessToken != "" {
@@ -275,18 +275,22 @@ func seedUsers(client *APIClient, fixtures, pwd string, numWorkers int, tokens *
 			atomic.AddInt64(&loginCount, 1)
 		}
 	})
+	r.Success = int(loginCount)
 	fmt.Printf("  ✓ Logged in: %d/%d\n", loginCount, len(users))
+	return r
 }
 
 // ---------------------------------------------------------------------------
-// Step 3: Vendors (create + approve + map IDs)
+// Step 3: Vendors
 // ---------------------------------------------------------------------------
-func seedVendors(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs *sync.Map) {
+func seedVendors(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs *sync.Map) *StepResult {
+	r := &StepResult{}
+
 	var vendors []Vendor
 	loadJSON(filepath.Join(fixtures, "vendors.json"), &vendors)
+	r.Total = len(vendors)
 	fmt.Printf("  Creating %d vendors...\n", len(vendors))
 
-	// Phase 1: Create vendors (concurrent)
 	var createCount int64
 	runConcurrent(numWorkers, vendors, func(v Vendor) {
 		tokenVal, ok := tokens.Load(v.OwnerEmail)
@@ -294,10 +298,8 @@ func seedVendors(client *APIClient, fixtures string, numWorkers int, tokens, ven
 			return
 		}
 		body := map[string]string{
-			"name":          v.StoreName,
-			"contact_email": v.OwnerEmail,
-			"description":   v.Description,
-			"city":          v.City,
+			"name": v.StoreName, "contact_email": v.OwnerEmail,
+			"description": v.Description, "city": v.City,
 		}
 		resp, _ := client.Post("/api/v1/vendors", tokenVal.(string), body)
 		if resp != nil && (resp.Success || (resp.Error != nil && resp.Error.Code == "ALREADY_VENDOR")) {
@@ -306,11 +308,10 @@ func seedVendors(client *APIClient, fixtures string, numWorkers int, tokens, ven
 	})
 	fmt.Printf("  ✓ Created/existing: %d/%d\n", createCount, len(vendors))
 
-	// Phase 2: Approve all pending vendors
 	execSQLSilent("vendor_db", "UPDATE vendor_stores SET status = 'active', verification_status = 'approved' WHERE verification_status = 'pending';")
 	fmt.Println("  ✓ Approved all vendors")
 
-	// Phase 3: Map slug → vendor_id via DB
+	// Map slug → vendor_id
 	emailToUID := map[string]string{}
 	rows, _ := queryRows("auth_db", "SELECT email, id FROM users WHERE email LIKE 'vendor.%@example.com';", "|")
 	for _, r := range rows {
@@ -318,15 +319,13 @@ func seedVendors(client *APIClient, fixtures string, numWorkers int, tokens, ven
 			emailToUID[r[0]] = r[1]
 		}
 	}
-
 	uidToVID := map[string]string{}
 	rows2, _ := queryRows("vendor_db", "SELECT owner_id, id FROM vendor_stores WHERE status = 'active';", "|")
-	for _, r := range rows2 {
-		if len(r) >= 2 {
-			uidToVID[r[0]] = r[1]
+	for _, row := range rows2 {
+		if len(row) >= 2 {
+			uidToVID[row[0]] = row[1]
 		}
 	}
-
 	mapped := 0
 	for _, v := range vendors {
 		uid := emailToUID[v.OwnerEmail]
@@ -336,24 +335,25 @@ func seedVendors(client *APIClient, fixtures string, numWorkers int, tokens, ven
 			mapped++
 		}
 	}
+	r.Success = mapped
 	fmt.Printf("  ✓ Mapped: %d vendor IDs\n", mapped)
+	return r
 }
 
 // ---------------------------------------------------------------------------
-// Step 4: Products (create + publish)
+// Step 4: Products
 // ---------------------------------------------------------------------------
-func seedProducts(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs, productIDs *sync.Map) {
-	// Load category IDs from DB
+func seedProducts(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs, productIDs *sync.Map) *StepResult {
+	r := &StepResult{}
+
 	categoryIDs := map[string]string{}
 	rows, _ := queryRows("product_db", "SELECT slug, id FROM categories;", "|")
-	for _, r := range rows {
-		if len(r) >= 2 {
-			categoryIDs[r[0]] = r[1]
+	for _, row := range rows {
+		if len(row) >= 2 {
+			categoryIDs[row[0]] = row[1]
 		}
 	}
-	fmt.Printf("  Loaded %d category IDs\n", len(categoryIDs))
 
-	// Load all product files
 	prodDir := filepath.Join(fixtures, "products")
 	files, _ := filepath.Glob(filepath.Join(prodDir, "products*.json"))
 	sort.Strings(files)
@@ -366,54 +366,42 @@ func seedProducts(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		}
 		allProducts = append(allProducts, prods...)
 	}
+	r.Total = len(allProducts)
 	fmt.Printf("  Creating %d products from %d files...\n", len(allProducts), len(files))
 
-	// Debug: count how many products have matching tokens and vendor IDs
-	var noToken, noVendor int64
 	var created, published int64
 	runConcurrent(numWorkers, allProducts, func(p Product) {
 		email := "vendor." + p.VendorSlug + "@example.com"
 		tokenVal, ok := tokens.Load(email)
 		if !ok {
-			atomic.AddInt64(&noToken, 1)
 			return
 		}
 		vidVal, ok := vendorIDs.Load(p.VendorSlug)
 		if !ok {
-			atomic.AddInt64(&noVendor, 1)
 			return
 		}
-		token := tokenVal.(string)
-		vendorID := vidVal.(string)
 
 		body := map[string]any{
-			"name":              p.Name,
-			"slug":              p.Slug,
-			"description":       p.Description,
-			"short_description": p.ShortDescription,
-			"price":             p.Price,
-			"weight":            p.Weight,
-			"condition":         p.Condition,
-			"sku":               p.SKU,
-			"vendor_id":         vendorID,
+			"name": p.Name, "slug": p.Slug,
+			"description": p.Description, "short_description": p.ShortDescription,
+			"price": p.Price, "weight": p.Weight,
+			"condition": p.Condition, "sku": p.SKU,
+			"vendor_id": vidVal.(string),
 		}
 		if catID := categoryIDs[p.CategorySlug]; catID != "" {
 			body["category_id"] = catID
 		}
 
+		token := tokenVal.(string)
 		resp, err := client.Post("/api/v1/products", token, body)
 		if err != nil || resp == nil {
 			return
 		}
 
-		var data struct {
-			ID string `json:"id"`
-		}
+		var data struct{ ID string `json:"id"` }
 		if resp.Success {
 			json.Unmarshal(resp.Data, &data)
 		}
-
-		// If slug conflict, get existing product ID
 		if data.ID == "" && resp.Error != nil && resp.Error.Code == "SLUG_CONFLICT" {
 			getResp, _ := client.Get("/api/v1/products/slug/"+p.Slug, token)
 			if getResp != nil && getResp.Success {
@@ -427,24 +415,23 @@ func seedProducts(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		productIDs.Store(p.Slug, data.ID)
 		atomic.AddInt64(&created, 1)
 
-		// Publish
 		pubResp, _ := client.Put("/api/v1/products/"+data.ID+"/publish", token, map[string]any{})
 		if pubResp != nil && pubResp.Success {
 			atomic.AddInt64(&published, 1)
 		}
 	})
 
-	if noToken > 0 || noVendor > 0 {
-		fmt.Printf("  ⚠ Skipped: %d no token, %d no vendor ID\n", noToken, noVendor)
-	}
+	r.Success = int(created)
 	fmt.Printf("  ✓ Products: %d created, %d published (of %d)\n", created, published, len(allProducts))
+	return r
 }
 
 // ---------------------------------------------------------------------------
 // Step 5: Variants
 // ---------------------------------------------------------------------------
-func seedVariants(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs, productIDs *sync.Map) {
-	// Build product_slug → vendor_slug map
+func seedVariants(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs, productIDs *sync.Map) *StepResult {
+	r := &StepResult{}
+
 	prodDir := filepath.Join(fixtures, "products")
 	prodFiles, _ := filepath.Glob(filepath.Join(prodDir, "products*.json"))
 	slugToVendor := map[string]string{}
@@ -456,7 +443,6 @@ func seedVariants(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		}
 	}
 
-	// Load all variant files
 	varDir := filepath.Join(fixtures, "variants")
 	files, _ := filepath.Glob(filepath.Join(varDir, "variants*.json"))
 	sort.Strings(files)
@@ -469,6 +455,7 @@ func seedVariants(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		}
 		allVariants = append(allVariants, vars...)
 	}
+	r.Total = len(allVariants)
 	fmt.Printf("  Creating %d variants from %d files...\n", len(allVariants), len(files))
 
 	var created int64
@@ -485,100 +472,48 @@ func seedVariants(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		}
 
 		body := map[string]any{
-			"name":             v.Name,
-			"sku":              v.SKU,
-			"options":          v.Options,
-			"price_adjustment": v.PriceAdjustment,
-			"stock_quantity":   v.StockQuantity,
+			"name": v.Name, "sku": v.SKU, "options": v.Options,
+			"price_adjustment": v.PriceAdjustment, "stock_quantity": v.StockQuantity,
 		}
-
 		resp, _ := client.Post("/api/v1/products/"+pidVal.(string)+"/variants", tokenVal.(string), body)
 		if resp != nil && (resp.Success || (resp.Error != nil && resp.Error.Code == "SKU_CONFLICT")) {
 			atomic.AddInt64(&created, 1)
 		}
 	})
 
-	fmt.Printf("  ✓ Variants: %d created (of %d)\n", created, len(allVariants))
+	r.Success = int(created)
+	fmt.Printf("  ✓ Variants: %d/%d\n", created, len(allVariants))
 	fmt.Println("  Waiting 5s for search index...")
 	time.Sleep(5 * time.Second)
+	return r
 }
 
 // ---------------------------------------------------------------------------
-// Step 6: Reviews (from reviews/ directory)
+// Step 6: Promotions
 // ---------------------------------------------------------------------------
-func seedReviews(client *APIClient, fixtures string, numWorkers int, tokens, productIDs *sync.Map) {
-	reviewDir := filepath.Join(fixtures, "reviews")
-	files, _ := filepath.Glob(filepath.Join(reviewDir, "reviews*.json"))
-	if len(files) == 0 {
-		// Fallback to single file
-		files = []string{filepath.Join(fixtures, "reviews.json")}
-	}
-	sort.Strings(files)
+func seedPromotions(client *APIClient, fixtures string, tokens *sync.Map) *StepResult {
+	r := &StepResult{}
 
-	var allReviews []Review
-	for _, f := range files {
-		var reviews []Review
-		if err := loadJSON(f, &reviews); err != nil {
-			continue
-		}
-		allReviews = append(allReviews, reviews...)
-	}
-	fmt.Printf("  Loading %d reviews from %d files...\n", len(allReviews), len(files))
-
-	var created int64
-	runConcurrent(numWorkers, allReviews, func(r Review) {
-		pidVal, ok := productIDs.Load(r.ProductSlug)
-		if !ok {
-			return
-		}
-		tokenVal, ok := tokens.Load(r.ReviewerEmail)
-		if !ok {
-			return
-		}
-		body := map[string]any{
-			"rating":  r.Rating,
-			"title":   r.Title,
-			"comment": r.Comment,
-		}
-		resp, _ := client.Post("/api/v1/products/"+pidVal.(string)+"/reviews", tokenVal.(string), body)
-		if resp != nil && resp.Success {
-			atomic.AddInt64(&created, 1)
-		}
-	})
-	fmt.Printf("  ✓ Reviews: %d/%d\n", created, len(allReviews))
-}
-
-// ---------------------------------------------------------------------------
-// Step 7: Promotions
-// ---------------------------------------------------------------------------
-func seedPromotions(client *APIClient, fixtures string, tokens *sync.Map) {
 	var promos PromotionsFixture
 	if err := loadJSON(filepath.Join(fixtures, "promotions.json"), &promos); err != nil {
-		fmt.Printf("  ⚠ Skip promotions: %v\n", err)
-		return
+		fmt.Printf("  ⚠ Skip: %v\n", err)
+		return r
 	}
 
 	tokenVal, ok := tokens.Load("admin@iqmalrpedia.com")
 	if !ok {
-		fmt.Println("  ⚠ No admin token, skipping")
-		return
+		fmt.Println("  ⚠ No admin token")
+		return r
 	}
 	adminToken := tokenVal.(string)
+	r.Total = len(promos.Coupons) + len(promos.Banners)
 
-	couponCount := 0
 	for _, c := range promos.Coupons {
 		body := map[string]any{
-			"code":         c.Code,
-			"name":         c.Name,
-			"description":  c.Description,
-			"type":         c.Type,
-			"value":        c.Value,
-			"minPurchase":  c.MinPurchase,
-			"usageLimit":   c.UsageLimit,
-			"usagePerUser": c.UsagePerUser,
-			"startDate":    c.StartDate,
-			"endDate":      c.EndDate,
-			"isActive":     true,
+			"code": c.Code, "name": c.Name, "description": c.Description,
+			"type": c.Type, "value": c.Value, "minPurchase": c.MinPurchase,
+			"usageLimit": c.UsageLimit, "usagePerUser": c.UsagePerUser,
+			"startDate": c.StartDate, "endDate": c.EndDate, "isActive": true,
 			"applicableTo": map[string]string{"type": "ALL"},
 		}
 		if c.MaxDiscount > 0 {
@@ -586,39 +521,38 @@ func seedPromotions(client *APIClient, fixtures string, tokens *sync.Map) {
 		}
 		resp, _ := client.Post("/api/v1/promotions", adminToken, body)
 		if resp != nil && resp.Success {
-			couponCount++
+			r.Success++
 		}
 	}
 
-	bannerCount := 0
 	for _, b := range promos.Banners {
 		body := map[string]any{
-			"title":     b.Title,
-			"imageUrl":  b.ImageURL,
-			"linkUrl":   b.LinkURL,
-			"position":  b.Position,
-			"isActive":  true,
-			"startDate": b.StartDate,
-			"endDate":   b.EndDate,
+			"title": b.Title, "imageUrl": b.ImageURL, "linkUrl": b.LinkURL,
+			"position": b.Position, "isActive": true,
+			"startDate": b.StartDate, "endDate": b.EndDate,
 		}
 		resp, _ := client.Post("/api/v1/banners", adminToken, body)
 		if resp != nil && resp.Success {
-			bannerCount++
+			r.Success++
 		}
 	}
 
-	fmt.Printf("  ✓ Coupons: %d, Banners: %d\n", couponCount, bannerCount)
+	fmt.Printf("  ✓ Promotions: %d/%d\n", r.Success, r.Total)
+	return r
 }
 
 // ---------------------------------------------------------------------------
-// Step 8: Vendor Vouchers
+// Step 7: Vendor Vouchers
 // ---------------------------------------------------------------------------
-func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs *sync.Map) {
+func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, tokens, vendorIDs *sync.Map) *StepResult {
+	r := &StepResult{}
+
 	var vouchers []VendorVoucher
 	if err := loadJSON(filepath.Join(fixtures, "vendor-promotions.json"), &vouchers); err != nil {
-		fmt.Printf("  ⚠ Skip vendor vouchers: %v\n", err)
-		return
+		fmt.Printf("  ⚠ Skip: %v\n", err)
+		return r
 	}
+	r.Total = len(vouchers)
 	fmt.Printf("  Creating %d vendor vouchers...\n", len(vouchers))
 
 	var created int64
@@ -632,45 +566,38 @@ func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, toke
 		if !ok {
 			return
 		}
-		vendorID := vidVal.(string)
-		token := tokenVal.(string)
 
 		body := map[string]any{
-			"code":          v.Code,
-			"name":          v.Name,
-			"description":   v.Description,
-			"type":          v.Type,
-			"value":         v.Value,
-			"minOrderValue": v.MinOrderValue,
-			"applicableTo":  v.ApplicableTo,
-			"productIds":    v.ProductSlugs,
-			"usageLimit":    v.UsageLimit,
-			"usagePerUser":  v.UsagePerUser,
-			"startDate":     v.StartDate,
-			"endDate":       v.EndDate,
-			"isPublic":      v.IsPublic,
+			"code": v.Code, "name": v.Name, "description": v.Description,
+			"type": v.Type, "value": v.Value, "minOrderValue": v.MinOrderValue,
+			"applicableTo": v.ApplicableTo, "productIds": v.ProductSlugs,
+			"usageLimit": v.UsageLimit, "usagePerUser": v.UsagePerUser,
+			"startDate": v.StartDate, "endDate": v.EndDate, "isPublic": v.IsPublic,
 		}
 		if v.MaxDiscount != nil {
 			body["maxDiscount"] = *v.MaxDiscount
 		}
 
-		resp, _ := client.Post("/api/v1/vendors/"+vendorID+"/vouchers", token, body)
+		resp, _ := client.Post("/api/v1/vendors/"+vidVal.(string)+"/vouchers", tokenVal.(string), body)
 		if resp != nil && resp.Success {
 			atomic.AddInt64(&created, 1)
 		}
 	})
 
+	r.Success = int(created)
 	fmt.Printf("  ✓ Vendor vouchers: %d/%d\n", created, len(vouchers))
+	return r
 }
 
 // ---------------------------------------------------------------------------
-// Step 8: Transactions (from transactions/ directory)
+// Step 8: Transactions
 // ---------------------------------------------------------------------------
-func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sync.Map) {
+func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sync.Map) *StepResult {
+	r := &StepResult{}
+
 	txnDir := filepath.Join(fixtures, "transactions")
 	files, _ := filepath.Glob(filepath.Join(txnDir, "transactions*.json"))
 	if len(files) == 0 {
-		// Fallback to single file
 		files = []string{filepath.Join(fixtures, "transactions.json")}
 	}
 	sort.Strings(files)
@@ -683,35 +610,33 @@ func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sy
 		}
 		allTxns = append(allTxns, txns...)
 	}
+	r.Total = len(allTxns)
 	fmt.Printf("  Loading %d transactions from %d files...\n", len(allTxns), len(files))
 
-	// Transactions are sequential per customer (cart → checkout)
-	// but different customers can run in parallel
-	// Group by customer first
-	type customerTxns struct {
-		email string
-		txns  []Transaction
-	}
+	// Group by customer for sequential cart→checkout per customer
 	byCustomer := map[string][]Transaction{}
 	for _, txn := range allTxns {
 		byCustomer[txn.CustomerEmail] = append(byCustomer[txn.CustomerEmail], txn)
 	}
-	var groups []customerTxns
+	type customerGroup struct {
+		email string
+		txns  []Transaction
+	}
+	var groups []customerGroup
 	for email, txns := range byCustomer {
-		groups = append(groups, customerTxns{email: email, txns: txns})
+		groups = append(groups, customerGroup{email: email, txns: txns})
 	}
 
-	var created int64
-	var skipped int64
-	runConcurrent(5, groups, func(g customerTxns) {
+	var created, skipped int64
+	runConcurrent(5, groups, func(g customerGroup) {
 		tokenVal, ok := tokens.Load(g.email)
 		if !ok {
+			atomic.AddInt64(&skipped, int64(len(g.txns)))
 			return
 		}
 		token := tokenVal.(string)
 
 		for _, txn := range g.txns {
-			// 1. Add items to cart
 			cartOK := true
 			for _, item := range txn.Items {
 				pidVal, ok := productIDs.Load(item.ProductSlug)
@@ -719,11 +644,9 @@ func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sy
 					cartOK = false
 					break
 				}
-				cartBody := map[string]any{
-					"product_id": pidVal.(string),
-					"quantity":   item.Quantity,
-				}
-				resp, _ := client.Post("/api/v1/cart/items", token, cartBody)
+				resp, _ := client.Post("/api/v1/cart/items", token, map[string]any{
+					"product_id": pidVal.(string), "quantity": item.Quantity,
+				})
 				if resp == nil || !resp.Success {
 					cartOK = false
 					break
@@ -734,21 +657,70 @@ func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sy
 				continue
 			}
 
-			// 2. Create checkout
 			checkoutResp, _ := client.Post("/api/v1/checkout", token, map[string]any{})
 			if checkoutResp == nil || !checkoutResp.Success {
 				atomic.AddInt64(&skipped, 1)
 				continue
 			}
-
 			atomic.AddInt64(&created, 1)
 		}
 	})
 
+	r.Success = int(created)
+	r.Skipped = int(skipped)
 	if skipped > 0 {
-		fmt.Printf("  ⚠ Skipped: %d transactions\n", skipped)
+		fmt.Printf("  ⚠ Skipped: %d\n", skipped)
 	}
-	fmt.Printf("  ✓ Transactions: %d/%d orders created\n", created, len(allTxns))
+	fmt.Printf("  ✓ Transactions: %d/%d\n", created, len(allTxns))
+	return r
+}
+
+// ---------------------------------------------------------------------------
+// Step 9: Reviews
+// ---------------------------------------------------------------------------
+func seedReviews(client *APIClient, fixtures string, numWorkers int, tokens, productIDs *sync.Map) *StepResult {
+	r := &StepResult{}
+
+	reviewDir := filepath.Join(fixtures, "reviews")
+	files, _ := filepath.Glob(filepath.Join(reviewDir, "reviews*.json"))
+	if len(files) == 0 {
+		files = []string{filepath.Join(fixtures, "reviews.json")}
+	}
+	sort.Strings(files)
+
+	var allReviews []Review
+	for _, f := range files {
+		var reviews []Review
+		if err := loadJSON(f, &reviews); err != nil {
+			continue
+		}
+		allReviews = append(allReviews, reviews...)
+	}
+	r.Total = len(allReviews)
+	fmt.Printf("  Loading %d reviews from %d files...\n", len(allReviews), len(files))
+
+	var created int64
+	runConcurrent(numWorkers, allReviews, func(rev Review) {
+		pidVal, ok := productIDs.Load(rev.ProductSlug)
+		if !ok {
+			return
+		}
+		tokenVal, ok := tokens.Load(rev.ReviewerEmail)
+		if !ok {
+			return
+		}
+		body := map[string]any{
+			"rating": rev.Rating, "title": rev.Title, "comment": rev.Comment,
+		}
+		resp, _ := client.Post("/api/v1/products/"+pidVal.(string)+"/reviews", tokenVal.(string), body)
+		if resp != nil && resp.Success {
+			atomic.AddInt64(&created, 1)
+		}
+	})
+
+	r.Success = int(created)
+	fmt.Printf("  ✓ Reviews: %d/%d\n", created, len(allReviews))
+	return r
 }
 
 // ---------------------------------------------------------------------------
