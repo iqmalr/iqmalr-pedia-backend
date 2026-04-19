@@ -8,7 +8,7 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia/product-service/pkg/middleware"
 )
 
-func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken, jwtSecret string, rh *ReviewHandler) {
+func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uploadsDir string, pih *ProductInternalHandler, internalToken, jwtSecret string, rh *ReviewHandler, fh *FeedHandler) {
 	r.GET("/health", healthCheck)
 	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readyCheck)
@@ -46,6 +46,17 @@ func RegisterRoutes(r *gin.Engine, ch *CategoryHandler, ph *ProductHandler, uplo
 			categories.POST("", auth, appmw.RequireRole("admin"), ch.Create)
 			categories.PUT("/:id", auth, appmw.RequireRole("admin"), ch.Update)
 			categories.DELETE("/:id", auth, appmw.RequireRole("admin"), ch.Delete)
+		}
+
+		// --- Feed ---
+		optionalAuth := appmw.OptionalAuth(jwtSecret)
+		if fh != nil {
+			feed := api.Group("/feed")
+			{
+				feed.GET("/homepage", optionalAuth, fh.GetHomepageFeed)
+				feed.GET("/sections/:section", optionalAuth, fh.GetSectionDetail)
+				feed.POST("/views", auth, fh.TrackView)
+			}
 		}
 
 		// --- Products ---

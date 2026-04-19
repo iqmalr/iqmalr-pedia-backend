@@ -59,6 +59,7 @@ func main() {
 	categoryRepo := repository.NewCategoryRepository(db)
 	productRepo := repository.NewProductRepository(db)
 	reviewRepo := repository.NewReviewRepository(db)
+	feedRepo := repository.NewFeedRepository(db)
 	categorySvc := service.NewCategoryService(categoryRepo, productRepo)
 
 	// --- Media Service Client ---
@@ -104,15 +105,17 @@ func main() {
 	vendorClient := client.NewVendorServiceClient(cfg.Internal.VendorServiceURL, cfg.Internal.APIToken)
 	productSvc := service.NewProductService(productRepo, categoryRepo, mediaClient, storageRoot, cfg.Storage.PublicBaseURL, vendorClient, eventPub)
 	reviewSvc := service.NewReviewService(reviewRepo, productRepo)
+	feedSvc := service.NewFeedService(feedRepo)
 	categoryHandler := handler.NewCategoryHandler(categorySvc)
 	productHandler := handler.NewProductHandler(productSvc)
 	productInternalHandler := handler.NewProductInternalHandler(productRepo)
 	reviewHandler := handler.NewReviewHandler(reviewSvc)
+	feedHandler := handler.NewFeedHandler(feedSvc)
 
 	router := gin.New()
 	router.Use(gin.Recovery())
 	router.Use(metrics.GinMiddleware())
-	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot, productInternalHandler, cfg.Internal.APIToken, cfg.JWT.AccessSecret, reviewHandler)
+	handler.RegisterRoutes(router, categoryHandler, productHandler, storageRoot, productInternalHandler, cfg.Internal.APIToken, cfg.JWT.AccessSecret, reviewHandler, feedHandler)
 
 	srv := server.New(router, ":"+cfg.Server.Port)
 

@@ -32,6 +32,34 @@ func RequireAuth(secret string) gin.HandlerFunc {
 	}
 }
 
+// OptionalAuth tries to parse a Bearer JWT and sets user_id, user_email, user_role
+// in the gin context if valid. If no token or invalid token, it continues without
+// aborting — the handler can check for user_id presence to determine auth state.
+func OptionalAuth(secret string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		raw := appjwt.BearerToken(c.GetHeader("Authorization"))
+		if raw == "" {
+			c.Next()
+			return
+		}
+		claims, err := appjwt.ValidateAccessToken(raw, []byte(secret))
+		if err != nil {
+			// Invalid token — continue as unauthenticated
+			c.Next()
+			return
+		}
+		userID, err := appjwt.SubjectUUID(claims)
+		if err != nil {
+			c.Next()
+			return
+		}
+		c.Set("user_id", userID)
+		c.Set("user_email", claims.Email)
+		c.Set("user_role", claims.Role)
+		c.Next()
+	}
+}
+
 // RequireRole checks that user_role (set by RequireAuth) is one of the allowed roles.
 func RequireRole(roles ...string) gin.HandlerFunc {
 	return func(c *gin.Context) {

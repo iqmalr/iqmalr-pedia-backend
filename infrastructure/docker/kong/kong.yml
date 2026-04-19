@@ -69,6 +69,7 @@ services:
         paths:
           - /api/v1/products
           - /api/v1/categories
+          - /api/v1/feed
         strip_path: false
 
   # Search service (port 8085 per 00-architecture-overview.md). JWT untuk /recent diverifikasi di upstream (bukan plugin Kong), agar /search tetap optional-auth.
