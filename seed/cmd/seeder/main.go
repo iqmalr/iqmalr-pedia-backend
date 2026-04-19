@@ -75,7 +75,7 @@ func main() {
 		{5, "Variants", func() *StepResult { return seedVariants(client, fixtureDir, workers, tokens, vendorIDs, productIDs) }},
 		{6, "Promotions", func() *StepResult { return seedPromotions(client, fixtureDir, tokens) }},
 		{7, "Vendor Vouchers", func() *StepResult { return seedVendorVouchers(client, fixtureDir, workers, tokens, vendorIDs) }},
-		{8, "Transactions", func() *StepResult { return seedTransactions(client, fixtureDir, tokens, productIDs) }},
+		{8, "Transactions", func() *StepResult { return seedTransactions(client, fixtureDir, tokens, productIDs, vendorIDs) }},
 		{9, "Reviews", func() *StepResult { return seedReviews(client, fixtureDir, workers, tokens, productIDs) }},
 	}
 
@@ -592,9 +592,27 @@ func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, toke
 // ---------------------------------------------------------------------------
 // Step 8: Transactions
 // ---------------------------------------------------------------------------
-func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sync.Map) *StepResult {
+func seedTransactions(client *APIClient, fixtures string, tokens, productIDs, vendorIDs *sync.Map) *StepResult {
 	r := &StepResult{}
 
+	// Build product slug → details map (name, price, vendor_slug)
+	type productInfo struct {
+		Name       string
+		Price      float64
+		VendorSlug string
+	}
+	productDetails := map[string]productInfo{}
+	prodDir := filepath.Join(fixtures, "products")
+	prodFiles, _ := filepath.Glob(filepath.Join(prodDir, "products*.json"))
+	for _, f := range prodFiles {
+		var prods []Product
+		loadJSON(f, &prods)
+		for _, p := range prods {
+			productDetails[p.Slug] = productInfo{Name: p.Name, Price: p.Price, VendorSlug: p.VendorSlug}
+		}
+	}
+
+	// Load transactions
 	txnDir := filepath.Join(fixtures, "transactions")
 	files, _ := filepath.Glob(filepath.Join(txnDir, "transactions*.json"))
 	if len(files) == 0 {
@@ -613,7 +631,7 @@ func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sy
 	r.Total = len(allTxns)
 	fmt.Printf("  Loading %d transactions from %d files...\n", len(allTxns), len(files))
 
-	// Group by customer for sequential cart→checkout per customer
+	// Group by customer
 	byCustomer := map[string][]Transaction{}
 	for _, txn := range allTxns {
 		byCustomer[txn.CustomerEmail] = append(byCustomer[txn.CustomerEmail], txn)
@@ -644,9 +662,31 @@ func seedTransactions(client *APIClient, fixtures string, tokens, productIDs *sy
 					cartOK = false
 					break
 				}
-				resp, _ := client.Post("/api/v1/cart/items", token, map[string]any{
-					"product_id": pidVal.(string), "quantity": item.Quantity,
-				})
+				info := productDetails[item.ProductSlug]
+				vidVal, _ := vendorIDs.Load(info.VendorSlug)
+				vendorID := ""
+				if vidVal != nil {
+					vendorID = vidVal.(string)
+				}
+				if vendorID == "" {
+					cartOK = false
+					break
+				}
+
+				cartBody := map[string]any{
+					"product_id":   pidVal.(string),
+					"vendor_id":    vendorID,
+					"quantity":     item.Quantity,
+					"price":        item.Price,
+					"product_name": info.Name,
+				}
+				if item.VariantName != "" {
+					cartBody["variant_name"] = item.VariantName
+				}
+				slug := item.ProductSlug
+				cartBody["product_slug"] = slug
+
+				resp, _ := client.Post("/api/v1/cart/items", token, cartBody)
 				if resp == nil || !resp.Success {
 					cartOK = false
 					break
