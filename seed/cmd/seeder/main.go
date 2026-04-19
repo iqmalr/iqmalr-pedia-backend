@@ -697,7 +697,25 @@ func seedTransactions(client *APIClient, fixtures string, tokens, productIDs, ve
 				continue
 			}
 
-			checkoutResp, _ := client.Post("/api/v1/checkout", token, map[string]any{})
+			// Get cart to obtain cart_id
+			cartResp, _ := client.Get("/api/v1/cart", token)
+			if cartResp == nil || !cartResp.Success {
+				atomic.AddInt64(&skipped, 1)
+				continue
+			}
+			var cartData struct {
+				ID string `json:"id"`
+			}
+			json.Unmarshal(cartResp.Data, &cartData)
+			if cartData.ID == "" {
+				atomic.AddInt64(&skipped, 1)
+				continue
+			}
+
+			// Create checkout with cart_id
+			checkoutResp, _ := client.Post("/api/v1/checkout", token, map[string]any{
+				"cart_id": cartData.ID,
+			})
 			if checkoutResp == nil || !checkoutResp.Success {
 				atomic.AddInt64(&skipped, 1)
 				continue
