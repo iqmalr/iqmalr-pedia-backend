@@ -1,0 +1,2186 @@
+openapi: 3.0.3
+info:
+  title: Vendor Service API
+  description: |
+    Manages vendor stores, team membership, bank accounts, vendor settings,
+    and vendor dashboard statistics for the IqmalrPedia e-commerce platform.
+  version: 1.0.0
+  contact:
+    name: IqmalrPedia Engineering
+
+servers:
+  - url: http://localhost:8083
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong Gateway)
+
+tags:
+  - name: Vendors
+    description: Vendor store CRUD and status management
+  - name: Team
+    description: Vendor team members and invitations
+  - name: BankAccounts
+    description: Vendor payout bank accounts
+  - name: Settings
+    description: Vendor configuration settings
+  - name: Dashboard
+    description: Vendor dashboard statistics
+  - name: System
+    description: Health and readiness probes
+
+security:
+  - BearerAuth: []
+
+paths:
+
+  # ---------------------------------------------------------------------------
+  # Vendor Store Management
+  # ---------------------------------------------------------------------------
+
+  /api/v1/vendors:
+    get:
+      tags: [Vendors]
+      summary: List vendors
+      description: Returns a paginated list of vendor stores. Authentication is optional.
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: search
+          in: query
+          description: Search by vendor name
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Filter by status
+          schema:
+            type: string
+            enum: [active, pending, suspended]
+        - name: sort
+          in: query
+          description: Sort field
+          schema:
+            type: string
+            enum: [created_at, name, rating_avg]
+        - name: order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Vendors retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListVendorsSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    post:
+      tags: [Vendors]
+      summary: Create vendor store (onboarding)
+      description: Creates a new vendor store. Requires an authenticated user with the vendor role. The store is placed in `pending` status awaiting admin approval.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVendorRequest'
+            example:
+              name: Toko Elektronik Jaya
+              description: Menyediakan berbagai produk elektronik berkualitas
+              contact_email: contact@tokoelektronikjaya.com
+              contact_phone: "+6281234567890"
+              business_type: company
+              tax_id: 12.345.678.9-012.000
+              address_line1: Jl. Mangga Dua Raya No. 123
+              address_line2: Ruko Blok A
+              city: Jakarta Utara
+              state: DKI Jakarta
+              postal_code: "14230"
+              country: Indonesia
+              website: https://tokoelektronikjaya.com
+              instagram: "@tokoelektronikjaya"
+      responses:
+        '201':
+          description: Vendor store created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateVendorSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: Store name already taken or user already has a store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                StoreNameExists:
+                  value:
+                    success: false
+                    error:
+                      code: STORE_NAME_EXISTS
+                      message: Store name already taken
+                    meta:
+                      request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      timestamp: "2025-01-18T10:00:00Z"
+                AlreadyVendor:
+                  value:
+                    success: false
+                    error:
+                      code: ALREADY_VENDOR
+                      message: User already has a store
+                    meta:
+                      request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      timestamp: "2025-01-18T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/slug/{slug}:
+    get:
+      tags: [Vendors]
+      summary: Get vendor by slug
+      description: Returns vendor detail by URL slug. Authentication is optional.
+      security: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: toko-elektronik-jaya
+      responses:
+        '200':
+          description: Vendor retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorDetailSuccessResponse'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}:
+    get:
+      tags: [Vendors]
+      summary: Get vendor by ID
+      description: Returns vendor detail by UUID. Authentication is optional.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      responses:
+        '200':
+          description: Vendor retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorDetailSuccessResponse'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    put:
+      tags: [Vendors]
+      summary: Update vendor
+      description: Partially updates vendor store profile. Only fields present in the body are changed. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVendorRequest'
+            example:
+              name: Toko Elektronik Jaya Updated
+              description: Updated description
+              contact_email: new-email@example.com
+              contact_phone: "+6281234567891"
+      responses:
+        '200':
+          description: Vendor updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateVendorSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/status:
+    put:
+      tags: [Vendors]
+      summary: Update vendor status
+      description: Updates vendor approval status. Requires Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVendorStatusRequest'
+            example:
+              status: active
+              reason: Documents verified
+      responses:
+        '200':
+          description: Vendor status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateVendorStatusSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/logo:
+    post:
+      tags: [Vendors]
+      summary: Upload vendor logo
+      description: Uploads a logo image for the vendor store. Accepts jpg, png, or webp up to 2 MB. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Image file (jpg, png, webp), max 2 MB
+      responses:
+        '200':
+          description: Logo uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorLogoUploadSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/banner:
+    post:
+      tags: [Vendors]
+      summary: Upload vendor banner
+      description: Uploads a banner image for the vendor store. Accepts jpg, png, or webp up to 5 MB (recommended 1920x400 px). Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Image file (jpg, png, webp), max 5 MB, recommended 1920x400px
+      responses:
+        '200':
+          description: Banner uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorBannerUploadSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Vendor Dashboard
+  # ---------------------------------------------------------------------------
+
+  /api/v1/vendors/{id}/dashboard:
+    get:
+      tags: [Dashboard]
+      summary: Get vendor dashboard stats
+      description: Returns aggregated statistics for the vendor dashboard, optionally filtered by date range. Requires team member access.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+        - name: start_date
+          in: query
+          description: Start date for the reporting period (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+          example: "2025-01-01"
+        - name: end_date
+          in: query
+          description: End date for the reporting period (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+          example: "2025-01-31"
+      responses:
+        '200':
+          description: Dashboard stats retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorDashboardSuccessResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Bank Accounts
+  # ---------------------------------------------------------------------------
+
+  /api/v1/vendors/{id}/bank-accounts:
+    get:
+      tags: [BankAccounts]
+      summary: List bank accounts
+      description: Returns bank accounts registered for the vendor. Account numbers are masked. Gateway tokens are never returned. Requires team member access.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      responses:
+        '200':
+          description: Bank accounts retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBankAccountsSuccessResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    post:
+      tags: [BankAccounts]
+      summary: Add bank account
+      description: |
+        Saves a payout bank account after the frontend has tokenised the account
+        details with the payment provider. Full account numbers must NOT be sent
+        here — only the `payout_token` returned by the provider, display metadata,
+        and `last_4_digits`. Requires Owner or Admin role.
+
+        Error codes specific to this endpoint:
+        - `DUPLICATE_PAYOUT_TOKEN` (409) — token already registered for this vendor
+        - `STRIPE_ERROR` (502) — Stripe validation call failed
+        - `VALIDATION_ERROR` (400) — invalid `payout_token` or `last_4_digits`
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBankAccountRequest'
+            example:
+              bank_name: Bank Mandiri
+              bank_code: "008"
+              payout_token: tok_1ExampleFromStripeJs
+              last_4_digits: "4321"
+              account_holder_name: PT Toko Elektronik Jaya
+              stripe_connected_account_id: acct_1ExampleConnectAccount
+              is_primary: false
+      responses:
+        '201':
+          description: Bank account added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccountCreatedSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '409':
+          description: Duplicate payout token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: DUPLICATE_PAYOUT_TOKEN
+                  message: Token payout sudah terdaftar untuk vendor ini
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '502':
+          description: Stripe gateway error during token validation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: STRIPE_ERROR
+                  message: Gagal memanggil Stripe saat validasi token
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/bank-accounts/{accountId}/primary:
+    put:
+      tags: [BankAccounts]
+      summary: Set primary bank account
+      description: Marks the specified bank account as the primary payout account. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+        - $ref: '#/components/parameters/AccountID'
+      responses:
+        '200':
+          description: Primary bank account updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationSuccessNilDataResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/BankAccountNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/bank-accounts/{accountId}:
+    put:
+      tags: [BankAccounts]
+      summary: Update bank account
+      description: Updates display metadata (account holder name) for an existing bank account. The payout token cannot be changed. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+        - $ref: '#/components/parameters/AccountID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBankAccountRequest'
+            example:
+              account_holder_name: PT Toko Elektronik Jaya Updated
+      responses:
+        '200':
+          description: Bank account updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationSuccessNilDataResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/BankAccountNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    delete:
+      tags: [BankAccounts]
+      summary: Delete bank account
+      description: Permanently removes a bank account from the vendor. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+        - $ref: '#/components/parameters/AccountID'
+      responses:
+        '200':
+          description: Bank account deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationSuccessNilDataResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/BankAccountNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Vendor Settings
+  # ---------------------------------------------------------------------------
+
+  /api/v1/vendors/{id}/settings:
+    get:
+      tags: [Settings]
+      summary: Get vendor settings
+      description: Returns all configuration key/value pairs for the vendor. Requires team member access.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      responses:
+        '200':
+          description: Settings retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListVendorSettingsSuccessResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/settings/{key}:
+    put:
+      tags: [Settings]
+      summary: Update vendor setting
+      description: Updates a single setting identified by its key. The `setting_value` is a free-form JSON value (string, number, array, object). Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+        - name: key
+          in: path
+          required: true
+          description: Setting key (e.g. notification.order_new)
+          schema:
+            type: string
+          example: notification.order_new
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVendorSettingRequest'
+            example:
+              setting_value: ["email", "push", "sms"]
+      responses:
+        '200':
+          description: Setting updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorSettingUpdatedSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Team Management
+  # ---------------------------------------------------------------------------
+
+  /api/v1/vendors/{id}/users:
+    get:
+      tags: [Team]
+      summary: Get team members
+      description: Returns all members of the vendor team with their roles and permissions. Requires team member access.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      responses:
+        '200':
+          description: Team members retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTeamMembersSuccessResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/invitations:
+    post:
+      tags: [Team]
+      summary: Invite team member
+      description: Sends an email invitation to join the vendor team. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InviteTeamMemberRequest'
+            example:
+              email: newstaff@example.com
+              role: staff
+              permissions:
+                products: [read, write]
+                orders: [read]
+                finances: []
+      responses:
+        '201':
+          description: Invitation sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InviteCreatedSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/VendorNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/vendors/{id}/users/{userId}:
+    put:
+      tags: [Team]
+      summary: Update team member
+      description: Updates the role, permissions, and active status of a team member. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+        - name: userId
+          in: path
+          required: true
+          description: UUID of the team member (vendor_user record)
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTeamMemberRequest'
+            example:
+              role: admin
+              permissions:
+                products: [read, write, delete]
+                orders: [read, write]
+                finances: [read]
+              is_active: true
+      responses:
+        '200':
+          description: Team member updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateTeamMemberSuccessResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Team member not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: TEAM_MEMBER_NOT_FOUND
+                  message: Team member not found
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    delete:
+      tags: [Team]
+      summary: Remove team member
+      description: Removes a member from the vendor team. The owner cannot be removed. Requires Owner or Admin role.
+      parameters:
+        - $ref: '#/components/parameters/VendorID'
+        - name: userId
+          in: path
+          required: true
+          description: UUID of the team member (vendor_user record)
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Team member removed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationSuccessNilDataResponse'
+        '400':
+          description: Cannot remove owner
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: CANNOT_REMOVE_OWNER
+                  message: Cannot remove owner from team
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Team member not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: TEAM_MEMBER_NOT_FOUND
+                  message: Team member not found
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Invitations (token-based, no auth)
+  # ---------------------------------------------------------------------------
+
+  /api/v1/invitations/{token}/accept:
+    post:
+      tags: [Team]
+      summary: Accept team invitation
+      description: Accepts a vendor team invitation using the token from the invitation email. No authentication required — the token itself is the credential.
+      security: []
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: Invitation token received via email
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Invitation accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcceptInvitationSuccessResponse'
+        '400':
+          description: Invitation expired or already accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                InvitationExpired:
+                  value:
+                    success: false
+                    error:
+                      code: INVITATION_EXPIRED
+                      message: Invitation has expired
+                    meta:
+                      request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      timestamp: "2025-01-18T10:00:00Z"
+                InvitationAlreadyAccepted:
+                  value:
+                    success: false
+                    error:
+                      code: INVITATION_ALREADY_ACCEPTED
+                      message: Invitation already accepted
+                    meta:
+                      request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      timestamp: "2025-01-18T10:00:00Z"
+        '404':
+          description: Invitation token not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # System
+  # ---------------------------------------------------------------------------
+
+  /health:
+    get:
+      tags: [System]
+      summary: Health check (liveness)
+      description: Returns 200 if the process is running.
+      security: []
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: ok
+
+  /ready:
+    get:
+      tags: [System]
+      summary: Readiness check
+      description: Returns 200 if the service is ready to accept traffic (DB connected, etc.).
+      security: []
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: ready
+
+# =============================================================================
+# Components
+# =============================================================================
+
+components:
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT access token issued by auth-service. Pass as `Authorization: Bearer <token>`.
+
+  parameters:
+    VendorID:
+      name: id
+      in: path
+      required: true
+      description: Vendor UUID
+      schema:
+        type: string
+        format: uuid
+      example: 550e8400-e29b-41d4-a716-446655440000
+
+    AccountID:
+      name: accountId
+      in: path
+      required: true
+      description: Bank account UUID
+      schema:
+        type: string
+        format: uuid
+      example: 550e8400-e29b-41d4-a716-446655440030
+
+  # ---------------------------------------------------------------------------
+  # Reusable response shortcuts
+  # ---------------------------------------------------------------------------
+
+  responses:
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: VALIDATION_ERROR
+              message: Validation failed
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+              timestamp: "2025-01-18T10:00:00Z"
+
+    Unauthorized:
+      description: Missing or invalid JWT token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: UNAUTHORIZED
+              message: Authentication required
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+              timestamp: "2025-01-18T10:00:00Z"
+
+    Forbidden:
+      description: Caller does not have the required role/permission
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: NOT_VENDOR_OWNER
+              message: Not the vendor owner
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+              timestamp: "2025-01-18T10:00:00Z"
+
+    VendorNotFound:
+      description: Vendor not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: VENDOR_NOT_FOUND
+              message: Vendor not found
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+              timestamp: "2025-01-18T10:00:00Z"
+
+    BankAccountNotFound:
+      description: Bank account not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: BANK_ACCOUNT_NOT_FOUND
+              message: Bank account not found
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+              timestamp: "2025-01-18T10:00:00Z"
+
+    InternalError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: INTERNAL_ERROR
+              message: An unexpected error occurred
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+              timestamp: "2025-01-18T10:00:00Z"
+
+  # ---------------------------------------------------------------------------
+  # Schemas — Request bodies (from dto/request.go, dto/support.go, dto/team.go)
+  # ---------------------------------------------------------------------------
+
+  schemas:
+
+    # --- Requests ---
+
+    CreateVendorRequest:
+      type: object
+      required:
+        - name
+        - contact_email
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 255
+          example: Toko Elektronik Jaya
+        description:
+          type: string
+          example: Menyediakan berbagai produk elektronik berkualitas
+        contact_email:
+          type: string
+          format: email
+          example: contact@tokoelektronikjaya.com
+        contact_phone:
+          type: string
+          example: "+6281234567890"
+        business_type:
+          type: string
+          enum: [individual, company]
+          example: company
+        tax_id:
+          type: string
+          example: 12.345.678.9-012.000
+        address_line1:
+          type: string
+          example: Jl. Mangga Dua Raya No. 123
+        address_line2:
+          type: string
+          example: Ruko Blok A
+        city:
+          type: string
+          example: Jakarta Utara
+        state:
+          type: string
+          example: DKI Jakarta
+        postal_code:
+          type: string
+          example: "14230"
+        country:
+          type: string
+          example: Indonesia
+        website:
+          type: string
+          example: https://tokoelektronikjaya.com
+        instagram:
+          type: string
+          example: "@tokoelektronikjaya"
+
+    UpdateVendorRequest:
+      type: object
+      description: All fields are optional. Only fields present in the request body are changed.
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 255
+          example: Toko Elektronik Jaya Updated
+        description:
+          type: string
+          example: Updated description
+        contact_email:
+          type: string
+          format: email
+          example: new-email@example.com
+        contact_phone:
+          type: string
+          example: "+6281234567891"
+        business_type:
+          type: string
+          enum: [individual, company]
+          example: company
+        tax_id:
+          type: string
+          example: 12.345.678.9-012.000
+        address_line1:
+          type: string
+          example: Jl. Mangga Dua Raya No. 123
+        address_line2:
+          type: string
+          example: Ruko Blok A
+        city:
+          type: string
+          example: Jakarta Utara
+        state:
+          type: string
+          example: DKI Jakarta
+        postal_code:
+          type: string
+          example: "14230"
+        country:
+          type: string
+          example: Indonesia
+        website:
+          type: string
+          example: https://tokoelektronikjaya.com
+        instagram:
+          type: string
+          example: "@tokoelektronikjaya"
+        facebook:
+          type: string
+          example: tokoelektronikjaya
+        twitter:
+          type: string
+          example: "@tokoelektronikjaya"
+        tiktok:
+          type: string
+          example: "@tokoelektronikjaya"
+
+    UpdateVendorStatusRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: [pending, active, suspended, rejected]
+          example: active
+        reason:
+          type: string
+          example: Documents verified
+
+    CreateBankAccountRequest:
+      type: object
+      required:
+        - bank_name
+        - payout_token
+        - last_4_digits
+        - account_holder_name
+      properties:
+        bank_name:
+          type: string
+          maxLength: 100
+          example: Bank Mandiri
+        bank_code:
+          type: string
+          maxLength: 10
+          example: "008"
+        payout_token:
+          type: string
+          maxLength: 512
+          description: Token / reference ID returned by the payment gateway (not a raw account number)
+          example: tok_1ExampleFromStripeJs
+        last_4_digits:
+          type: string
+          minLength: 4
+          maxLength: 4
+          description: Last 4 digits of the account number for display purposes
+          example: "4321"
+        account_holder_name:
+          type: string
+          maxLength: 255
+          example: PT Toko Elektronik Jaya
+        stripe_connected_account_id:
+          type: string
+          maxLength: 255
+          description: "Stripe Connect account ID (acct_...). Required when payout_token is an external account (ba_*) or was created in a Connect context."
+          example: acct_1ExampleConnectAccount
+        is_primary:
+          type: boolean
+          default: false
+          example: false
+
+    UpdateBankAccountRequest:
+      type: object
+      required:
+        - account_holder_name
+      properties:
+        account_holder_name:
+          type: string
+          maxLength: 255
+          example: PT Toko Elektronik Jaya Updated
+
+    UpdateVendorSettingRequest:
+      type: object
+      required:
+        - setting_value
+      properties:
+        setting_value:
+          description: Free-form JSON value for the setting (string, number, array, or object)
+          example: ["email", "push", "sms"]
+
+    InviteTeamMemberRequest:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          format: email
+          example: newstaff@example.com
+        role:
+          type: string
+          enum: [staff, admin]
+          example: staff
+        permissions:
+          type: object
+          description: Map of resource names to allowed action arrays
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          example:
+            products: [read, write]
+            orders: [read]
+            finances: []
+
+    UpdateTeamMemberRequest:
+      type: object
+      required:
+        - role
+        - is_active
+      properties:
+        role:
+          type: string
+          enum: [owner, admin, staff]
+          example: admin
+        permissions:
+          type: object
+          description: Map of resource names to allowed action arrays
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          example:
+            products: [read, write, delete]
+            orders: [read, write]
+            finances: [read]
+        is_active:
+          type: boolean
+          example: true
+
+    # --- Shared sub-schemas (from dto/response.go) ---
+
+    Pagination:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+          example: 50
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        total_pages:
+          type: integer
+          example: 3
+
+    VendorAddress:
+      type: object
+      properties:
+        address_line1:
+          type: string
+          example: Jl. Mangga Dua Raya No. 123
+        address_line2:
+          type: string
+          example: Ruko Blok A
+        city:
+          type: string
+          example: Jakarta Utara
+        state:
+          type: string
+          example: DKI Jakarta
+        postal_code:
+          type: string
+          example: "14230"
+        country:
+          type: string
+          example: Indonesia
+
+    VendorSocial:
+      type: object
+      properties:
+        website:
+          type: string
+          example: https://tokoelektronikjaya.com
+        instagram:
+          type: string
+          example: "@tokoelektronikjaya"
+        facebook:
+          type: string
+          example: tokoelektronikjaya
+        twitter:
+          type: string
+          example: "@tokoelektronikjaya"
+        tiktok:
+          type: string
+          example: "@tokoelektronikjaya"
+
+    VendorListItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        slug:
+          type: string
+          example: toko-elektronik-jaya
+        logo_url:
+          type: string
+          example: https://cdn.iqmalrpedia.com/vendors/logo.jpg
+        description:
+          type: string
+          example: Menyediakan berbagai produk elektronik
+        rating_avg:
+          type: number
+          format: double
+          example: 4.5
+        total_products:
+          type: integer
+          example: 150
+        total_reviews:
+          type: integer
+          example: 89
+        city:
+          type: string
+          example: Jakarta Utara
+        is_verified:
+          type: boolean
+          example: true
+
+    VendorDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        owner_id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440001
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        slug:
+          type: string
+          example: toko-elektronik-jaya
+        description:
+          type: string
+          example: Menyediakan berbagai produk elektronik berkualitas dengan harga terjangkau
+        logo_url:
+          type: string
+          example: https://cdn.iqmalrpedia.com/vendors/logo.jpg
+        banner_url:
+          type: string
+          example: https://cdn.iqmalrpedia.com/vendors/banner.jpg
+        contact_email:
+          type: string
+          format: email
+          example: contact@tokoelektronikjaya.com
+        contact_phone:
+          type: string
+          example: "+6281234567890"
+        business_type:
+          type: string
+          enum: [individual, company]
+          example: company
+        status:
+          type: string
+          enum: [pending, active, suspended, rejected]
+          example: active
+        address:
+          $ref: '#/components/schemas/VendorAddress'
+        total_products:
+          type: integer
+          example: 150
+        total_sales:
+          type: number
+          format: double
+          example: 50000000
+        rating_avg:
+          type: number
+          format: double
+          example: 4.5
+        total_reviews:
+          type: integer
+          example: 89
+        is_verified:
+          type: boolean
+          example: true
+        joined_at:
+          type: string
+          format: date-time
+          example: "2025-01-01T00:00:00Z"
+        social_media:
+          $ref: '#/components/schemas/VendorSocial'
+
+    ListVendorsData:
+      type: object
+      properties:
+        vendors:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorListItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    CreateVendorData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        owner_id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440001
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        slug:
+          type: string
+          example: toko-elektronik-jaya
+        status:
+          type: string
+          example: pending
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+
+    VendorLogoUploadData:
+      type: object
+      properties:
+        logo_url:
+          type: string
+          example: https://cdn.iqmalrpedia.com/vendors/logo-uuid.jpg
+
+    VendorBannerUploadData:
+      type: object
+      properties:
+        banner_url:
+          type: string
+          example: https://cdn.iqmalrpedia.com/vendors/banner-uuid.jpg
+
+    UpdateVendorData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        name:
+          type: string
+          example: Toko Elektronik Jaya Updated
+        updated_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T14:00:00Z"
+
+    UpdateVendorStatusData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        status:
+          type: string
+          enum: [pending, active, suspended, rejected]
+          example: active
+        approved_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2025-01-18T14:00:00Z"
+        approved_by:
+          type: string
+          format: uuid
+          nullable: true
+          example: 550e8400-e29b-41d4-a716-446655440099
+
+    # --- Bank account sub-schemas (from dto/support.go) ---
+
+    BankAccountListItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440030
+        bank_name:
+          type: string
+          example: Bank Central Asia
+        bank_code:
+          type: string
+          example: "014"
+        masked_account:
+          type: string
+          example: "**** 7890"
+        account_holder_name:
+          type: string
+          example: PT Toko Elektronik Jaya
+        is_primary:
+          type: boolean
+          example: true
+        is_verified:
+          type: boolean
+          example: true
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-01T00:00:00Z"
+
+    ListBankAccountsData:
+      type: object
+      properties:
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/BankAccountListItem'
+        total:
+          type: integer
+          example: 1
+
+    BankAccountCreatedData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440031
+        bank_name:
+          type: string
+          example: Bank Mandiri
+        masked_account:
+          type: string
+          example: "**** 4321"
+        is_verified:
+          type: boolean
+          example: false
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T14:00:00Z"
+
+    # --- Settings sub-schemas (from dto/support.go) ---
+
+    VendorSettingItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440040
+        setting_key:
+          type: string
+          example: notification.order_new
+        setting_value:
+          description: Free-form JSON value (string, number, array, or object)
+          example: ["email", "push"]
+        description:
+          type: string
+          example: Notification for new orders
+
+    ListVendorSettingsData:
+      type: object
+      properties:
+        settings:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorSettingItem'
+
+    VendorSettingUpdatedData:
+      type: object
+      properties:
+        setting_key:
+          type: string
+          example: notification.order_new
+        setting_value:
+          description: Free-form JSON value (string, number, array, or object)
+          example: ["email", "push", "sms"]
+        updated_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T14:00:00Z"
+
+    # --- Team sub-schemas (from dto/team.go) ---
+
+    TeamUserStub:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440001
+        name:
+          type: string
+          example: John Doe
+        email:
+          type: string
+          format: email
+          example: john@example.com
+        avatar_url:
+          type: string
+          example: https://cdn.iqmalrpedia.com/avatars/john.jpg
+
+    TeamMemberItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440010
+        user_id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440001
+        user:
+          $ref: '#/components/schemas/TeamUserStub'
+        role:
+          type: string
+          enum: [owner, admin, staff]
+          example: owner
+        permissions:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          example:
+            products: [read, write]
+            orders: [read]
+            finances: []
+        is_active:
+          type: boolean
+          example: true
+        joined_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2025-01-01T00:00:00Z"
+
+    ListTeamMembersData:
+      type: object
+      properties:
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamMemberItem'
+        total:
+          type: integer
+          example: 2
+
+    InviteCreatedData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440020
+        email:
+          type: string
+          format: email
+          example: newstaff@example.com
+        invitee_user_id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440002
+        role:
+          type: string
+          example: staff
+        status:
+          type: string
+          example: pending
+        expires_at:
+          type: string
+          format: date-time
+          example: "2025-01-25T10:00:00Z"
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+
+    AcceptInvitationData:
+      type: object
+      properties:
+        vendor_id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        vendor_name:
+          type: string
+          example: Toko Elektronik Jaya
+        role:
+          type: string
+          example: staff
+        joined_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T14:00:00Z"
+
+    UpdateTeamMemberData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440011
+        role:
+          type: string
+          example: admin
+        updated_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T14:00:00Z"
+
+    # --- Dashboard sub-schemas (from dto/support.go) ---
+
+    DashboardPeriod:
+      type: object
+      properties:
+        start_date:
+          type: string
+          example: "2025-01-01"
+        end_date:
+          type: string
+          example: "2025-01-18"
+
+    DashboardProducts:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 150
+        active:
+          type: integer
+          example: 120
+        out_of_stock:
+          type: integer
+          example: 15
+        draft:
+          type: integer
+          example: 15
+
+    DashboardOrders:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 250
+        pending:
+          type: integer
+          example: 10
+        processing:
+          type: integer
+          example: 20
+        shipped:
+          type: integer
+          example: 30
+        delivered:
+          type: integer
+          example: 180
+        cancelled:
+          type: integer
+          example: 10
+        total_revenue:
+          type: number
+          format: double
+          example: 75000000
+
+    DashboardTransactions:
+      type: object
+      properties:
+        total_sales:
+          type: number
+          format: double
+          example: 75000000
+        total_commissions:
+          type: number
+          format: double
+          example: 3750000
+        net_earnings:
+          type: number
+          format: double
+          example: 71250000
+        pending_withdrawal:
+          type: number
+          format: double
+          example: 5000000
+        available_balance:
+          type: number
+          format: double
+          example: 66250000
+
+    DashboardReviews:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 89
+        pending_response:
+          type: integer
+          example: 5
+        average_rating:
+          type: number
+          format: double
+          example: 4.5
+        rating_distribution:
+          type: object
+          additionalProperties:
+            type: integer
+          example:
+            "5": 50
+            "4": 25
+            "3": 10
+            "2": 3
+            "1": 1
+
+    DashboardTopProduct:
+      type: object
+      properties:
+        id:
+          type: string
+          example: product-id-1
+        name:
+          type: string
+          example: Laptop ASUS ROG
+        sold_count:
+          type: integer
+          example: 25
+        revenue:
+          type: number
+          format: double
+          example: 37500000
+
+    VendorDashboardData:
+      type: object
+      properties:
+        period:
+          $ref: '#/components/schemas/DashboardPeriod'
+        products:
+          $ref: '#/components/schemas/DashboardProducts'
+        orders:
+          $ref: '#/components/schemas/DashboardOrders'
+        transactions:
+          $ref: '#/components/schemas/DashboardTransactions'
+        reviews:
+          $ref: '#/components/schemas/DashboardReviews'
+        top_products:
+          type: array
+          items:
+            $ref: '#/components/schemas/DashboardTopProduct'
+
+    # --- Shared envelope schemas (from dto/swagger.go) ---
+
+    SwaggerMeta:
+      type: object
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+
+    SwaggerError:
+      type: object
+      properties:
+        code:
+          type: string
+          example: VALIDATION_ERROR
+        message:
+          type: string
+          example: Validation failed
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          $ref: '#/components/schemas/SwaggerError'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    OperationSuccessNilDataResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: OK
+        data:
+          type: object
+          nullable: true
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+
+    # --- Full success response wrappers (matching dto/swagger.go) ---
+
+    ListVendorsSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Vendors retrieved successfully
+        data:
+          $ref: '#/components/schemas/ListVendorsData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    VendorDetailSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Vendor retrieved successfully
+        data:
+          $ref: '#/components/schemas/VendorDetail'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    CreateVendorSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Vendor store created successfully. Awaiting approval.
+        data:
+          $ref: '#/components/schemas/CreateVendorData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    VendorLogoUploadSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Logo uploaded successfully
+        data:
+          $ref: '#/components/schemas/VendorLogoUploadData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    VendorBannerUploadSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Banner uploaded successfully
+        data:
+          $ref: '#/components/schemas/VendorBannerUploadData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    UpdateVendorSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Vendor updated successfully
+        data:
+          $ref: '#/components/schemas/UpdateVendorData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    UpdateVendorStatusSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Vendor status updated successfully
+        data:
+          $ref: '#/components/schemas/UpdateVendorStatusData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    ListTeamMembersSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Team members retrieved successfully
+        data:
+          $ref: '#/components/schemas/ListTeamMembersData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    InviteCreatedSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Invitation sent successfully
+        data:
+          $ref: '#/components/schemas/InviteCreatedData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    AcceptInvitationSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Invitation accepted successfully
+        data:
+          $ref: '#/components/schemas/AcceptInvitationData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    UpdateTeamMemberSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Team member updated successfully
+        data:
+          $ref: '#/components/schemas/UpdateTeamMemberData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    ListBankAccountsSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Bank accounts retrieved successfully
+        data:
+          $ref: '#/components/schemas/ListBankAccountsData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    BankAccountCreatedSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Bank account added successfully
+        data:
+          $ref: '#/components/schemas/BankAccountCreatedData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    ListVendorSettingsSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Settings retrieved successfully
+        data:
+          $ref: '#/components/schemas/ListVendorSettingsData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    VendorSettingUpdatedSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Setting updated successfully
+        data:
+          $ref: '#/components/schemas/VendorSettingUpdatedData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'
+
+    VendorDashboardSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Dashboard stats retrieved successfully
+        data:
+          $ref: '#/components/schemas/VendorDashboardData'
+        meta:
+          $ref: '#/components/schemas/SwaggerMeta'

@@ -82,6 +82,7 @@ IqmalrPedia menggunakan arsitektur **Database-per-Service** pattern untuk memast
 | `promotion_db` | Promotion Service | 5432 | Coupons, promotions, flash sales |
 | `notification_db` | Notification Service | 5432 | Notifications, templates |
 | `media_db` | Media Service | 5432 | Media files metadata |
+| `admin_db` | Admin Service | 5432 | Admin users, roles, permissions, audit logs |
 
 ---
 

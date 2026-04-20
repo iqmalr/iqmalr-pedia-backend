@@ -12,6 +12,36 @@ import (
 type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
+	JWT      JWTConfig
+	Storage  StorageConfig
+	Internal InternalConfig
+	RabbitMQ RabbitMQConfig
+}
+
+type JWTConfig struct {
+	AccessSecret string
+}
+
+// RabbitMQConfig holds the AMQP connection URL.
+type RabbitMQConfig struct {
+	URL string
+}
+
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
+}
+
+// InternalConfig holds credentials for the internal service-to-service API.
+type InternalConfig struct {
+	APIToken         string
+	VendorServiceURL string
+	MediaServiceURL  string
+}
+
+// StorageConfig: local files when media-service is unavailable (fallback).
+type StorageConfig struct {
+	Root          string
+	PublicBaseURL string
 }
 
 type ServerConfig struct {
@@ -48,12 +78,14 @@ func Load() (*Config, error) {
 	viper.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
 
 	if err := viper.ReadInConfig(); err != nil {
-		return nil, fmt.Errorf("config: gagal membaca .env: %w", err)
+		if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
+			return nil, fmt.Errorf("config: gagal membaca .env: %w", err)
+		}
 	}
 
 	cfg := &Config{
 		Server: ServerConfig{
-			Port: getEnv("SERVER_PORT", "8085"),
+			Port: getEnv("SERVER_PORT", "8084"),
 			Env:  getEnv("SERVER_ENV", "development"),
 		},
 		Database: DatabaseConfig{
@@ -63,6 +95,21 @@ func Load() (*Config, error) {
 			Password: getEnv("DB_PASSWORD", ""),
 			DBName:   getEnv("DB_NAME", "product_db"),
 			SSLMode:  getEnv("DB_SSLMODE", "disable"),
+		},
+		JWT: JWTConfig{
+			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
+		},
+		Storage: StorageConfig{
+			Root:          getEnv("STORAGE_ROOT", "./storage"),
+			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8084/uploads"), "/"),
+		},
+		Internal: InternalConfig{
+			APIToken:         getEnv("INTERNAL_API_TOKEN", ""),
+			VendorServiceURL: getEnv("VENDOR_SERVICE_URL", "http://vendor-service:8083"),
+			MediaServiceURL:  getEnv("MEDIA_SERVICE_URL", ""),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
 		},
 	}
 	return cfg, nil

@@ -748,7 +748,7 @@ sequenceDiagram
         "analyzer": "standard"
       },
       "price": { "type": "scaled_float", "scaling_factor": 100 },
-      "salePrice": { "type": "scaled_float", "scaling_factor": 100 },
+      "compare_price": { "type": "scaled_float", "scaling_factor": 100 },
       "totalStock": { "type": "integer" },
       "avgRating": { "type": "float" },
       "reviewCount": { "type": "integer" },

@@ -1,4 +1,10 @@
 ############
+# Secrets  #
+############
+env-list.md
+rajaongkir.md
+
+############
 # Go Build #
 ############
 
@@ -68,3 +74,10 @@ coverage.out
 
 # Windows
 Thumbs.db
+
+############
+# Seed Data
+############
+
+seed/fixtures/
+seed/reports/

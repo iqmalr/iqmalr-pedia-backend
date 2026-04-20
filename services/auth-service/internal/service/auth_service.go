@@ -7,22 +7,27 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/randtoken"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/tokenhash"
+	"go.uber.org/zap"
 	"gorm.io/gorm"
 )
 
 const emailVerificationExpiry = 24 * time.Hour
 
 var (
-	ErrEmailExists       = errors.New("email already registered")
-	ErrInvalidCreds      = errors.New("invalid email or password")
-	ErrInvalidRefresh    = errors.New("invalid or expired refresh token")
+	ErrEmailExists        = errors.New("email already registered")
+	ErrInvalidCreds       = errors.New("invalid email or password")
+	ErrInvalidRefresh     = errors.New("invalid or expired refresh token")
 	ErrInvalidVerifyToken = errors.New("invalid verification token")
 	ErrVerifyTokenExpired = errors.New("verification token expired")
+	ErrAccountBanned      = errors.New("account has been banned")
+	ErrStatusUnavailable  = errors.New("unable to verify account status")
 )
 
 var emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`)
@@ -32,6 +37,9 @@ type AuthService struct {
 	refreshRepo RefreshTokenRepository
 	evRepo      EmailVerificationRepository
 	jwt         JWTManager
+	userClient  client.UserStatusChecker
+	eventPub    event.Publisher
+	logger      *zap.Logger
 }
 
 func NewAuthService(
@@ -39,8 +47,19 @@ func NewAuthService(
 	refreshRepo RefreshTokenRepository,
 	evRepo EmailVerificationRepository,
 	jwtMgr JWTManager,
+	userClient client.UserStatusChecker,
+	eventPub event.Publisher,
+	logger *zap.Logger,
 ) *AuthService {
-	return &AuthService{userRepo: userRepo, refreshRepo: refreshRepo, evRepo: evRepo, jwt: jwtMgr}
+	return &AuthService{
+		userRepo:    userRepo,
+		refreshRepo: refreshRepo,
+		evRepo:      evRepo,
+		jwt:         jwtMgr,
+		userClient:  userClient,
+		eventPub:    eventPub,
+		logger:      logger,
+	}
 }
 
 func (s *AuthService) Register(ctx context.Context, req dto.RegisterRequest) (*dto.RegisterResponse, error) {
@@ -81,6 +100,15 @@ func (s *AuthService) Register(ctx context.Context, req dto.RegisterRequest) (*d
 		return nil, err
 	}
 
+	// Publish user.registered event (non-blocking — log and continue on failure).
+	_ = s.eventPub.Publish(ctx, event.UserRegistered, map[string]any{
+		"user_id":       user.ID.String(),
+		"email":         user.Email,
+		"full_name":     req.FullName,
+		"role":          string(role),
+		"registered_at": user.CreatedAt,
+	})
+
 	rawToken, err := randtoken.GenerateHex(32)
 	if err != nil {
 		return nil, err
@@ -116,6 +144,26 @@ func (s *AuthService) Login(ctx context.Context, req dto.LoginRequest, deviceInf
 	}
 	if !password.Compare(user.PasswordHash, req.Password) {
 		return nil, ErrInvalidCreds
+	}
+
+	// Ban-status check — call user-service to get the authoritative account status.
+	// This is intentionally fail-closed: a network failure blocks login rather than
+	// letting a potentially banned user through.
+	// TODO(M6 RabbitMQ): replace this hot-path call with locally cached status synced via user.banned/unbanned events
+	isActive, status, statusErr := s.userClient.CheckActive(ctx, user.ID.String())
+	if statusErr != nil {
+		s.logger.Warn("ban-status check failed",
+			zap.String("user_id", user.ID.String()),
+			zap.Error(statusErr),
+		)
+		return nil, ErrStatusUnavailable
+	}
+	if status == "not_found" {
+		// Post-password-check this should never happen, but be safe.
+		return nil, ErrInvalidCreds
+	}
+	if !isActive {
+		return nil, ErrAccountBanned
 	}
 
 	accessToken, accessExp, err := s.jwt.CreateAccessToken(user.ID, user.Email, string(user.Role))

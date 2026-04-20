@@ -4,15 +4,12 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	swaggerfiles "github.com/swaggo/files"
-	ginSwagger "github.com/swaggo/gin-swagger"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func RegisterRoutes(r *gin.Engine, authHandler *AuthHandler) {
-	r.GET("/swagger/auth/*any", ginSwagger.WrapHandler(swaggerfiles.Handler,
-		ginSwagger.URL("/swagger/auth/doc.json"),
-	))
 	r.GET("/health", healthCheck)
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readinessCheck(nil))
 
 	v1 := r.Group("/api/v1/auth")

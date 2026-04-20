@@ -1,0 +1,2472 @@
+openapi: 3.0.3
+info:
+  title: Product Service API
+  version: 1.0.0
+  description: >
+    Products, variants, images, categories, and reviews for the IqmalrPedia
+    e-commerce platform. Base URL: /api/v1
+
+servers:
+  - url: http://localhost:8084
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong gateway)
+
+tags:
+  - name: Categories
+    description: Category management and browsing
+  - name: Products
+    description: Product listing, detail, and management
+  - name: Variants
+    description: Product variant management
+  - name: Images
+    description: Product image management
+  - name: Reviews
+    description: Product review and helpfulness
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    # ── Shared ──────────────────────────────────────────────────────────────────
+    Pagination:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+          example: 500
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        total_pages:
+          type: integer
+          example: 25
+        next_cursor:
+          type: string
+          nullable: true
+          example: "eyJpZCI6IjU1MGU4NDAwIn0="
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: "Product not found"
+        error:
+          type: string
+          example: "PRODUCT_NOT_FOUND"
+
+    SuccessEnvelope:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+
+    # ── Category schemas ─────────────────────────────────────────────────────────
+    AttributeInput:
+      type: object
+      properties:
+        key:
+          type: string
+          example: "Processor"
+        value:
+          type: string
+          example: "AMD Ryzen 7 7735HS"
+
+    AttributeItem:
+      type: object
+      properties:
+        key:
+          type: string
+          example: "RAM"
+        value:
+          type: string
+          example: "16GB DDR5"
+
+    CategorySummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        path:
+          type: string
+          nullable: true
+
+    CategoryResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+        name:
+          type: string
+          example: "Elektronik"
+        slug:
+          type: string
+          example: "elektronik"
+        description:
+          type: string
+          nullable: true
+          example: "Produk elektronik dan gadget"
+        icon_url:
+          type: string
+          nullable: true
+        image_url:
+          type: string
+          nullable: true
+          example: "https://cdn.iqmalrpedia.com/categories/elektronik.jpg"
+        level:
+          type: integer
+          example: 1
+        path:
+          type: string
+          nullable: true
+          example: "/elektronik"
+        sort_order:
+          type: integer
+          example: 1
+        is_active:
+          type: boolean
+          example: true
+        is_featured:
+          type: boolean
+          example: false
+        product_count:
+          type: integer
+          example: 500
+        children_count:
+          type: integer
+          example: 5
+        created_at:
+          type: string
+          format: date-time
+
+    CategoryDetailResponse:
+      allOf:
+        - $ref: '#/components/schemas/CategoryResponse'
+        - type: object
+          properties:
+            parent:
+              $ref: '#/components/schemas/CategoryResponse'
+              nullable: true
+            children:
+              type: array
+              items:
+                $ref: '#/components/schemas/CategoryResponse'
+
+    CategoryTreeNode:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        level:
+          type: integer
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryTreeNode'
+
+    CreateCategoryRequest:
+      type: object
+      required:
+        - name
+      properties:
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+        name:
+          type: string
+          minLength: 2
+          maxLength: 255
+          example: "Laptop Gaming"
+        description:
+          type: string
+          nullable: true
+        icon_url:
+          type: string
+          nullable: true
+        image_url:
+          type: string
+          nullable: true
+        position:
+          type: integer
+          example: 1
+        is_active:
+          type: boolean
+          nullable: true
+        is_featured:
+          type: boolean
+          nullable: true
+
+    UpdateCategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        icon_url:
+          type: string
+          nullable: true
+        image_url:
+          type: string
+          nullable: true
+        position:
+          type: integer
+          nullable: true
+        is_active:
+          type: boolean
+          nullable: true
+        is_featured:
+          type: boolean
+          nullable: true
+
+    # ── Product schemas ──────────────────────────────────────────────────────────
+    VendorSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        name:
+          type: string
+          example: "Toko Elektronik Jaya"
+        slug:
+          type: string
+          example: "toko-elektronik-jaya"
+        rating_avg:
+          type: number
+          format: float
+          example: 4.5
+
+    PrimaryImageSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        thumbnail:
+          type: string
+        alt_text:
+          type: string
+
+    ProductListResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440010"
+        vendor_id:
+          type: string
+        vendor:
+          $ref: '#/components/schemas/VendorSummary'
+          nullable: true
+        name:
+          type: string
+          example: "Laptop ASUS ROG Strix G15"
+        slug:
+          type: string
+          example: "laptop-asus-rog-strix-g15"
+        sku:
+          type: string
+          nullable: true
+          example: "ROG-G15-2024"
+        short_description:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: float
+          example: 15000000
+        compare_price:
+          type: number
+          format: float
+          nullable: true
+          example: 17000000
+        discount_percentage:
+          type: integer
+          example: 12
+        stock:
+          type: integer
+          example: 25
+        stock_status:
+          type: string
+          example: "in_stock"
+        status:
+          type: string
+          example: "active"
+        is_published:
+          type: boolean
+        is_featured:
+          type: boolean
+        rating_avg:
+          type: number
+          format: float
+          example: 4.8
+        review_count:
+          type: integer
+          example: 45
+        sold_count:
+          type: integer
+          example: 120
+        primary_image:
+          $ref: '#/components/schemas/PrimaryImageSummary'
+          nullable: true
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategorySummary'
+        created_at:
+          type: string
+          format: date-time
+
+    ProductImageDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        thumbnail:
+          type: string
+        medium:
+          type: string
+        alt_text:
+          type: string
+        sort_order:
+          type: integer
+        is_primary:
+          type: boolean
+
+    ProductVariantDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        sku:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: float
+        stock:
+          type: integer
+        is_available:
+          type: boolean
+        options:
+          type: object
+          additionalProperties:
+            type: string
+        image_url:
+          type: string
+
+    ProductDetailResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440010"
+        vendor_id:
+          type: string
+        vendor:
+          $ref: '#/components/schemas/VendorSummary'
+          nullable: true
+        name:
+          type: string
+        slug:
+          type: string
+        sku:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        short_description:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: float
+        compare_price:
+          type: number
+          format: float
+          nullable: true
+        discount_percentage:
+          type: integer
+        cost_per_item:
+          type: number
+          format: float
+          nullable: true
+        stock:
+          type: integer
+        stock_status:
+          type: string
+          example: "in_stock"
+        low_stock_threshold:
+          type: integer
+        track_inventory:
+          type: boolean
+        allow_backorder:
+          type: boolean
+        weight:
+          type: number
+          format: float
+          nullable: true
+        weight_unit:
+          type: string
+          nullable: true
+        length:
+          type: number
+          format: float
+          nullable: true
+        width:
+          type: number
+          format: float
+          nullable: true
+        height:
+          type: number
+          format: float
+          nullable: true
+        dimension_unit:
+          type: string
+          nullable: true
+        status:
+          type: string
+          example: "active"
+        is_featured:
+          type: boolean
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        meta_title:
+          type: string
+          nullable: true
+        meta_description:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        rating_avg:
+          type: number
+          format: float
+        review_count:
+          type: integer
+        view_count:
+          type: integer
+        sold_count:
+          type: integer
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategorySummary'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductImageDetail'
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductVariantDetail'
+        attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttributeItem'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CreateProductRequest:
+      type: object
+      required:
+        - name
+        - vendor_id
+        - price
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 255
+          example: "Laptop ASUS ROG Strix G15"
+        description:
+          type: string
+          nullable: true
+        short_description:
+          type: string
+          nullable: true
+        category_id:
+          type: string
+          nullable: true
+          example: "cat-001"
+        vendor_id:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        price:
+          type: number
+          format: float
+          minimum: 0
+          example: 15000000
+        compare_price:
+          type: number
+          format: float
+          nullable: true
+        cost_price:
+          type: number
+          format: float
+          nullable: true
+        stock:
+          type: integer
+          minimum: 0
+          example: 25
+        low_stock_threshold:
+          type: integer
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        weight:
+          type: number
+          format: float
+          nullable: true
+        weight_unit:
+          type: string
+          nullable: true
+        length:
+          type: number
+          format: float
+          nullable: true
+        width:
+          type: number
+          format: float
+          nullable: true
+        height:
+          type: number
+          format: float
+          nullable: true
+        dimension_unit:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+          example: "draft"
+        is_featured:
+          type: boolean
+          nullable: true
+        brand:
+          type: string
+          nullable: true
+        meta_title:
+          type: string
+          nullable: true
+        meta_description:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttributeInput'
+
+    UpdateProductRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        short_description:
+          type: string
+          nullable: true
+        category_id:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: float
+          nullable: true
+        compare_price:
+          type: number
+          format: float
+          nullable: true
+        cost_price:
+          type: number
+          format: float
+          nullable: true
+        stock:
+          type: integer
+          nullable: true
+        low_stock_threshold:
+          type: integer
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        weight:
+          type: number
+          format: float
+          nullable: true
+        weight_unit:
+          type: string
+          nullable: true
+        length:
+          type: number
+          format: float
+          nullable: true
+        width:
+          type: number
+          format: float
+          nullable: true
+        height:
+          type: number
+          format: float
+          nullable: true
+        dimension_unit:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        is_featured:
+          type: boolean
+          nullable: true
+        brand:
+          type: string
+          nullable: true
+        meta_title:
+          type: string
+          nullable: true
+        meta_description:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttributeInput'
+
+    # ── Variant schemas ──────────────────────────────────────────────────────────
+    ProductVariantItem:
+      type: object
+      properties:
+        id:
+          type: string
+        product_id:
+          type: string
+        name:
+          type: string
+        sku:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: float
+        price_adjustment:
+          type: number
+          format: float
+        stock:
+          type: integer
+        is_available:
+          type: boolean
+        options:
+          type: object
+          additionalProperties:
+            type: string
+        image_url:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    CreateVariantRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: "RAM 32GB + SSD 1TB"
+        sku:
+          type: string
+          nullable: true
+          example: "ROG-G15-2024-32GB"
+        price:
+          type: number
+          format: float
+          nullable: true
+          example: 17500000
+        stock:
+          type: integer
+          minimum: 0
+          example: 10
+        options:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            ram: "32GB"
+            storage: "1TB SSD"
+        image_url:
+          type: string
+          nullable: true
+
+    UpdateVariantRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: float
+          nullable: true
+        price_adjustment:
+          type: number
+          format: float
+          nullable: true
+        stock:
+          type: integer
+          nullable: true
+        options:
+          type: object
+          additionalProperties:
+            type: string
+          nullable: true
+        image_url:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+          nullable: true
+
+    # ── Image schemas ────────────────────────────────────────────────────────────
+    ProductImageItem:
+      type: object
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        thumbnail:
+          type: string
+        medium:
+          type: string
+        alt_text:
+          type: string
+        sort_order:
+          type: integer
+        is_primary:
+          type: boolean
+
+    ProductImageUploadedData:
+      type: object
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        thumbnail:
+          type: string
+        medium:
+          type: string
+        alt_text:
+          type: string
+        is_primary:
+          type: boolean
+
+    UpdateProductImageRequest:
+      type: object
+      properties:
+        alt_text:
+          type: string
+          nullable: true
+        sort_order:
+          type: integer
+          nullable: true
+        is_primary:
+          type: boolean
+          nullable: true
+
+    # ── Review schemas ───────────────────────────────────────────────────────────
+    ReviewUserSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        avatar_url:
+          type: string
+
+    ReviewImageItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        image_url:
+          type: string
+        thumbnail_url:
+          type: string
+          nullable: true
+        position:
+          type: integer
+
+    ReviewVendorResponse:
+      type: object
+      properties:
+        content:
+          type: string
+        responded_at:
+          type: string
+          format: date-time
+
+    ReviewResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        product_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        user:
+          $ref: '#/components/schemas/ReviewUserSummary'
+          nullable: true
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          example: 5
+        title:
+          type: string
+          nullable: true
+        comment:
+          type: string
+        pros:
+          type: array
+          items:
+            type: string
+        cons:
+          type: array
+          items:
+            type: string
+        is_verified_purchase:
+          type: boolean
+        helpful_count:
+          type: integer
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewImageItem'
+        vendor_response:
+          $ref: '#/components/schemas/ReviewVendorResponse'
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    ReviewSummary:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        rating_avg:
+          type: number
+          format: float
+        rating_distribution:
+          type: object
+          additionalProperties:
+            type: integer
+          example:
+            "5": 30
+            "4": 10
+            "3": 3
+            "2": 1
+            "1": 1
+
+    ListReviewsResponse:
+      type: object
+      properties:
+        reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewResponse'
+        summary:
+          $ref: '#/components/schemas/ReviewSummary'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    CreateReviewRequest:
+      type: object
+      required:
+        - rating
+        - comment
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          example: 5
+        title:
+          type: string
+          maxLength: 200
+          example: "Laptop bagus untuk gaming!"
+        comment:
+          type: string
+          minLength: 10
+          example: "Laptop sangat powerful untuk gaming..."
+        pros:
+          type: array
+          items:
+            type: string
+          example: ["Performa bagus", "Layar 144Hz smooth"]
+        cons:
+          type: array
+          items:
+            type: string
+          example: ["Baterai kurang tahan lama"]
+        order_item_id:
+          type: string
+          example: "order-item-id"
+
+# ── Paths ────────────────────────────────────────────────────────────────────────
+paths:
+
+  # ============================================================================
+  # CATEGORIES
+  # ============================================================================
+  /api/v1/categories:
+    get:
+      tags: [Categories]
+      summary: List categories
+      description: Returns a flat list of product categories with optional filters.
+      parameters:
+        - name: parent_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter by parent category ID
+        - name: level
+          in: query
+          schema:
+            type: integer
+          description: Filter by level (1, 2, or 3)
+        - name: is_active
+          in: query
+          schema:
+            type: boolean
+          description: Filter active categories only
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [sort_order, name]
+          description: Sort field
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+          description: Sort direction
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          categories:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/CategoryResponse'
+
+    post:
+      tags: [Categories]
+      summary: Create category (Admin)
+      description: Creates a new category. Requires admin role.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCategoryRequest'
+      responses:
+        '201':
+          description: Category created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            format: uuid
+                          name:
+                            type: string
+                          slug:
+                            type: string
+                          level:
+                            type: integer
+                          path:
+                            type: string
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden — admin role required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/categories/tree:
+    get:
+      tags: [Categories]
+      summary: Get category tree
+      description: Returns the full category hierarchy as a nested tree structure.
+      responses:
+        '200':
+          description: Category tree retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          categories:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/CategoryTreeNode'
+
+  /api/v1/categories/slug/{slug}:
+    get:
+      tags: [Categories]
+      summary: Get category by slug
+      description: Returns full category detail including parent and children.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "elektronik"
+      responses:
+        '200':
+          description: Category retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CategoryDetailResponse'
+        '404':
+          description: Category not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/categories/{id}:
+    get:
+      tags: [Categories]
+      summary: Get category by ID
+      description: Returns full category detail including parent and children.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Category retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CategoryDetailResponse'
+        '404':
+          description: Category not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      tags: [Categories]
+      summary: Update category (Admin)
+      description: Partially updates a category. Requires admin role.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCategoryRequest'
+      responses:
+        '200':
+          description: Category updated successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CategoryResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Category not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags: [Categories]
+      summary: Delete category (Admin)
+      description: Deletes a category. Fails if the category has associated products.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Category deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '400':
+          description: Category has products (CATEGORY_HAS_PRODUCTS)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Category not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ============================================================================
+  # PRODUCTS
+  # ============================================================================
+  /api/v1/products:
+    get:
+      tags: [Products]
+      summary: List products
+      description: >
+        Returns a paginated list of products with optional filters. Supports
+        both offset-based and cursor-based pagination.
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by name or description
+        - name: vendor_id
+          in: query
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          schema:
+            type: string
+        - name: min_price
+          in: query
+          schema:
+            type: number
+            format: float
+        - name: max_price
+          in: query
+          schema:
+            type: number
+            format: float
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, draft]
+        - name: is_featured
+          in: query
+          schema:
+            type: boolean
+        - name: is_published
+          in: query
+          schema:
+            type: boolean
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [created_at, price, rating_avg, sold_count]
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          description: Cursor token for cursor-based pagination
+      responses:
+        '200':
+          description: Products retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          products:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/ProductListResponse'
+                          pagination:
+                            $ref: '#/components/schemas/Pagination'
+
+    post:
+      tags: [Products]
+      summary: Create product
+      description: Creates a new product. Requires vendor authentication.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProductRequest'
+      responses:
+        '201':
+          description: Product created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            format: uuid
+                          name:
+                            type: string
+                          slug:
+                            type: string
+                          status:
+                            type: string
+                          created_at:
+                            type: string
+                            format: date-time
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Slug or SKU conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/vendor/{vendorId}:
+    get:
+      tags: [Products]
+      summary: List products by vendor
+      description: Returns paginated products belonging to a specific vendor.
+      parameters:
+        - name: vendorId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          schema:
+            type: string
+        - name: min_price
+          in: query
+          schema:
+            type: number
+            format: float
+        - name: max_price
+          in: query
+          schema:
+            type: number
+            format: float
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, draft]
+        - name: is_featured
+          in: query
+          schema:
+            type: boolean
+        - name: is_published
+          in: query
+          schema:
+            type: boolean
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [created_at, price, rating_avg, sold_count]
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+        - name: cursor
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Vendor products retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          products:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/ProductListResponse'
+                          pagination:
+                            $ref: '#/components/schemas/Pagination'
+
+  /api/v1/products/slug/{slug}:
+    get:
+      tags: [Products]
+      summary: Get product by slug
+      description: Returns full product detail by URL slug.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "laptop-asus-rog-strix-g15"
+      responses:
+        '200':
+          description: Product retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProductDetailResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}:
+    get:
+      tags: [Products]
+      summary: Get product by ID
+      description: Returns full product detail including variants, images, and attributes.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Product retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProductDetailResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      tags: [Products]
+      summary: Update product
+      description: Partially updates a product. Requires vendor owner authentication.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductRequest'
+      responses:
+        '200':
+          description: Product updated successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProductDetailResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Not the product owner
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: SKU conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags: [Products]
+      summary: Delete product
+      description: Soft-deletes a product. Requires vendor owner or admin.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Product deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}/status:
+    put:
+      tags: [Products]
+      summary: Update product status (Admin)
+      description: Updates the status field of a product. Requires admin role.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum: [active, draft, suspended]
+                  example: "active"
+      responses:
+        '200':
+          description: Product status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '400':
+          description: Invalid status value
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}/publish:
+    put:
+      tags: [Products]
+      summary: Publish product
+      description: Sets is_published=true and records published_at. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Product published successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            format: uuid
+                          is_published:
+                            type: boolean
+                            example: true
+                          published_at:
+                            type: string
+                            format: date-time
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}/unpublish:
+    put:
+      tags: [Products]
+      summary: Unpublish product
+      description: Sets is_published=false. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Product unpublished successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ============================================================================
+  # VARIANTS
+  # ============================================================================
+  /api/v1/products/{id}/variants:
+    get:
+      tags: [Variants]
+      summary: List product variants
+      description: Returns all variants for a product.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Variants retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          variants:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/ProductVariantItem'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      tags: [Variants]
+      summary: Add variant to product
+      description: Creates a new variant for a product. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVariantRequest'
+      responses:
+        '201':
+          description: Variant created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProductVariantItem'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}/variants/{variantId}:
+    put:
+      tags: [Variants]
+      summary: Update variant
+      description: Partially updates a product variant. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: variantId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVariantRequest'
+      responses:
+        '200':
+          description: Variant updated successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProductVariantItem'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product or variant not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags: [Variants]
+      summary: Delete variant
+      description: Removes a product variant. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: variantId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Variant deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product or variant not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ============================================================================
+  # IMAGES
+  # ============================================================================
+  /api/v1/products/{id}/images:
+    get:
+      tags: [Images]
+      summary: List product images
+      description: Returns all images for a product ordered by sort_order.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Images retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          images:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/ProductImageItem'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      tags: [Images]
+      summary: Upload product image
+      description: >
+        Uploads an image for a product via multipart/form-data.
+        Accepted formats: jpg, png, webp. Maximum file size: 5MB.
+        Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Image file (jpg, png, webp), max 5MB
+                alt_text:
+                  type: string
+                  maxLength: 255
+                sort_order:
+                  type: integer
+                is_primary:
+                  type: boolean
+      responses:
+        '201':
+          description: Image uploaded successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProductImageUploadedData'
+        '400':
+          description: Invalid file or image limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}/images/{imageId}:
+    put:
+      tags: [Images]
+      summary: Update image metadata
+      description: Updates alt_text, sort_order, or is_primary for an image. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: imageId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductImageRequest'
+      responses:
+        '200':
+          description: Image updated successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ProductImageItem'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product or image not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags: [Images]
+      summary: Delete product image
+      description: Removes an image from a product. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: imageId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Image deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product or image not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}/images/{imageId}/primary:
+    put:
+      tags: [Images]
+      summary: Set primary image
+      description: Marks an image as the primary product image, clearing the flag on all others. Requires vendor owner.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: imageId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Primary image set successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product or image not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ============================================================================
+  # REVIEWS
+  # ============================================================================
+  /api/v1/products/{id}/reviews:
+    get:
+      tags: [Reviews]
+      summary: List product reviews
+      description: Returns paginated reviews with aggregate summary stats.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: rating
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+          description: Filter by exact star rating
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [created_at, helpful_count, rating]
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Reviews retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ListReviewsResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      tags: [Reviews]
+      summary: Create review
+      description: Submits a review for a product. Requires authentication. One review per user per product.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReviewRequest'
+      responses:
+        '201':
+          description: Review created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ReviewResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: User already reviewed this product (ALREADY_REVIEWED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/products/{id}/reviews/{reviewId}/helpful:
+    post:
+      tags: [Reviews]
+      summary: Mark review as helpful
+      description: Increments the helpful_count on a review. Requires authentication.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Product ID
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Review ID
+      responses:
+        '200':
+          description: Review marked as helpful
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          helpful_count:
+                            type: integer
+                            example: 26
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Product or review not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'

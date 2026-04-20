@@ -86,3 +86,16 @@ type VendorLogoUploadData struct {
 type VendorBannerUploadData struct {
 	BannerURL string `json:"banner_url"`
 }
+
+type UpdateVendorData struct {
+	ID        uuid.UUID `json:"id"`
+	Name      string    `json:"name"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+type UpdateVendorStatusData struct {
+	ID         uuid.UUID  `json:"id"`
+	Status     string     `json:"status"`
+	ApprovedAt *time.Time `json:"approved_at,omitempty"`
+	ApprovedBy *uuid.UUID `json:"approved_by,omitempty"`
+}

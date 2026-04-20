@@ -8,38 +8,64 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/media"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/sanitizer"
 	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/gorm"
 )
+
 
 var (
 	ErrNotFound           = errors.New("vendor not found")
 	ErrAlreadyVendor      = errors.New("user already has a store")
 	ErrSlugTaken          = errors.New("store slug already taken")
 	ErrForbiddenUpload    = errors.New("not authorized to upload media for this vendor")
-	ErrMediaNotConfigured = errors.New("media upload not configured (set CLOUDINARY_URL or local STORAGE_ROOT)")
+	ErrMediaNotConfigured = errors.New("media upload not configured (set MEDIA_SERVICE_URL or local STORAGE_ROOT)")
+	ErrNoUpdateFields     = errors.New("no fields to update")
 )
 
 type VendorService struct {
-	repo         *repository.VendorRepository
-	cloudinary   *media.Cloudinary
+	repo         VendorRepository
+	mediaClient  *client.MediaClient
 	storageRoot  string
 	mediaBaseURL string
+	eventPub     event.Publisher
 }
 
-func NewVendorService(repo *repository.VendorRepository, cld *media.Cloudinary, storageRoot, mediaBaseURL string) *VendorService {
+func NewVendorService(repo VendorRepository, mediaClient *client.MediaClient, storageRoot, mediaBaseURL string, eventPub event.Publisher) *VendorService {
 	return &VendorService{
 		repo:         repo,
-		cloudinary:   cld,
+		mediaClient:  mediaClient,
 		storageRoot:  storageRoot,
 		mediaBaseURL: strings.TrimRight(mediaBaseURL, "/"),
+		eventPub:     eventPub,
 	}
+}
+
+// publishVendorEvent fires a best-effort event to RabbitMQ.
+// Failures are logged but never block the caller.
+func (s *VendorService) publishVendorEvent(ctx context.Context, routingKey string, v *domain.VendorStore) {
+	if s.eventPub == nil {
+		return
+	}
+	payload := map[string]any{
+		"vendor_id": v.ID.String(),
+		"name":      v.Name,
+		"slug":      v.Slug,
+		"status":    v.Status,
+	}
+	if v.OwnerID != uuid.Nil {
+		payload["user_id"] = v.OwnerID.String()
+	}
+	_ = s.eventPub.Publish(ctx, routingKey, payload)
 }
 
 var nonSlugChars = regexp.MustCompile(`[^a-z0-9]+`)
@@ -87,7 +113,15 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 		country = "Indonesia"
 	}
 
-	baseSlug := slugifyName(req.Name)
+	// Sanitize free-text fields before persisting (ADR-006).
+	name := sanitizer.SanitizeStrict(req.Name)
+	description := sanitizer.SanitizeStrict(req.Description)
+	addressLine1 := sanitizer.SanitizeStrict(req.AddressLine1)
+	addressLine2 := sanitizer.SanitizeStrict(req.AddressLine2)
+	city := sanitizer.SanitizeStrict(req.City)
+	state := sanitizer.SanitizeStrict(req.State)
+
+	baseSlug := slugifyName(name)
 	slug, err := s.allocateSlug(ctx, baseSlug)
 	if err != nil {
 		return nil, err
@@ -101,18 +135,20 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 	store := &domain.VendorStore{
 		ID:           id,
 		OwnerID:      ownerID,
-		Name:         req.Name,
+		Name:         name,
 		Slug:         slug,
-		Description:  req.Description,
+		Description:  description,
 		ContactEmail: req.ContactEmail,
 		ContactPhone: req.ContactPhone,
 		BusinessType: businessType,
 		TaxID:        req.TaxID,
 		Status:       "pending",
-		AddressLine1: req.AddressLine1,
-		AddressLine2: req.AddressLine2,
-		City:         req.City,
-		State:        req.State,
+		LogoURL:      "https://placehold.co/200x200?text=" + slug,
+		BannerURL:    "https://placehold.co/1200x400?text=" + slug,
+		AddressLine1: addressLine1,
+		AddressLine2: addressLine2,
+		City:         city,
+		State:        state,
 		PostalCode:   req.PostalCode,
 		Country:      country,
 		Website:      req.Website,
@@ -122,6 +158,7 @@ func (s *VendorService) Create(ctx context.Context, ownerID uuid.UUID, req *dto.
 	if err := s.repo.Create(ctx, store); err != nil {
 		return nil, mapVendorCreateErr(err)
 	}
+	s.publishVendorEvent(ctx, event.VendorCreated, store)
 
 	return &dto.CreateVendorData{
 		ID:        store.ID,
@@ -229,6 +266,140 @@ func (s *VendorService) GetBySlug(ctx context.Context, slug string, viewerUserID
 	return mapVendorDetail(v), nil
 }
 
+func profileUpdateMap(req *dto.UpdateVendorRequest) map[string]interface{} {
+	m := make(map[string]interface{})
+	if req.Name != nil {
+		m["name"] = sanitizer.SanitizeStrict(*req.Name)
+	}
+	if req.Description != nil {
+		m["description"] = sanitizer.SanitizeStrict(*req.Description)
+	}
+	if req.ContactEmail != nil {
+		m["contact_email"] = *req.ContactEmail
+	}
+	if req.ContactPhone != nil {
+		m["contact_phone"] = *req.ContactPhone
+	}
+	if req.BusinessType != nil {
+		m["business_type"] = *req.BusinessType
+	}
+	if req.TaxID != nil {
+		m["tax_id"] = *req.TaxID
+	}
+	if req.AddressLine1 != nil {
+		m["address_line1"] = sanitizer.SanitizeStrict(*req.AddressLine1)
+	}
+	if req.AddressLine2 != nil {
+		m["address_line2"] = sanitizer.SanitizeStrict(*req.AddressLine2)
+	}
+	if req.City != nil {
+		m["city"] = sanitizer.SanitizeStrict(*req.City)
+	}
+	if req.State != nil {
+		m["state"] = sanitizer.SanitizeStrict(*req.State)
+	}
+	if req.PostalCode != nil {
+		m["postal_code"] = *req.PostalCode
+	}
+	if req.Country != nil {
+		c := strings.TrimSpace(*req.Country)
+		if c != "" {
+			m["country"] = c
+		}
+	}
+	if req.Website != nil {
+		m["website"] = *req.Website
+	}
+	if req.Instagram != nil {
+		m["instagram"] = *req.Instagram
+	}
+	if req.Facebook != nil {
+		m["facebook"] = *req.Facebook
+	}
+	if req.Twitter != nil {
+		m["twitter"] = *req.Twitter
+	}
+	if req.TikTok != nil {
+		m["tiktok"] = *req.TikTok
+	}
+	return m
+}
+
+// Update memperbarui profil toko; pemilik atau admin tim (sama seperti upload media).
+func (s *VendorService) Update(ctx context.Context, vendorID, actorID uuid.UUID, req *dto.UpdateVendorRequest) (*dto.UpdateVendorData, error) {
+	if err := EnsureTeamAdmin(ctx, s.repo, vendorID, actorID); err != nil {
+		return nil, err
+	}
+	fields := profileUpdateMap(req)
+	if len(fields) == 0 {
+		return nil, ErrNoUpdateFields
+	}
+	if err := s.repo.UpdateProfileFields(ctx, vendorID, fields); err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
+	v, err := s.repo.GetByID(ctx, vendorID)
+	if err != nil {
+		return nil, err
+	}
+	if v == nil {
+		return nil, ErrNotFound
+	}
+	s.publishVendorEvent(ctx, event.VendorUpdated, v)
+	return &dto.UpdateVendorData{
+		ID:        v.ID,
+		Name:      v.Name,
+		UpdatedAt: v.UpdatedAt,
+	}, nil
+}
+
+// UpdateStatus mengubah status toko; hanya untuk admin platform (JWT role admin).
+func (s *VendorService) UpdateStatus(ctx context.Context, vendorID, adminUserID uuid.UUID, req *dto.UpdateVendorStatusRequest) (*dto.UpdateVendorStatusData, error) {
+	v, err := s.repo.GetByID(ctx, vendorID)
+	if err != nil {
+		return nil, err
+	}
+	if v == nil {
+		return nil, ErrNotFound
+	}
+
+	v.Status = req.Status
+	reason := strings.TrimSpace(req.Reason)
+
+	switch req.Status {
+	case "active":
+		t := time.Now().UTC()
+		v.ApprovedAt = &t
+		v.ApprovedBy = &adminUserID
+		v.RejectionReason = ""
+	case "suspended", "rejected":
+		v.ApprovedAt = nil
+		v.ApprovedBy = nil
+		v.RejectionReason = reason
+	case "pending":
+		v.ApprovedAt = nil
+		v.ApprovedBy = nil
+		v.RejectionReason = reason
+	}
+
+	if err := s.repo.Save(ctx, v); err != nil {
+		return nil, err
+	}
+
+	// Publish status change event for notification-service.
+	routingKey := "vendor." + v.Status // vendor.active, vendor.suspended, vendor.rejected, vendor.pending
+	s.publishVendorEvent(ctx, routingKey, v)
+
+	return &dto.UpdateVendorStatusData{
+		ID:         v.ID,
+		Status:     v.Status,
+		ApprovedAt: v.ApprovedAt,
+		ApprovedBy: v.ApprovedBy,
+	}, nil
+}
+
 func (s *VendorService) canView(v *domain.VendorStore, viewer uuid.UUID) bool {
 	if v.Status == "active" {
 		return true
@@ -289,7 +460,8 @@ func (s *VendorService) UploadLogo(ctx context.Context, vendorID, userID uuid.UU
 	if err != nil {
 		return "", err
 	}
-	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, media.VendorLogoPublicID(vendorID), "logo")
+	publicID := fmt.Sprintf("iqmalrpedia/vendors/%s/logo", vendorID.String())
+	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, publicID, "logo")
 	if err != nil {
 		return "", err
 	}
@@ -313,7 +485,8 @@ func (s *VendorService) UploadBanner(ctx context.Context, vendorID, userID uuid.
 	if err != nil {
 		return "", err
 	}
-	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, media.VendorBannerPublicID(vendorID), "banner")
+	publicID := fmt.Sprintf("iqmalrpedia/vendors/%s/banner", vendorID.String())
+	url, fullPath, err := s.persistVendorImage(ctx, vendorID, data, ext, publicID, "banner")
 	if err != nil {
 		return "", err
 	}
@@ -330,8 +503,10 @@ func (s *VendorService) UploadBanner(ctx context.Context, vendorID, userID uuid.
 }
 
 func (s *VendorService) persistVendorImage(ctx context.Context, vendorID uuid.UUID, data []byte, ext, publicID, localBaseName string) (url string, localFullPath string, err error) {
-	if s.cloudinary != nil {
-		u, err := s.cloudinary.UploadImage(ctx, publicID, data)
+	_ = ctx // used by media client internally
+	if s.mediaClient != nil {
+		folder := fmt.Sprintf("vendors/%s", vendorID.String())
+		u, err := s.mediaClient.UploadImage(data, folder, publicID)
 		return u, "", err
 	}
 	if s.storageRoot == "" {

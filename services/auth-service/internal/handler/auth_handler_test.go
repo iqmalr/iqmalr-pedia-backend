@@ -13,14 +13,39 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/config"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/client"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/service"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
 	"gorm.io/gorm"
+	"go.uber.org/zap"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+// noopUserClientForHandler satisfies client.UserStatusChecker for handler tests
+// that are not testing ban-check behaviour.
+type noopUserClientForHandler struct{}
+
+func (n *noopUserClientForHandler) CheckActive(_ context.Context, _ string) (bool, string, error) {
+	return true, "active", nil
+}
+
+// Ensure the type satisfies the interface at compile time.
+var _ client.UserStatusChecker = (*noopUserClientForHandler)(nil)
+
+// newSvcForHandler builds an AuthService with a no-op user client and nop logger,
+// keeping handler test call sites compact.
+func newSvcForHandler(
+	userRepo service.UserRepository,
+	refreshRepo service.RefreshTokenRepository,
+	evRepo service.EmailVerificationRepository,
+	jwtMgr service.JWTManager,
+) *service.AuthService {
+	return service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, &noopUserClientForHandler{}, &event.NoopPublisher{}, zap.NewNop())
+}
 
 func setupRouterWithHandler(t *testing.T, authSvc *service.AuthService) *gin.Engine {
 	gin.SetMode(gin.TestMode)
@@ -44,7 +69,7 @@ func TestAuthHandler_Register_Success(t *testing.T) {
 	refreshRepo := &mockRefreshRepoForHandler{}
 	jwtMgr := &mockJWTForHandler{}
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newSvcForHandler(userRepo, refreshRepo, evRepo, jwtMgr)
 	r := setupRouterWithHandler(t, svc)
 
 	body := map[string]interface{}{
@@ -73,7 +98,7 @@ func TestAuthHandler_Register_Success(t *testing.T) {
 
 func TestAuthHandler_Register_InvalidJSON(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	req := httptest.NewRequest(http.MethodPost, "/register", bytes.NewReader([]byte("invalid json")))
@@ -93,7 +118,7 @@ func TestAuthHandler_Register_EmailExists(t *testing.T) {
 	existing := &domain.User{ID: uuid.Must(uuid.NewV7()), Email: "exists@example.com"}
 	userRepo := &mockUserRepoForHandler{getByEmailUser: existing}
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	body := map[string]interface{}{
@@ -126,7 +151,7 @@ func TestAuthHandler_Login_Success(t *testing.T) {
 	}
 	userRepo := &mockUserRepoForHandler{getByEmailUser: user}
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	body := map[string]interface{}{"email": "user@example.com", "password": "password123"}
@@ -149,7 +174,7 @@ func TestAuthHandler_Login_Success(t *testing.T) {
 func TestAuthHandler_Login_InvalidCredentials(t *testing.T) {
 	userRepo := &mockUserRepoForHandler{getByEmailErr: gorm.ErrRecordNotFound}
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	body := map[string]interface{}{"email": "nobody@example.com", "password": "wrong"}
@@ -178,7 +203,7 @@ func TestAuthHandler_Refresh_Success(t *testing.T) {
 	userRepo := &mockUserRepoForHandler{getByIDUser: user}
 	refreshRepo := &mockRefreshRepoForHandler{getByHashToken: rt}
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newSvcForHandler(userRepo, refreshRepo, evRepo, jwtMgr)
 	r := setupRouterWithHandler(t, svc)
 
 	body := map[string]interface{}{"refresh_token": "valid-refresh-token"}
@@ -201,7 +226,7 @@ func TestAuthHandler_Refresh_Success(t *testing.T) {
 func TestAuthHandler_Refresh_InvalidToken(t *testing.T) {
 	jwtMgr := &mockJWTForHandler{validateRefreshErr: errors.New("invalid")}
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, jwtMgr)
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, jwtMgr)
 	r := setupRouterWithHandler(t, svc)
 
 	body := map[string]interface{}{"refresh_token": "bad-token"}
@@ -220,7 +245,7 @@ func TestAuthHandler_Refresh_InvalidToken(t *testing.T) {
 
 func TestAuthHandler_Me_NoHeader(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	req := httptest.NewRequest(http.MethodGet, "/me", nil)
@@ -236,7 +261,7 @@ func TestAuthHandler_Me_NoHeader(t *testing.T) {
 
 func TestAuthHandler_Me_InvalidHeaderFormat(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	req := httptest.NewRequest(http.MethodGet, "/me", nil)
@@ -256,7 +281,7 @@ func TestAuthHandler_Me_Success(t *testing.T) {
 	userRepo := &mockUserRepoForHandler{getByIDUser: user}
 
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(userRepo, &mockRefreshRepoForHandler{}, evRepo, jwtMgr)
+	svc := newSvcForHandler(userRepo, &mockRefreshRepoForHandler{}, evRepo, jwtMgr)
 	r := setupRouterWithHandler(t, svc)
 
 	req := httptest.NewRequest(http.MethodGet, "/me", nil)
@@ -275,7 +300,7 @@ func TestAuthHandler_Me_Success(t *testing.T) {
 
 func TestAuthHandler_Logout(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	req := httptest.NewRequest(http.MethodPost, "/logout", nil)
@@ -291,7 +316,7 @@ func TestAuthHandler_Logout(t *testing.T) {
 
 func TestAuthHandler_ForgotPassword(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	req := httptest.NewRequest(http.MethodPost, "/forgot-password", nil)
@@ -303,7 +328,7 @@ func TestAuthHandler_ForgotPassword(t *testing.T) {
 
 func TestAuthHandler_ResetPassword_NotImplemented(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	req := httptest.NewRequest(http.MethodPost, "/reset-password", nil)
@@ -319,7 +344,7 @@ func TestAuthHandler_ResetPassword_NotImplemented(t *testing.T) {
 
 func TestAuthHandler_VerifyEmail_InvalidToken(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{getByHashErr: gorm.ErrRecordNotFound}
-	svc := service.NewAuthService(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(&mockUserRepoForHandler{}, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	body := bytes.NewBufferString(`{"token":"invalid-token"}`)
@@ -334,7 +359,7 @@ func TestAuthHandler_VerifyEmail_InvalidToken(t *testing.T) {
 func TestAuthHandler_ResendVerification(t *testing.T) {
 	evRepo := &mockEvRepoForHandler{}
 	userRepo := &mockUserRepoForHandler{getByEmailErr: gorm.ErrRecordNotFound}
-	svc := service.NewAuthService(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
+	svc := newSvcForHandler(userRepo, &mockRefreshRepoForHandler{}, evRepo, &mockJWTForHandler{})
 	r := setupRouterWithHandler(t, svc)
 
 	body := bytes.NewBufferString(`{"email":"user@example.com"}`)

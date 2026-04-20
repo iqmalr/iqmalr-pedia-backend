@@ -20,11 +20,11 @@ var (
 )
 
 type CategoryService struct {
-	repo        *repository.CategoryRepository
-	productRepo *repository.ProductRepository
+	repo        CategoryRepository
+	productRepo ProductRepository
 }
 
-func NewCategoryService(repo *repository.CategoryRepository, productRepo *repository.ProductRepository) *CategoryService {
+func NewCategoryService(repo CategoryRepository, productRepo ProductRepository) *CategoryService {
 	return &CategoryService{repo: repo, productRepo: productRepo}
 }
 

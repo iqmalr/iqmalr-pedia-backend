@@ -50,13 +50,13 @@ type BankAccountCreatedData struct {
 // --- Settings ---
 
 type UpdateVendorSettingRequest struct {
-	SettingValue json.RawMessage `json:"setting_value"`
+	SettingValue json.RawMessage `json:"setting_value" swaggertype:"object"`
 }
 
 type VendorSettingItem struct {
 	ID           uuid.UUID       `json:"id"`
 	SettingKey   string          `json:"setting_key"`
-	SettingValue json.RawMessage `json:"setting_value"`
+	SettingValue json.RawMessage `json:"setting_value" swaggertype:"object"`
 	Description  string          `json:"description,omitempty"`
 }
 
@@ -66,7 +66,7 @@ type ListVendorSettingsData struct {
 
 type VendorSettingUpdatedData struct {
 	SettingKey   string          `json:"setting_key"`
-	SettingValue json.RawMessage `json:"setting_value"`
+	SettingValue json.RawMessage `json:"setting_value" swaggertype:"object"`
 	UpdatedAt    time.Time       `json:"updated_at"`
 }
 

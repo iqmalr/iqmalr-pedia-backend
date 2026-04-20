@@ -5,19 +5,44 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/spf13/viper"
 )
 
 type Config struct {
-	Server     ServerConfig
-	Database   DatabaseConfig
-	JWT        JWTConfig
-	Cloudinary CloudinaryConfig
-	Storage    StorageConfig
-	SMTP       SMTPConfig
-	App        AppConfig
-	Stripe     StripeConfig
+	Server   ServerConfig
+	Database DatabaseConfig
+	JWT      JWTConfig
+	Storage  StorageConfig
+	SMTP     SMTPConfig
+	App      AppConfig
+	Stripe   StripeConfig
+	UserSvc  UserServiceConfig
+	Internal InternalConfig
+	RabbitMQ RabbitMQConfig
+}
+
+// RabbitMQConfig holds the AMQP connection URL.
+type RabbitMQConfig struct {
+	URL string
+}
+
+func (r RabbitMQConfig) Enabled() bool {
+	return strings.TrimSpace(r.URL) != ""
+}
+
+// InternalConfig holds credentials for the internal service-to-service API.
+type InternalConfig struct {
+	APIToken        string
+	MediaServiceURL string
+}
+
+// UserServiceConfig: HTTP integration for internal lookups (team invitations).
+type UserServiceConfig struct {
+	BaseURL        string
+	Timeout        time.Duration
+	InternalSecret string // X-Internal-Secret; must match user-service INTERNAL_SERVICE_SECRET when set
 }
 
 // StripeConfig: secret key used to validate bank tokens (tok_*) and external accounts (ba_*) server-side.
@@ -43,22 +68,6 @@ func (c SMTPConfig) Enabled() bool {
 
 type AppConfig struct {
 	PublicURL string
-}
-
-type CloudinaryConfig struct {
-	URL       string
-	CloudName string
-	APIKey    string
-	APISecret string
-}
-
-func (c CloudinaryConfig) Enabled() bool {
-	if strings.TrimSpace(c.URL) != "" {
-		return true
-	}
-	return strings.TrimSpace(c.CloudName) != "" &&
-		strings.TrimSpace(c.APIKey) != "" &&
-		strings.TrimSpace(c.APISecret) != ""
 }
 
 type StorageConfig struct {
@@ -112,7 +121,7 @@ func Load() (*Config, error) {
 
 	cfg := &Config{
 		Server: ServerConfig{
-			Port: getEnv("SERVER_PORT", "8084"),
+			Port: getEnv("SERVER_PORT", "8083"),
 			Env:  getEnv("SERVER_ENV", "development"),
 		},
 		Database: DatabaseConfig{
@@ -126,15 +135,9 @@ func Load() (*Config, error) {
 		JWT: JWTConfig{
 			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
 		},
-		Cloudinary: CloudinaryConfig{
-			URL:       getEnv("CLOUDINARY_URL", ""),
-			CloudName: getEnv("CLOUDINARY_CLOUD_NAME", ""),
-			APIKey:    getEnv("CLOUDINARY_API_KEY", ""),
-			APISecret: getEnv("CLOUDINARY_API_SECRET", ""),
-		},
 		Storage: StorageConfig{
 			Root:          getEnv("STORAGE_ROOT", "./storage"),
-			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8084/uploads"), "/"),
+			PublicBaseURL: strings.TrimRight(getEnv("MEDIA_PUBLIC_BASE_URL", "http://localhost:8083/uploads"), "/"),
 		},
 		SMTP: SMTPConfig{
 			Host:     getEnv("SMTP_HOST", "sandbox.smtp.mailtrap.io"),
@@ -149,8 +152,28 @@ func Load() (*Config, error) {
 		Stripe: StripeConfig{
 			SecretKey: getEnv("STRIPE_SECRET_KEY", ""),
 		},
+		UserSvc: UserServiceConfig{
+			BaseURL:        strings.TrimRight(getEnv("USER_SERVICE_URL", "http://localhost:8082"), "/"),
+			Timeout:        userServiceTimeout(),
+			InternalSecret: getEnv("INTERNAL_SERVICE_SECRET", ""),
+		},
+		Internal: InternalConfig{
+			APIToken:        getEnv("INTERNAL_API_TOKEN", ""),
+			MediaServiceURL: getEnv("MEDIA_SERVICE_URL", ""),
+		},
+		RabbitMQ: RabbitMQConfig{
+			URL: getEnv("RABBITMQ_URL", ""),
+		},
 	}
 	return cfg, nil
+}
+
+func userServiceTimeout() time.Duration {
+	sec := getEnvInt("USER_SERVICE_TIMEOUT_SECONDS", 5)
+	if sec < 1 {
+		sec = 5
+	}
+	return time.Duration(sec) * time.Second
 }
 
 func getEnv(key, fallback string) string {

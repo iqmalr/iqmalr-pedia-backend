@@ -13,7 +13,6 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
-	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/repository"
 	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/gorm"
 )
@@ -32,16 +31,16 @@ var last4Re = regexp.MustCompile(`^[0-9]{4}$`)
 var digitSequenceRe = regexp.MustCompile(`^[0-9]{5,20}$`)
 
 type VendorSupportService struct {
-	vendorRepo  *repository.VendorRepository
-	bankRepo    *repository.BankRepository
-	setRepo     *repository.SettingsRepository
-	payout      payout.PayoutService
+	vendorRepo VendorRepository
+	bankRepo   BankRepository
+	setRepo    SettingsRepository
+	payout     payout.PayoutService
 }
 
 func NewVendorSupportService(
-	vr *repository.VendorRepository,
-	br *repository.BankRepository,
-	sr *repository.SettingsRepository,
+	vr VendorRepository,
+	br BankRepository,
+	sr SettingsRepository,
 	p payout.PayoutService,
 ) *VendorSupportService {
 	if p == nil {

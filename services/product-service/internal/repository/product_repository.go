@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"time"
 
@@ -95,13 +96,31 @@ func (r *ProductRepository) SoftDelete(ctx context.Context, id uuid.UUID) error 
 }
 
 func (r *ProductRepository) UpdateStatus(ctx context.Context, id uuid.UUID, status string) error {
-	_, err := r.pool.Exec(ctx, `UPDATE products SET status = $1, updated_at = NOW() WHERE id = $2 AND deleted_at IS NULL`, status, id)
-	return err
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).Where("id = ? AND deleted_at IS NULL", id).Updates(map[string]interface{}{
+		"status":     status,
+		"updated_at": time.Now().UTC(),
+	})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
 }
 
 func (r *ProductRepository) SetPublishedAt(ctx context.Context, id uuid.UUID, publishedAt *time.Time) error {
-	_, err := r.pool.Exec(ctx, `UPDATE products SET published_at = $1, updated_at = NOW() WHERE id = $2 AND deleted_at IS NULL`, publishedAt, id)
-	return err
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).Where("id = ? AND deleted_at IS NULL", id).Updates(map[string]interface{}{
+		"published_at": publishedAt,
+		"updated_at":   time.Now().UTC(),
+	})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
 }
 
 func (r *ProductRepository) CountByCategoryID(ctx context.Context, categoryID uuid.UUID) (int, error) {
@@ -220,32 +239,22 @@ func orderDirProduct(o string) string {
 }
 
 func (r *ProductRepository) ListImagesByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductImage, error) {
-	query := `SELECT id, product_id, variant_id, image_url, thumbnail_url, alt_text, position, is_primary, created_at, updated_at
-		FROM product_images WHERE product_id = $1 AND deleted_at IS NULL ORDER BY position ASC, created_at ASC`
-	rows, err := r.pool.Query(ctx, query, productID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
 	var list []*domain.ProductImage
-	for rows.Next() {
-		var img domain.ProductImage
-		err := rows.Scan(&img.ID, &img.ProductID, &img.VariantID, &img.ImageURL, &img.ThumbnailURL, &img.AltText, &img.Position, &img.IsPrimary, &img.CreatedAt, &img.UpdatedAt)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &img)
-	}
-	return list, rows.Err()
+	err := r.db.WithContext(ctx).
+		Where("product_id = ? AND deleted_at IS NULL", productID).
+		Order("position ASC, created_at ASC").
+		Find(&list).Error
+	return list, err
 }
 
 func (r *ProductRepository) GetPrimaryImageByProductID(ctx context.Context, productID uuid.UUID) (*domain.ProductImage, error) {
-	query := `SELECT id, product_id, variant_id, image_url, thumbnail_url, alt_text, position, is_primary, created_at, updated_at
-		FROM product_images WHERE product_id = $1 AND is_primary = TRUE AND deleted_at IS NULL LIMIT 1`
 	var img domain.ProductImage
-	err := r.pool.QueryRow(ctx, query, productID).Scan(&img.ID, &img.ProductID, &img.VariantID, &img.ImageURL, &img.ThumbnailURL, &img.AltText, &img.Position, &img.IsPrimary, &img.CreatedAt, &img.UpdatedAt)
+	err := r.db.WithContext(ctx).
+		Where("product_id = ? AND is_primary = ? AND deleted_at IS NULL", productID, true).
+		Order("position ASC, created_at ASC").
+		First(&img).Error
 	if err != nil {
-		if err == pgx.ErrNoRows {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, nil
 		}
 		return nil, err
@@ -254,43 +263,21 @@ func (r *ProductRepository) GetPrimaryImageByProductID(ctx context.Context, prod
 }
 
 func (r *ProductRepository) ListVariantsByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductVariant, error) {
-	query := `SELECT id, product_id, vendor_id, sku, name, options, price, price_adjustment, stock_quantity, stock_status, image_url, is_active, is_default, created_at, updated_at
-		FROM product_variants WHERE product_id = $1 AND deleted_at IS NULL ORDER BY is_default DESC, created_at ASC`
-	rows, err := r.pool.Query(ctx, query, productID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
 	var list []*domain.ProductVariant
-	for rows.Next() {
-		var v domain.ProductVariant
-		err := rows.Scan(&v.ID, &v.ProductID, &v.VendorID, &v.SKU, &v.Name, &v.Options, &v.Price, &v.PriceAdjustment, &v.StockQuantity, &v.StockStatus, &v.ImageURL, &v.IsActive, &v.IsDefault, &v.CreatedAt, &v.UpdatedAt)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &v)
-	}
-	return list, rows.Err()
+	err := r.db.WithContext(ctx).
+		Where("product_id = ? AND deleted_at IS NULL", productID).
+		Order("is_default DESC, created_at ASC").
+		Find(&list).Error
+	return list, err
 }
 
 func (r *ProductRepository) ListAttributesByProductID(ctx context.Context, productID uuid.UUID) ([]*domain.ProductAttribute, error) {
-	query := `SELECT id, product_id, attribute_key, attribute_value, display_name, sort_order, created_at, updated_at
-		FROM product_attributes WHERE product_id = $1 ORDER BY sort_order, attribute_key`
-	rows, err := r.pool.Query(ctx, query, productID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
 	var list []*domain.ProductAttribute
-	for rows.Next() {
-		var a domain.ProductAttribute
-		err := rows.Scan(&a.ID, &a.ProductID, &a.AttributeKey, &a.AttributeValue, &a.DisplayName, &a.SortOrder, &a.CreatedAt, &a.UpdatedAt)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, &a)
-	}
-	return list, rows.Err()
+	err := r.db.WithContext(ctx).
+		Where("product_id = ?", productID).
+		Order("sort_order ASC, attribute_key ASC").
+		Find(&list).Error
+	return list, err
 }
 
 // AttributeRow for bulk replace attributes
@@ -302,19 +289,372 @@ type AttributeRow struct {
 }
 
 func (r *ProductRepository) ReplaceAttributesByProductID(ctx context.Context, productID uuid.UUID, attrs []AttributeRow) error {
-	if _, err := r.pool.Exec(ctx, `DELETE FROM product_attributes WHERE product_id = $1`, productID); err != nil {
-		return err
-	}
-	if len(attrs) == 0 {
-		return nil
-	}
-	for i, a := range attrs {
-		_, err := r.pool.Exec(ctx, `INSERT INTO product_attributes (id, product_id, attribute_key, attribute_value, display_name, sort_order, created_at, updated_at)
-			VALUES (uuid_generate_v4(), $1, $2, $3, $4, $5, NOW(), NOW())`,
-			productID, a.AttributeKey, a.AttributeValue, a.DisplayName, i)
-		if err != nil {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Where("product_id = ?", productID).Delete(&domain.ProductAttribute{}).Error; err != nil {
 			return err
 		}
+		now := time.Now().UTC()
+		for i, a := range attrs {
+			var disp *string
+			if s := strings.TrimSpace(a.DisplayName); s != "" {
+				disp = &s
+			}
+			row := domain.ProductAttribute{
+				ID:             uuid.New(),
+				ProductID:      productID,
+				AttributeKey:   a.AttributeKey,
+				AttributeValue: a.AttributeValue,
+				DisplayName:    disp,
+				SortOrder:      i,
+				CreatedAt:      now,
+				UpdatedAt:      now,
+			}
+			if err := tx.Create(&row).Error; err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+}
+
+// --- Product variants ---
+
+func (r *ProductRepository) VariantSKUExists(ctx context.Context, vendorID uuid.UUID, sku string, excludeID *uuid.UUID) (bool, error) {
+	sku = strings.TrimSpace(sku)
+	if sku == "" {
+		return false, nil
+	}
+	q := r.db.WithContext(ctx).Model(&domain.ProductVariant{}).
+		Where("vendor_id = ? AND sku = ? AND deleted_at IS NULL", vendorID, sku)
+	if excludeID != nil {
+		q = q.Where("id != ?", *excludeID)
+	}
+	var n int64
+	if err := q.Count(&n).Error; err != nil {
+		return false, err
+	}
+	return n > 0, nil
+}
+
+func (r *ProductRepository) CreateVariant(ctx context.Context, v *domain.ProductVariant) error {
+	return r.db.WithContext(ctx).Create(v).Error
+}
+
+func (r *ProductRepository) GetVariantByIDForProduct(ctx context.Context, productID, variantID uuid.UUID) (*domain.ProductVariant, error) {
+	var v domain.ProductVariant
+	err := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ? AND deleted_at IS NULL", variantID, productID).
+		First(&v).Error
+	if err != nil {
+		return nil, err
+	}
+	return &v, nil
+}
+
+func (r *ProductRepository) SaveVariant(ctx context.Context, v *domain.ProductVariant) error {
+	return r.db.WithContext(ctx).Save(v).Error
+}
+
+func (r *ProductRepository) SoftDeleteVariant(ctx context.Context, productID, variantID uuid.UUID) error {
+	res := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ?", variantID, productID).
+		Delete(&domain.ProductVariant{})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
 	}
 	return nil
+}
+
+// --- Product images ---
+
+func (r *ProductRepository) NextImagePosition(ctx context.Context, productID uuid.UUID) (int, error) {
+	var m int
+	err := r.db.WithContext(ctx).Raw(
+		`SELECT COALESCE(MAX(position), -1) FROM product_images WHERE product_id = ? AND deleted_at IS NULL`,
+		productID,
+	).Scan(&m).Error
+	if err != nil {
+		return 0, err
+	}
+	return m + 1, nil
+}
+
+func (r *ProductRepository) CreateProductImage(ctx context.Context, img *domain.ProductImage) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if img.IsPrimary {
+			if err := tx.Model(&domain.ProductImage{}).
+				Where("product_id = ? AND deleted_at IS NULL", img.ProductID).
+				Update("is_primary", false).Error; err != nil {
+				return err
+			}
+		}
+		return tx.Create(img).Error
+	})
+}
+
+func (r *ProductRepository) GetImageByIDForProduct(ctx context.Context, productID, imageID uuid.UUID) (*domain.ProductImage, error) {
+	var img domain.ProductImage
+	err := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ? AND deleted_at IS NULL", imageID, productID).
+		First(&img).Error
+	if err != nil {
+		return nil, err
+	}
+	return &img, nil
+}
+
+func (r *ProductRepository) PatchProductImage(ctx context.Context, productID, imageID uuid.UUID, alt *string, pos *int, primary *bool) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var img domain.ProductImage
+		if err := tx.Where("id = ? AND product_id = ? AND deleted_at IS NULL", imageID, productID).First(&img).Error; err != nil {
+			return err
+		}
+		if primary != nil && *primary {
+			if err := tx.Model(&domain.ProductImage{}).
+				Where("product_id = ? AND deleted_at IS NULL", productID).
+				Update("is_primary", false).Error; err != nil {
+				return err
+			}
+		}
+		up := map[string]interface{}{}
+		if alt != nil {
+			up["alt_text"] = *alt
+		}
+		if pos != nil {
+			up["position"] = *pos
+		}
+		if primary != nil {
+			up["is_primary"] = *primary
+		}
+		if len(up) == 0 {
+			return nil
+		}
+		return tx.Model(&domain.ProductImage{}).Where("id = ?", imageID).Updates(up).Error
+	})
+}
+
+func (r *ProductRepository) SetPrimaryProductImage(ctx context.Context, productID, imageID uuid.UUID) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var img domain.ProductImage
+		if err := tx.Where("id = ? AND product_id = ? AND deleted_at IS NULL", imageID, productID).First(&img).Error; err != nil {
+			return err
+		}
+		if err := tx.Model(&domain.ProductImage{}).
+			Where("product_id = ? AND deleted_at IS NULL", productID).
+			Update("is_primary", false).Error; err != nil {
+			return err
+		}
+		return tx.Model(&domain.ProductImage{}).Where("id = ?", imageID).Update("is_primary", true).Error
+	})
+}
+
+func (r *ProductRepository) SoftDeleteProductImage(ctx context.Context, productID, imageID uuid.UUID) error {
+	res := r.db.WithContext(ctx).
+		Where("id = ? AND product_id = ?", imageID, productID).
+		Delete(&domain.ProductImage{})
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+// CountLowStock returns the number of active products whose stock_quantity is below the given threshold.
+// Active products are those with status = 'active' and no soft-delete.
+func (r *ProductRepository) CountLowStock(ctx context.Context, threshold int) (int64, error) {
+	var count int64
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT COUNT(*)
+		FROM products
+		WHERE stock_quantity < ?
+		  AND status = 'active'
+		  AND deleted_at IS NULL
+	`, threshold).Scan(&count).Error
+	return count, err
+}
+
+// CountByVendorIDs returns a map of vendor_id -> count of active (status='active', not soft-deleted) products
+// for each of the given vendor IDs. IDs with no matching products are included with a zero count.
+func (r *ProductRepository) CountByVendorIDs(ctx context.Context, vendorIDs []uuid.UUID) (map[string]int64, error) {
+	result := make(map[string]int64, len(vendorIDs))
+	for _, id := range vendorIDs {
+		result[id.String()] = 0
+	}
+	if len(vendorIDs) == 0 {
+		return result, nil
+	}
+
+	type row struct {
+		VendorID string `gorm:"column:vendor_id"`
+		Count    int64  `gorm:"column:count"`
+	}
+	var rows []row
+	err := r.db.WithContext(ctx).Raw(`
+		SELECT vendor_id::text, COUNT(*) AS count
+		FROM products
+		WHERE vendor_id = ANY(?)
+		  AND status = 'active'
+		  AND deleted_at IS NULL
+		GROUP BY vendor_id
+	`, vendorIDs).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	for _, rw := range rows {
+		result[rw.VendorID] = rw.Count
+	}
+	return result, nil
+}
+
+// -----------------------------------------------------------------------
+// Moderation filter
+// -----------------------------------------------------------------------
+
+// ModerationFilter holds the query parameters for the admin moderation list.
+type ModerationFilter struct {
+	Status     string
+	VendorID   *uuid.UUID
+	CategoryID *uuid.UUID
+	From       *time.Time
+	To         *time.Time
+	Page       int
+	Limit      int
+}
+
+// ListForModeration returns products for the admin moderation queue, oldest-first.
+// When Status is empty, all non-approved products are returned.
+func (r *ProductRepository) ListForModeration(ctx context.Context, f ModerationFilter) ([]*domain.Product, int64, error) {
+	base := r.db.WithContext(ctx).Model(&domain.Product{}).Where("deleted_at IS NULL")
+
+	if f.Status != "" {
+		base = base.Where("moderation_status = ?", f.Status)
+	} else {
+		base = base.Where("moderation_status != ?", "approved")
+	}
+	if f.VendorID != nil {
+		base = base.Where("vendor_id = ?", *f.VendorID)
+	}
+	if f.CategoryID != nil {
+		base = base.Where("category_id = ?", *f.CategoryID)
+	}
+	if f.From != nil {
+		base = base.Where("created_at >= ?", *f.From)
+	}
+	if f.To != nil {
+		base = base.Where("created_at <= ?", *f.To)
+	}
+
+	var total int64
+	if err := base.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	limit := f.Limit
+	if limit <= 0 {
+		limit = 20
+	}
+	if limit > 100 {
+		limit = 100
+	}
+	page := f.Page
+	if page <= 0 {
+		page = 1
+	}
+	offset := (page - 1) * limit
+
+	var list []*domain.Product
+	if err := base.Order("created_at ASC").Limit(limit).Offset(offset).Find(&list).Error; err != nil {
+		return nil, 0, err
+	}
+	return list, total, nil
+}
+
+// GetForAdmin fetches the full product record including moderation fields.
+// Soft-deleted products are excluded.
+func (r *ProductRepository) GetForAdmin(ctx context.Context, id uuid.UUID) (*domain.Product, error) {
+	var p domain.Product
+	err := r.db.WithContext(ctx).Where("id = ? AND deleted_at IS NULL", id).First(&p).Error
+	if err != nil {
+		return nil, err
+	}
+	return &p, nil
+}
+
+// Moderate applies a moderation action to a product and returns the updated product.
+// Transitions:
+//   - approve        → moderation_status=approved, is_active=true
+//   - reject         → moderation_status=rejected, is_active=false
+//   - request_changes → moderation_status=changes_requested
+//   - takedown       → moderation_status=taken_down, is_active=false  (immediate listing removal)
+//
+// Returns gorm.ErrRecordNotFound when the product does not exist.
+func (r *ProductRepository) Moderate(ctx context.Context, id uuid.UUID, action, notes string, adminID uuid.UUID) (*domain.Product, error) {
+	now := time.Now().UTC()
+
+	updates := map[string]interface{}{
+		"moderated_by_admin_id": adminID,
+		"moderated_at":          now,
+		"updated_at":            now,
+	}
+	if notes != "" {
+		updates["moderation_notes"] = notes
+	}
+
+	switch action {
+	case "approve":
+		updates["moderation_status"] = "approved"
+		updates["is_active"] = true
+	case "reject":
+		updates["moderation_status"] = "rejected"
+		updates["is_active"] = false
+	case "request_changes":
+		updates["moderation_status"] = "changes_requested"
+	case "takedown":
+		updates["moderation_status"] = "taken_down"
+		updates["is_active"] = false
+		// TODO(M6-event): emit product.taken_down RabbitMQ event once broker is set up.
+		// TODO(M6-search): trigger search-service reindex removal on takedown.
+	default:
+		return nil, errors.New("invalid moderation action: " + action)
+	}
+
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).
+		Where("id = ? AND deleted_at IS NULL", id).
+		Updates(updates)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if res.RowsAffected == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+
+	// TODO(M6-search): trigger search-service reindex on approve so listing is
+	// immediately visible. Deferred until RabbitMQ / search event pipeline is ready.
+
+	return r.GetForAdmin(ctx, id)
+}
+
+// SetFeatured updates the is_featured flag for a product.
+// Returns gorm.ErrRecordNotFound when the product does not exist.
+func (r *ProductRepository) SetFeatured(ctx context.Context, id uuid.UUID, featured bool, adminID uuid.UUID) (*domain.Product, error) {
+	now := time.Now().UTC()
+	res := r.db.WithContext(ctx).Model(&domain.Product{}).
+		Where("id = ? AND deleted_at IS NULL", id).
+		Updates(map[string]interface{}{
+			"is_featured":           featured,
+			"moderated_by_admin_id": adminID,
+			"updated_at":            now,
+		})
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if res.RowsAffected == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+	return r.GetForAdmin(ctx, id)
 }

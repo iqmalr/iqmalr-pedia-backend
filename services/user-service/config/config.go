@@ -13,6 +13,15 @@ type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
 	JWT      JWTConfig
+	Internal InternalConfig
+}
+
+// InternalConfig secures /internal/* routes (e.g. vendor-service lookups).
+type InternalConfig struct {
+	// ServiceSecret: if non-empty, requests must send header X-Internal-Secret with this value.
+	ServiceSecret string
+	// APIToken: shared secret for X-Internal-Token header (admin-service stats endpoints).
+	APIToken string
 }
 
 type JWTConfig struct {
@@ -75,6 +84,10 @@ func Load() (*Config, error) {
 		},
 		JWT: JWTConfig{
 			AccessSecret: getEnv("JWT_ACCESS_SECRET", "change-me-access-secret-min-32-chars"),
+		},
+		Internal: InternalConfig{
+			ServiceSecret: getEnv("INTERNAL_SERVICE_SECRET", ""),
+			APIToken:      getEnv("INTERNAL_API_TOKEN", ""),
 		},
 	}
 	return cfg, nil

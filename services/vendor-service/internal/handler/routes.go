@@ -4,14 +4,44 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/dto"
+	appmw "github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/middleware"
 )
 
-func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
+func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *VendorInternalHandler, internalToken string) {
 	r.GET("/health", healthCheck)
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readyCheck)
 
 	if uploadsDir != "" {
 		r.Static("/uploads", uploadsDir)
+	}
+
+	if vih != nil {
+		internalGroup := r.Group("/internal")
+		internalGroup.Use(appmw.RequireInternalToken(internalToken))
+		{
+			// Task 02 — stats
+			internalGroup.GET("/vendors/stats", vih.GetVendorStats)
+			internalGroup.GET("/vendors/pending-count", vih.GetVendorPendingCount)
+
+			// Task 04 — vendor management
+			internalGroup.GET("/vendors", vih.ListVendors)
+			internalGroup.GET("/vendors/:id/check-active", vih.CheckVendorActive)
+			internalGroup.GET("/vendors/:id/full", vih.GetVendorFull)
+			internalGroup.GET("/vendors/:id/documents", vih.GetVendorDocuments)
+			internalGroup.POST("/vendors/:id/approve", vih.ApproveVendor)
+			internalGroup.POST("/vendors/:id/reject", vih.RejectVendor)
+			internalGroup.POST("/vendors/:id/suspend", vih.SuspendVendor)
+			internalGroup.POST("/vendors/:id/activate", vih.ActivateVendor)
+			internalGroup.PUT("/vendors/:id/commission", vih.UpdateCommission)
+
+			// Task 08 — vendor performance report
+			// NOTE: /vendors/performance must be registered before /vendors/:id/* to
+			// prevent Gin routing ambiguity ("performance" vs UUID path param).
+			internalGroup.GET("/vendors/performance", vih.GetVendorPerformance)
+		}
 	}
 
 	if vh == nil {
@@ -30,6 +60,8 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 		v1.GET("/slug/:slug", vh.GetVendorBySlug)
 		v1.POST("/:id/logo", vh.PostLogo)
 		v1.POST("/:id/banner", vh.PostBanner)
+		v1.PUT("/:id/status", vh.PutVendorStatus)
+		v1.PUT("/:id", vh.PutVendor)
 		v1.GET("/:id/dashboard", vh.GetVendorDashboard)
 		v1.GET("/:id/bank-accounts", vh.GetBankAccounts)
 		v1.POST("/:id/bank-accounts", vh.PostBankAccount)
@@ -46,10 +78,24 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string) {
 	}
 }
 
+// healthCheck godoc
+// @Summary      Health check
+// @Description  Memeriksa apakah service berjalan
+// @Tags         System
+// @Produce      json
+// @Success      200  {object}  dto.HealthResponse
+// @Router       /health [get]
 func healthCheck(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"status": "ok"})
+	c.JSON(http.StatusOK, dto.HealthResponse{Status: "ok"})
 }
 
+// readyCheck godoc
+// @Summary      Readiness check
+// @Description  Memeriksa apakah service siap menerima traffic
+// @Tags         System
+// @Produce      json
+// @Success      200  {object}  dto.HealthResponse
+// @Router       /ready [get]
 func readyCheck(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"status": "ready"})
+	c.JSON(http.StatusOK, dto.HealthResponse{Status: "ready"})
 }

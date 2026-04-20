@@ -6,7 +6,7 @@
 | Property     | Value                                                   |
 | ------------ | ------------------------------------------------------- |
 | Service Name | Vendor Service                                          |
-| Port         | 8084                                                    |
+| Port         | 8083                                                    |
 | Base URL     | `/api/v1/vendors`                                       |
 | Description  | Vendor stores, team management, bank accounts, settings |
 

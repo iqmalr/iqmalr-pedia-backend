@@ -1,0 +1,54 @@
+version: "2"
+
+run:
+  go: "1.26"
+  timeout: 5m
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/iqmalr/iqmalr-pedia
+
+linters:
+  default: none
+  enable:
+    # Bug detection
+    - errcheck
+    - govet
+    - staticcheck
+    - ineffassign
+    - bodyclose
+    - noctx
+    - rowserrcheck
+    - sqlclosecheck
+    - durationcheck
+
+    # Code simplification
+    - unused
+    - unconvert
+    - unparam
+
+    # Style (misspell disabled — codebase uses British English in places)
+
+  settings:
+    errcheck:
+      check-type-assertions: false
+      check-blank: false
+
+issues:
+  exclude-dirs:
+    - vendor
+    - .git
+  max-issues-per-linter: 50
+  max-same-issues: 5
+  exclude-rules:
+    # httptest.NewRequest in tests is fine
+    - linters: [noctx]
+      path: _test\.go
+    # resp.Body.Close() in defer is idiomatic Go
+    - linters: [errcheck]
+      text: "resp.Body.Close"
