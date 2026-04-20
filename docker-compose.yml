@@ -491,7 +491,7 @@ services:
       - iqmalr
 
   loki:
-    image: grafana/loki:2.9.4
+    image: grafana/loki:3.3.3
     volumes:
       - ./infrastructure/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
       - loki_data:/loki
@@ -502,7 +502,7 @@ services:
       - iqmalr
 
   promtail:
-    image: grafana/promtail:2.9.4
+    image: grafana/promtail:3.3.3
     volumes:
       - ./infrastructure/promtail/promtail-config.yml:/etc/promtail/config.yml:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
