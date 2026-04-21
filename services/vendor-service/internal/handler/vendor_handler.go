@@ -13,97 +13,16 @@ import (
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/payout"
 	"github.com/iqmalr/iqmalr-pedia/vendor-service/internal/service"
 	stripe "github.com/stripe/stripe-go/v81"
-	"github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/jwt"
 )
 
 type VendorHandler struct {
 	svc        *service.VendorService
 	teamSvc    *service.TeamService
 	supportSvc *service.VendorSupportService
-	jwtSecret  []byte
 }
 
-func NewVendorHandler(svc *service.VendorService, teamSvc *service.TeamService, supportSvc *service.VendorSupportService, jwtSecret string) *VendorHandler {
-	return &VendorHandler{svc: svc, teamSvc: teamSvc, supportSvc: supportSvc, jwtSecret: []byte(jwtSecret)}
-}
-
-func (h *VendorHandler) optionalViewerID(c *gin.Context) uuid.UUID {
-	auth := c.GetHeader("Authorization")
-	if auth == "" {
-		return uuid.Nil
-	}
-	parts := strings.SplitN(auth, " ", 2)
-	if len(parts) != 2 || parts[0] != "Bearer" {
-		return uuid.Nil
-	}
-	claims, err := jwt.ValidateAccessToken(parts[1], h.jwtSecret)
-	if err != nil {
-		return uuid.Nil
-	}
-	id, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		return uuid.Nil
-	}
-	return id
-}
-
-func (h *VendorHandler) bearerClaims(c *gin.Context) (*jwt.AccessClaims, bool) {
-	auth := c.GetHeader("Authorization")
-	if auth == "" {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Authentication required")
-		return nil, false
-	}
-	parts := strings.SplitN(auth, " ", 2)
-	if len(parts) != 2 || parts[0] != "Bearer" {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid authorization header")
-		return nil, false
-	}
-	claims, err := jwt.ValidateAccessToken(parts[1], h.jwtSecret)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "TOKEN_EXPIRED", "Invalid or expired token")
-		return nil, false
-	}
-	return claims, true
-}
-
-func (h *VendorHandler) requirePlatformAdmin(c *gin.Context) (*jwt.AccessClaims, bool) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return nil, false
-	}
-	if claims.Role != "admin" {
-		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", "Admin role required")
-		return nil, false
-	}
-	return claims, true
-}
-
-func (h *VendorHandler) requireVendor(c *gin.Context) (uuid.UUID, bool) {
-	auth := c.GetHeader("Authorization")
-	if auth == "" {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Authentication required")
-		return uuid.Nil, false
-	}
-	parts := strings.SplitN(auth, " ", 2)
-	if len(parts) != 2 || parts[0] != "Bearer" {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid authorization header")
-		return uuid.Nil, false
-	}
-	claims, err := jwt.ValidateAccessToken(parts[1], h.jwtSecret)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "TOKEN_EXPIRED", "Invalid or expired token")
-		return uuid.Nil, false
-	}
-	if claims.Role != "vendor" {
-		ErrorResponse(c, http.StatusForbidden, "FORBIDDEN", "Vendor role required")
-		return uuid.Nil, false
-	}
-	id, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return uuid.Nil, false
-	}
-	return id, true
+func NewVendorHandler(svc *service.VendorService, teamSvc *service.TeamService, supportSvc *service.VendorSupportService) *VendorHandler {
+	return &VendorHandler{svc: svc, teamSvc: teamSvc, supportSvc: supportSvc}
 }
 
 // ListVendors godoc
@@ -153,7 +72,7 @@ func (h *VendorHandler) GetVendorBySlug(c *gin.Context) {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Slug is required")
 		return
 	}
-	viewer := h.optionalViewerID(c)
+	viewer := optionalUserID(c)
 	detail, err := h.svc.GetBySlug(c.Request.Context(), slug, viewer)
 	if err != nil {
 		if errors.Is(err, service.ErrNotFound) {
@@ -183,7 +102,7 @@ func (h *VendorHandler) GetVendorByID(c *gin.Context) {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
 		return
 	}
-	viewer := h.optionalViewerID(c)
+	viewer := optionalUserID(c)
 	detail, err := h.svc.GetByID(c.Request.Context(), id, viewer)
 	if err != nil {
 		if errors.Is(err, service.ErrNotFound) {
@@ -212,10 +131,7 @@ func (h *VendorHandler) GetVendorByID(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors [post]
 func (h *VendorHandler) CreateVendor(c *gin.Context) {
-	ownerID, ok := h.requireVendor(c)
-	if !ok {
-		return
-	}
+	ownerID := c.MustGet("user_id").(uuid.UUID)
 	var req dto.CreateVendorRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
@@ -254,15 +170,7 @@ func (h *VendorHandler) CreateVendor(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id} [put]
 func (h *VendorHandler) PutVendor(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -298,15 +206,7 @@ func (h *VendorHandler) PutVendor(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/status [put]
 func (h *VendorHandler) PutVendorStatus(c *gin.Context) {
-	claims, ok := h.requirePlatformAdmin(c)
-	if !ok {
-		return
-	}
-	adminID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	adminID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -356,18 +256,10 @@ func (h *VendorHandler) mapVendorMutationError(c *gin.Context, err error) {
 // @Failure      500    {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/logo [post]
 func (h *VendorHandler) PostLogo(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
+	userID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
-		return
-	}
-	userID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
 		return
 	}
 	fh, err := c.FormFile("file")
@@ -408,18 +300,10 @@ func (h *VendorHandler) PostLogo(c *gin.Context) {
 // @Failure      500    {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/banner [post]
 func (h *VendorHandler) PostBanner(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
+	userID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
-		return
-	}
-	userID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
 		return
 	}
 	fh, err := c.FormFile("file")
@@ -472,15 +356,7 @@ func (h *VendorHandler) mapUploadError(c *gin.Context, err error) {
 // @Failure      500  {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/users [get]
 func (h *VendorHandler) GetTeamMembers(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -513,15 +389,7 @@ func (h *VendorHandler) GetTeamMembers(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/invitations [post]
 func (h *VendorHandler) PostTeamInvitation(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -555,17 +423,10 @@ func (h *VendorHandler) PostTeamInvitation(c *gin.Context) {
 // @Failure      500    {object}  dto.SwaggerErrorResponse
 // @Router       /invitations/{token}/accept [post]
 func (h *VendorHandler) PostAcceptInvitation(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	userID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	userID := c.MustGet("user_id").(uuid.UUID)
+	userEmail := c.GetString("user_email")
 	token := strings.TrimSpace(c.Param("token"))
-	data, err := h.teamSvc.AcceptInvitation(c.Request.Context(), token, claims.Email, userID)
+	data, err := h.teamSvc.AcceptInvitation(c.Request.Context(), token, userEmail, userID)
 	if err != nil {
 		h.mapTeamError(c, err)
 		return
@@ -590,15 +451,7 @@ func (h *VendorHandler) PostAcceptInvitation(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/users/{userId} [put]
 func (h *VendorHandler) PutTeamMember(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -637,15 +490,7 @@ func (h *VendorHandler) PutTeamMember(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/users/{userId} [delete]
 func (h *VendorHandler) DeleteTeamMember(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -711,15 +556,7 @@ func (h *VendorHandler) mapTeamError(c *gin.Context, err error) {
 // @Failure      500  {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/bank-accounts [get]
 func (h *VendorHandler) GetBankAccounts(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -752,15 +589,7 @@ func (h *VendorHandler) GetBankAccounts(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/bank-accounts [post]
 func (h *VendorHandler) PostBankAccount(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -796,15 +625,7 @@ func (h *VendorHandler) PostBankAccount(c *gin.Context) {
 // @Failure      500         {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/bank-accounts/{accountId} [put]
 func (h *VendorHandler) PutBankAccount(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -842,15 +663,7 @@ func (h *VendorHandler) PutBankAccount(c *gin.Context) {
 // @Failure      500        {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/bank-accounts/{accountId} [delete]
 func (h *VendorHandler) DeleteBankAccount(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -883,15 +696,7 @@ func (h *VendorHandler) DeleteBankAccount(c *gin.Context) {
 // @Failure      500        {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/bank-accounts/{accountId}/primary [put]
 func (h *VendorHandler) PutBankAccountPrimary(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -922,15 +727,7 @@ func (h *VendorHandler) PutBankAccountPrimary(c *gin.Context) {
 // @Failure      500  {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/settings [get]
 func (h *VendorHandler) GetVendorSettings(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -961,15 +758,7 @@ func (h *VendorHandler) GetVendorSettings(c *gin.Context) {
 // @Failure      500      {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/settings/{key} [put]
 func (h *VendorHandler) PutVendorSetting(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -1006,15 +795,7 @@ func (h *VendorHandler) PutVendorSetting(c *gin.Context) {
 // @Failure      500         {object}  dto.SwaggerErrorResponse
 // @Router       /vendors/{id}/dashboard [get]
 func (h *VendorHandler) GetVendorDashboard(c *gin.Context) {
-	claims, ok := h.bearerClaims(c)
-	if !ok {
-		return
-	}
-	actorID, err := jwt.SubjectUUID(claims)
-	if err != nil {
-		ErrorResponse(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid token subject")
-		return
-	}
+	actorID := c.MustGet("user_id").(uuid.UUID)
 	vendorID, err := uuid.Parse(c.Param("id"))
 	if err != nil {
 		ErrorResponse(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid vendor ID")
@@ -1058,4 +839,18 @@ func (h *VendorHandler) mapSupportError(c *gin.Context, err error) {
 		}
 		ErrorResponse(c, http.StatusInternalServerError, "INTERNAL_ERROR", err.Error())
 	}
+}
+
+// optionalUserID reads user_id from context set by OptionalAuth middleware.
+// Returns uuid.Nil when no authenticated user is present.
+func optionalUserID(c *gin.Context) uuid.UUID {
+	val, exists := c.Get("user_id")
+	if !exists {
+		return uuid.Nil
+	}
+	id, ok := val.(uuid.UUID)
+	if !ok {
+		return uuid.Nil
+	}
+	return id
 }

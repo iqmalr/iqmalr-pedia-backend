@@ -1,0 +1,2213 @@
+[
+  {
+    "customer_email": "customer766@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-sofa-bed-3-seater-minimalis",
+        "variant_name": "Abu-abu Tua",
+        "quantity": 1,
+        "price": 3499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 766",
+      "phone": "082370198985",
+      "address_line1": "Jl. Anggrek No. 108 RT 01/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1418@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-sofa-bed-3-seater-minimalis",
+        "variant_name": "Abu-abu Tua",
+        "quantity": 1,
+        "price": 3499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1418",
+      "phone": "086605114638",
+      "address_line1": "Jl. Ahmad Yani No. 24 RT 03/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2437@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-sofa-l-shape-sudut-modern",
+        "variant_name": "L Right Abu-abu",
+        "quantity": 1,
+        "price": 5999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2437",
+      "phone": "085677979118",
+      "address_line1": "Jl. Veteran No. 195 RT 06/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2673@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-coffee-table-kayu-solid",
+        "variant_name": "Walnut Dark",
+        "quantity": 2,
+        "price": 1349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2673",
+      "phone": "086808087769",
+      "address_line1": "Jl. Flamboyan No. 117 RT 08/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2681@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-coffee-table-kayu-solid",
+        "variant_name": "Walnut Dark",
+        "quantity": 1,
+        "price": 1349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2681",
+      "phone": "088001333491",
+      "address_line1": "Jl. Gatot Subroto No. 174 RT 03/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer389@example.com",
+    "items": [
+      {
+        "product_slug": "informa-astoria-sofa-2-seater-fabric",
+        "variant_name": "Beige Cream Fabric",
+        "quantity": 1,
+        "price": 4299000
+      },
+      {
+        "product_slug": "courts-display-shelf-wall-unit-5-tier",
+        "variant_name": "Dark Wood Grain",
+        "quantity": 1,
+        "price": 1499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 389",
+      "phone": "082352252565",
+      "address_line1": "Jl. Anggrek No. 32 RT 08/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer612@example.com",
+    "items": [
+      {
+        "product_slug": "informa-astoria-sofa-2-seater-fabric",
+        "variant_name": "Light Grey Fabric",
+        "quantity": 1,
+        "price": 4299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 612",
+      "phone": "081101909837",
+      "address_line1": "Jl. Dahlia No. 41 RT 02/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer447@example.com",
+    "items": [
+      {
+        "product_slug": "informa-astoria-sofa-2-seater-fabric",
+        "variant_name": "Beige Cream Fabric",
+        "quantity": 1,
+        "price": 4299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 447",
+      "phone": "086547808592",
+      "address_line1": "Jl. Kartini No. 137 RT 07/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2510@example.com",
+    "items": [
+      {
+        "product_slug": "informa-verona-tv-cabinet-160cm",
+        "variant_name": "Sonoma Oak",
+        "quantity": 1,
+        "price": 2699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2510",
+      "phone": "085359309712",
+      "address_line1": "Jl. Kartini No. 107 RT 02/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2456@example.com",
+    "items": [
+      {
+        "product_slug": "informa-verona-tv-cabinet-160cm",
+        "variant_name": "White Stained Oak",
+        "quantity": 1,
+        "price": 2699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2456",
+      "phone": "082938728564",
+      "address_line1": "Jl. Melati No. 170 RT 03/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer640@example.com",
+    "items": [
+      {
+        "product_slug": "informa-nordic-bookshelf-5-tier",
+        "variant_name": "White Matte",
+        "quantity": 1,
+        "price": 1899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 640",
+      "phone": "083899463625",
+      "address_line1": "Jl. Sudirman No. 182 RT 04/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2598@example.com",
+    "items": [
+      {
+        "product_slug": "informa-nordic-bookshelf-5-tier",
+        "variant_name": "White Matte",
+        "quantity": 1,
+        "price": 1899000
+      },
+      {
+        "product_slug": "graver-side-table-nordic-round",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2598",
+      "phone": "084040096546",
+      "address_line1": "Jl. Diponegoro No. 194 RT 03/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1258@example.com",
+    "items": [
+      {
+        "product_slug": "graver-recliner-sofa-1-seater-electric",
+        "variant_name": "Black Leather",
+        "quantity": 1,
+        "price": 4999000
+      },
+      {
+        "product_slug": "boxliving-oslo-sofa-25-seater-linen-beige",
+        "variant_name": "Linen Grey",
+        "quantity": 1,
+        "price": 5699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1258",
+      "phone": "086645351800",
+      "address_line1": "Jl. Kartini No. 158 RT 08/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer134@example.com",
+    "items": [
+      {
+        "product_slug": "graver-tv-stand-industrial-150cm-metal-wood",
+        "variant_name": "Rustic Brown",
+        "quantity": 1,
+        "price": 1799000
+      },
+      {
+        "product_slug": "willow-tv-console-160cm-gold-metal-legs",
+        "variant_name": "Matte White Body",
+        "quantity": 1,
+        "price": 2999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 134",
+      "phone": "083364003686",
+      "address_line1": "Jl. Dahlia No. 18 RT 06/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1130@example.com",
+    "items": [
+      {
+        "product_slug": "graver-tv-stand-industrial-150cm-metal-wood",
+        "variant_name": "Rustic Brown",
+        "quantity": 1,
+        "price": 1799000
+      },
+      {
+        "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+        "variant_name": "Full Set Grey Fabric",
+        "quantity": 1,
+        "price": 9999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1130",
+      "phone": "082314365048",
+      "address_line1": "Jl. Thamrin No. 74 RT 05/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer252@example.com",
+    "items": [
+      {
+        "product_slug": "graver-side-table-nordic-round",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 449000
+      },
+      {
+        "product_slug": "deko-prima-nakas-laci-2-drawer-bedside",
+        "variant_name": "Walnut Wood Grain",
+        "quantity": 1,
+        "price": 489000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 252",
+      "phone": "088935118954",
+      "address_line1": "Jl. Pahlawan No. 128 RT 06/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer444@example.com",
+    "items": [
+      {
+        "product_slug": "graver-side-table-nordic-round",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 444",
+      "phone": "082016125643",
+      "address_line1": "Jl. Veteran No. 150 RT 09/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1749@example.com",
+    "items": [
+      {
+        "product_slug": "graver-side-table-nordic-round",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1749",
+      "phone": "084659123618",
+      "address_line1": "Jl. Merdeka No. 159 RT 07/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer593@example.com",
+    "items": [
+      {
+        "product_slug": "homeco-scandi-sofa-3-seater-kain-linen",
+        "variant_name": "Linen Beige",
+        "quantity": 1,
+        "price": 3799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 593",
+      "phone": "081019490639",
+      "address_line1": "Jl. Merdeka No. 179 RT 08/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer794@example.com",
+    "items": [
+      {
+        "product_slug": "homeco-scandi-sofa-3-seater-kain-linen",
+        "variant_name": "Linen Beige",
+        "quantity": 1,
+        "price": 3799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 794",
+      "phone": "083876873429",
+      "address_line1": "Jl. Ahmad Yani No. 81 RT 04/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer12@example.com",
+    "items": [
+      {
+        "product_slug": "homeco-meja-tv-minimalis-putih-140cm",
+        "variant_name": "Putih Doff",
+        "quantity": 2,
+        "price": 1599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 12",
+      "phone": "087983272358",
+      "address_line1": "Jl. Veteran No. 78 RT 09/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer946@example.com",
+    "items": [
+      {
+        "product_slug": "homeco-rak-dinding-floating-4-shelf",
+        "variant_name": "White 4 Level",
+        "quantity": 1,
+        "price": 799000
+      },
+      {
+        "product_slug": "informa-verona-tv-cabinet-160cm",
+        "variant_name": "Sonoma Oak",
+        "quantity": 1,
+        "price": 2699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 946",
+      "phone": "086850338428",
+      "address_line1": "Jl. Merdeka No. 193 RT 03/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2418@example.com",
+    "items": [
+      {
+        "product_slug": "homeco-rak-dinding-floating-4-shelf",
+        "variant_name": "Black 4 Level",
+        "quantity": 1,
+        "price": 829000
+      },
+      {
+        "product_slug": "ikea-besta-tv-unit-with-drawers-180x42x39cm",
+        "variant_name": "Hasslarp Light Grey",
+        "quantity": 1,
+        "price": 2799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2418",
+      "phone": "087219204384",
+      "address_line1": "Jl. Flamboyan No. 10 RT 03/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer455@example.com",
+    "items": [
+      {
+        "product_slug": "homeco-rak-dinding-floating-4-shelf",
+        "variant_name": "White 4 Level",
+        "quantity": 2,
+        "price": 799000
+      },
+      {
+        "product_slug": "deko-prima-sofa-minimalis-2-seater-oscar",
+        "variant_name": "Coklat Oscar",
+        "quantity": 2,
+        "price": 2299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 455",
+      "phone": "083354877423",
+      "address_line1": "Jl. Melati No. 169 RT 09/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2524@example.com",
+    "items": [
+      {
+        "product_slug": "aero-sofa-modular-sectional-customizable",
+        "variant_name": "3 Module Basic Set",
+        "quantity": 1,
+        "price": 8999000
+      },
+      {
+        "product_slug": "homeco-rak-dinding-floating-4-shelf",
+        "variant_name": "Black 4 Level",
+        "quantity": 2,
+        "price": 829000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2524",
+      "phone": "082878721355",
+      "address_line1": "Jl. Pemuda No. 60 RT 10/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer623@example.com",
+    "items": [
+      {
+        "product_slug": "aero-sofa-modular-sectional-customizable",
+        "variant_name": "3 Module Basic Set",
+        "quantity": 2,
+        "price": 8999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 623",
+      "phone": "089611757585",
+      "address_line1": "Jl. Sudirman No. 53 RT 09/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1689@example.com",
+    "items": [
+      {
+        "product_slug": "aero-meja-tamu-marmer-look-120cm",
+        "variant_name": "White Marble + Gold",
+        "quantity": 1,
+        "price": 2199000
+      },
+      {
+        "product_slug": "ikea-lack-side-table-white-55x55cm",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1689",
+      "phone": "089704631854",
+      "address_line1": "Jl. Kenanga No. 51 RT 10/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1081@example.com",
+    "items": [
+      {
+        "product_slug": "aero-rak-tv-low-profile-industrial",
+        "variant_name": "Black Metal + Rustic Wood",
+        "quantity": 1,
+        "price": 1999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1081",
+      "phone": "081060021579",
+      "address_line1": "Jl. Flamboyan No. 169 RT 07/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer225@example.com",
+    "items": [
+      {
+        "product_slug": "aero-rak-tv-low-profile-industrial",
+        "variant_name": "Black Metal + Rustic Wood",
+        "quantity": 2,
+        "price": 1999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 225",
+      "phone": "083159027674",
+      "address_line1": "Jl. Flamboyan No. 166 RT 09/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer783@example.com",
+    "items": [
+      {
+        "product_slug": "furninova-chesterfield-sofa-2-seater-kulit",
+        "variant_name": "Vintage Tan Leather",
+        "quantity": 1,
+        "price": 7999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 783",
+      "phone": "083726649258",
+      "address_line1": "Jl. Melati No. 115 RT 02/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer600@example.com",
+    "items": [
+      {
+        "product_slug": "furninova-chesterfield-sofa-2-seater-kulit",
+        "variant_name": "Deep Brown Leather",
+        "quantity": 1,
+        "price": 7499000
+      },
+      {
+        "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+        "variant_name": "L Left Beige",
+        "quantity": 1,
+        "price": 6799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 600",
+      "phone": "083733266054",
+      "address_line1": "Jl. Sudirman No. 194 RT 10/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1643@example.com",
+    "items": [
+      {
+        "product_slug": "furninova-accent-chair-wingback-fabric",
+        "variant_name": "Emerald Green Velvet",
+        "quantity": 1,
+        "price": 2499000
+      },
+      {
+        "product_slug": "ikea-besta-tv-unit-with-drawers-180x42x39cm",
+        "variant_name": "Lappviken Black-Brown",
+        "quantity": 1,
+        "price": 2799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1643",
+      "phone": "089524925527",
+      "address_line1": "Jl. Mawar No. 25 RT 07/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1485@example.com",
+    "items": [
+      {
+        "product_slug": "furninova-accent-chair-wingback-fabric",
+        "variant_name": "Dusty Blue Velvet",
+        "quantity": 1,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1485",
+      "phone": "083213749900",
+      "address_line1": "Jl. Rambutan No. 112 RT 09/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer902@example.com",
+    "items": [
+      {
+        "product_slug": "furninova-accent-chair-wingback-fabric",
+        "variant_name": "Dusty Blue Velvet",
+        "quantity": 2,
+        "price": 2499000
+      },
+      {
+        "product_slug": "deko-prima-meja-tv-rack-120cm-modern",
+        "variant_name": "White Modern",
+        "quantity": 1,
+        "price": 1199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 902",
+      "phone": "089072339049",
+      "address_line1": "Jl. Kartini No. 50 RT 10/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1986@example.com",
+    "items": [
+      {
+        "product_slug": "furninova-console-table-entryway-marble-top",
+        "variant_name": "White Marble + Gold",
+        "quantity": 1,
+        "price": 1799000
+      },
+      {
+        "product_slug": "urban-icon-coffee-table-glass-metal-round",
+        "variant_name": "Clear Glass + Gold",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1986",
+      "phone": "087926249188",
+      "address_line1": "Jl. Pahlawan No. 179 RT 03/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1637@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-sofa-minimalis-2-seater-oscar",
+        "variant_name": "Coklat Oscar",
+        "quantity": 1,
+        "price": 2299000
+      },
+      {
+        "product_slug": "homeco-rak-dinding-floating-4-shelf",
+        "variant_name": "White 4 Level",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1637",
+      "phone": "087908355329",
+      "address_line1": "Jl. Gatot Subroto No. 167 RT 03/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer9@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-meja-tv-rack-120cm-modern",
+        "variant_name": "White Modern",
+        "quantity": 1,
+        "price": 1199000
+      },
+      {
+        "product_slug": "homeco-rak-dinding-floating-4-shelf",
+        "variant_name": "White 4 Level",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 9",
+      "phone": "082054027341",
+      "address_line1": "Jl. Veteran No. 191 RT 05/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2423@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-nakas-laci-2-drawer-bedside",
+        "variant_name": "Walnut Wood Grain",
+        "quantity": 1,
+        "price": 489000
+      },
+      {
+        "product_slug": "aero-meja-tamu-marmer-look-120cm",
+        "variant_name": "White Marble + Gold",
+        "quantity": 1,
+        "price": 2199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2423",
+      "phone": "086490971051",
+      "address_line1": "Jl. Melati No. 8 RT 01/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer537@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-nakas-laci-2-drawer-bedside",
+        "variant_name": "Walnut Wood Grain",
+        "quantity": 1,
+        "price": 489000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 537",
+      "phone": "084731928501",
+      "address_line1": "Jl. Anggrek No. 25 RT 08/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer888@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-nakas-laci-2-drawer-bedside",
+        "variant_name": "White Glossy",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 888",
+      "phone": "084533475717",
+      "address_line1": "Jl. Mawar No. 113 RT 06/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer210@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-loft-sofa-bed-recliner-manual",
+        "variant_name": "Grey Linen",
+        "quantity": 1,
+        "price": 4299000
+      },
+      {
+        "product_slug": "west-elm-media-console-acrylic-door-72-inch",
+        "variant_name": "Acrylic Fluted + Walnut",
+        "quantity": 1,
+        "price": 8999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 210",
+      "phone": "082821535771",
+      "address_line1": "Jl. Kartini No. 126 RT 08/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2015@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-loft-sofa-bed-recliner-manual",
+        "variant_name": "Grey Linen",
+        "quantity": 1,
+        "price": 4299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2015",
+      "phone": "084820989547",
+      "address_line1": "Jl. Pemuda No. 166 RT 04/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer355@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-entertainment-unit-180cm-wide",
+        "variant_name": "Matte Black",
+        "quantity": 1,
+        "price": 3299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 355",
+      "phone": "086242177988",
+      "address_line1": "Jl. Mawar No. 185 RT 04/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2113@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-entertainment-unit-180cm-wide",
+        "variant_name": "Walnut Matte",
+        "quantity": 1,
+        "price": 3499000
+      },
+      {
+        "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+        "variant_name": "Canvas Charcoal",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2113",
+      "phone": "085727678475",
+      "address_line1": "Jl. Pemuda No. 92 RT 02/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1201@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-bookcase-floor-to-ceiling-200cm",
+        "variant_name": "Oak Effect",
+        "quantity": 1,
+        "price": 2649000
+      },
+      {
+        "product_slug": "olivia-sofa-bed-3-seater-minimalis",
+        "variant_name": "Abu-abu Tua",
+        "quantity": 2,
+        "price": 3499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1201",
+      "phone": "081721352872",
+      "address_line1": "Jl. Pemuda No. 190 RT 02/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer510@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-sofa-bean-bag-giant-jumbo",
+        "variant_name": "Khaki Beige",
+        "quantity": 1,
+        "price": 1499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 510",
+      "phone": "088209055388",
+      "address_line1": "Jl. Melati No. 2 RT 01/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2443@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-coffee-table-glass-metal-round",
+        "variant_name": "Smoked Glass + Black",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2443",
+      "phone": "089778694670",
+      "address_line1": "Jl. Rambutan No. 38 RT 04/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer405@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-coffee-table-glass-metal-round",
+        "variant_name": "Clear Glass + Gold",
+        "quantity": 1,
+        "price": 899000
+      },
+      {
+        "product_slug": "boxliving-helsinki-bookroom-divider-180cm",
+        "variant_name": "Birch Plywood Natural",
+        "quantity": 2,
+        "price": 2799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 405",
+      "phone": "082126305768",
+      "address_line1": "Jl. Thamrin No. 154 RT 06/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1156@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-tv-stand-marble-white-130cm",
+        "variant_name": "White Marble",
+        "quantity": 2,
+        "price": 1699000
+      },
+      {
+        "product_slug": "graver-tv-stand-industrial-150cm-metal-wood",
+        "variant_name": "Rustic Brown",
+        "quantity": 1,
+        "price": 1799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1156",
+      "phone": "083402460868",
+      "address_line1": "Jl. Thamrin No. 153 RT 04/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer97@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-tv-stand-marble-white-130cm",
+        "variant_name": "White Marble",
+        "quantity": 2,
+        "price": 1699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 97",
+      "phone": "088578665749",
+      "address_line1": "Jl. Mawar No. 126 RT 10/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1677@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-tv-stand-marble-white-130cm",
+        "variant_name": "White Marble",
+        "quantity": 1,
+        "price": 1699000
+      },
+      {
+        "product_slug": "furninova-console-table-entryway-marble-top",
+        "variant_name": "White Marble + Gold",
+        "quantity": 1,
+        "price": 1799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1677",
+      "phone": "081005329999",
+      "address_line1": "Jl. Imam Bonjol No. 5 RT 04/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2229@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-mid-century-sofa-3-seater-show-wood",
+        "variant_name": "Performance Heathered Twill Charcoal",
+        "quantity": 1,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2229",
+      "phone": "087264451124",
+      "address_line1": "Jl. Pahlawan No. 163 RT 09/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1545@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-mid-century-sofa-3-seater-show-wood",
+        "variant_name": "Performance Basket Weave Oatmeal",
+        "quantity": 1,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1545",
+      "phone": "082733046701",
+      "address_line1": "Jl. Sudirman No. 158 RT 04/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2677@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-media-console-acrylic-door-72-inch",
+        "variant_name": "Acrylic Fluted + Walnut",
+        "quantity": 1,
+        "price": 8999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2677",
+      "phone": "089797283743",
+      "address_line1": "Jl. Sudirman No. 117 RT 02/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1136@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-media-console-acrylic-door-72-inch",
+        "variant_name": "Acrylic Fluted + Walnut",
+        "quantity": 1,
+        "price": 8999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1136",
+      "phone": "086975246099",
+      "address_line1": "Jl. Kartini No. 25 RT 06/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1761@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-bookcase-tower-etagere-metal",
+        "variant_name": "Antique Bronze",
+        "quantity": 1,
+        "price": 5999000
+      },
+      {
+        "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+        "variant_name": "L Right Grey",
+        "quantity": 1,
+        "price": 6799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1761",
+      "phone": "084639814878",
+      "address_line1": "Jl. Gatot Subroto No. 99 RT 04/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer654@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-bookcase-tower-etagere-metal",
+        "variant_name": "Antique Bronze",
+        "quantity": 2,
+        "price": 5999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 654",
+      "phone": "083057207569",
+      "address_line1": "Jl. Melati No. 117 RT 09/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2273@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-klippan-2-seat-sofa-cover",
+        "variant_name": "Cover Grey",
+        "quantity": 1,
+        "price": 4999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2273",
+      "phone": "083792084771",
+      "address_line1": "Jl. Sudirman No. 83 RT 04/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1905@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-besta-tv-unit-with-drawers-180x42x39cm",
+        "variant_name": "Hasslarp Light Grey",
+        "quantity": 1,
+        "price": 2799000
+      },
+      {
+        "product_slug": "furninova-chesterfield-sofa-2-seater-kulit",
+        "variant_name": "Vintage Tan Leather",
+        "quantity": 1,
+        "price": 7999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1905",
+      "phone": "085871165179",
+      "address_line1": "Jl. Imam Bonjol No. 53 RT 04/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer436@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-billy-bookcase-80x28x202cm-white",
+        "variant_name": "Black-Brown",
+        "quantity": 1,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 436",
+      "phone": "087378783144",
+      "address_line1": "Jl. Ahmad Yani No. 157 RT 07/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1940@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-billy-bookcase-80x28x202cm-white",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1940",
+      "phone": "086024263471",
+      "address_line1": "Jl. Diponegoro No. 109 RT 02/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer191@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-billy-bookcase-80x28x202cm-white",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 1299000
+      },
+      {
+        "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+        "variant_name": "Canvas Charcoal",
+        "quantity": 2,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 191",
+      "phone": "084828121895",
+      "address_line1": "Jl. Kenanga No. 19 RT 07/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1076@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-lack-side-table-white-55x55cm",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "olivia-sofa-l-shape-sudut-modern",
+        "variant_name": "L Right Abu-abu",
+        "quantity": 1,
+        "price": 5999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1076",
+      "phone": "088476226097",
+      "address_line1": "Jl. Pemuda No. 170 RT 04/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2658@example.com",
+    "items": [
+      {
+        "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+        "variant_name": "Full Set Beige Fabric",
+        "quantity": 1,
+        "price": 9999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2658",
+      "phone": "086123348269",
+      "address_line1": "Jl. Dahlia No. 166 RT 10/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer997@example.com",
+    "items": [
+      {
+        "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+        "variant_name": "Full Set Beige Fabric",
+        "quantity": 1,
+        "price": 9999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 997",
+      "phone": "085472259211",
+      "address_line1": "Jl. Veteran No. 68 RT 08/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer995@example.com",
+    "items": [
+      {
+        "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+        "variant_name": "Full Set Grey Fabric",
+        "quantity": 1,
+        "price": 9999000
+      },
+      {
+        "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+        "variant_name": "Emerald Green Velvet",
+        "quantity": 1,
+        "price": 4699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 995",
+      "phone": "087830540803",
+      "address_line1": "Jl. Dahlia No. 114 RT 01/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer867@example.com",
+    "items": [
+      {
+        "product_slug": "courts-tv-cabinet-entertainment-center-170cm",
+        "variant_name": "Walnut Veneer",
+        "quantity": 1,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 867",
+      "phone": "088174911732",
+      "address_line1": "Jl. Diponegoro No. 155 RT 07/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer478@example.com",
+    "items": [
+      {
+        "product_slug": "courts-tv-cabinet-entertainment-center-170cm",
+        "variant_name": "Walnut Veneer",
+        "quantity": 1,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 478",
+      "phone": "086082916724",
+      "address_line1": "Jl. Gatot Subroto No. 139 RT 03/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer946@example.com",
+    "items": [
+      {
+        "product_slug": "courts-tv-cabinet-entertainment-center-170cm",
+        "variant_name": "Walnut Veneer",
+        "quantity": 1,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 946",
+      "phone": "083429866302",
+      "address_line1": "Jl. Anggrek No. 24 RT 03/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2649@example.com",
+    "items": [
+      {
+        "product_slug": "courts-display-shelf-wall-unit-5-tier",
+        "variant_name": "Dark Wood Grain",
+        "quantity": 1,
+        "price": 1499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2649",
+      "phone": "086175047416",
+      "address_line1": "Jl. Ahmad Yani No. 123 RT 06/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2284@example.com",
+    "items": [
+      {
+        "product_slug": "courts-display-shelf-wall-unit-5-tier",
+        "variant_name": "Dark Wood Grain",
+        "quantity": 1,
+        "price": 1499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2284",
+      "phone": "087283167875",
+      "address_line1": "Jl. Kenanga No. 31 RT 04/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1578@example.com",
+    "items": [
+      {
+        "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+        "variant_name": "L Right Grey",
+        "quantity": 1,
+        "price": 6799000
+      },
+      {
+        "product_slug": "furninova-accent-chair-wingback-fabric",
+        "variant_name": "Emerald Green Velvet",
+        "quantity": 2,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1578",
+      "phone": "082599802411",
+      "address_line1": "Jl. Anggrek No. 38 RT 08/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer79@example.com",
+    "items": [
+      {
+        "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+        "variant_name": "L Right Grey",
+        "quantity": 1,
+        "price": 6799000
+      },
+      {
+        "product_slug": "boxliving-helsinki-bookroom-divider-180cm",
+        "variant_name": "Birch Plywood Natural",
+        "quantity": 1,
+        "price": 2799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 79",
+      "phone": "085589217021",
+      "address_line1": "Jl. Anggrek No. 50 RT 03/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2094@example.com",
+    "items": [
+      {
+        "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+        "variant_name": "L Right Grey",
+        "quantity": 2,
+        "price": 6799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2094",
+      "phone": "081511935038",
+      "address_line1": "Jl. Mawar No. 125 RT 10/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2699@example.com",
+    "items": [
+      {
+        "product_slug": "expo-meja-kopi-rotating-center-table",
+        "variant_name": "White Marble + Gold",
+        "quantity": 2,
+        "price": 1699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2699",
+      "phone": "089108409171",
+      "address_line1": "Jl. Ahmad Yani No. 38 RT 02/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1134@example.com",
+    "items": [
+      {
+        "product_slug": "expo-meja-kopi-rotating-center-table",
+        "variant_name": "White Marble + Gold",
+        "quantity": 1,
+        "price": 1699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1134",
+      "phone": "086703070597",
+      "address_line1": "Jl. Gatot Subroto No. 107 RT 05/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer456@example.com",
+    "items": [
+      {
+        "product_slug": "expo-rak-tv-minimalis-putih-140cm",
+        "variant_name": "Putih Doff Standard",
+        "quantity": 1,
+        "price": 1399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 456",
+      "phone": "086649577471",
+      "address_line1": "Jl. Pahlawan No. 13 RT 03/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer680@example.com",
+    "items": [
+      {
+        "product_slug": "expo-rak-tv-minimalis-putih-140cm",
+        "variant_name": "Putih Doff Standard",
+        "quantity": 1,
+        "price": 1399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 680",
+      "phone": "089674002695",
+      "address_line1": "Jl. Pahlawan No. 193 RT 04/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1957@example.com",
+    "items": [
+      {
+        "product_slug": "expo-rak-tv-minimalis-putih-140cm",
+        "variant_name": "Putih Doff Standard",
+        "quantity": 1,
+        "price": 1399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1957",
+      "phone": "087867988579",
+      "address_line1": "Jl. Kenanga No. 74 RT 07/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer181@example.com",
+    "items": [
+      {
+        "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+        "variant_name": "Emerald Green Velvet",
+        "quantity": 2,
+        "price": 4699000
+      },
+      {
+        "product_slug": "ikea-klippan-2-seat-sofa-cover",
+        "variant_name": "Cover Grey",
+        "quantity": 1,
+        "price": 4999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 181",
+      "phone": "085880105641",
+      "address_line1": "Jl. Pemuda No. 48 RT 07/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1148@example.com",
+    "items": [
+      {
+        "product_slug": "willow-marble-coffee-table-rectangle-130cm",
+        "variant_name": "Calacatta Gold",
+        "quantity": 1,
+        "price": 2399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1148",
+      "phone": "086083349754",
+      "address_line1": "Jl. Mangga No. 28 RT 02/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer761@example.com",
+    "items": [
+      {
+        "product_slug": "willow-tv-console-160cm-gold-metal-legs",
+        "variant_name": "Matte White Body",
+        "quantity": 1,
+        "price": 2999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 761",
+      "phone": "086268139039",
+      "address_line1": "Jl. Kenanga No. 154 RT 01/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer236@example.com",
+    "items": [
+      {
+        "product_slug": "willow-tv-console-160cm-gold-metal-legs",
+        "variant_name": "Matte White Body",
+        "quantity": 1,
+        "price": 2999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 236",
+      "phone": "084102300365",
+      "address_line1": "Jl. Thamrin No. 163 RT 02/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer800@example.com",
+    "items": [
+      {
+        "product_slug": "willow-tv-console-160cm-gold-metal-legs",
+        "variant_name": "Matte White Body",
+        "quantity": 2,
+        "price": 2999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 800",
+      "phone": "087261908294",
+      "address_line1": "Jl. Pemuda No. 92 RT 06/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2106@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-nemo-3-seater-sofa-fabric-light-gray",
+        "variant_name": "Light Grey",
+        "quantity": 1,
+        "price": 5499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2106",
+      "phone": "088025606436",
+      "address_line1": "Jl. Pemuda No. 50 RT 03/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer506@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-tv-board-150cm-natural-oak-finish",
+        "variant_name": "Natural Oak",
+        "quantity": 1,
+        "price": 2299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 506",
+      "phone": "082101880183",
+      "address_line1": "Jl. Pahlawan No. 97 RT 06/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2200@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-tv-board-150cm-natural-oak-finish",
+        "variant_name": "Natural Oak",
+        "quantity": 1,
+        "price": 2299000
+      },
+      {
+        "product_slug": "homeco-meja-tv-minimalis-putih-140cm",
+        "variant_name": "Putih Doff",
+        "quantity": 1,
+        "price": 1599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2200",
+      "phone": "086357415791",
+      "address_line1": "Jl. Dahlia No. 56 RT 09/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer750@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-low-bookshelf-4-tier-width-100cm",
+        "variant_name": "Oak Laminate",
+        "quantity": 1,
+        "price": 1599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 750",
+      "phone": "086525826412",
+      "address_line1": "Jl. Kartini No. 175 RT 04/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1775@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-low-bookshelf-4-tier-width-100cm",
+        "variant_name": "White Laminate",
+        "quantity": 1,
+        "price": 1599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1775",
+      "phone": "087013950736",
+      "address_line1": "Jl. Gatot Subroto No. 33 RT 10/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer492@example.com",
+    "items": [
+      {
+        "product_slug": "boxliving-oslo-sofa-25-seater-linen-beige",
+        "variant_name": "Linen Grey",
+        "quantity": 1,
+        "price": 5699000
+      },
+      {
+        "product_slug": "aero-rak-tv-low-profile-industrial",
+        "variant_name": "Black Metal + Rustic Wood",
+        "quantity": 1,
+        "price": 1999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 492",
+      "phone": "084113367957",
+      "address_line1": "Jl. Melati No. 140 RT 04/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1365@example.com",
+    "items": [
+      {
+        "product_slug": "boxliving-stockholm-tv-unit-walnut-170cm",
+        "variant_name": "American Walnut",
+        "quantity": 1,
+        "price": 3499000
+      },
+      {
+        "product_slug": "olivia-sofa-l-shape-sudut-modern",
+        "variant_name": "L Left Beige",
+        "quantity": 1,
+        "price": 5999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1365",
+      "phone": "085573650920",
+      "address_line1": "Jl. Merdeka No. 168 RT 04/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1032@example.com",
+    "items": [
+      {
+        "product_slug": "boxliving-helsinki-bookroom-divider-180cm",
+        "variant_name": "Birch Plywood Natural",
+        "quantity": 1,
+        "price": 2799000
+      },
+      {
+        "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+        "variant_name": "Emerald Green Velvet",
+        "quantity": 1,
+        "price": 4699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1032",
+      "phone": "089596963724",
+      "address_line1": "Jl. Kenanga No. 178 RT 05/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2602@example.com",
+    "items": [
+      {
+        "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+        "variant_name": "Canvas Khaki",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2602",
+      "phone": "083545837456",
+      "address_line1": "Jl. Diponegoro No. 22 RT 05/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1821@example.com",
+    "items": [
+      {
+        "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+        "variant_name": "Canvas Khaki",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1821",
+      "phone": "088024054452",
+      "address_line1": "Jl. Mawar No. 64 RT 10/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer416@example.com",
+    "items": [
+      {
+        "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+        "variant_name": "Canvas Terracotta",
+        "quantity": 2,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 416",
+      "phone": "088777709487",
+      "address_line1": "Jl. Mangga No. 132 RT 06/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  }
+]

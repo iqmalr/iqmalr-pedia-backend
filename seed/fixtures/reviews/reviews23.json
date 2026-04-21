@@ -1,0 +1,2389 @@
+[
+  {
+    "product_slug": "wardah-lightening-gentle-wash",
+    "reviewer_email": "customer556@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "wardah-lightening-gentle-wash",
+    "reviewer_email": "customer2392@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "wardah-lightening-gentle-wash",
+    "reviewer_email": "customer570@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "scarlett-brightly-ever-after-serum",
+    "reviewer_email": "customer1097@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "scarlett-brightly-ever-after-serum",
+    "reviewer_email": "customer1094@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "emina-bright-stuff-tone-up-cream",
+    "reviewer_email": "customer1596@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "somethinc-niacinamide-moisture-silky-serum",
+    "reviewer_email": "customer1465@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "somethinc-niacinamide-moisture-silky-serum",
+    "reviewer_email": "customer2048@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "avoskin-perfect-hydrating-treatment-essence",
+    "reviewer_email": "customer670@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "ms-glow-acne-series-toner",
+    "reviewer_email": "customer684@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "ms-glow-acne-series-toner",
+    "reviewer_email": "customer1830@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "wardah-c-defense-dd-cream",
+    "reviewer_email": "customer2121@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "scarlett-acne-essence-toner",
+    "reviewer_email": "customer1130@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "emina-bare-with-me-mineral-cushion",
+    "reviewer_email": "customer1949@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "somethinc-low-ph-cleansing-gel",
+    "reviewer_email": "customer1549@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "avoskin-miraculous-retinol-toner",
+    "reviewer_email": "customer1954@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "ms-glow-brightening-night-cream",
+    "reviewer_email": "customer393@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "wardah-hydra-rose-gel-moisturizer",
+    "reviewer_email": "customer2315@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "wardah-hydra-rose-gel-moisturizer",
+    "reviewer_email": "customer959@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "scarlett-freshly-body-lotion",
+    "reviewer_email": "customer2379@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "scarlett-freshly-body-lotion",
+    "reviewer_email": "customer763@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "emina-sun-battle-spf-45",
+    "reviewer_email": "customer353@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "emina-sun-battle-spf-45",
+    "reviewer_email": "customer1366@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "emina-sun-battle-spf-45",
+    "reviewer_email": "customer2121@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "somethinc-aloe-benta-soothing-gel",
+    "reviewer_email": "customer1467@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "somethinc-aloe-benta-soothing-gel",
+    "reviewer_email": "customer1479@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "avoskin-intensive-nourishing-eye-cream",
+    "reviewer_email": "customer2461@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "avoskin-intensive-nourishing-eye-cream",
+    "reviewer_email": "customer811@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "avoskin-intensive-nourishing-eye-cream",
+    "reviewer_email": "customer2565@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-series-day-cream",
+    "reviewer_email": "customer1941@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-series-day-cream",
+    "reviewer_email": "customer439@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-series-day-cream",
+    "reviewer_email": "customer368@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "wardah-perfect-bright-lightening-cream",
+    "reviewer_email": "customer150@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "scarlett-whitening-body-scrub",
+    "reviewer_email": "customer2134@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "scarlett-whitening-body-scrub",
+    "reviewer_email": "customer447@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "emina-double-blast-moisturizing-cream",
+    "reviewer_email": "customer1964@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "emina-double-blast-moisturizing-cream",
+    "reviewer_email": "customer704@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "emina-double-blast-moisturizing-cream",
+    "reviewer_email": "customer804@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "somethinc-heroine-skin-matte-moisturizer",
+    "reviewer_email": "customer2465@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "somethinc-heroine-skin-matte-moisturizer",
+    "reviewer_email": "customer2450@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "avoskin-advanced-action-serum",
+    "reviewer_email": "customer1415@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "avoskin-advanced-action-serum",
+    "reviewer_email": "customer776@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "avoskin-advanced-action-serum",
+    "reviewer_email": "customer1745@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "ms-glow-acne-spot-treatment-gel",
+    "reviewer_email": "customer1697@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "wardah-perfect-bright-creamy-foam",
+    "reviewer_email": "customer1711@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "wardah-perfect-bright-creamy-foam",
+    "reviewer_email": "customer2486@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "scarlett-whitening-face-mist",
+    "reviewer_email": "customer861@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "scarlett-whitening-face-mist",
+    "reviewer_email": "customer928@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "emina-acne-solution-face-powder",
+    "reviewer_email": "customer1609@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "somethinc-barrier-protect-sunscreen",
+    "reviewer_email": "customer883@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "avoskin-miraculous-retinol-toner-level-2",
+    "reviewer_email": "customer1094@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "ms-glow-brightening-toner",
+    "reviewer_email": "customer1093@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "wardah-everyday-luminous-cc-cream",
+    "reviewer_email": "customer734@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "scarlett-whitening-night-cream",
+    "reviewer_email": "customer1201@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "emina-bright-stuff-face-wash",
+    "reviewer_email": "customer742@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "emina-bright-stuff-face-wash",
+    "reviewer_email": "customer2540@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "emina-bright-stuff-face-wash",
+    "reviewer_email": "customer2609@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "somethinc-1-percent-retinol-night-serum",
+    "reviewer_email": "customer1583@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "somethinc-1-percent-retinol-night-serum",
+    "reviewer_email": "customer2591@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "avoskin-perfect-hydrating-treatment-essence-100ml",
+    "reviewer_email": "customer579@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "ms-glow-acne-cream",
+    "reviewer_email": "customer506@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "ms-glow-acne-cream",
+    "reviewer_email": "customer649@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "wardah-lightening-day-cream-step-2",
+    "reviewer_email": "customer1872@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "scarlett-whitening-day-cream",
+    "reviewer_email": "customer987@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "emina-bright-stuff-moisturizing-cream",
+    "reviewer_email": "customer357@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "emina-bright-stuff-moisturizing-cream",
+    "reviewer_email": "customer2609@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "somethinc-5-percent-mandelic-acid-serum",
+    "reviewer_email": "customer591@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "avoskin-intensive-acne-serum",
+    "reviewer_email": "customer2008@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "ms-glow-brightening-serum",
+    "reviewer_email": "customer2677@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "ms-glow-brightening-serum",
+    "reviewer_email": "customer2697@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "wardah-lightening-night-cream-step-2",
+    "reviewer_email": "customer993@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "scarlett-acne-cream",
+    "reviewer_email": "customer2036@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "scarlett-acne-cream",
+    "reviewer_email": "customer1790@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "emina-acne-solution-moisturizing-gel",
+    "reviewer_email": "customer1684@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "somethinc-10-niacinamide-1-zinc-serum",
+    "reviewer_email": "customer1172@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "somethinc-10-niacinamide-1-zinc-serum",
+    "reviewer_email": "customer2364@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "somethinc-10-niacinamide-1-zinc-serum",
+    "reviewer_email": "customer2133@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "avoskin-advanced-action-serum-30ml",
+    "reviewer_email": "customer2122@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "ms-glow-brightening-facial-wash",
+    "reviewer_email": "customer1862@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "wardah-acnederm-face-wash",
+    "reviewer_email": "customer2215@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "wardah-acnederm-face-wash",
+    "reviewer_email": "customer815@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "scarlett-whitening-facial-wash",
+    "reviewer_email": "customer1391@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "scarlett-whitening-facial-wash",
+    "reviewer_email": "customer1226@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "emina-detoxifying-clay-mask",
+    "reviewer_email": "customer823@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "emina-detoxifying-clay-mask",
+    "reviewer_email": "customer1731@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "somethinc-mugwort-power-essence",
+    "reviewer_email": "customer1986@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "avoskin-miraculous-retinol-serum-level-1",
+    "reviewer_email": "customer1279@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "ms-glow-acne-facial-wash",
+    "reviewer_email": "customer2288@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "ms-glow-acne-facial-wash",
+    "reviewer_email": "customer2120@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "ms-glow-acne-facial-wash",
+    "reviewer_email": "customer1558@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "wardah-hydrating-toner",
+    "reviewer_email": "customer281@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "wardah-hydrating-toner",
+    "reviewer_email": "customer2363@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "wardah-hydrating-toner",
+    "reviewer_email": "customer922@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "scarlett-brightly-toner",
+    "reviewer_email": "customer165@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "emina-bright-stuff-toner",
+    "reviewer_email": "customer727@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "somethinc-glow-maker-aha-bha-pha-toner",
+    "reviewer_email": "customer2035@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "avoskin-perfect-hydrating-toner",
+    "reviewer_email": "customer2041@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "avoskin-perfect-hydrating-toner",
+    "reviewer_email": "customer1481@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-toner",
+    "reviewer_email": "customer253@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "ms-glow-ultimate-toner",
+    "reviewer_email": "customer1279@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "wardah-sunscreen-gel-spf-30",
+    "reviewer_email": "customer763@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "scarlett-whitening-sunscreen-spf-45",
+    "reviewer_email": "customer2284@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "emina-mineral-sunscreen-spf-30",
+    "reviewer_email": "customer684@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "somethinc-uv-shield-sunscreen-aqua-spf-50",
+    "reviewer_email": "customer271@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "avoskin-protective-sunscreen-spf-45",
+    "reviewer_email": "customer2604@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "ms-glow-sunscreen-spf-40",
+    "reviewer_email": "customer2063@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "ms-glow-sunscreen-spf-40",
+    "reviewer_email": "customer132@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "wardah-perfect-bright-eye-cream",
+    "reviewer_email": "customer201@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "scarlett-whitening-eye-cream",
+    "reviewer_email": "customer731@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "emina-bright-stuff-eye-bomb",
+    "reviewer_email": "customer2126@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "emina-bright-stuff-eye-bomb",
+    "reviewer_email": "customer1627@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "somethinc-under-eye-corrector-serum",
+    "reviewer_email": "customer749@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "somethinc-under-eye-corrector-serum",
+    "reviewer_email": "customer2274@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "avoskin-midnight-recovery-eye-cream",
+    "reviewer_email": "customer2610@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "ms-glow-brightening-eye-cream",
+    "reviewer_email": "customer1396@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "ms-glow-brightening-eye-cream",
+    "reviewer_email": "customer1855@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "wardah-purifying-cleansing-gel",
+    "reviewer_email": "customer533@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "scarlett-jelly-toner",
+    "reviewer_email": "customer618@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "scarlett-jelly-toner",
+    "reviewer_email": "customer131@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "emina-bare-with-me-essential-gel-cream",
+    "reviewer_email": "customer678@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "emina-bare-with-me-essential-gel-cream",
+    "reviewer_email": "customer1653@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "emina-bare-with-me-essential-gel-cream",
+    "reviewer_email": "customer1056@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "somethinc-oily-no-more-essence-toner",
+    "reviewer_email": "customer591@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "somethinc-oily-no-more-essence-toner",
+    "reviewer_email": "customer530@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "avoskin-advanced-action-night-cream",
+    "reviewer_email": "customer800@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "avoskin-advanced-action-night-cream",
+    "reviewer_email": "customer2485@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "avoskin-advanced-action-night-cream",
+    "reviewer_email": "customer2288@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "ms-glow-brightening-day-cream",
+    "reviewer_email": "customer160@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "wardah-acnederm-toner",
+    "reviewer_email": "customer2458@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "scarlett-fragrance-free-day-cream",
+    "reviewer_email": "customer2453@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "scarlett-fragrance-free-day-cream",
+    "reviewer_email": "customer2016@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "emina-acne-solution-toner",
+    "reviewer_email": "customer1860@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "somethinc-20-vitamin-c-serum",
+    "reviewer_email": "customer1725@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "somethinc-20-vitamin-c-serum",
+    "reviewer_email": "customer2445@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "avoskin-intensive-brightening-essence",
+    "reviewer_email": "customer1062@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "ms-glow-acne-serum",
+    "reviewer_email": "customer2062@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "ms-glow-acne-serum",
+    "reviewer_email": "customer1434@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "wardah-lightening-serum",
+    "reviewer_email": "customer1492@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "wardah-lightening-serum",
+    "reviewer_email": "customer326@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "wardah-lightening-serum",
+    "reviewer_email": "customer1889@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "scarlett-acne-serum",
+    "reviewer_email": "customer1550@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "scarlett-acne-serum",
+    "reviewer_email": "customer1172@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "scarlett-acne-serum",
+    "reviewer_email": "customer1376@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "emina-bright-stuff-serum",
+    "reviewer_email": "customer2525@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "somethinc-5-panthenol-repair-barrier-serum",
+    "reviewer_email": "customer1478@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "avoskin-miraculous-retinol-serum-level-2",
+    "reviewer_email": "customer2461@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-serum",
+    "reviewer_email": "customer1026@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-serum",
+    "reviewer_email": "customer2082@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-serum",
+    "reviewer_email": "customer1395@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "wardah-acnederm-night-cream",
+    "reviewer_email": "customer1101@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "scarlett-whitening-body-serum",
+    "reviewer_email": "customer470@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "emina-bright-stuff-body-lotion",
+    "reviewer_email": "customer1909@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "somethinc-sublime-tan-essential-oil",
+    "reviewer_email": "customer2580@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "somethinc-sublime-tan-essential-oil",
+    "reviewer_email": "customer1156@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "avoskin-advanced-action-day-cream",
+    "reviewer_email": "customer995@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "ms-glow-acne-toner",
+    "reviewer_email": "customer2320@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "wardah-every-day-moisturizer",
+    "reviewer_email": "customer1593@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "wardah-every-day-moisturizer",
+    "reviewer_email": "customer2486@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "wardah-every-day-moisturizer",
+    "reviewer_email": "customer1351@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "scarlett-brightly-moisturizer",
+    "reviewer_email": "customer2005@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "scarlett-brightly-moisturizer",
+    "reviewer_email": "customer1265@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "scarlett-brightly-moisturizer",
+    "reviewer_email": "customer62@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "emina-combo-pack-bright-stuff",
+    "reviewer_email": "customer161@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "emina-combo-pack-bright-stuff",
+    "reviewer_email": "customer2448@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "somethinc-level-up-antioxidant-serum-oil",
+    "reviewer_email": "customer2627@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "somethinc-level-up-antioxidant-serum-oil",
+    "reviewer_email": "customer1561@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "avoskin-perfect-hydrating-essence-toner",
+    "reviewer_email": "customer1624@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "ms-glow-brightening-cream",
+    "reviewer_email": "customer1566@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "ms-glow-brightening-cream",
+    "reviewer_email": "customer393@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "wardah-lightening-two-way-cake",
+    "reviewer_email": "customer2493@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "scarlett-whitening-loose-powder",
+    "reviewer_email": "customer1574@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "scarlett-whitening-loose-powder",
+    "reviewer_email": "customer1179@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "emina-bare-with-me-loose-powder",
+    "reviewer_email": "customer1589@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "emina-bare-with-me-loose-powder",
+    "reviewer_email": "customer1271@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "somethinc-crystal-sea-weed-mask",
+    "reviewer_email": "customer1079@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "somethinc-crystal-sea-weed-mask",
+    "reviewer_email": "customer2238@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "avoskin-miracle-toner",
+    "reviewer_email": "customer271@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "avoskin-miracle-toner",
+    "reviewer_email": "customer550@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "ms-glow-acne-care-package",
+    "reviewer_email": "customer207@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "wardah-white-secret-pure-brightening-essence",
+    "reviewer_email": "customer2202@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "scarlett-whitening-essence",
+    "reviewer_email": "customer1159@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "scarlett-whitening-essence",
+    "reviewer_email": "customer665@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "emina-bright-stuff-essence",
+    "reviewer_email": "customer1726@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "emina-bright-stuff-essence",
+    "reviewer_email": "customer1593@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "emina-bright-stuff-essence",
+    "reviewer_email": "customer2677@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "somethinc-3-azelaic-acid-redness-relief-serum",
+    "reviewer_email": "customer1210@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "avoskin-intensive-brightening-day-cream",
+    "reviewer_email": "customer1289@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "avoskin-intensive-brightening-day-cream",
+    "reviewer_email": "customer78@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "ms-glow-brightening-package-basic",
+    "reviewer_email": "customer1942@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "ms-glow-brightening-package-basic",
+    "reviewer_email": "customer749@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "ms-glow-brightening-package-basic",
+    "reviewer_email": "customer2166@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "wardah-acnederm-acne-spot-gel",
+    "reviewer_email": "customer952@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "scarlett-acne-spot-patch",
+    "reviewer_email": "customer2629@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "scarlett-acne-spot-patch",
+    "reviewer_email": "customer1890@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "emina-dot-spot-acne-treatment-gel",
+    "reviewer_email": "customer198@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "somethinc-acne-patch-original",
+    "reviewer_email": "customer1160@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "somethinc-acne-patch-original",
+    "reviewer_email": "customer1609@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "avoskin-acne-patch",
+    "reviewer_email": "customer881@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "avoskin-acne-patch",
+    "reviewer_email": "customer1930@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "ms-glow-acne-patch",
+    "reviewer_email": "customer1809@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "ms-glow-acne-patch",
+    "reviewer_email": "customer2484@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "ms-glow-acne-patch",
+    "reviewer_email": "customer468@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "wardah-exfoliating-lotion",
+    "reviewer_email": "customer2331@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "wardah-exfoliating-lotion",
+    "reviewer_email": "customer1366@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "scarlett-exfoliating-toner",
+    "reviewer_email": "customer1855@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "scarlett-exfoliating-toner",
+    "reviewer_email": "customer1879@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "emina-bright-stuff-face-scrub",
+    "reviewer_email": "customer2157@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "emina-bright-stuff-face-scrub",
+    "reviewer_email": "customer403@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "somethinc-10-lactic-acid-milk-peel-serum",
+    "reviewer_email": "customer553@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "avoskin-natural-brightening-scrub",
+    "reviewer_email": "customer1234@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "ms-glow-brightening-scrub",
+    "reviewer_email": "customer815@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "wardah-hydrating-sheet-mask",
+    "reviewer_email": "customer1193@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "scarlett-whitening-sheet-mask",
+    "reviewer_email": "customer78@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "scarlett-whitening-sheet-mask",
+    "reviewer_email": "customer1994@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "emina-bright-stuff-sheet-mask",
+    "reviewer_email": "customer1550@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "somethinc-centella-ampoule-sheet-mask",
+    "reviewer_email": "customer1361@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "avoskin-brightening-sheet-mask",
+    "reviewer_email": "customer1324@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "avoskin-brightening-sheet-mask",
+    "reviewer_email": "customer1574@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "ms-glow-acne-sheet-mask",
+    "reviewer_email": "customer318@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "wardah-lightening-sheet-mask",
+    "reviewer_email": "customer447@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "scarlett-acne-sheet-mask",
+    "reviewer_email": "customer840@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "scarlett-acne-sheet-mask",
+    "reviewer_email": "customer2672@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "scarlett-acne-sheet-mask",
+    "reviewer_email": "customer1056@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "emina-acne-solution-sheet-mask",
+    "reviewer_email": "customer1004@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "somethinc-niacinamide-trx-sheet-mask",
+    "reviewer_email": "customer1094@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "somethinc-niacinamide-trx-sheet-mask",
+    "reviewer_email": "customer14@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "somethinc-niacinamide-trx-sheet-mask",
+    "reviewer_email": "customer34@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "avoskin-soothing-sheet-mask",
+    "reviewer_email": "customer2451@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "ms-glow-brightening-sheet-mask",
+    "reviewer_email": "customer2584@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "ms-glow-brightening-sheet-mask",
+    "reviewer_email": "customer2364@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "ms-glow-brightening-sheet-mask",
+    "reviewer_email": "customer1870@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "wardah-acnederm-sheet-mask",
+    "reviewer_email": "customer2502@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "wardah-acnederm-sheet-mask",
+    "reviewer_email": "customer202@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "wardah-acnederm-sheet-mask",
+    "reviewer_email": "customer2421@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "scarlett-hydrating-sheet-mask",
+    "reviewer_email": "customer811@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "emina-bare-with-me-sheet-mask",
+    "reviewer_email": "customer1711@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "somethinc-retinol-sheet-mask",
+    "reviewer_email": "customer141@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "somethinc-retinol-sheet-mask",
+    "reviewer_email": "customer397@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "avoskin-acne-sheet-mask",
+    "reviewer_email": "customer2436@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "ms-glow-hydrating-sheet-mask",
+    "reviewer_email": "customer1159@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "wardah-c-defense-face-mist",
+    "reviewer_email": "customer652@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "scarlett-setting-spray",
+    "reviewer_email": "customer874@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "scarlett-setting-spray",
+    "reviewer_email": "customer1724@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "emina-bright-stuff-face-mist",
+    "reviewer_email": "customer36@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "emina-bright-stuff-face-mist",
+    "reviewer_email": "customer2540@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "somethinc-dewy-booster-setting-spray",
+    "reviewer_email": "customer1287@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "somethinc-dewy-booster-setting-spray",
+    "reviewer_email": "customer553@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "somethinc-dewy-booster-setting-spray",
+    "reviewer_email": "customer1872@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "avoskin-hydrating-face-mist",
+    "reviewer_email": "customer198@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "avoskin-hydrating-face-mist",
+    "reviewer_email": "customer514@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "ms-glow-brightening-face-mist",
+    "reviewer_email": "customer2636@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "ms-glow-brightening-face-mist",
+    "reviewer_email": "customer533@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "ms-glow-brightening-face-mist",
+    "reviewer_email": "customer2212@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "wardah-lip-balm-spf",
+    "reviewer_email": "customer1051@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "wardah-lip-balm-spf",
+    "reviewer_email": "customer1566@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "scarlett-lip-sleeping-mask",
+    "reviewer_email": "customer1917@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "scarlett-lip-sleeping-mask",
+    "reviewer_email": "customer1225@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "scarlett-lip-sleeping-mask",
+    "reviewer_email": "customer2672@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "emina-lip-cream-berry",
+    "reviewer_email": "customer2591@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "emina-lip-cream-berry",
+    "reviewer_email": "customer161@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "emina-lip-cream-berry",
+    "reviewer_email": "customer2315@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "somethinc-lip-cure-balm",
+    "reviewer_email": "customer673@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "somethinc-lip-cure-balm",
+    "reviewer_email": "customer668@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "avoskin-lip-treatment-oil",
+    "reviewer_email": "customer957@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "ms-glow-lip-scrub",
+    "reviewer_email": "customer579@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "ms-glow-lip-scrub",
+    "reviewer_email": "customer1139@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "ms-glow-lip-scrub",
+    "reviewer_email": "customer2101@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "wardah-lip-scrub",
+    "reviewer_email": "customer882@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "scarlett-lip-balm",
+    "reviewer_email": "customer626@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "emina-lip-scrub",
+    "reviewer_email": "customer1954@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "somethinc-lip-sleep-mask",
+    "reviewer_email": "customer595@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "avoskin-lip-scrub",
+    "reviewer_email": "customer1542@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "avoskin-lip-scrub",
+    "reviewer_email": "customer108@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "ms-glow-lip-balm-spf",
+    "reviewer_email": "customer1353@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "wardah-white-secret-pure-brightening-serum",
+    "reviewer_email": "customer1434@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "scarlett-brightly-acne-serum",
+    "reviewer_email": "customer966@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "scarlett-brightly-acne-serum",
+    "reviewer_email": "customer2457@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "emina-acne-solution-serum",
+    "reviewer_email": "customer786@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "emina-acne-solution-serum",
+    "reviewer_email": "customer2479@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "somethinc-2-salicylic-acid-acne-power-essence",
+    "reviewer_email": "customer434@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "somethinc-2-salicylic-acid-acne-power-essence",
+    "reviewer_email": "customer1265@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "avoskin-intensive-brightening-serum",
+    "reviewer_email": "customer602@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-serum-premium",
+    "reviewer_email": "customer1204@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "wardah-hydra-rose-essence-water",
+    "reviewer_email": "customer471@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "scarlett-fragrance-free-toner",
+    "reviewer_email": "customer928@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "scarlett-fragrance-free-toner",
+    "reviewer_email": "customer2122@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "scarlett-fragrance-free-toner",
+    "reviewer_email": "customer2320@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "emina-combo-pack-acne-solution",
+    "reviewer_email": "customer1413@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "somethinc-crystal-micro-peel-swab",
+    "reviewer_email": "customer1296@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "avoskin-miraculous-retinol-complete-set",
+    "reviewer_email": "customer468@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "avoskin-miraculous-retinol-complete-set",
+    "reviewer_email": "customer1644@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "ms-glow-brightening-complete-set",
+    "reviewer_email": "customer134@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "wardah-lightening-complete-set",
+    "reviewer_email": "customer2240@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "wardah-lightening-complete-set",
+    "reviewer_email": "customer357@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "scarlett-whitening-complete-set",
+    "reviewer_email": "customer346@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "emina-bright-stuff-complete-set",
+    "reviewer_email": "customer2138@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "emina-bright-stuff-complete-set",
+    "reviewer_email": "customer2584@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "somethinc-glass-skin-starter-kit",
+    "reviewer_email": "customer1441@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "avoskin-perfect-hydrating-set",
+    "reviewer_email": "customer1869@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "avoskin-perfect-hydrating-set",
+    "reviewer_email": "customer36@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-anti-aging-set",
+    "reviewer_email": "customer514@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "ms-glow-ultimate-anti-aging-set",
+    "reviewer_email": "customer1774@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "wardah-acnederm-complete-set",
+    "reviewer_email": "customer857@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "wardah-acnederm-complete-set",
+    "reviewer_email": "customer1265@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "scarlett-acne-power-set",
+    "reviewer_email": "customer121@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "emina-daily-protection-set",
+    "reviewer_email": "customer1079@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "emina-daily-protection-set",
+    "reviewer_email": "customer1818@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "somethinc-brightening-hero-set",
+    "reviewer_email": "customer439@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "somethinc-brightening-hero-set",
+    "reviewer_email": "customer556@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "avoskin-advanced-anti-aging-set",
+    "reviewer_email": "customer1518@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "avoskin-advanced-anti-aging-set",
+    "reviewer_email": "customer1589@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "avoskin-advanced-anti-aging-set",
+    "reviewer_email": "customer1886@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "ms-glow-acne-fighter-set",
+    "reviewer_email": "customer445@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "ms-glow-acne-fighter-set",
+    "reviewer_email": "customer568@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "ms-glow-acne-fighter-set",
+    "reviewer_email": "customer1520@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "wardah-hydra-rose-complete-care",
+    "reviewer_email": "customer2225@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "wardah-hydra-rose-complete-care",
+    "reviewer_email": "customer1964@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "wardah-hydra-rose-complete-care",
+    "reviewer_email": "customer471@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "scarlett-brightly-ever-after-complete-set",
+    "reviewer_email": "customer694@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "scarlett-brightly-ever-after-complete-set",
+    "reviewer_email": "customer2612@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "emina-bright-stuff-supreme-set",
+    "reviewer_email": "customer1411@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "somethinc-acne-clarifying-set",
+    "reviewer_email": "customer1774@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "somethinc-acne-clarifying-set",
+    "reviewer_email": "customer2301@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "avoskin-miracle-glow-set",
+    "reviewer_email": "customer1012@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "avoskin-miracle-glow-set",
+    "reviewer_email": "customer1563@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "avoskin-miracle-glow-set",
+    "reviewer_email": "customer125@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "ms-glow-hydrating-glow-set",
+    "reviewer_email": "customer1714@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "ms-glow-hydrating-glow-set",
+    "reviewer_email": "customer2451@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "wardah-c-defense-uv-set",
+    "reviewer_email": "customer484@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "scarlett-body-whitening-set",
+    "reviewer_email": "customer1248@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "emina-bare-with-me-minimalist-set",
+    "reviewer_email": "customer1978@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "somethinc-overnight-repair-set",
+    "reviewer_email": "customer387@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "somethinc-overnight-repair-set",
+    "reviewer_email": "customer2613@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "avoskin-sensitive-skin-rescue-set",
+    "reviewer_email": "customer474@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "ms-glow-starter-kit-brightening",
+    "reviewer_email": "customer270@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "ms-glow-starter-kit-brightening",
+    "reviewer_email": "customer1946@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "wardah-lightening-travel-set",
+    "reviewer_email": "customer1670@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "wardah-lightening-travel-set",
+    "reviewer_email": "customer2379@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "wardah-lightening-travel-set",
+    "reviewer_email": "customer530@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "scarlett-best-seller-discovery-set",
+    "reviewer_email": "customer1552@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "scarlett-best-seller-discovery-set",
+    "reviewer_email": "customer1219@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  }
+]

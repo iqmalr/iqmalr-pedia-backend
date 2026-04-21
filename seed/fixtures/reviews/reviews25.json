@@ -1,0 +1,1206 @@
+[
+  {
+    "product_slug": "house-of-organix-divine-femme-edp",
+    "reviewer_email": "customer1200@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "house-of-organix-divine-femme-edp",
+    "reviewer_email": "customer1180@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "house-of-organix-divine-femme-edp",
+    "reviewer_email": "customer1301@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "house-of-organix-noble-homme-edt",
+    "reviewer_email": "customer124@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "escentica-bloom-gardenia-body-mist",
+    "reviewer_email": "customer225@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "escentica-bloom-gardenia-body-mist",
+    "reviewer_email": "customer363@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "escentica-bloom-gardenia-body-mist",
+    "reviewer_email": "customer2695@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "zatar-oud-majesty-edp-unisex",
+    "reviewer_email": "customer1180@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "lexar-midnight-rose-edp",
+    "reviewer_email": "customer1894@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kahfi-arabian-oudh-perfume-oil",
+    "reviewer_email": "customer1620@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kahfi-arabian-oudh-perfume-oil",
+    "reviewer_email": "customer617@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "scarlett-fragrance-pretty-girl-body-mist",
+    "reviewer_email": "customer1155@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "scarlett-fragrance-pretty-girl-body-mist",
+    "reviewer_email": "customer1314@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "scarlett-fragrance-pretty-girl-body-mist",
+    "reviewer_email": "customer1943@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-eternal",
+    "reviewer_email": "customer1691@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-eternal",
+    "reviewer_email": "customer2564@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-eternal",
+    "reviewer_email": "customer942@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "emina-candy-shop-body-mist",
+    "reviewer_email": "customer112@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "nusantara-scents-raja-nusantara-edp",
+    "reviewer_email": "customer2002@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "maison-indonesia-jingga-senja-edt",
+    "reviewer_email": "customer524@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "maison-indonesia-jingga-senja-edt",
+    "reviewer_email": "customer796@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "somethinc-scent-me-up-body-mist",
+    "reviewer_email": "customer1108@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "somethinc-scent-me-up-body-mist",
+    "reviewer_email": "customer308@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "avoskin-fragrance-calming-lavender-mist",
+    "reviewer_email": "customer505@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-sweet-dream-body-mist",
+    "reviewer_email": "customer1714@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-sweet-dream-body-mist",
+    "reviewer_email": "customer167@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "house-of-organix-velvet-skin-edp",
+    "reviewer_email": "customer2363@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "house-of-organix-velvet-skin-edp",
+    "reviewer_email": "customer601@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "house-of-organix-velvet-skin-edp",
+    "reviewer_email": "customer144@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "escentica-ocean-breeze-body-mist",
+    "reviewer_email": "customer2676@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "zatar-white-tea-serenity-edt",
+    "reviewer_email": "customer2342@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "zatar-white-tea-serenity-edt",
+    "reviewer_email": "customer2267@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "lexar-leather-tobacco-edp",
+    "reviewer_email": "customer1694@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kahfi-musk-al-maliki-perfume-oil",
+    "reviewer_email": "customer956@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kahfi-musk-al-maliki-perfume-oil",
+    "reviewer_email": "customer877@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "scarlett-fragrance-body-mist-pouch-set",
+    "reviewer_email": "customer2698@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-chic-free",
+    "reviewer_email": "customer694@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "emina-juicy-peach-body-mist",
+    "reviewer_email": "customer520@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "nusantara-scents-putri-bali-edp",
+    "reviewer_email": "customer2337@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "nusantara-scents-putri-bali-edp",
+    "reviewer_email": "customer1807@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "maison-indonesia-kopi-pagi-edt",
+    "reviewer_email": "customer2522@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "somethinc-sunset-vibes-body-mist",
+    "reviewer_email": "customer558@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "avoskin-fragrance-citrus-burst-mist",
+    "reviewer_email": "customer1854@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-fresh-cotton-body-mist",
+    "reviewer_email": "customer2642@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "house-of-organix-amber-intense-edp",
+    "reviewer_email": "customer507@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "house-of-organix-amber-intense-edp",
+    "reviewer_email": "customer2587@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "escentica-floral-fantasy-body-mist",
+    "reviewer_email": "customer1574@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "escentica-floral-fantasy-body-mist",
+    "reviewer_email": "customer1629@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "zatar-rose-taif-luxury-edp",
+    "reviewer_email": "customer374@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "zatar-rose-taif-luxury-edp",
+    "reviewer_email": "customer2510@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "lexar-sugar-rush-edp",
+    "reviewer_email": "customer2107@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "kahfi-dua-rose-perfume-oil",
+    "reviewer_email": "customer323@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kahfi-dua-rose-perfume-oil",
+    "reviewer_email": "customer1652@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "scarlett-fragrance-forever-body-mist",
+    "reviewer_email": "customer488@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "scarlett-fragrance-forever-body-mist",
+    "reviewer_email": "customer2148@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-confidence",
+    "reviewer_email": "customer344@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-confidence",
+    "reviewer_email": "customer1120@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "emina-berry-blast-body-mist",
+    "reviewer_email": "customer2174@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "nusantara-scents-laskar-pelangi-edp",
+    "reviewer_email": "customer2611@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "maison-indonesia-cendana-nusantara-edt",
+    "reviewer_email": "customer1668@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "maison-indonesia-cendana-nusantara-edt",
+    "reviewer_email": "customer1048@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "maison-indonesia-cendana-nusantara-edt",
+    "reviewer_email": "customer1226@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "somethinc-beach-please-body-mist",
+    "reviewer_email": "customer139@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "avoskin-fragrance-vanilla-comfort-mist",
+    "reviewer_email": "customer1324@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "avoskin-fragrance-vanilla-comfort-mist",
+    "reviewer_email": "customer1342@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "avoskin-fragrance-vanilla-comfort-mist",
+    "reviewer_email": "customer55@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-angel-kiss-body-mist",
+    "reviewer_email": "customer1988@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-angel-kiss-body-mist",
+    "reviewer_email": "customer2576@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "house-of-organix-citrus-zest-edt",
+    "reviewer_email": "customer596@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "house-of-organix-citrus-zest-edt",
+    "reviewer_email": "customer1197@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "escentica-cool-water-body-mist",
+    "reviewer_email": "customer488@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "escentica-cool-water-body-mist",
+    "reviewer_email": "customer1712@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "zatar-vetiver-essence-edt",
+    "reviewer_email": "customer1225@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "zatar-vetiver-essence-edt",
+    "reviewer_email": "customer1048@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "lexar-sparkling-champagne-edp",
+    "reviewer_email": "customer885@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kahfi-gum-arabic-perfume-oil",
+    "reviewer_email": "customer2435@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kahfi-gum-arabic-perfume-oil",
+    "reviewer_email": "customer1061@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kahfi-gum-arabic-perfume-oil",
+    "reviewer_email": "customer558@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "scarlett-fragrance-body-mist-bundle-2pcs",
+    "reviewer_email": "customer1668@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "scarlett-fragrance-body-mist-bundle-2pcs",
+    "reviewer_email": "customer2198@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "scarlett-fragrance-body-mist-bundle-2pcs",
+    "reviewer_email": "customer2241@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-bloom",
+    "reviewer_email": "customer2676@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-bloom",
+    "reviewer_email": "customer2342@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "emina-tropical-paradise-body-mist",
+    "reviewer_email": "customer1336@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "emina-tropical-paradise-body-mist",
+    "reviewer_email": "customer1097@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "nusantara-scents-dewi-sri-edp",
+    "reviewer_email": "customer1816@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "nusantara-scents-dewi-sri-edp",
+    "reviewer_email": "customer2177@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "maison-indonesia-hujan-desa-edt",
+    "reviewer_email": "customer825@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "somethinc-sunday-morning-body-mist",
+    "reviewer_email": "customer1255@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "avoskin-fragrance-green-tea-zen-mist",
+    "reviewer_email": "customer735@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "ms-glow-fragrance-baby-powder-body-mist",
+    "reviewer_email": "customer1062@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "house-of-organix-dark-seduction-edp",
+    "reviewer_email": "customer1205@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "house-of-organix-dark-seduction-edp",
+    "reviewer_email": "customer804@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "house-of-organix-dark-seduction-edp",
+    "reviewer_email": "customer1224@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "escentica-sweet-dreams-body-mist",
+    "reviewer_email": "customer2148@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "escentica-sweet-dreams-body-mist",
+    "reviewer_email": "customer2180@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "zatar-frankincense-sacred-edt",
+    "reviewer_email": "customer505@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "lexar-fresh-linen-edp",
+    "reviewer_email": "customer706@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "kahfi-hajar-aswad-perfume-oil",
+    "reviewer_email": "customer1342@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kahfi-hajar-aswad-perfume-oil",
+    "reviewer_email": "customer2267@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "scarlett-fragrance-body-mist-250ml-big-size",
+    "reviewer_email": "customer1070@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-mystery",
+    "reviewer_email": "customer1415@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "emina-bubble-gum-fun-body-mist",
+    "reviewer_email": "customer313@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "emina-bubble-gum-fun-body-mist",
+    "reviewer_email": "customer1399@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "emina-bubble-gum-fun-body-mist",
+    "reviewer_email": "customer612@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "nusantara-scents-jayakarta-heritage-edp",
+    "reviewer_email": "customer1155@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "nusantara-scents-jayakarta-heritage-edp",
+    "reviewer_email": "customer2180@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "nusantara-scents-jayakarta-heritage-edp",
+    "reviewer_email": "customer2291@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "maison-indonesia-pohon-pinus-edt",
+    "reviewer_email": "customer2430@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "maison-indonesia-pohon-pinus-edt",
+    "reviewer_email": "customer1943@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "somethinc-groove-vibes-body-mist",
+    "reviewer_email": "customer2452@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "avoskin-fragrance-rose-garden-mist",
+    "reviewer_email": "customer1224@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "avoskin-fragrance-rose-garden-mist",
+    "reviewer_email": "customer720@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-sexy-lady-body-mist",
+    "reviewer_email": "customer1277@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "house-of-organix-pure-white-edt",
+    "reviewer_email": "customer2011@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "house-of-organix-pure-white-edt",
+    "reviewer_email": "customer1217@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "escentica-sport-active-body-mist",
+    "reviewer_email": "customer1134@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "escentica-sport-active-body-mist",
+    "reviewer_email": "customer1513@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "escentica-sport-active-body-mist",
+    "reviewer_email": "customer1069@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "zatar-gardenia-bali-edp",
+    "reviewer_email": "customer1696@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "zatar-gardenia-bali-edp",
+    "reviewer_email": "customer2202@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "zatar-gardenia-bali-edp",
+    "reviewer_email": "customer1129@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "lexar-woody-vetiver-edp",
+    "reviewer_email": "customer875@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "lexar-woody-vetiver-edp",
+    "reviewer_email": "customer1339@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kahfi-zamzam-pure-perfume-oil",
+    "reviewer_email": "customer2461@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kahfi-zamzam-pure-perfume-oil",
+    "reviewer_email": "customer786@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "kahfi-zamzam-pure-perfume-oil",
+    "reviewer_email": "customer1392@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "scarlett-fragrance-mini-body-mist-set-3x40ml",
+    "reviewer_email": "customer226@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "scarlett-fragrance-mini-body-mist-set-3x40ml",
+    "reviewer_email": "customer2092@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-passion",
+    "reviewer_email": "customer472@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-passion",
+    "reviewer_email": "customer2525@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-passion",
+    "reviewer_email": "customer781@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "emina-cola-bottles-body-mist",
+    "reviewer_email": "customer2310@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "nusantara-scents-komodo-dragon-edp",
+    "reviewer_email": "customer1362@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "nusantara-scents-komodo-dragon-edp",
+    "reviewer_email": "customer1859@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "maison-indonesia-anggrek-bulan-edt",
+    "reviewer_email": "customer2611@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "maison-indonesia-anggrek-bulan-edt",
+    "reviewer_email": "customer1290@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "somethinc-y2k-revival-body-mist",
+    "reviewer_email": "customer2011@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "avoskin-fragrance-jasmine-sunda-mist",
+    "reviewer_email": "customer1049@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "avoskin-fragrance-jasmine-sunda-mist",
+    "reviewer_email": "customer820@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-fresh-bouquet-body-mist",
+    "reviewer_email": "customer1883@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-fresh-bouquet-body-mist",
+    "reviewer_email": "customer365@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-fresh-bouquet-body-mist",
+    "reviewer_email": "customer1277@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "house-of-organix-spice-market-edp",
+    "reviewer_email": "customer1877@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "escentica-love-spell-body-mist",
+    "reviewer_email": "customer308@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "escentica-love-spell-body-mist",
+    "reviewer_email": "customer2190@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "zatar-patchouli-forest-edt",
+    "reviewer_email": "customer1920@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "lexar-pepper-pop-edp",
+    "reviewer_email": "customer1399@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "lexar-pepper-pop-edp",
+    "reviewer_email": "customer1714@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "lexar-pepper-pop-edp",
+    "reviewer_email": "customer1691@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "kahfi-bukhoor-blend-perfume-oil",
+    "reviewer_email": "customer1746@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "scarlett-fragrance-forever-eau-de-parfum",
+    "reviewer_email": "customer272@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "scarlett-fragrance-forever-eau-de-parfum",
+    "reviewer_email": "customer2676@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "wardah-cologne-fresh",
+    "reviewer_email": "customer1859@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "wardah-cologne-fresh",
+    "reviewer_email": "customer552@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "emina-milk-honey-body-mist",
+    "reviewer_email": "customer167@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "nusantara-scents-candi-borobudur-edp",
+    "reviewer_email": "customer663@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "maison-indonesia-rempah-dapur-edt",
+    "reviewer_email": "customer1506@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "maison-indonesia-rempah-dapur-edt",
+    "reviewer_email": "customer1585@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "somethinc-cloud-nine-body-mist",
+    "reviewer_email": "customer2637@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "avoskin-fragrance-frangipani-bali-mist",
+    "reviewer_email": "customer1027@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "ms-glow-fragrance-paris-romance-body-mist",
+    "reviewer_email": "customer1563@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "house-of-organix-fresh-cotton-edp",
+    "reviewer_email": "customer1197@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "escentica-royal-jasmine-body-mist",
+    "reviewer_email": "customer1498@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "zatar-coffee-tonka-edp",
+    "reviewer_email": "customer1603@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "lexar-crystal-clear-edp",
+    "reviewer_email": "customer872@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "lexar-crystal-clear-edp",
+    "reviewer_email": "customer370@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kahfi-wardah-cosmetic-perfume-oil",
+    "reviewer_email": "customer754@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "scarlett-fragrance-gift-box-complete",
+    "reviewer_email": "customer1431@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "scarlett-fragrance-gift-box-complete",
+    "reviewer_email": "customer902@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "wardah-eau-de-toilette-gift-set",
+    "reviewer_email": "customer2500@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "emina-body-mist-party-pack-5x100ml",
+    "reviewer_email": "customer1143@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  }
+]

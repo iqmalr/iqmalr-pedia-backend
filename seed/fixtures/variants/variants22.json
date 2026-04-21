@@ -1,0 +1,650 @@
+[
+  {
+    "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+    "name": "Matte Black 15 Inch",
+    "sku": "PED-MT-27H01-MB15",
+    "options": {"size": "15 Inch", "color": "Matte Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+    "name": "Matte Black 17 Inch",
+    "sku": "PED-MT-27H01-MB17",
+    "options": {"size": "17 Inch", "color": "Matte Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+    "name": "Matte Black 19 Inch",
+    "sku": "PED-MT-27H01-MB19",
+    "options": {"size": "19 Inch", "color": "Matte Black"},
+    "price_adjustment": 200000,
+    "stock_quantity": 6
+  },
+  {
+    "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+    "name": "Gloss Red 15 Inch",
+    "sku": "PED-MT-27H01-GR15",
+    "options": {"size": "15 Inch", "color": "Gloss Red"},
+    "price_adjustment": 150000,
+    "stock_quantity": 5
+  },
+  {
+    "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+    "name": "Gloss Red 17 Inch",
+    "sku": "PED-MT-27H01-GR17",
+    "options": {"size": "17 Inch", "color": "Gloss Red"},
+    "price_adjustment": 150000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+    "name": "Military Green 17 Inch",
+    "sku": "PED-MT-27H01-MG17",
+    "options": {"size": "17 Inch", "color": "Military Green"},
+    "price_adjustment": 250000,
+    "stock_quantity": 4
+  },
+  {
+    "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+    "name": "S Matte Black",
+    "sku": "PED-HR-AL01-SMB",
+    "options": {"size": "S", "color": "Matte Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+    "name": "M Matte Black",
+    "sku": "PED-HR-AL01-MMB",
+    "options": {"size": "M", "color": "Matte Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+    "name": "L Matte Black",
+    "sku": "PED-HR-AL01-LMB",
+    "options": {"size": "L", "color": "Matte Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+    "name": "XL Matte Black",
+    "sku": "PED-HR-AL01-XMB",
+    "options": {"size": "XL", "color": "Matte Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+    "name": "M White Silver",
+    "sku": "PED-HR-AL01-MWS",
+    "options": {"size": "M", "color": "White Silver"},
+    "price_adjustment": 50000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+    "name": "L White Silver",
+    "sku": "PED-HR-AL01-LWS",
+    "options": {"size": "L", "color": "White Silver"},
+    "price_adjustment": 50000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+    "name": "M Navy Blue",
+    "sku": "PED-HR-AL01-MNB",
+    "options": {"size": "M", "color": "Navy Blue"},
+    "price_adjustment": 30000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "S Black",
+    "sku": "BZI-JP-SS01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "M Black",
+    "sku": "BZI-JP-SS01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "L Black",
+    "sku": "BZI-JP-SS01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "XL Black",
+    "sku": "BZI-JP-SS01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "XXL Black",
+    "sku": "BZI-JP-SS01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "S Navy Blue",
+    "sku": "BZI-JP-SS01-SNB",
+    "options": {"size": "S", "color": "Navy Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "M Navy Blue",
+    "sku": "BZI-JP-SS01-MNB",
+    "options": {"size": "M", "color": "Navy Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "L Navy Blue",
+    "sku": "BZI-JP-SS01-LNB",
+    "options": {"size": "L", "color": "Navy Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "XL Navy Blue",
+    "sku": "BZI-JP-SS01-XLNB",
+    "options": {"size": "XL", "color": "Navy Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "M Red White",
+    "sku": "BZI-JP-SS01-MRW",
+    "options": {"size": "M", "color": "Red White"},
+    "price_adjustment": 35000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+    "name": "L Red White",
+    "sku": "BZI-JP-SS01-LRW",
+    "options": {"size": "L", "color": "Red White"},
+    "price_adjustment": 35000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "XS Black",
+    "sku": "BZI-CP-WG01-XSBK",
+    "options": {"size": "XS", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "S Black",
+    "sku": "BZI-CP-WG01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "M Black",
+    "sku": "BZI-CP-WG01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "L Black",
+    "sku": "BZI-CP-WG01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "XL Black",
+    "sku": "BZI-CP-WG01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "S Navy",
+    "sku": "BZI-CP-WG01-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "M Navy",
+    "sku": "BZI-CP-WG01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "L Navy",
+    "sku": "BZI-CP-WG01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+    "name": "XL Navy",
+    "sku": "BZI-CP-WG01-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+    "name": "S Black",
+    "sku": "CGP-SG-HF01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+    "name": "M Black",
+    "sku": "CGP-SG-HF01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+    "name": "L Black",
+    "sku": "CGP-SG-HF01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+    "name": "XL Black",
+    "sku": "CGP-SG-HF01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+    "name": "M Red",
+    "sku": "CGP-SG-HF01-MRD",
+    "options": {"size": "M", "color": "Red"},
+    "price_adjustment": 15000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+    "name": "L Red",
+    "sku": "CGP-SG-HF01-LRD",
+    "options": {"size": "L", "color": "Red"},
+    "price_adjustment": 15000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+    "name": "M Neon Yellow",
+    "sku": "CGP-SG-HF01-MNY",
+    "options": {"size": "M", "color": "Neon Yellow"},
+    "price_adjustment": 20000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+    "name": "39",
+    "sku": "CGP-SC-RS01-39",
+    "options": {"size": "39"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+    "name": "40",
+    "sku": "CGP-SC-RS01-40",
+    "options": {"size": "40"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+    "name": "41",
+    "sku": "CGP-SC-RS01-41",
+    "options": {"size": "41"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+    "name": "42",
+    "sku": "CGP-SC-RS01-42",
+    "options": {"size": "42"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+    "name": "43",
+    "sku": "CGP-SC-RS01-43",
+    "options": {"size": "43"},
+    "price_adjustment": 50000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+    "name": "44",
+    "sku": "CGP-SC-RS01-44",
+    "options": {"size": "44"},
+    "price_adjustment": 50000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+    "name": "45",
+    "sku": "CGP-SC-RS01-45",
+    "options": {"size": "45"},
+    "price_adjustment": 80000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "lampu-sepeda-led-set-depan-belakang-usb",
+    "name": "Black",
+    "sku": "PED-LS-UB01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "lampu-sepeda-led-set-depan-belakang-usb",
+    "name": "Red",
+    "sku": "PED-LS-UB01-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "kunci-gembok-sepeda-cable-lock-1-2m",
+    "name": "Black",
+    "sku": "BZI-KG-CL12-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "kunci-gembok-sepeda-cable-lock-1-2m",
+    "name": "Blue",
+    "sku": "BZI-KG-CL12-BL",
+    "options": {"color": "Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "pompa-sepeda-mini-portable-high-pressure",
+    "name": "Silver",
+    "sku": "CGP-PS-MP01-SV",
+    "options": {"color": "Silver"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "pompa-sepeda-mini-portable-high-pressure",
+    "name": "Black",
+    "sku": "CGP-PS-MP01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 10000,
+    "stock_quantity": 56
+  },
+  {
+    "product_slug": "botol-minum-sepeda-bpa-free-750ml",
+    "name": "Clear Black Cap",
+    "sku": "PED-BM-BF75-CB",
+    "options": {"color": "Clear Black Cap"},
+    "price_adjustment": 0,
+    "stock_quantity": 88
+  },
+  {
+    "product_slug": "botol-minum-sepeda-bpa-free-750ml",
+    "name": "Clear Blue Cap",
+    "sku": "PED-BM-BF75-CLB",
+    "options": {"color": "Clear Blue Cap"},
+    "price_adjustment": 0,
+    "stock_quantity": 76
+  },
+  {
+    "product_slug": "botol-minum-sepeda-bpa-free-750ml",
+    "name": "Black Opaque",
+    "sku": "PED-BM-BF75-BO",
+    "options": {"color": "Black Opaque"},
+    "price_adjustment": 10000,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "botol-minum-sepeda-bpa-free-750ml",
+    "name": "Navy Opaque",
+    "sku": "PED-BM-BF75-NO",
+    "options": {"color": "Navy Opaque"},
+    "price_adjustment": 10000,
+    "stock_quantity": 54
+  },
+  {
+    "product_slug": "holder-botol-sepeda-aluminum-cage",
+    "name": "Black Matte",
+    "sku": "BZI-HB-AC01-BM",
+    "options": {"color": "Black Matte"},
+    "price_adjustment": 0,
+    "stock_quantity": 95
+  },
+  {
+    "product_slug": "holder-botol-sepeda-aluminum-cage",
+    "name": "Silver",
+    "sku": "BZI-HB-AC01-SV",
+    "options": {"color": "Silver"},
+    "price_adjustment": 0,
+    "stock_quantity": 82
+  },
+  {
+    "product_slug": "holder-botol-sepeda-aluminum-cage",
+    "name": "Red",
+    "sku": "BZI-HB-AC01-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 15000,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "holder-botol-sepeda-aluminum-cage",
+    "name": "Green",
+    "sku": "BZI-HB-AC01-GN",
+    "options": {"color": "Green"},
+    "price_adjustment": 15000,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "computer-gps-sepeda-wireless-speed-cadence",
+    "name": "Black Unit Only",
+    "sku": "CGP-GC-WSC01-BU",
+    "options": {"bundle": "Unit Only"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "computer-gps-sepeda-wireless-speed-cadence",
+    "name": "Black with HRM Bundle",
+    "sku": "CGP-GC-WSC01-BH",
+    "options": {"bundle": "With Heart Rate Monitor"},
+    "price_adjustment": 350000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "sadel-sepeda-hollow-titanium-rail-sport",
+    "name": "Black",
+    "sku": "PED-HT-TS01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sadel-sepeda-hollow-titanium-rail-sport",
+    "name": "White",
+    "sku": "PED-HT-TS01-WH",
+    "options": {"color": "White"},
+    "price_adjustment": 25000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "fender-mudguard-sepeda-mtb-front-rear-set",
+    "name": "Black",
+    "sku": "BZI-FM-FR01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "fender-mudguard-sepeda-mtb-front-rear-set",
+    "name": "Dark Grey",
+    "sku": "BZI-FM-FR01-DG",
+    "options": {"color": "Dark Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kacamata-sepeda-polarized-photochromic",
+    "name": "Black Frame",
+    "sku": "CGP-KS-PC01-BF",
+    "options": {"frame_color": "Black Frame"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kacamata-sepeda-polarized-photochromic",
+    "name": "White Frame",
+    "sku": "CGP-KS-PC01-WF",
+    "options": {"frame_color": "White Frame"},
+    "price_adjustment": 30000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "kacamata-sepeda-polarized-photochromic",
+    "name": "Red Frame",
+    "sku": "CGP-KS-PC01-RF",
+    "options": {"frame_color": "Red Frame"},
+    "price_adjustment": 30000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "pedal-flat-platform-sealed-bearing-non-slip",
+    "name": "Black",
+    "sku": "PED-PF-SB01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 54
+  },
+  {
+    "product_slug": "pedal-flat-platform-sealed-bearing-non-slip",
+    "name": "Red",
+    "sku": "PED-PF-SB01-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 20000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "pedal-flat-platform-sealed-bearing-non-slip",
+    "name": "Blue",
+    "sku": "PED-PF-SB01-BL",
+    "options": {"color": "Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "ban-luar-sepeda-road-700x28c-anti-puncture",
+    "name": "All Black",
+    "sku": "BZI-BL-AP01-AB",
+    "options": {"sidewall": "All Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "ban-luar-sepeda-road-700x28c-anti-puncture",
+    "name": "Black Tan Wall",
+    "sku": "BZI-BL-AP01-BTW",
+    "options": {"sidewall": "Black Tan Wall"},
+    "price_adjustment": 35000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "tube-inner-sepeda-presta-700c-road-thin",
+    "name": "Single Pack",
+    "sku": "CGP-TI-PR01-SP",
+    "options": {"pack": "Single Pack"},
+    "price_adjustment": 0,
+    "stock_quantity": 85
+  },
+  {
+    "product_slug": "tube-inner-sepeda-presta-700c-road-thin",
+    "name": "Twin Pack",
+    "sku": "CGP-TI-PR01-TP",
+    "options": {"pack": "Twin Pack"},
+    "price_adjustment": 35000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "saddle-bag-under-seat-strap-on-waterproof",
+    "name": "Black",
+    "sku": "PED-SB-WP01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 56
+  },
+  {
+    "product_slug": "saddle-bag-under-seat-strap-on-waterproof",
+    "name": "Black Reflective",
+    "sku": "PED-SB-WP01-BR",
+    "options": {"color": "Black Reflective"},
+    "price_adjustment": 25000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "multi-tool-sepeda-16-in-1-hex-screwdriver-set",
+    "name": "Black",
+    "sku": "BZI-MT-16F01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "multi-tool-sepeda-16-in-1-hex-screwdriver-set",
+    "name": "Red",
+    "sku": "BZI-MT-16F01-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 10000,
+    "stock_quantity": 52
+  }
+]

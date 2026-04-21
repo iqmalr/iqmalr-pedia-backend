@@ -1,0 +1,1085 @@
+[
+  {
+    "customer_email": "customer2379@example.com",
+    "items": [
+      {
+        "product_slug": "sports-bra-high-impact-padded",
+        "variant_name": "L Navy",
+        "quantity": 2,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2379",
+      "phone": "089542009117",
+      "address_line1": "Jl. Diponegoro No. 200 RT 08/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2605@example.com",
+    "items": [
+      {
+        "product_slug": "sports-bra-high-impact-padded",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 309000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2605",
+      "phone": "084374632656",
+      "address_line1": "Jl. Imam Bonjol No. 15 RT 07/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2053@example.com",
+    "items": [
+      {
+        "product_slug": "compression-shirt-mens-short-sleeve",
+        "variant_name": "L Black",
+        "quantity": 2,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2053",
+      "phone": "085004722810",
+      "address_line1": "Jl. Mangga No. 149 RT 07/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1993@example.com",
+    "items": [
+      {
+        "product_slug": "legging-olahraga-wanita-high-waist",
+        "variant_name": "S Black",
+        "quantity": 2,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1993",
+      "phone": "082327807900",
+      "address_line1": "Jl. Imam Bonjol No. 156 RT 01/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer560@example.com",
+    "items": [
+      {
+        "product_slug": "legging-olahraga-wanita-high-waist",
+        "variant_name": "L Black",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 560",
+      "phone": "084982398606",
+      "address_line1": "Jl. Ahmad Yani No. 127 RT 07/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1931@example.com",
+    "items": [
+      {
+        "product_slug": "athletic-shorts-mens-quick-dry",
+        "variant_name": "XL Black",
+        "quantity": 1,
+        "price": 219000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1931",
+      "phone": "082427109267",
+      "address_line1": "Jl. Ahmad Yani No. 42 RT 04/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer284@example.com",
+    "items": [
+      {
+        "product_slug": "athletic-shorts-mens-quick-dry",
+        "variant_name": "M Grey",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 284",
+      "phone": "082986629198",
+      "address_line1": "Jl. Anggrek No. 175 RT 05/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1473@example.com",
+    "items": [
+      {
+        "product_slug": "athletic-shorts-mens-quick-dry",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 219000
+      },
+      {
+        "product_slug": "one-shoulder-sports-top-asymmetric",
+        "variant_name": "M Emerald",
+        "quantity": 1,
+        "price": 219000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1473",
+      "phone": "087614178279",
+      "address_line1": "Jl. Ahmad Yani No. 109 RT 09/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1268@example.com",
+    "items": [
+      {
+        "product_slug": "running-tank-top-women-racerback",
+        "variant_name": "M Electric Blue",
+        "quantity": 2,
+        "price": 194000
+      },
+      {
+        "product_slug": "athletic-shorts-mens-quick-dry",
+        "variant_name": "L Grey",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1268",
+      "phone": "085756630336",
+      "address_line1": "Jl. Pemuda No. 106 RT 03/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer187@example.com",
+    "items": [
+      {
+        "product_slug": "running-tank-top-women-racerback",
+        "variant_name": "XL Black",
+        "quantity": 1,
+        "price": 199000
+      },
+      {
+        "product_slug": "one-shoulder-sports-top-asymmetric",
+        "variant_name": "S Black",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 187",
+      "phone": "085210920033",
+      "address_line1": "Jl. Kenanga No. 93 RT 02/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer205@example.com",
+    "items": [
+      {
+        "product_slug": "running-tank-top-women-racerback",
+        "variant_name": "L Electric Blue",
+        "quantity": 1,
+        "price": 194000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 205",
+      "phone": "088065253423",
+      "address_line1": "Jl. Kartini No. 129 RT 05/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2163@example.com",
+    "items": [
+      {
+        "product_slug": "training-jacket-mens-windbreaker",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 409000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2163",
+      "phone": "081818151862",
+      "address_line1": "Jl. Mangga No. 186 RT 08/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer672@example.com",
+    "items": [
+      {
+        "product_slug": "training-jacket-mens-windbreaker",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 409000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 672",
+      "phone": "088674518215",
+      "address_line1": "Jl. Melati No. 50 RT 03/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2093@example.com",
+    "items": [
+      {
+        "product_slug": "training-jacket-mens-windbreaker",
+        "variant_name": "L Navy",
+        "quantity": 1,
+        "price": 389000
+      },
+      {
+        "product_slug": "sports-bra-high-impact-padded",
+        "variant_name": "S Black",
+        "quantity": 2,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2093",
+      "phone": "087575122191",
+      "address_line1": "Jl. Cendrawasih No. 75 RT 10/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1105@example.com",
+    "items": [
+      {
+        "product_slug": "workout-jogger-pants-men-tapered",
+        "variant_name": "XL Charcoal",
+        "quantity": 1,
+        "price": 299000
+      },
+      {
+        "product_slug": "sports-bra-high-impact-padded",
+        "variant_name": "L Black",
+        "quantity": 2,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1105",
+      "phone": "087156051768",
+      "address_line1": "Jl. Mawar No. 162 RT 10/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1129@example.com",
+    "items": [
+      {
+        "product_slug": "workout-jogger-pants-men-tapered",
+        "variant_name": "M Black",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1129",
+      "phone": "087678968115",
+      "address_line1": "Jl. Kenanga No. 118 RT 03/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1050@example.com",
+    "items": [
+      {
+        "product_slug": "seamless-sports-bra-medium-support",
+        "variant_name": "S Black",
+        "quantity": 1,
+        "price": 239000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1050",
+      "phone": "084629302078",
+      "address_line1": "Jl. Rambutan No. 73 RT 08/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer551@example.com",
+    "items": [
+      {
+        "product_slug": "compression-tights-men-full-length",
+        "variant_name": "M Black",
+        "quantity": 2,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 551",
+      "phone": "086185079313",
+      "address_line1": "Jl. Gatot Subroto No. 152 RT 08/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1664@example.com",
+    "items": [
+      {
+        "product_slug": "compression-tights-men-full-length",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1664",
+      "phone": "086338302392",
+      "address_line1": "Jl. Dahlia No. 60 RT 06/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer39@example.com",
+    "items": [
+      {
+        "product_slug": "compression-tights-men-full-length",
+        "variant_name": "XXL Black",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 39",
+      "phone": "084377253910",
+      "address_line1": "Jl. Flamboyan No. 39 RT 04/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer979@example.com",
+    "items": [
+      {
+        "product_slug": "yoga-crop-top-long-sleeve",
+        "variant_name": "L Black",
+        "quantity": 1,
+        "price": 219000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 979",
+      "phone": "083320556162",
+      "address_line1": "Jl. Merdeka No. 54 RT 05/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1260@example.com",
+    "items": [
+      {
+        "product_slug": "yoga-crop-top-long-sleeve",
+        "variant_name": "L Black",
+        "quantity": 2,
+        "price": 219000
+      },
+      {
+        "product_slug": "hoodie-training-mens-pullover",
+        "variant_name": "M Navy",
+        "quantity": 1,
+        "price": 384000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1260",
+      "phone": "081224540917",
+      "address_line1": "Jl. Ahmad Yani No. 170 RT 09/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2169@example.com",
+    "items": [
+      {
+        "product_slug": "yoga-crop-top-long-sleeve",
+        "variant_name": "M Mauve",
+        "quantity": 1,
+        "price": 239000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2169",
+      "phone": "087919554455",
+      "address_line1": "Jl. Kenanga No. 131 RT 01/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1715@example.com",
+    "items": [
+      {
+        "product_slug": "gym-shorts-women-high-waisted",
+        "variant_name": "XL Black",
+        "quantity": 1,
+        "price": 209000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1715",
+      "phone": "089953887497",
+      "address_line1": "Jl. Veteran No. 12 RT 05/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1127@example.com",
+    "items": [
+      {
+        "product_slug": "gym-shorts-women-high-waisted",
+        "variant_name": "L Black",
+        "quantity": 1,
+        "price": 189000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1127",
+      "phone": "085648977637",
+      "address_line1": "Jl. Flamboyan No. 96 RT 05/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1633@example.com",
+    "items": [
+      {
+        "product_slug": "gym-shorts-women-high-waisted",
+        "variant_name": "M Teal",
+        "quantity": 1,
+        "price": 204000
+      },
+      {
+        "product_slug": "one-shoulder-sports-top-asymmetric",
+        "variant_name": "M Black",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1633",
+      "phone": "086797329415",
+      "address_line1": "Jl. Dahlia No. 134 RT 05/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2351@example.com",
+    "items": [
+      {
+        "product_slug": "hoodie-training-mens-pullover",
+        "variant_name": "XL Heather Grey",
+        "quantity": 2,
+        "price": 379000
+      },
+      {
+        "product_slug": "compression-tights-men-full-length",
+        "variant_name": "XL Black",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2351",
+      "phone": "083670788374",
+      "address_line1": "Jl. Pahlawan No. 55 RT 04/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer331@example.com",
+    "items": [
+      {
+        "product_slug": "hoodie-training-mens-pullover",
+        "variant_name": "XL Heather Grey",
+        "quantity": 1,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 331",
+      "phone": "089173320509",
+      "address_line1": "Jl. Kartini No. 24 RT 03/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer149@example.com",
+    "items": [
+      {
+        "product_slug": "hoodie-training-mens-pullover",
+        "variant_name": "XL Black",
+        "quantity": 1,
+        "price": 379000
+      },
+      {
+        "product_slug": "yoga-crop-top-long-sleeve",
+        "variant_name": "S Black",
+        "quantity": 1,
+        "price": 219000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 149",
+      "phone": "088430429368",
+      "address_line1": "Jl. Imam Bonjol No. 52 RT 07/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer632@example.com",
+    "items": [
+      {
+        "product_slug": "biker-shorts-women-8-inch",
+        "variant_name": "M Black",
+        "quantity": 1,
+        "price": 229000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 632",
+      "phone": "081311524467",
+      "address_line1": "Jl. Kartini No. 176 RT 08/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1991@example.com",
+    "items": [
+      {
+        "product_slug": "biker-shorts-women-8-inch",
+        "variant_name": "L Black",
+        "quantity": 2,
+        "price": 229000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1991",
+      "phone": "088637043925",
+      "address_line1": "Jl. Imam Bonjol No. 165 RT 06/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2564@example.com",
+    "items": [
+      {
+        "product_slug": "biker-shorts-women-8-inch",
+        "variant_name": "M Midnight Blue",
+        "quantity": 1,
+        "price": 229000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2564",
+      "phone": "083253927368",
+      "address_line1": "Jl. Kartini No. 7 RT 07/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2279@example.com",
+    "items": [
+      {
+        "product_slug": "dri-fit-polo-shirt-men-golf",
+        "variant_name": "M White",
+        "quantity": 2,
+        "price": 269000
+      },
+      {
+        "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+        "variant_name": "XL Royal Blue",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2279",
+      "phone": "084359058482",
+      "address_line1": "Jl. Ahmad Yani No. 125 RT 05/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1149@example.com",
+    "items": [
+      {
+        "product_slug": "dri-fit-polo-shirt-men-golf",
+        "variant_name": "L White",
+        "quantity": 1,
+        "price": 269000
+      },
+      {
+        "product_slug": "yoga-crop-top-long-sleeve",
+        "variant_name": "XL Black",
+        "quantity": 2,
+        "price": 239000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1149",
+      "phone": "086776845107",
+      "address_line1": "Jl. Rambutan No. 118 RT 07/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2082@example.com",
+    "items": [
+      {
+        "product_slug": "dri-fit-polo-shirt-men-golf",
+        "variant_name": "XL White",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2082",
+      "phone": "086011625593",
+      "address_line1": "Jl. Mawar No. 123 RT 08/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2006@example.com",
+    "items": [
+      {
+        "product_slug": "sports-leggings-women-7-8-length",
+        "variant_name": "L Black",
+        "quantity": 2,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2006",
+      "phone": "081437060930",
+      "address_line1": "Jl. Kartini No. 102 RT 05/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2154@example.com",
+    "items": [
+      {
+        "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+        "variant_name": "M Royal Blue",
+        "quantity": 2,
+        "price": 245000
+      },
+      {
+        "product_slug": "yoga-crop-top-long-sleeve",
+        "variant_name": "S Black",
+        "quantity": 2,
+        "price": 219000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2154",
+      "phone": "083156891651",
+      "address_line1": "Jl. Kartini No. 124 RT 08/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1468@example.com",
+    "items": [
+      {
+        "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+        "variant_name": "XL Royal Blue",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1468",
+      "phone": "085758312546",
+      "address_line1": "Jl. Mawar No. 98 RT 10/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2305@example.com",
+    "items": [
+      {
+        "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+        "variant_name": "L Royal Blue",
+        "quantity": 2,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2305",
+      "phone": "084921889517",
+      "address_line1": "Jl. Ahmad Yani No. 133 RT 09/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1715@example.com",
+    "items": [
+      {
+        "product_slug": "cropped-hoodie-women-zip-up",
+        "variant_name": "L Black",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1715",
+      "phone": "088215724966",
+      "address_line1": "Jl. Gatot Subroto No. 107 RT 08/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer355@example.com",
+    "items": [
+      {
+        "product_slug": "cropped-hoodie-women-zip-up",
+        "variant_name": "XL Black",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "seamless-sports-bra-medium-support",
+        "variant_name": "S Lavender",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 355",
+      "phone": "081993115569",
+      "address_line1": "Jl. Pahlawan No. 122 RT 03/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer917@example.com",
+    "items": [
+      {
+        "product_slug": "cropped-hoodie-women-zip-up",
+        "variant_name": "S Black",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 917",
+      "phone": "083044793766",
+      "address_line1": "Jl. Imam Bonjol No. 62 RT 08/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer496@example.com",
+    "items": [
+      {
+        "product_slug": "athletic-tee-mens-performance-v-neck",
+        "variant_name": "M Grey",
+        "quantity": 1,
+        "price": 169000
+      },
+      {
+        "product_slug": "workout-jogger-pants-men-tapered",
+        "variant_name": "L Black",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 496",
+      "phone": "088049015008",
+      "address_line1": "Jl. Anggrek No. 76 RT 10/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1849@example.com",
+    "items": [
+      {
+        "product_slug": "one-shoulder-sports-top-asymmetric",
+        "variant_name": "XL Black",
+        "quantity": 2,
+        "price": 219000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1849",
+      "phone": "084100111822",
+      "address_line1": "Jl. Ahmad Yani No. 44 RT 08/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1001@example.com",
+    "items": [
+      {
+        "product_slug": "one-shoulder-sports-top-asymmetric",
+        "variant_name": "S Black",
+        "quantity": 2,
+        "price": 199000
+      },
+      {
+        "product_slug": "track-pants-women-slim-fit-striped",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1001",
+      "phone": "088010131899",
+      "address_line1": "Jl. Rambutan No. 6 RT 09/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1808@example.com",
+    "items": [
+      {
+        "product_slug": "one-shoulder-sports-top-asymmetric",
+        "variant_name": "M Rust Orange",
+        "quantity": 2,
+        "price": 219000
+      },
+      {
+        "product_slug": "athletic-tee-mens-performance-v-neck",
+        "variant_name": "L Grey",
+        "quantity": 1,
+        "price": 169000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1808",
+      "phone": "083484127937",
+      "address_line1": "Jl. Dahlia No. 115 RT 08/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2514@example.com",
+    "items": [
+      {
+        "product_slug": "track-pants-women-slim-fit-striped",
+        "variant_name": "M Navy",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2514",
+      "phone": "081095890096",
+      "address_line1": "Jl. Mangga No. 131 RT 07/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  }
+]

@@ -1,0 +1,534 @@
+[
+  {
+    "product_slug": "samsung-galaxy-s24-ultra-5g",
+    "reviewer_email": "customer2185@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "samsung-galaxy-s24-ultra-5g",
+    "reviewer_email": "customer127@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "samsung-galaxy-a54-5g",
+    "reviewer_email": "customer162@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "xiaomi-14-pro",
+    "reviewer_email": "customer843@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "xiaomi-14-pro",
+    "reviewer_email": "customer2423@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "redmi-note-13-pro-5g",
+    "reviewer_email": "customer1451@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "oppo-find-x7-ultra",
+    "reviewer_email": "customer782@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "oppo-find-x7-ultra",
+    "reviewer_email": "customer1898@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "oppo-reno11-pro-5g",
+    "reviewer_email": "customer163@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "vivo-x100-pro",
+    "reviewer_email": "customer1614@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "vivo-x100-pro",
+    "reviewer_email": "customer2401@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "vivo-v29-5g",
+    "reviewer_email": "customer298@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "vivo-v29-5g",
+    "reviewer_email": "customer1108@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "realme-gt5-pro",
+    "reviewer_email": "customer2546@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "realme-c67-5g",
+    "reviewer_email": "customer868@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "infinix-gt-20-pro",
+    "reviewer_email": "customer1760@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "iphone-15-pro-max",
+    "reviewer_email": "customer1791@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "iphone-15-pro",
+    "reviewer_email": "customer1035@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "iphone-15-plus",
+    "reviewer_email": "customer1976@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "iphone-15-plus",
+    "reviewer_email": "customer411@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "iphone-15-plus",
+    "reviewer_email": "customer1358@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "iphone-15",
+    "reviewer_email": "customer1315@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "iphone-15",
+    "reviewer_email": "customer70@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "iphone-14",
+    "reviewer_email": "customer2488@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "iphone-14",
+    "reviewer_email": "customer930@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "iphone-14",
+    "reviewer_email": "customer480@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "oneplus-12",
+    "reviewer_email": "customer567@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "oneplus-nord-ce4-lite-5g",
+    "reviewer_email": "customer690@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "google-pixel-8-pro",
+    "reviewer_email": "customer1048@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "google-pixel-8a",
+    "reviewer_email": "customer2104@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "google-pixel-8a",
+    "reviewer_email": "customer1149@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "google-pixel-8a",
+    "reviewer_email": "customer1591@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "poco-x6-pro-5g",
+    "reviewer_email": "customer69@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "poco-m6-pro-5g",
+    "reviewer_email": "customer732@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "tecno-camon-30-premier",
+    "reviewer_email": "customer1648@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "tecno-spark-20-pro-plus",
+    "reviewer_email": "customer1276@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "tecno-spark-20-pro-plus",
+    "reviewer_email": "customer2494@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "nokia-g60-5g",
+    "reviewer_email": "customer104@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "nokia-g60-5g",
+    "reviewer_email": "customer621@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "nokia-g60-5g",
+    "reviewer_email": "customer2489@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "nokia-c32",
+    "reviewer_email": "customer2659@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "motorola-edge-40-pro",
+    "reviewer_email": "customer944@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "motorola-moto-g84-5g",
+    "reviewer_email": "customer555@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "motorola-moto-g84-5g",
+    "reviewer_email": "customer1979@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "asus-rog-phone-8-pro",
+    "reviewer_email": "customer1315@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "asus-rog-phone-8-pro",
+    "reviewer_email": "customer944@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "asus-zenfone-10",
+    "reviewer_email": "customer2134@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "nothing-phone-2a",
+    "reviewer_email": "customer222@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "nothing-phone-2a",
+    "reviewer_email": "customer1081@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "samsung-galaxy-z-fold5",
+    "reviewer_email": "customer55@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "samsung-galaxy-z-fold5",
+    "reviewer_email": "customer75@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "samsung-galaxy-z-flip5",
+    "reviewer_email": "customer930@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "samsung-galaxy-z-flip5",
+    "reviewer_email": "customer841@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "samsung-galaxy-s23-fe",
+    "reviewer_email": "customer1952@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "samsung-galaxy-s23-fe",
+    "reviewer_email": "customer13@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "samsung-galaxy-s23-fe",
+    "reviewer_email": "customer1315@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "xiaomi-14",
+    "reviewer_email": "customer2489@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "xiaomi-14",
+    "reviewer_email": "customer330@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "oppo-find-n3-flip",
+    "reviewer_email": "customer377@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "vivo-x-fold3-pro",
+    "reviewer_email": "customer2252@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "vivo-x-fold3-pro",
+    "reviewer_email": "customer1151@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "realme-12-pro-plus-5g",
+    "reviewer_email": "customer1411@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "iphone-14-pro-max",
+    "reviewer_email": "customer634@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "iphone-14-pro-max",
+    "reviewer_email": "customer1200@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "iphone-14-pro",
+    "reviewer_email": "customer782@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "iphone-14-pro",
+    "reviewer_email": "customer411@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "iphone-14-pro",
+    "reviewer_email": "customer2317@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "iphone-14-plus",
+    "reviewer_email": "customer2094@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "iphone-13",
+    "reviewer_email": "customer2431@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "iphone-13",
+    "reviewer_email": "customer827@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "iphone-se-gen-3",
+    "reviewer_email": "customer1791@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "iphone-13-mini",
+    "reviewer_email": "customer1093@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "iphone-13-mini",
+    "reviewer_email": "customer2488@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "iphone-13-mini",
+    "reviewer_email": "customer1560@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "iphone-12",
+    "reviewer_email": "customer113@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "iphone-11",
+    "reviewer_email": "customer481@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  }
+]

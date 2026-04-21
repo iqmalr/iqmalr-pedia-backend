@@ -9,7 +9,7 @@ import (
 	appmw "github.com/iqmalr/iqmalr-pedia/vendor-service/pkg/middleware"
 )
 
-func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *VendorInternalHandler, internalToken string) {
+func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *VendorInternalHandler, internalToken, jwtSecret string) {
 	r.GET("/health", healthCheck)
 	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
 	r.GET("/ready", readyCheck)
@@ -48,33 +48,52 @@ func RegisterRoutes(r *gin.Engine, vh *VendorHandler, uploadsDir string, vih *Ve
 		return
 	}
 
+	auth := appmw.RequireAuth(jwtSecret)
+	optionalAuth := appmw.OptionalAuth(jwtSecret)
+
+	// Invitation accept — any authenticated user (no role gate; handler validates email match)
 	api := r.Group("/api/v1")
 	{
-		api.POST("/invitations/:token/accept", vh.PostAcceptInvitation)
+		api.POST("/invitations/:token/accept", auth, vh.PostAcceptInvitation)
 	}
 
 	v1 := r.Group("/api/v1/vendors")
 	{
+		// --- Public reads (no auth required) ---
 		v1.GET("", vh.ListVendors)
-		v1.POST("", vh.CreateVendor)
-		v1.GET("/slug/:slug", vh.GetVendorBySlug)
-		v1.POST("/:id/logo", vh.PostLogo)
-		v1.POST("/:id/banner", vh.PostBanner)
-		v1.PUT("/:id/status", vh.PutVendorStatus)
-		v1.PUT("/:id", vh.PutVendor)
-		v1.GET("/:id/dashboard", vh.GetVendorDashboard)
-		v1.GET("/:id/bank-accounts", vh.GetBankAccounts)
-		v1.POST("/:id/bank-accounts", vh.PostBankAccount)
-		v1.PUT("/:id/bank-accounts/:accountId/primary", vh.PutBankAccountPrimary)
-		v1.PUT("/:id/bank-accounts/:accountId", vh.PutBankAccount)
-		v1.DELETE("/:id/bank-accounts/:accountId", vh.DeleteBankAccount)
-		v1.GET("/:id/settings", vh.GetVendorSettings)
-		v1.PUT("/:id/settings/:key", vh.PutVendorSetting)
-		v1.GET("/:id/users", vh.GetTeamMembers)
-		v1.POST("/:id/invitations", vh.PostTeamInvitation)
-		v1.PUT("/:id/users/:userId", vh.PutTeamMember)
-		v1.DELETE("/:id/users/:userId", vh.DeleteTeamMember)
-		v1.GET("/:id", vh.GetVendorByID)
+
+		// Optional auth: handler reads user_id from context (set by OptionalAuth) to show/hide sensitive fields
+		v1.GET("/slug/:slug", optionalAuth, vh.GetVendorBySlug)
+		v1.GET("/:id", optionalAuth, vh.GetVendorByID)
+
+		// --- Vendor-only endpoints ---
+		v1.POST("", auth, appmw.RequireRole("vendor"), vh.CreateVendor)
+
+		// Authenticated (vendor or team member — handler enforces team membership)
+		v1.PUT("/:id", auth, vh.PutVendor)
+		v1.POST("/:id/logo", auth, vh.PostLogo)
+		v1.POST("/:id/banner", auth, vh.PostBanner)
+		v1.GET("/:id/dashboard", auth, vh.GetVendorDashboard)
+
+		// Bank accounts — authenticated; handler enforces vendor team membership
+		v1.GET("/:id/bank-accounts", auth, vh.GetBankAccounts)
+		v1.POST("/:id/bank-accounts", auth, vh.PostBankAccount)
+		v1.PUT("/:id/bank-accounts/:accountId/primary", auth, vh.PutBankAccountPrimary)
+		v1.PUT("/:id/bank-accounts/:accountId", auth, vh.PutBankAccount)
+		v1.DELETE("/:id/bank-accounts/:accountId", auth, vh.DeleteBankAccount)
+
+		// Settings — authenticated; handler enforces vendor team membership
+		v1.GET("/:id/settings", auth, vh.GetVendorSettings)
+		v1.PUT("/:id/settings/:key", auth, vh.PutVendorSetting)
+
+		// Team management — authenticated; handler enforces owner/admin role within vendor
+		v1.GET("/:id/users", auth, vh.GetTeamMembers)
+		v1.POST("/:id/invitations", auth, vh.PostTeamInvitation)
+		v1.PUT("/:id/users/:userId", auth, vh.PutTeamMember)
+		v1.DELETE("/:id/users/:userId", auth, vh.DeleteTeamMember)
+
+		// --- Admin-only endpoints ---
+		v1.PUT("/:id/status", auth, appmw.RequireRole("admin"), vh.PutVendorStatus)
 	}
 }
 

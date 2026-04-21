@@ -1,0 +1,625 @@
+[
+  {
+    "product_slug": "olivia-sofa-bed-3-seater-minimalis",
+    "reviewer_email": "customer766@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "olivia-sofa-bed-3-seater-minimalis",
+    "reviewer_email": "customer1418@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "olivia-sofa-l-shape-sudut-modern",
+    "reviewer_email": "customer2437@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "olivia-sofa-l-shape-sudut-modern",
+    "reviewer_email": "customer1076@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "olivia-coffee-table-kayu-solid",
+    "reviewer_email": "customer2681@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "informa-astoria-sofa-2-seater-fabric",
+    "reviewer_email": "customer389@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "informa-verona-tv-cabinet-160cm",
+    "reviewer_email": "customer946@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "informa-verona-tv-cabinet-160cm",
+    "reviewer_email": "customer2456@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "informa-verona-tv-cabinet-160cm",
+    "reviewer_email": "customer2510@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "informa-nordic-bookshelf-5-tier",
+    "reviewer_email": "customer640@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "graver-recliner-sofa-1-seater-electric",
+    "reviewer_email": "customer1258@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "graver-tv-stand-industrial-150cm-metal-wood",
+    "reviewer_email": "customer1156@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "graver-tv-stand-industrial-150cm-metal-wood",
+    "reviewer_email": "customer1130@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "graver-tv-stand-industrial-150cm-metal-wood",
+    "reviewer_email": "customer134@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "graver-side-table-nordic-round",
+    "reviewer_email": "customer2598@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "graver-side-table-nordic-round",
+    "reviewer_email": "customer252@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "graver-side-table-nordic-round",
+    "reviewer_email": "customer1749@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "homeco-scandi-sofa-3-seater-kain-linen",
+    "reviewer_email": "customer593@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "homeco-scandi-sofa-3-seater-kain-linen",
+    "reviewer_email": "customer794@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "homeco-meja-tv-minimalis-putih-140cm",
+    "reviewer_email": "customer12@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "homeco-rak-dinding-floating-4-shelf",
+    "reviewer_email": "customer946@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "homeco-rak-dinding-floating-4-shelf",
+    "reviewer_email": "customer9@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "homeco-rak-dinding-floating-4-shelf",
+    "reviewer_email": "customer455@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "aero-sofa-modular-sectional-customizable",
+    "reviewer_email": "customer623@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "aero-sofa-modular-sectional-customizable",
+    "reviewer_email": "customer2524@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "aero-meja-tamu-marmer-look-120cm",
+    "reviewer_email": "customer1689@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "aero-rak-tv-low-profile-industrial",
+    "reviewer_email": "customer1081@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "aero-rak-tv-low-profile-industrial",
+    "reviewer_email": "customer492@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "aero-rak-tv-low-profile-industrial",
+    "reviewer_email": "customer225@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "furninova-chesterfield-sofa-2-seater-kulit",
+    "reviewer_email": "customer1905@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "furninova-chesterfield-sofa-2-seater-kulit",
+    "reviewer_email": "customer783@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "furninova-accent-chair-wingback-fabric",
+    "reviewer_email": "customer1578@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "furninova-accent-chair-wingback-fabric",
+    "reviewer_email": "customer902@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "furninova-console-table-entryway-marble-top",
+    "reviewer_email": "customer1986@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "furninova-console-table-entryway-marble-top",
+    "reviewer_email": "customer1677@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "deko-prima-sofa-minimalis-2-seater-oscar",
+    "reviewer_email": "customer455@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "deko-prima-meja-tv-rack-120cm-modern",
+    "reviewer_email": "customer9@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "deko-prima-nakas-laci-2-drawer-bedside",
+    "reviewer_email": "customer252@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "prodesign-loft-sofa-bed-recliner-manual",
+    "reviewer_email": "customer2015@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "prodesign-entertainment-unit-180cm-wide",
+    "reviewer_email": "customer355@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "prodesign-bookcase-floor-to-ceiling-200cm",
+    "reviewer_email": "customer1201@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "urban-icon-sofa-bean-bag-giant-jumbo",
+    "reviewer_email": "customer510@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "urban-icon-coffee-table-glass-metal-round",
+    "reviewer_email": "customer1986@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "urban-icon-tv-stand-marble-white-130cm",
+    "reviewer_email": "customer1156@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "urban-icon-tv-stand-marble-white-130cm",
+    "reviewer_email": "customer1677@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "urban-icon-tv-stand-marble-white-130cm",
+    "reviewer_email": "customer97@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "west-elm-mid-century-sofa-3-seater-show-wood",
+    "reviewer_email": "customer2229@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "west-elm-media-console-acrylic-door-72-inch",
+    "reviewer_email": "customer210@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "west-elm-media-console-acrylic-door-72-inch",
+    "reviewer_email": "customer1136@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "west-elm-media-console-acrylic-door-72-inch",
+    "reviewer_email": "customer2677@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "west-elm-bookcase-tower-etagere-metal",
+    "reviewer_email": "customer1761@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "west-elm-bookcase-tower-etagere-metal",
+    "reviewer_email": "customer654@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "ikea-klippan-2-seat-sofa-cover",
+    "reviewer_email": "customer181@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "ikea-klippan-2-seat-sofa-cover",
+    "reviewer_email": "customer2273@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "ikea-besta-tv-unit-with-drawers-180x42x39cm",
+    "reviewer_email": "customer2418@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "ikea-besta-tv-unit-with-drawers-180x42x39cm",
+    "reviewer_email": "customer1643@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "ikea-billy-bookcase-80x28x202cm-white",
+    "reviewer_email": "customer436@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "ikea-billy-bookcase-80x28x202cm-white",
+    "reviewer_email": "customer191@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "ikea-lack-side-table-white-55x55cm",
+    "reviewer_email": "customer1689@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+    "reviewer_email": "customer997@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+    "reviewer_email": "customer995@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "courts-manhattan-sofa-set-3-2-1-full-set",
+    "reviewer_email": "customer2658@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "courts-tv-cabinet-entertainment-center-170cm",
+    "reviewer_email": "customer478@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "courts-tv-cabinet-entertainment-center-170cm",
+    "reviewer_email": "customer946@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "courts-tv-cabinet-entertainment-center-170cm",
+    "reviewer_email": "customer867@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "courts-display-shelf-wall-unit-5-tier",
+    "reviewer_email": "customer389@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+    "reviewer_email": "customer2094@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "expo-sofa-l-shape-sudut-250cm-full",
+    "reviewer_email": "customer1761@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "expo-meja-kopi-rotating-center-table",
+    "reviewer_email": "customer1134@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "expo-rak-tv-minimalis-putih-140cm",
+    "reviewer_email": "customer680@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "expo-rak-tv-minimalis-putih-140cm",
+    "reviewer_email": "customer1957@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "expo-rak-tv-minimalis-putih-140cm",
+    "reviewer_email": "customer456@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+    "reviewer_email": "customer181@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+    "reviewer_email": "customer995@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "willow-velvet-sofa-2-seater-emerald-green",
+    "reviewer_email": "customer1032@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "willow-marble-coffee-table-rectangle-130cm",
+    "reviewer_email": "customer1148@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "willow-tv-console-160cm-gold-metal-legs",
+    "reviewer_email": "customer761@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "nitori-nemo-3-seater-sofa-fabric-light-gray",
+    "reviewer_email": "customer2106@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "nitori-tv-board-150cm-natural-oak-finish",
+    "reviewer_email": "customer2200@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "nitori-tv-board-150cm-natural-oak-finish",
+    "reviewer_email": "customer506@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "nitori-low-bookshelf-4-tier-width-100cm",
+    "reviewer_email": "customer750@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "nitori-low-bookshelf-4-tier-width-100cm",
+    "reviewer_email": "customer1775@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "boxliving-oslo-sofa-25-seater-linen-beige",
+    "reviewer_email": "customer1258@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "boxliving-oslo-sofa-25-seater-linen-beige",
+    "reviewer_email": "customer492@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "boxliving-stockholm-tv-unit-walnut-170cm",
+    "reviewer_email": "customer1365@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "boxliving-helsinki-bookroom-divider-180cm",
+    "reviewer_email": "customer405@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "boxliving-helsinki-bookroom-divider-180cm",
+    "reviewer_email": "customer79@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "boxliving-helsinki-bookroom-divider-180cm",
+    "reviewer_email": "customer1032@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "arteco-pouf-ottoman-round-fabric-50cm",
+    "reviewer_email": "customer2113@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  }
+]

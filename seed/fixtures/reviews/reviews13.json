@@ -1,0 +1,2347 @@
+[
+  {
+    "product_slug": "airpods-pro-2nd-gen-usb-c",
+    "reviewer_email": "customer699@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "airpods-pro-2nd-gen-usb-c",
+    "reviewer_email": "customer1484@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "airpods-4th-gen-anc",
+    "reviewer_email": "customer460@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "airpods-4th-gen-anc",
+    "reviewer_email": "customer670@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "airpods-4th-gen-anc",
+    "reviewer_email": "customer1657@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "airpods-4th-gen-standard",
+    "reviewer_email": "customer1@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "airpods-4th-gen-standard",
+    "reviewer_email": "customer1859@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "apple-watch-series-10-gps-42mm-aluminum",
+    "reviewer_email": "customer1815@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "apple-watch-series-10-gps-42mm-aluminum",
+    "reviewer_email": "customer2433@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "apple-watch-series-10-gps-42mm-aluminum",
+    "reviewer_email": "customer309@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "apple-watch-series-10-cellular-46mm-titanium",
+    "reviewer_email": "customer1442@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "apple-watch-series-10-cellular-46mm-titanium",
+    "reviewer_email": "customer1982@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "apple-watch-series-10-cellular-46mm-titanium",
+    "reviewer_email": "customer874@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "apple-watch-ultra-2-cellular-49mm-titanium",
+    "reviewer_email": "customer1073@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "samsung-galaxy-buds3-pro",
+    "reviewer_email": "customer1064@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "samsung-galaxy-buds3",
+    "reviewer_email": "customer435@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "samsung-galaxy-buds3",
+    "reviewer_email": "customer1859@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "samsung-galaxy-buds-fe",
+    "reviewer_email": "customer1965@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "samsung-galaxy-buds-fe",
+    "reviewer_email": "customer245@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "samsung-galaxy-watch7-bluetooth-44mm",
+    "reviewer_email": "customer1556@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "samsung-galaxy-watch7-bluetooth-44mm",
+    "reviewer_email": "customer2285@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "samsung-galaxy-watch7-lte-40mm",
+    "reviewer_email": "customer2575@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "samsung-galaxy-watch7-lte-40mm",
+    "reviewer_email": "customer2104@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "samsung-galaxy-watch-ultra-bt",
+    "reviewer_email": "customer765@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "sony-wf-1000xm5-noise-cancelling-earbuds",
+    "reviewer_email": "customer529@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "sony-linkbuds-s",
+    "reviewer_email": "customer2650@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "sony-linkbuds-s",
+    "reviewer_email": "customer2444@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "sony-wf-c700n-noise-cancelling-earbuds",
+    "reviewer_email": "customer1754@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "sony-wf-c700n-noise-cancelling-earbuds",
+    "reviewer_email": "customer2628@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "sony-linkbuds-uc-wireless-earbuds-business",
+    "reviewer_email": "customer2157@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "xiaomi-buds-5-pro-anc-hifi",
+    "reviewer_email": "customer1357@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "xiaomi-buds-5-pro-anc-hifi",
+    "reviewer_email": "customer198@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "xiaomi-redmi-buds-5-active",
+    "reviewer_email": "customer884@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "xiaomi-smart-band-9-nfc",
+    "reviewer_email": "customer538@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "xiaomi-watch-3-active-gps",
+    "reviewer_email": "customer369@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "xiaomi-watch-3-active-gps",
+    "reviewer_email": "customer2320@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "xiaomi-watch-s4-sport-esim",
+    "reviewer_email": "customer1717@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "xiaomi-watch-s4-sport-esim",
+    "reviewer_email": "customer2368@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "jbl-tour-pro-3-true-wireless",
+    "reviewer_email": "customer1879@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "jbl-live-beats-true-wireless",
+    "reviewer_email": "customer1912@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "jbl-live-beats-true-wireless",
+    "reviewer_email": "customer2104@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "jbl-wave-buds-true-wireless",
+    "reviewer_email": "customer453@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "jbl-reflect-flow-pro-sport-earbuds",
+    "reviewer_email": "customer756@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "realme-buds-air-6-pro-anc",
+    "reviewer_email": "customer2568@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "realme-buds-air-6-pro-anc",
+    "reviewer_email": "customer1890@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "realme-buds-air-6-pro-anc",
+    "reviewer_email": "customer516@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "realme-buds-q2s-true-wireless",
+    "reviewer_email": "customer2646@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "realme-buds-q2s-true-wireless",
+    "reviewer_email": "customer837@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "realme-buds-q2s-true-wireless",
+    "reviewer_email": "customer2420@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "realme-watch-5-pro-gps",
+    "reviewer_email": "customer1102@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "oppo-enco-x3-flagship-anc",
+    "reviewer_email": "customer2040@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "oppo-enco-x3-flagship-anc",
+    "reviewer_email": "customer2058@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "oppo-enco-x3-flagship-anc",
+    "reviewer_email": "customer1388@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "oppo-enco-air-4-pro",
+    "reviewer_email": "customer435@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "oppo-enco-air-4-pro",
+    "reviewer_email": "customer1393@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "oppo-watch-x-pro-esim",
+    "reviewer_email": "customer1754@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "oppo-watch-x-pro-esim",
+    "reviewer_email": "customer1291@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "oppo-watch-4-pro-health-monitor",
+    "reviewer_email": "customer2319@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "huawei-freebuds-pro-3",
+    "reviewer_email": "customer2420@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "huawei-freebuds-se-3",
+    "reviewer_email": "customer1549@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "huawei-watch-gt-5-pro-46mm",
+    "reviewer_email": "customer1169@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "huawei-watch-gt-5-pro-46mm",
+    "reviewer_email": "customer1536@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "huawei-watch-gt-5-pro-46mm",
+    "reviewer_email": "customer608@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "huawei-watch-fit-3-smart-band",
+    "reviewer_email": "customer2507@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "huawei-watch-fit-3-smart-band",
+    "reviewer_email": "customer2180@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "huawei-watch-fit-3-smart-band",
+    "reviewer_email": "customer241@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "soundcore-liberty-4-nc-noise-cancelling",
+    "reviewer_email": "customer241@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "soundcore-space-a40-true-wireless",
+    "reviewer_email": "customer2347@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "soundcore-space-a40-true-wireless",
+    "reviewer_email": "customer2351@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "soundcore-r50i-nc-budget-earbuds",
+    "reviewer_email": "customer657@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "soundcore-sleep-a10-earbuds",
+    "reviewer_email": "customer2121@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "soundcore-sleep-a10-earbuds",
+    "reviewer_email": "customer1589@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "soundcore-sleep-a10-earbuds",
+    "reviewer_email": "customer454@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "bose-quietcomfort-ultra-earbuds",
+    "reviewer_email": "customer27@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "bose-quietcomfort-earbuds-ii",
+    "reviewer_email": "customer1244@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "bose-sport-earbuds-ultra",
+    "reviewer_email": "customer1126@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "garmin-fenix-8-solar-47mm-sapphire",
+    "reviewer_email": "customer1652@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "garmin-fenix-8-solar-47mm-sapphire",
+    "reviewer_email": "customer270@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "garmin-forerunner-265-running-watch",
+    "reviewer_email": "customer1673@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "garmin-forerunner-265-running-watch",
+    "reviewer_email": "customer373@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "garmin-venu-3-smart-fitness-watch",
+    "reviewer_email": "customer630@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "garmin-instinct-2x-solar-rugged",
+    "reviewer_email": "customer1754@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "garmin-instinct-2x-solar-rugged",
+    "reviewer_email": "customer2560@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "amazfit-balance-premium-smartwatch",
+    "reviewer_email": "customer1083@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "amazfit-balance-premium-smartwatch",
+    "reviewer_email": "customer1556@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "amazfit-gtr-mini-elegant-watch",
+    "reviewer_email": "customer856@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "amazfit-bip-5-unity-smart-band",
+    "reviewer_email": "customer941@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "jabra-elite-10-gen-2-true-wireless",
+    "reviewer_email": "customer1701@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "jabra-elite-8-active-sport-earbuds",
+    "reviewer_email": "customer2394@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "jabra-elite-8-active-sport-earbuds",
+    "reviewer_email": "customer2281@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "jabra-elite-5-hybrid-anc-earbuds",
+    "reviewer_email": "customer2389@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "jabra-elite-5-hybrid-anc-earbuds",
+    "reviewer_email": "customer685@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "jabra-elite-5-hybrid-anc-earbuds",
+    "reviewer_email": "customer1634@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "audio-technica-ath-twx9-flagship-earbuds",
+    "reviewer_email": "customer2156@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "audio-technica-ath-sq1tw-squared-earbuds",
+    "reviewer_email": "customer2647@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "oneplus-buds-pro-3-anc",
+    "reviewer_email": "customer299@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "oneplus-buds-pro-3-anc",
+    "reviewer_email": "customer1988@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "oneplus-nord-buds-3-pro",
+    "reviewer_email": "customer2595@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "oneplus-watch-2r-gps-sport",
+    "reviewer_email": "customer1036@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "oneplus-watch-2r-gps-sport",
+    "reviewer_email": "customer487@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "nothing-ear-2-true-wireless",
+    "reviewer_email": "customer900@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "nothing-ear-open-true-wireless",
+    "reviewer_email": "customer444@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "sennheiser-momentum-true-wireless-4",
+    "reviewer_email": "customer2507@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "sennheiser-momentum-true-wireless-4",
+    "reviewer_email": "customer80@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "sennheiser-accentum-true-wireless",
+    "reviewer_email": "customer805@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "edifier-neobuds-pro-2-anc",
+    "reviewer_email": "customer627@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "edifier-x3-lite-true-wireless",
+    "reviewer_email": "customer1393@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "soundpeats-capsule3-pro-anc",
+    "reviewer_email": "customer688@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "soundpeats-capsule3-pro-anc",
+    "reviewer_email": "customer2658@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "soundpeats-air4-lite-budget-tws",
+    "reviewer_email": "customer1673@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "soundpeats-air4-lite-budget-tws",
+    "reviewer_email": "customer1377@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "soundpeats-air4-lite-budget-tws",
+    "reviewer_email": "customer501@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "qcy-melobuds-pro-anc",
+    "reviewer_email": "customer1553@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "qcy-ht08-open-ear-conduction",
+    "reviewer_email": "customer1760@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "haylou-w1-anc-true-wireless",
+    "reviewer_email": "customer377@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "hayla-rs4-plus-budget-earbuds",
+    "reviewer_email": "customer2047@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "tozo-golden-x1-anc-earbuds",
+    "reviewer_email": "customer2172@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "tozo-golden-x1-anc-earbuds",
+    "reviewer_email": "customer180@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "tozo-golden-x1-anc-earbuds",
+    "reviewer_email": "customer874@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "tozo-t12-crystal-clear-earbuds",
+    "reviewer_email": "customer2393@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "jlab-go-air-pop-true-wireless",
+    "reviewer_email": "customer710@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "jlab-go-air-pop-true-wireless",
+    "reviewer_email": "customer538@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "jlab-epic-lab-edition-anc-earbuds",
+    "reviewer_email": "customer785@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "jlab-epic-lab-edition-anc-earbuds",
+    "reviewer_email": "customer451@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "skullcandy-mod-anc-wireless-earbuds",
+    "reviewer_email": "customer1565@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "skullcandy-mod-anc-wireless-earbuds",
+    "reviewer_email": "customer608@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "skullcandy-dime-3-micro-earbuds",
+    "reviewer_email": "customer1936@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "skullcandy-dime-3-micro-earbuds",
+    "reviewer_email": "customer1190@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "skullcandy-dime-3-micro-earbuds",
+    "reviewer_email": "customer287@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "aukey-ep-t32-free-flow-earbuds",
+    "reviewer_email": "customer669@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "aukey-move-compact-60hr-earbuds",
+    "reviewer_email": "customer1512@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "aukey-move-compact-60hr-earbuds",
+    "reviewer_email": "customer664@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "tronsmart-apollo-air-anc-gaming",
+    "reviewer_email": "customer1306@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "tronsmart-apollo-air-anc-gaming",
+    "reviewer_email": "customer1161@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "tronsmart-onyx-ace-budget-tws",
+    "reviewer_email": "customer1468@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "lenovo-lp5-pro-anc-earbuds",
+    "reviewer_email": "customer2106@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "lenovo-lp5-pro-anc-earbuds",
+    "reviewer_email": "customer2090@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "lenovo-s2-pro-smart-watch",
+    "reviewer_email": "customer799@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "lenovo-s2-pro-smart-watch",
+    "reviewer_email": "customer922@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "honor-earbuds-5i-anc",
+    "reviewer_email": "customer1399@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "honor-watch-gs-pro-outdoor",
+    "reviewer_email": "customer341@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "honor-watch-gs-pro-outdoor",
+    "reviewer_email": "customer1831@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "honor-watch-gs-pro-outdoor",
+    "reviewer_email": "customer2157@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "vivo-tws-4e-hifi-earbuds",
+    "reviewer_email": "customer444@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "vivo-tws-4e-hifi-earbuds",
+    "reviewer_email": "customer1372@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "vivo-watch-3-professional",
+    "reviewer_email": "customer699@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "tecno-buds-2-pro-anc",
+    "reviewer_email": "customer718@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "infinix-xe27-pro-gaming-earbuds",
+    "reviewer_email": "customer447@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "infinix-xe27-pro-gaming-earbuds",
+    "reviewer_email": "customer2383@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "zeblaze-beyond-3-pro-smartwatch",
+    "reviewer_email": "customer122@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kieslect-kr-calling-smart-watch",
+    "reviewer_email": "customer1961@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kieslect-kr-calling-smart-watch",
+    "reviewer_email": "customer270@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "dizo-buds-p-wireless-earbuds",
+    "reviewer_email": "customer1079@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "dizo-buds-p-wireless-earbuds",
+    "reviewer_email": "customer2531@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "dizo-buds-p-wireless-earbuds",
+    "reviewer_email": "customer2106@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "realme-buds-air-6",
+    "reviewer_email": "customer1303@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "realme-buds-air-6",
+    "reviewer_email": "customer160@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "xiaomi-buds-4-pro-anc",
+    "reviewer_email": "customer782@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "samsung-galaxy-buds2-pro",
+    "reviewer_email": "customer2098@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "sony-wf-1000xm4-industry-leading-anc",
+    "reviewer_email": "customer2147@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "sony-wf-1000xm4-industry-leading-anc",
+    "reviewer_email": "customer214@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "sony-wf-1000xm4-industry-leading-anc",
+    "reviewer_email": "customer478@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "jbl-tune-flex-true-wireless",
+    "reviewer_email": "customer1637@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "soundcore-liberty-4-nc-wireless",
+    "reviewer_email": "customer2333@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "soundcore-liberty-4-nc-wireless",
+    "reviewer_email": "customer1946@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "baseus-bowie-m2s-plus-anc",
+    "reviewer_email": "customer803@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "baseus-bowie-m2s-plus-anc",
+    "reviewer_email": "customer2616@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "baseus-ngwm01-true-wireless-gaming",
+    "reviewer_email": "customer1309@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "apple-watch-se-2nd-gen-gps-44mm",
+    "reviewer_email": "customer1713@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "apple-watch-se-2nd-gen-gps-44mm",
+    "reviewer_email": "customer881@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "samsung-galaxy-watch6-classic-47mm",
+    "reviewer_email": "customer535@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "huawei-watch-gt-4-46mm",
+    "reviewer_email": "customer2147@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "garmin-venu-sq-2-music-edition",
+    "reviewer_email": "customer122@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "amazfit-gts-4-mini-smartwatch",
+    "reviewer_email": "customer1315@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "amazfit-gts-4-mini-smartwatch",
+    "reviewer_email": "customer377@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "oneplus-nord-watch-2r",
+    "reviewer_email": "customer1354@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "oppo-watch-x-smartwatch",
+    "reviewer_email": "customer2012@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "oppo-watch-x-smartwatch",
+    "reviewer_email": "customer2345@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "realme-techlife-watch-r100",
+    "reviewer_email": "customer575@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "realme-techlife-watch-r100",
+    "reviewer_email": "customer1231@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "realme-techlife-watch-r100",
+    "reviewer_email": "customer289@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "xiaomi-watch-2-pro-gps-lte",
+    "reviewer_email": "customer1866@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "jabra-elite-8-active-sports-watch-bundle",
+    "reviewer_email": "customer957@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "soundpeats-watch-pro-1-smartwatch",
+    "reviewer_email": "customer1996@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "soundpeats-watch-pro-1-smartwatch",
+    "reviewer_email": "customer2496@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "haylou-rs4-plus-smart-watch",
+    "reviewer_email": "customer177@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "haylou-rs4-plus-smart-watch",
+    "reviewer_email": "customer435@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "boat-airdopes-141-anc-earbuds",
+    "reviewer_email": "customer1289@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "boat-nirvana-ion-tws-earbuds",
+    "reviewer_email": "customer870@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "noise-buds-vs204-max-earbuds",
+    "reviewer_email": "customer2310@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "noise-colorfit-pro-5-alpha",
+    "reviewer_email": "customer281@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "fire-boltt-ring-3-smart-watch",
+    "reviewer_email": "customer1889@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "fire-boltt-ring-3-smart-watch",
+    "reviewer_email": "customer855@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "fire-boltt-fire-pods-tws",
+    "reviewer_email": "customer1830@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "fire-boltt-fire-pods-tws",
+    "reviewer_email": "customer1597@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "fire-boltt-fire-pods-tws",
+    "reviewer_email": "customer1666@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "boat-storm-connect-plus-smartwatch",
+    "reviewer_email": "customer31@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "crossbeats-roar-anc-earbuds",
+    "reviewer_email": "customer2660@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "crossbeats-roar-anc-earbuds",
+    "reviewer_email": "customer1073@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "crossbeats-orbit-vision-smartwatch",
+    "reviewer_email": "customer1405@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "ptron-bassbuds-duo-tws",
+    "reviewer_email": "customer1580@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "ptron-bassbuds-duo-tws",
+    "reviewer_email": "customer2048@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "ptron-bassbuds-duo-tws",
+    "reviewer_email": "customer1036@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "ptron-force-x10e-smart-watch",
+    "reviewer_email": "customer2232@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "urbn-beat-500-anc-earbuds",
+    "reviewer_email": "customer2428@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "urbn-thar-185-amoled-smartwatch",
+    "reviewer_email": "customer1286@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "hammel-freepods-3-anc-earbuds",
+    "reviewer_email": "customer173@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "hammel-alpha-pro-smart-watch",
+    "reviewer_email": "customer1953@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "hammel-alpha-pro-smart-watch",
+    "reviewer_email": "customer509@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "zebronics-zeb-buds-vogue-tws",
+    "reviewer_email": "customer743@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "zebronics-zeb-buds-vogue-tws",
+    "reviewer_email": "customer1231@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "zebronics-drip-smart-watch",
+    "reviewer_email": "customer518@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "zebronics-drip-smart-watch",
+    "reviewer_email": "customer2233@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "portronics-harmonics-twins-281",
+    "reviewer_email": "customer1371@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "portronics-harmonics-twins-281",
+    "reviewer_email": "customer773@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "portronics-kronos-y1-smart-watch",
+    "reviewer_email": "customer483@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "leaf-bass-11-tws-earbuds",
+    "reviewer_email": "customer1493@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "leaf-bud-lite-smart-watch",
+    "reviewer_email": "customer748@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "leaf-bud-lite-smart-watch",
+    "reviewer_email": "customer136@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "wings-phantom-450-tws",
+    "reviewer_email": "customer1950@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "wings-phantom-450-tws",
+    "reviewer_email": "customer460@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "wings-striker-pro-smart-watch",
+    "reviewer_email": "customer1864@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "wings-striker-pro-smart-watch",
+    "reviewer_email": "customer2664@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "beatxp-tune-pro-3-tws",
+    "reviewer_email": "customer1943@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "beatxp-tune-pro-3-tws",
+    "reviewer_email": "customer1874@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "beatxp-marv-flux-smart-watch",
+    "reviewer_email": "customer705@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "beatxp-marv-flux-smart-watch",
+    "reviewer_email": "customer670@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "gizmore-buds-pro-tws",
+    "reviewer_email": "customer2106@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "gizmore-buds-pro-tws",
+    "reviewer_email": "customer2651@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "gizmore-gizfit-908-smart-watch",
+    "reviewer_email": "customer2563@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "maxell-tws-5-true-wireless-earbuds",
+    "reviewer_email": "customer1450@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "maxell-mw1-smart-watch",
+    "reviewer_email": "customer1390@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "remax-tws-18-wireless-earbuds",
+    "reviewer_email": "customer601@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "remax-rt2-smart-watch",
+    "reviewer_email": "customer2464@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "robot-vh510-tws-earbuds",
+    "reviewer_email": "customer2302@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "robot-vh510-tws-earbuds",
+    "reviewer_email": "customer1188@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "robot-sw1-smart-watch",
+    "reviewer_email": "customer166@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "olaf-tws-88-wireless-earbuds",
+    "reviewer_email": "customer693@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "olaf-gw1-smart-watch",
+    "reviewer_email": "customer2044@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kospre-prime-2-lite-smart-watch",
+    "reviewer_email": "customer380@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kospre-gobuds-1-tws-earbuds",
+    "reviewer_email": "customer1784@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "imilab-kw66-smart-watch",
+    "reviewer_email": "customer1767@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "imilab-kw66-smart-watch",
+    "reviewer_email": "customer1637@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "imilab-tws01-true-wireless-earbuds",
+    "reviewer_email": "customer2255@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "imilab-tws01-true-wireless-earbuds",
+    "reviewer_email": "customer1102@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "mifa-x1-true-wireless-earbuds",
+    "reviewer_email": "customer1305@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "mifa-s1-pro-smart-watch",
+    "reviewer_email": "customer1580@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "mifa-s1-pro-smart-watch",
+    "reviewer_email": "customer610@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "joyroom-jr-tl6-tws-earbuds",
+    "reviewer_email": "customer2183@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "joyroom-jr-tl6-tws-earbuds",
+    "reviewer_email": "customer113@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "joyroom-jr-tl6-tws-earbuds",
+    "reviewer_email": "customer2310@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "joyroom-ft3-pro-smart-watch",
+    "reviewer_email": "customer1657@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "joyroom-ft3-pro-smart-watch",
+    "reviewer_email": "customer2647@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "rockspace-eb30-tws-earbuds",
+    "reviewer_email": "customer529@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "rockspace-eb30-tws-earbuds",
+    "reviewer_email": "customer540@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "rockspace-eb30-tws-earbuds",
+    "reviewer_email": "customer2114@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "rockspace-s1-smart-watch",
+    "reviewer_email": "customer603@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "rockspace-s1-smart-watch",
+    "reviewer_email": "customer1031@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "rockspace-s1-smart-watch",
+    "reviewer_email": "customer933@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "awei-t29p-tws-earbuds",
+    "reviewer_email": "customer1065@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "awei-t29p-tws-earbuds",
+    "reviewer_email": "customer2646@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "awei-g6-smart-watch",
+    "reviewer_email": "customer1236@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "awei-g6-smart-watch",
+    "reviewer_email": "customer2133@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "yzer-ep01-tws-earbuds",
+    "reviewer_email": "customer2165@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "yzer-w1-smart-watch",
+    "reviewer_email": "customer592@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "yzer-w1-smart-watch",
+    "reviewer_email": "customer2615@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "airpods-max-wireless-headphones",
+    "reviewer_email": "customer320@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "airpods-max-wireless-headphones",
+    "reviewer_email": "customer388@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "airpods-max-wireless-headphones",
+    "reviewer_email": "customer53@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "samsung-galaxy-watch-fe-bluetooth",
+    "reviewer_email": "customer1198@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "xiaomi-smart-band-8-active",
+    "reviewer_email": "customer2347@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "xiaomi-smart-band-8-active",
+    "reviewer_email": "customer1960@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "sony-linkbuds-uc-conference-earbuds",
+    "reviewer_email": "customer371@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "sony-linkbuds-uc-conference-earbuds",
+    "reviewer_email": "customer2133@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "sony-linkbuds-uc-conference-earbuds",
+    "reviewer_email": "customer2428@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "jbl-endurance-peak-3-sport-earbuds",
+    "reviewer_email": "customer1994@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "realme-band-2-activity-tracker",
+    "reviewer_email": "customer1640@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "oppo-band-style-2-fitness-tracker",
+    "reviewer_email": "customer1405@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "huawei-band-9-smart-fitness-tracker",
+    "reviewer_email": "customer1515@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "huawei-band-9-smart-fitness-tracker",
+    "reviewer_email": "customer717@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "huawei-band-9-smart-fitness-tracker",
+    "reviewer_email": "customer2333@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "soundcore-wander-ring-fitness-tracker",
+    "reviewer_email": "customer1218@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "soundcore-wander-ring-fitness-tracker",
+    "reviewer_email": "customer1082@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "bose-quietcomfort-ultra-headphones",
+    "reviewer_email": "customer631@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "garmin-lily-2-classic-womens-watch",
+    "reviewer_email": "customer526@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "garmin-lily-2-classic-womens-watch",
+    "reviewer_email": "customer196@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "garmin-lily-2-classic-womens-watch",
+    "reviewer_email": "customer1398@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "amazfit-helio-ring-smart-ring",
+    "reviewer_email": "customer809@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "jabra-elite-10-heat-cool-earbuds",
+    "reviewer_email": "customer2409@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "jabra-elite-10-heat-cool-earbuds",
+    "reviewer_email": "customer2491@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "sennheiser-accentum-wireless-headphones",
+    "reviewer_email": "customer2409@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "edifier-comfo-solo-open-ear-headphones",
+    "reviewer_email": "customer1756@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "nothing-cmf-watch-pro-2",
+    "reviewer_email": "customer2359@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "audio-technica-ath-sq1tw-squared-sport",
+    "reviewer_email": "customer373@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "soundpeats-watch-2-smartwatch",
+    "reviewer_email": "customer2382@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "qcy-gtc-smart-watch-calling",
+    "reviewer_email": "customer992@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "haylay-rs4-smart-watch-premium",
+    "reviewer_email": "customer2642@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "haylay-rs4-smart-watch-premium",
+    "reviewer_email": "customer2332@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "haylay-rs4-smart-watch-premium",
+    "reviewer_email": "customer1750@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "tozo-s3-smart-watch",
+    "reviewer_email": "customer2573@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "tozo-s3-smart-watch",
+    "reviewer_email": "customer2119@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "jlab-go-work-pop-wireless-office-earbuds",
+    "reviewer_email": "customer1450@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "skullcandy-push-active-true-wireless",
+    "reviewer_email": "customer285@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "aukey-move-compact-60hr-earbuds-lite",
+    "reviewer_email": "customer1356@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "tronsmart-apollo-air-anc-gaming-lite",
+    "reviewer_email": "customer1723@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "tronsmart-apollo-air-anc-gaming-lite",
+    "reviewer_email": "customer2136@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "tronsmart-apollo-air-anc-gaming-lite",
+    "reviewer_email": "customer2213@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "lenovo-lp5-pro-anc-earbuds-plus",
+    "reviewer_email": "customer1174@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "lenovo-lp5-pro-anc-earbuds-plus",
+    "reviewer_email": "customer17@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "lenovo-lp5-pro-anc-earbuds-plus",
+    "reviewer_email": "customer535@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "honor-choice-earbuds-x5-pro",
+    "reviewer_email": "customer2513@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "vivo-tws-4-hifi-earbuds-flagship",
+    "reviewer_email": "customer1017@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "vivo-tws-4-hifi-earbuds-flagship",
+    "reviewer_email": "customer602@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "vivo-tws-4-hifi-earbuds-flagship",
+    "reviewer_email": "customer334@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "tecno-watch-3-pro-smartwatch",
+    "reviewer_email": "customer1068@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "tecno-watch-3-pro-smartwatch",
+    "reviewer_email": "customer402@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "infinix-xw5-ai-smart-watch",
+    "reviewer_email": "customer1512@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "infinix-xw5-ai-smart-watch",
+    "reviewer_email": "customer1508@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "infinix-xw5-ai-smart-watch",
+    "reviewer_email": "customer265@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "dizo-watch-d-ultra-smart-watch",
+    "reviewer_email": "customer1157@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "zeblaze-buds-3-pro-anc-tws",
+    "reviewer_email": "customer134@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "zeblaze-buds-3-pro-anc-tws",
+    "reviewer_email": "customer1575@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "zeblaze-buds-3-pro-anc-tws",
+    "reviewer_email": "customer737@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kieslect-ks1-gaming-tws-earbuds",
+    "reviewer_email": "customer110@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kieslect-ks1-gaming-tws-earbuds",
+    "reviewer_email": "customer2381@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "boat-wave-call-smart-watch",
+    "reviewer_email": "customer2660@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "noise-buds-vs303-max-earbuds",
+    "reviewer_email": "customer2543@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "noise-buds-vs303-max-earbuds",
+    "reviewer_email": "customer2416@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "fire-boltt-fire-pods-max-tws",
+    "reviewer_email": "customer1293@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "crossbeats-ace-anc-earbuds",
+    "reviewer_email": "customer1879@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "crossbeats-ace-anc-earbuds",
+    "reviewer_email": "customer2151@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "ptron-bassbuds-neo-tws-enhanced",
+    "reviewer_email": "customer1754@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "ptron-bassbuds-neo-tws-enhanced",
+    "reviewer_email": "customer1083@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "urbn-beat-300-tws-budget-king",
+    "reviewer_email": "customer1912@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "urbn-beat-300-tws-budget-king",
+    "reviewer_email": "customer2650@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  }
+]

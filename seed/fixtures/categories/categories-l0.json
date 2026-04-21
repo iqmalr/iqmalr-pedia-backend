@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Electronics",
+    "slug": "electronics",
+    "description": "Electronic devices and gadgets",
+    "level": 0,
+    "sort_order": 1
+  },
+  {
+    "name": "Fashion",
+    "slug": "fashion",
+    "description": "Clothing, shoes, and accessories",
+    "level": 0,
+    "sort_order": 2
+  },
+  {
+    "name": "Home & Living",
+    "slug": "home-living",
+    "description": "Kitchen, furniture, and home decor",
+    "level": 0,
+    "sort_order": 3
+  },
+  {
+    "name": "Food & Beverages",
+    "slug": "food-beverages",
+    "description": "Snacks, coffee, tea, and specialty food",
+    "level": 0,
+    "sort_order": 4
+  },
+  {
+    "name": "Sports & Outdoors",
+    "slug": "sports-outdoors",
+    "description": "Sportswear, equipment, and outdoor gear",
+    "level": 0,
+    "sort_order": 5
+  },
+  {
+    "name": "Health & Beauty",
+    "slug": "health-beauty",
+    "description": "Skincare, supplements, and personal care",
+    "level": 0,
+    "sort_order": 6
+  }
+]

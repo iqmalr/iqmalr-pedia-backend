@@ -1,0 +1,1883 @@
+[
+  {
+    "customer_email": "customer2582@example.com",
+    "items": [
+      {
+        "product_slug": "chino-classic-slim-fit-pria",
+        "variant_name": "32 Navy",
+        "quantity": 1,
+        "price": 309000
+      },
+      {
+        "product_slug": "raw-selvedge-denim-pria",
+        "variant_name": "28 Indigo Raw",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2582",
+      "phone": "082434858034",
+      "address_line1": "Jl. Mawar No. 98 RT 02/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1832@example.com",
+    "items": [
+      {
+        "product_slug": "chino-classic-slim-fit-pria",
+        "variant_name": "28 Navy",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1832",
+      "phone": "087660352745",
+      "address_line1": "Jl. Kartini No. 99 RT 10/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2551@example.com",
+    "items": [
+      {
+        "product_slug": "chino-regular-fit-basic-pria",
+        "variant_name": "29 Coklat",
+        "quantity": 1,
+        "price": 259000
+      },
+      {
+        "product_slug": "raw-selvedge-denim-pria",
+        "variant_name": "32 Indigo Raw",
+        "quantity": 2,
+        "price": 719000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2551",
+      "phone": "089240018292",
+      "address_line1": "Jl. Merdeka No. 113 RT 05/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1493@example.com",
+    "items": [
+      {
+        "product_slug": "chino-regular-fit-basic-pria",
+        "variant_name": "33 Coklat",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1493",
+      "phone": "089851200426",
+      "address_line1": "Jl. Cendrawasih No. 152 RT 03/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2401@example.com",
+    "items": [
+      {
+        "product_slug": "chino-regular-fit-basic-pria",
+        "variant_name": "31 Coklat",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2401",
+      "phone": "083556712171",
+      "address_line1": "Jl. Anggrek No. 22 RT 02/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1413@example.com",
+    "items": [
+      {
+        "product_slug": "celana-formal-wool-blend-pria",
+        "variant_name": "33 Navy",
+        "quantity": 1,
+        "price": 489000
+      },
+      {
+        "product_slug": "corduroy-pants-pria",
+        "variant_name": "32 Olive",
+        "quantity": 1,
+        "price": 339000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1413",
+      "phone": "088906975247",
+      "address_line1": "Jl. Ahmad Yani No. 150 RT 07/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer562@example.com",
+    "items": [
+      {
+        "product_slug": "celana-formal-wool-blend-pria",
+        "variant_name": "30 Navy",
+        "quantity": 2,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 562",
+      "phone": "081883714836",
+      "address_line1": "Jl. Cendrawasih No. 164 RT 08/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1934@example.com",
+    "items": [
+      {
+        "product_slug": "cargo-pants-tactical-pria",
+        "variant_name": "32 Hijau Army",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1934",
+      "phone": "089624224243",
+      "address_line1": "Jl. Mawar No. 195 RT 03/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer234@example.com",
+    "items": [
+      {
+        "product_slug": "cargo-pants-tactical-pria",
+        "variant_name": "34 Hijau Army",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 234",
+      "phone": "083588736685",
+      "address_line1": "Jl. Mangga No. 164 RT 08/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer905@example.com",
+    "items": [
+      {
+        "product_slug": "jogger-pants-cotton-premium-pria",
+        "variant_name": "XL Hitam",
+        "quantity": 1,
+        "price": 269000
+      },
+      {
+        "product_slug": "sweatpants-french-terry-pria",
+        "variant_name": "L Navy",
+        "quantity": 1,
+        "price": 229000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 905",
+      "phone": "087393046008",
+      "address_line1": "Jl. Diponegoro No. 124 RT 04/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1377@example.com",
+    "items": [
+      {
+        "product_slug": "jogger-pants-cotton-premium-pria",
+        "variant_name": "M Hitam",
+        "quantity": 1,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1377",
+      "phone": "089406217573",
+      "address_line1": "Jl. Rambutan No. 172 RT 10/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2505@example.com",
+    "items": [
+      {
+        "product_slug": "slim-fit-denim-jeans-pria",
+        "variant_name": "31 Biru Medium Wash",
+        "quantity": 1,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2505",
+      "phone": "082327561433",
+      "address_line1": "Jl. Merdeka No. 53 RT 09/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1212@example.com",
+    "items": [
+      {
+        "product_slug": "slim-fit-denim-jeans-pria",
+        "variant_name": "28 Biru Dark Wash",
+        "quantity": 1,
+        "price": 379000
+      },
+      {
+        "product_slug": "chino-regular-fit-basic-pria",
+        "variant_name": "29 Coklat",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1212",
+      "phone": "085316252592",
+      "address_line1": "Jl. Kenanga No. 156 RT 07/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2630@example.com",
+    "items": [
+      {
+        "product_slug": "slim-fit-denim-jeans-pria",
+        "variant_name": "33 Biru Dark Wash",
+        "quantity": 2,
+        "price": 419000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2630",
+      "phone": "089663050076",
+      "address_line1": "Jl. Pahlawan No. 31 RT 09/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1680@example.com",
+    "items": [
+      {
+        "product_slug": "dress-pants-formal-stretch-pria",
+        "variant_name": "32 Hitam",
+        "quantity": 1,
+        "price": 419000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1680",
+      "phone": "086400223565",
+      "address_line1": "Jl. Thamrin No. 180 RT 09/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2018@example.com",
+    "items": [
+      {
+        "product_slug": "dress-pants-formal-stretch-pria",
+        "variant_name": "32 Navy",
+        "quantity": 1,
+        "price": 419000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2018",
+      "phone": "085686127887",
+      "address_line1": "Jl. Merdeka No. 83 RT 08/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer724@example.com",
+    "items": [
+      {
+        "product_slug": "suit-trousers-premium-wool-pria",
+        "variant_name": "31 Hitam",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 724",
+      "phone": "087029375056",
+      "address_line1": "Jl. Mangga No. 93 RT 04/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer514@example.com",
+    "items": [
+      {
+        "product_slug": "suit-trousers-premium-wool-pria",
+        "variant_name": "33 Navy",
+        "quantity": 1,
+        "price": 639000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 514",
+      "phone": "087412740443",
+      "address_line1": "Jl. Mangga No. 169 RT 10/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1854@example.com",
+    "items": [
+      {
+        "product_slug": "suit-trousers-premium-wool-pria",
+        "variant_name": "28 Navy",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1854",
+      "phone": "089885463229",
+      "address_line1": "Jl. Kartini No. 5 RT 10/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer422@example.com",
+    "items": [
+      {
+        "product_slug": "smart-casual-chino-pria",
+        "variant_name": "31 Navy",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 422",
+      "phone": "083257989665",
+      "address_line1": "Jl. Gatot Subroto No. 5 RT 05/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1412@example.com",
+    "items": [
+      {
+        "product_slug": "smart-casual-chino-pria",
+        "variant_name": "30 Navy",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1412",
+      "phone": "086557010946",
+      "address_line1": "Jl. Ahmad Yani No. 132 RT 09/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer969@example.com",
+    "items": [
+      {
+        "product_slug": "smart-casual-chino-pria",
+        "variant_name": "28 Khaki",
+        "quantity": 2,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 969",
+      "phone": "085410578232",
+      "address_line1": "Jl. Sudirman No. 156 RT 06/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer604@example.com",
+    "items": [
+      {
+        "product_slug": "relaxed-fit-jeans-pria",
+        "variant_name": "31 Hitam",
+        "quantity": 1,
+        "price": 359000
+      },
+      {
+        "product_slug": "flannel-lined-jeans-pria",
+        "variant_name": "33 Hitam",
+        "quantity": 2,
+        "price": 439000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 604",
+      "phone": "081973165652",
+      "address_line1": "Jl. Pahlawan No. 12 RT 02/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1350@example.com",
+    "items": [
+      {
+        "product_slug": "relaxed-fit-jeans-pria",
+        "variant_name": "30 Biru Classic",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1350",
+      "phone": "084500787284",
+      "address_line1": "Jl. Mawar No. 147 RT 07/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2105@example.com",
+    "items": [
+      {
+        "product_slug": "straight-leg-chino-pria",
+        "variant_name": "33 Beige",
+        "quantity": 1,
+        "price": 315000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2105",
+      "phone": "081076807224",
+      "address_line1": "Jl. Pahlawan No. 135 RT 09/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1941@example.com",
+    "items": [
+      {
+        "product_slug": "straight-leg-chino-pria",
+        "variant_name": "33 Coklat Muda",
+        "quantity": 1,
+        "price": 315000
+      },
+      {
+        "product_slug": "relaxed-fit-jeans-pria",
+        "variant_name": "34 Biru Classic",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1941",
+      "phone": "082894671728",
+      "address_line1": "Jl. Ahmad Yani No. 59 RT 10/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1657@example.com",
+    "items": [
+      {
+        "product_slug": "cargo-utility-pants-pria",
+        "variant_name": "34 Hitam",
+        "quantity": 1,
+        "price": 339000
+      },
+      {
+        "product_slug": "flex-waist-work-pants-pria",
+        "variant_name": "32 Khaki",
+        "quantity": 1,
+        "price": 309000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1657",
+      "phone": "084906269259",
+      "address_line1": "Jl. Ahmad Yani No. 78 RT 06/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer499@example.com",
+    "items": [
+      {
+        "product_slug": "raw-selvedge-denim-pria",
+        "variant_name": "31 Indigo Raw",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 499",
+      "phone": "083184005423",
+      "address_line1": "Jl. Pemuda No. 17 RT 06/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer858@example.com",
+    "items": [
+      {
+        "product_slug": "raw-selvedge-denim-pria",
+        "variant_name": "29 Indigo Raw",
+        "quantity": 1,
+        "price": 699000
+      },
+      {
+        "product_slug": "linen-blend-trousers-pria",
+        "variant_name": "30 Natural",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 858",
+      "phone": "083556814137",
+      "address_line1": "Jl. Kartini No. 99 RT 03/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1518@example.com",
+    "items": [
+      {
+        "product_slug": "tapered-fit-jeans-pria",
+        "variant_name": "30 Dark Blue",
+        "quantity": 2,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1518",
+      "phone": "083445720361",
+      "address_line1": "Jl. Mangga No. 102 RT 02/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2685@example.com",
+    "items": [
+      {
+        "product_slug": "black-denim-slim-pria",
+        "variant_name": "31 Hitam Pekat",
+        "quantity": 1,
+        "price": 429000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2685",
+      "phone": "084765981890",
+      "address_line1": "Jl. Kartini No. 76 RT 04/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1270@example.com",
+    "items": [
+      {
+        "product_slug": "black-denim-slim-pria",
+        "variant_name": "28 Hitam Pekat",
+        "quantity": 2,
+        "price": 429000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1270",
+      "phone": "087978345957",
+      "address_line1": "Jl. Cendrawasih No. 190 RT 02/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2639@example.com",
+    "items": [
+      {
+        "product_slug": "work-pants-heavy-duty-pria",
+        "variant_name": "32 Coklat",
+        "quantity": 1,
+        "price": 299000
+      },
+      {
+        "product_slug": "skinny-jeans-stretch-pria",
+        "variant_name": "32 Hitam",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2639",
+      "phone": "086290568146",
+      "address_line1": "Jl. Ahmad Yani No. 56 RT 05/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2223@example.com",
+    "items": [
+      {
+        "product_slug": "safety-cargo-pants-pria",
+        "variant_name": "32 Navy Reflective",
+        "quantity": 1,
+        "price": 379000
+      },
+      {
+        "product_slug": "tapered-fit-jeans-pria",
+        "variant_name": "28 Light Blue",
+        "quantity": 2,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2223",
+      "phone": "085948723285",
+      "address_line1": "Jl. Flamboyan No. 114 RT 10/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1557@example.com",
+    "items": [
+      {
+        "product_slug": "safety-cargo-pants-pria",
+        "variant_name": "30 Navy Reflective",
+        "quantity": 1,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1557",
+      "phone": "081289272872",
+      "address_line1": "Jl. Kartini No. 75 RT 10/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer257@example.com",
+    "items": [
+      {
+        "product_slug": "safety-cargo-pants-pria",
+        "variant_name": "33 Hitam Reflective",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 257",
+      "phone": "086223042872",
+      "address_line1": "Jl. Kartini No. 89 RT 02/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer950@example.com",
+    "items": [
+      {
+        "product_slug": "utility-work-chino-pria",
+        "variant_name": "31 Olive",
+        "quantity": 1,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 950",
+      "phone": "084089590133",
+      "address_line1": "Jl. Kartini No. 124 RT 06/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer926@example.com",
+    "items": [
+      {
+        "product_slug": "utility-work-chino-pria",
+        "variant_name": "32 Khaki",
+        "quantity": 1,
+        "price": 269000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 926",
+      "phone": "086011965767",
+      "address_line1": "Jl. Flamboyan No. 135 RT 07/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1970@example.com",
+    "items": [
+      {
+        "product_slug": "utility-work-chino-pria",
+        "variant_name": "32 Hitam",
+        "quantity": 1,
+        "price": 269000
+      },
+      {
+        "product_slug": "corduroy-pants-pria",
+        "variant_name": "34 Coklat Tua",
+        "quantity": 1,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1970",
+      "phone": "081888016781",
+      "address_line1": "Jl. Kenanga No. 190 RT 03/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer810@example.com",
+    "items": [
+      {
+        "product_slug": "pleated-trousers-classic-pria",
+        "variant_name": "30 Hitam",
+        "quantity": 2,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 810",
+      "phone": "083732052817",
+      "address_line1": "Jl. Imam Bonjol No. 153 RT 02/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer350@example.com",
+    "items": [
+      {
+        "product_slug": "linen-blend-trousers-pria",
+        "variant_name": "28 Natural",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "lightweight-field-pants-pria",
+        "variant_name": "XL Khaki",
+        "quantity": 2,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 350",
+      "phone": "084695131800",
+      "address_line1": "Jl. Ahmad Yani No. 43 RT 03/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2491@example.com",
+    "items": [
+      {
+        "product_slug": "tech-fleece-jogger-pria",
+        "variant_name": "S Hitam",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2491",
+      "phone": "087462220350",
+      "address_line1": "Jl. Merdeka No. 110 RT 07/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1231@example.com",
+    "items": [
+      {
+        "product_slug": "ripstop-cargo-pants-pria",
+        "variant_name": "30 Hitam",
+        "quantity": 1,
+        "price": 309000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1231",
+      "phone": "086591136222",
+      "address_line1": "Jl. Diponegoro No. 152 RT 06/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1887@example.com",
+    "items": [
+      {
+        "product_slug": "ripstop-cargo-pants-pria",
+        "variant_name": "33 Hitam",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1887",
+      "phone": "087452811708",
+      "address_line1": "Jl. Anggrek No. 10 RT 10/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2476@example.com",
+    "items": [
+      {
+        "product_slug": "flat-front-dress-pants-pria",
+        "variant_name": "32 Navy",
+        "quantity": 1,
+        "price": 449000
+      },
+      {
+        "product_slug": "chino-classic-slim-fit-pria",
+        "variant_name": "30 Hitam",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2476",
+      "phone": "087232370224",
+      "address_line1": "Jl. Kenanga No. 113 RT 08/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1512@example.com",
+    "items": [
+      {
+        "product_slug": "performance-suit-pants-pria",
+        "variant_name": "28 Hitam",
+        "quantity": 1,
+        "price": 549000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1512",
+      "phone": "081898251463",
+      "address_line1": "Jl. Merdeka No. 176 RT 09/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1290@example.com",
+    "items": [
+      {
+        "product_slug": "skinny-jeans-stretch-pria",
+        "variant_name": "31 Hitam",
+        "quantity": 2,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1290",
+      "phone": "089779552547",
+      "address_line1": "Jl. Pahlawan No. 6 RT 05/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer784@example.com",
+    "items": [
+      {
+        "product_slug": "bootcut-jeans-classic-pria",
+        "variant_name": "33 Indigo Classic",
+        "quantity": 2,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 784",
+      "phone": "089493663645",
+      "address_line1": "Jl. Dahlia No. 137 RT 03/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer29@example.com",
+    "items": [
+      {
+        "product_slug": "vintage-wash-denim-pria",
+        "variant_name": "30 Vintage Blue",
+        "quantity": 1,
+        "price": 479000
+      },
+      {
+        "product_slug": "indigo-heritage-jeans-pria",
+        "variant_name": "28 Indigo One Wash",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 29",
+      "phone": "082698217760",
+      "address_line1": "Jl. Merdeka No. 158 RT 09/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer598@example.com",
+    "items": [
+      {
+        "product_slug": "vintage-wash-denim-pria",
+        "variant_name": "31 Faded Black",
+        "quantity": 2,
+        "price": 509000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 598",
+      "phone": "086093084985",
+      "address_line1": "Jl. Diponegoro No. 95 RT 10/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2410@example.com",
+    "items": [
+      {
+        "product_slug": "grey-denim-tapered-pria",
+        "variant_name": "31 Charcoal",
+        "quantity": 2,
+        "price": 459000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2410",
+      "phone": "082447496700",
+      "address_line1": "Jl. Gatot Subroto No. 182 RT 02/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer390@example.com",
+    "items": [
+      {
+        "product_slug": "multi-pocket-work-pants-pria",
+        "variant_name": "34 Hitam",
+        "quantity": 2,
+        "price": 309000
+      },
+      {
+        "product_slug": "black-denim-slim-pria",
+        "variant_name": "28 Hitam Pekat",
+        "quantity": 1,
+        "price": 429000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 390",
+      "phone": "081630700021",
+      "address_line1": "Jl. Merdeka No. 24 RT 01/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer111@example.com",
+    "items": [
+      {
+        "product_slug": "multi-pocket-work-pants-pria",
+        "variant_name": "30 Coklat",
+        "quantity": 1,
+        "price": 269000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 111",
+      "phone": "081252088314",
+      "address_line1": "Jl. Dahlia No. 166 RT 03/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1708@example.com",
+    "items": [
+      {
+        "product_slug": "lightweight-field-pants-pria",
+        "variant_name": "XL Khaki",
+        "quantity": 1,
+        "price": 259000
+      },
+      {
+        "product_slug": "skinny-jeans-stretch-pria",
+        "variant_name": "32 Hitam",
+        "quantity": 2,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1708",
+      "phone": "084934216295",
+      "address_line1": "Jl. Cendrawasih No. 17 RT 03/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer359@example.com",
+    "items": [
+      {
+        "product_slug": "lightweight-field-pants-pria",
+        "variant_name": "L Grey",
+        "quantity": 1,
+        "price": 239000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 359",
+      "phone": "081462435695",
+      "address_line1": "Jl. Cendrawasih No. 124 RT 02/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer560@example.com",
+    "items": [
+      {
+        "product_slug": "lightweight-field-pants-pria",
+        "variant_name": "XL Khaki",
+        "quantity": 2,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 560",
+      "phone": "085073587598",
+      "address_line1": "Jl. Kartini No. 120 RT 03/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2622@example.com",
+    "items": [
+      {
+        "product_slug": "wide-leg-trousers-pria",
+        "variant_name": "33 Krem",
+        "quantity": 2,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2622",
+      "phone": "085450904079",
+      "address_line1": "Jl. Kenanga No. 158 RT 04/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2645@example.com",
+    "items": [
+      {
+        "product_slug": "wide-leg-trousers-pria",
+        "variant_name": "32 Krem",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "lightweight-field-pants-pria",
+        "variant_name": "L Grey",
+        "quantity": 1,
+        "price": 239000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2645",
+      "phone": "083043677822",
+      "address_line1": "Jl. Melati No. 27 RT 03/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1151@example.com",
+    "items": [
+      {
+        "product_slug": "wide-leg-trousers-pria",
+        "variant_name": "29 Hitam",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1151",
+      "phone": "089235352250",
+      "address_line1": "Jl. Cendrawasih No. 41 RT 05/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1988@example.com",
+    "items": [
+      {
+        "product_slug": "corduroy-pants-pria",
+        "variant_name": "29 Hitam",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1988",
+      "phone": "083618997306",
+      "address_line1": "Jl. Rambutan No. 141 RT 01/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1659@example.com",
+    "items": [
+      {
+        "product_slug": "sweatpants-french-terry-pria",
+        "variant_name": "XL Abu Muda",
+        "quantity": 1,
+        "price": 249000
+      },
+      {
+        "product_slug": "grey-denim-tapered-pria",
+        "variant_name": "31 Charcoal",
+        "quantity": 1,
+        "price": 459000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1659",
+      "phone": "084980679622",
+      "address_line1": "Jl. Imam Bonjol No. 66 RT 04/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer762@example.com",
+    "items": [
+      {
+        "product_slug": "sweatpants-french-terry-pria",
+        "variant_name": "M Hitam",
+        "quantity": 1,
+        "price": 229000
+      },
+      {
+        "product_slug": "skinny-jeans-stretch-pria",
+        "variant_name": "29 Biru Medium",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 762",
+      "phone": "087747487592",
+      "address_line1": "Jl. Melati No. 51 RT 01/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2562@example.com",
+    "items": [
+      {
+        "product_slug": "parachute-pants-nylon-pria",
+        "variant_name": "XL Hitam",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2562",
+      "phone": "084741297445",
+      "address_line1": "Jl. Pemuda No. 180 RT 03/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer195@example.com",
+    "items": [
+      {
+        "product_slug": "gabardine-trousers-formal-pria",
+        "variant_name": "30 Navy",
+        "quantity": 2,
+        "price": 469000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 195",
+      "phone": "086034896046",
+      "address_line1": "Jl. Diponegoro No. 70 RT 08/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1029@example.com",
+    "items": [
+      {
+        "product_slug": "gabardine-trousers-formal-pria",
+        "variant_name": "29 Navy",
+        "quantity": 2,
+        "price": 469000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1029",
+      "phone": "088506043846",
+      "address_line1": "Jl. Pemuda No. 123 RT 09/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2356@example.com",
+    "items": [
+      {
+        "product_slug": "gabardine-trousers-formal-pria",
+        "variant_name": "28 Navy",
+        "quantity": 1,
+        "price": 469000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2356",
+      "phone": "082449129917",
+      "address_line1": "Jl. Thamrin No. 30 RT 09/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer24@example.com",
+    "items": [
+      {
+        "product_slug": "travel-pants-wrinkle-free-pria",
+        "variant_name": "32 Khaki",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 24",
+      "phone": "086041034656",
+      "address_line1": "Jl. Thamrin No. 125 RT 08/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer167@example.com",
+    "items": [
+      {
+        "product_slug": "travel-pants-wrinkle-free-pria",
+        "variant_name": "33 Navy",
+        "quantity": 1,
+        "price": 419000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 167",
+      "phone": "086098967541",
+      "address_line1": "Jl. Thamrin No. 110 RT 02/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1299@example.com",
+    "items": [
+      {
+        "product_slug": "travel-pants-wrinkle-free-pria",
+        "variant_name": "28 Navy",
+        "quantity": 1,
+        "price": 379000
+      },
+      {
+        "product_slug": "sweatpants-french-terry-pria",
+        "variant_name": "L Navy",
+        "quantity": 1,
+        "price": 229000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1299",
+      "phone": "084016951609",
+      "address_line1": "Jl. Gatot Subroto No. 14 RT 02/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1342@example.com",
+    "items": [
+      {
+        "product_slug": "flannel-lined-jeans-pria",
+        "variant_name": "34 Biru Dark",
+        "quantity": 1,
+        "price": 439000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1342",
+      "phone": "083857016617",
+      "address_line1": "Jl. Dahlia No. 62 RT 06/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1918@example.com",
+    "items": [
+      {
+        "product_slug": "flannel-lined-jeans-pria",
+        "variant_name": "28 Hitam",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1918",
+      "phone": "083275305094",
+      "address_line1": "Jl. Rambutan No. 30 RT 06/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1972@example.com",
+    "items": [
+      {
+        "product_slug": "flannel-lined-jeans-pria",
+        "variant_name": "28 Hitam",
+        "quantity": 1,
+        "price": 399000
+      },
+      {
+        "product_slug": "wide-leg-trousers-pria",
+        "variant_name": "34 Hitam",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1972",
+      "phone": "081398865275",
+      "address_line1": "Jl. Anggrek No. 182 RT 02/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1764@example.com",
+    "items": [
+      {
+        "product_slug": "color-block-chino-pria",
+        "variant_name": "31 Hitam-Putih",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1764",
+      "phone": "088817018605",
+      "address_line1": "Jl. Cendrawasih No. 115 RT 08/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1587@example.com",
+    "items": [
+      {
+        "product_slug": "indigo-heritage-jeans-pria",
+        "variant_name": "33 Indigo One Wash",
+        "quantity": 1,
+        "price": 639000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1587",
+      "phone": "082669978951",
+      "address_line1": "Jl. Flamboyan No. 77 RT 02/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1957@example.com",
+    "items": [
+      {
+        "product_slug": "indigo-heritage-jeans-pria",
+        "variant_name": "33 Indigo One Wash",
+        "quantity": 2,
+        "price": 639000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1957",
+      "phone": "083151422996",
+      "address_line1": "Jl. Kartini No. 194 RT 02/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer913@example.com",
+    "items": [
+      {
+        "product_slug": "indigo-heritage-jeans-pria",
+        "variant_name": "30 Indigo One Wash",
+        "quantity": 2,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 913",
+      "phone": "089126136038",
+      "address_line1": "Jl. Anggrek No. 155 RT 01/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2353@example.com",
+    "items": [
+      {
+        "product_slug": "stretch-twill-pants-pria",
+        "variant_name": "31 Hitam",
+        "quantity": 1,
+        "price": 389000
+      },
+      {
+        "product_slug": "indigo-heritage-jeans-pria",
+        "variant_name": "31 Indigo One Wash",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2353",
+      "phone": "088456880594",
+      "address_line1": "Jl. Imam Bonjol No. 179 RT 06/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2379@example.com",
+    "items": [
+      {
+        "product_slug": "stretch-twill-pants-pria",
+        "variant_name": "34 Hitam",
+        "quantity": 1,
+        "price": 429000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2379",
+      "phone": "088241116982",
+      "address_line1": "Jl. Flamboyan No. 130 RT 03/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2572@example.com",
+    "items": [
+      {
+        "product_slug": "painter-pants-canvas-pria",
+        "variant_name": "34 Putih Kanvas",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2572",
+      "phone": "083244537032",
+      "address_line1": "Jl. Mawar No. 110 RT 04/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1490@example.com",
+    "items": [
+      {
+        "product_slug": "painter-pants-canvas-pria",
+        "variant_name": "28 Khaki",
+        "quantity": 2,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1490",
+      "phone": "085848021667",
+      "address_line1": "Jl. Cendrawasih No. 152 RT 05/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer405@example.com",
+    "items": [
+      {
+        "product_slug": "flex-waist-work-pants-pria",
+        "variant_name": "30 Hitam",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 405",
+      "phone": "083918945817",
+      "address_line1": "Jl. Mangga No. 175 RT 01/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer920@example.com",
+    "items": [
+      {
+        "product_slug": "flex-waist-work-pants-pria",
+        "variant_name": "28 Navy",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 920",
+      "phone": "087999387522",
+      "address_line1": "Jl. Ahmad Yani No. 101 RT 08/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1569@example.com",
+    "items": [
+      {
+        "product_slug": "flex-waist-work-pants-pria",
+        "variant_name": "30 Khaki",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1569",
+      "phone": "085656924603",
+      "address_line1": "Jl. Dahlia No. 17 RT 05/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  }
+]

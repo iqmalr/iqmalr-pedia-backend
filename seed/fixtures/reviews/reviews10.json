@@ -1,0 +1,541 @@
+[
+  {
+    "product_slug": "asus-rog-strix-g15-gaming-laptop",
+    "reviewer_email": "customer2293@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "asus-rog-strix-g15-gaming-laptop",
+    "reviewer_email": "customer1816@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "asus-tuf-gaming-f15-performance-laptop",
+    "reviewer_email": "customer404@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "asus-zenbook-14-oled-ultrabook",
+    "reviewer_email": "customer1781@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "asus-vivobook-pro-15-creative-laptop",
+    "reviewer_email": "customer660@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "asus-vivobook-pro-15-creative-laptop",
+    "reviewer_email": "customer1576@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "asus-vivobook-pro-15-creative-laptop",
+    "reviewer_email": "customer1820@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "lenovo-legion-5-pro-gaming-laptop",
+    "reviewer_email": "customer81@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "lenovo-ideapad-gaming-3",
+    "reviewer_email": "customer1403@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "lenovo-ideapad-gaming-3",
+    "reviewer_email": "customer2353@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "lenovo-ideapad-gaming-3",
+    "reviewer_email": "customer2337@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "lenovo-thinkpad-x1-carbon-gen10",
+    "reviewer_email": "customer1017@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "lenovo-yoga-9i-2-in-1-convertible",
+    "reviewer_email": "customer1611@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "lenovo-yoga-9i-2-in-1-convertible",
+    "reviewer_email": "customer2667@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "lenovo-yoga-9i-2-in-1-convertible",
+    "reviewer_email": "customer66@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "macbook-air-m2-chip",
+    "reviewer_email": "customer639@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "macbook-pro-14-m2-pro-chip",
+    "reviewer_email": "customer1909@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "macbook-pro-14-m2-pro-chip",
+    "reviewer_email": "customer1264@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "macbook-pro-16-m2-max-chip",
+    "reviewer_email": "customer1576@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "macbook-pro-16-m2-max-chip",
+    "reviewer_email": "customer2640@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "acer-predator-helios-300-gaming",
+    "reviewer_email": "customer959@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "acer-nitro-5-budget-gaming",
+    "reviewer_email": "customer734@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "acer-swift-3-sf314-thin-laptop",
+    "reviewer_email": "customer2517@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "hp-omen-16-gaming-laptop",
+    "reviewer_email": "customer1122@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "hp-victus-15-entry-gaming",
+    "reviewer_email": "customer521@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "hp-victus-15-entry-gaming",
+    "reviewer_email": "customer1820@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "hp-spectre-x360-14-convertible",
+    "reviewer_email": "customer167@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "hp-elitebook-840-g9-business",
+    "reviewer_email": "customer1758@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "hp-elitebook-840-g9-business",
+    "reviewer_email": "customer2698@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "dell-g15-5520-gaming-laptop",
+    "reviewer_email": "customer2516@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "dell-g3-3500-budget-gaming",
+    "reviewer_email": "customer1313@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "dell-xps-13-plus-premium-ultrabook",
+    "reviewer_email": "customer2472@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "dell-xps-13-plus-premium-ultrabook",
+    "reviewer_email": "customer1611@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "dell-xps-13-plus-premium-ultrabook",
+    "reviewer_email": "customer213@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "dell-latitude-5530-business-laptop",
+    "reviewer_email": "customer2519@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "asus-rog-zephyrus-g14-ga402",
+    "reviewer_email": "customer235@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "asus-rog-flow-z13-gaming-tablet",
+    "reviewer_email": "customer1430@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "asus-rog-flow-z13-gaming-tablet",
+    "reviewer_email": "customer660@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "legion-slim-7i-gen7-thin-gaming",
+    "reviewer_email": "customer2183@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "thinkpad-e14-business-essential",
+    "reviewer_email": "customer454@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "macbook-air-m1-value-edition",
+    "reviewer_email": "customer774@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "macbook-air-m1-value-edition",
+    "reviewer_email": "customer297@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "macbook-air-m1-value-edition",
+    "reviewer_email": "customer1877@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "acer-swift-go-14-sfg14-thin-light",
+    "reviewer_email": "customer1816@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "hp-pavilion-14-everyday-laptop",
+    "reviewer_email": "customer2388@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "dell-inspiron-14-plus-student-laptop",
+    "reviewer_email": "customer1226@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "dell-inspiron-14-plus-student-laptop",
+    "reviewer_email": "customer1430@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "dell-inspiron-14-plus-student-laptop",
+    "reviewer_email": "customer1403@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "asus-expertbook-b1-business-laptop",
+    "reviewer_email": "customer2456@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "asus-expertbook-b1-business-laptop",
+    "reviewer_email": "customer1676@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "lenovo-ideapad-3-family-laptop",
+    "reviewer_email": "customer2230@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "lenovo-ideapad-3-family-laptop",
+    "reviewer_email": "customer1407@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "acer-aspire-3-a315-basic-laptop",
+    "reviewer_email": "customer581@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "acer-aspire-3-a315-basic-laptop",
+    "reviewer_email": "customer1617@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "hp-15s-fq-essential-laptop",
+    "reviewer_email": "customer396@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "dell-vostro-3420-small-business",
+    "reviewer_email": "customer1390@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "asus-rog-strix-scar-17-se-flagship",
+    "reviewer_email": "customer2230@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "legion-5i-pro-16-gaming-laptop",
+    "reviewer_email": "customer1245@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "macbook-pro-13-m2-base-model",
+    "reviewer_email": "customer525@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "acer-predator-triton-500-se-gaming",
+    "reviewer_email": "customer297@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "acer-predator-triton-500-se-gaming",
+    "reviewer_email": "customer2035@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "hp-omen-transcend-16-u9-gaming",
+    "reviewer_email": "customer81@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "hp-omen-transcend-16-u9-gaming",
+    "reviewer_email": "customer1941@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "alienware-x15-r2-ultra-thin-gaming",
+    "reviewer_email": "customer728@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "asus-zenbook-pro-15-oled-creator",
+    "reviewer_email": "customer66@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "asus-zenbook-pro-15-oled-creator",
+    "reviewer_email": "customer546@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "asus-zenbook-pro-15-oled-creator",
+    "reviewer_email": "customer728@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "thinkpad-p1-mobile-workstation",
+    "reviewer_email": "customer1044@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "acer-swift-x-sfx14-creator-laptop",
+    "reviewer_email": "customer2667@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "acer-swift-x-sfx14-creator-laptop",
+    "reviewer_email": "customer1421@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "hp-zbook-firefly-14-g9-workstation",
+    "reviewer_email": "customer1337@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "dell-precision-5470-mobile-workstation",
+    "reviewer_email": "customer959@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "dell-precision-5470-mobile-workstation",
+    "reviewer_email": "customer2162@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "asus-vivobook-15-student-edition",
+    "reviewer_email": "customer1245@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "lenovo-ideapad-slim-3-chromebook",
+    "reviewer_email": "customer2456@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "acer-chromebook-spin-514-convertible",
+    "reviewer_email": "customer788@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "hp-chromebook-x360-14a-education",
+    "reviewer_email": "customer1264@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  }
+]

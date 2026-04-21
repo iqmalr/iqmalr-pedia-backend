@@ -1,0 +1,569 @@
+[
+  {
+    "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+    "reviewer_email": "customer1866@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "kaos-polos-hitam-premium-soft-touch",
+    "reviewer_email": "customer2454@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+    "reviewer_email": "customer2308@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+    "reviewer_email": "customer1915@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "kaos-navy-blue-classic-essential",
+    "reviewer_email": "customer1499@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "reviewer_email": "customer2145@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "reviewer_email": "customer525@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kaos-merah-maroon-deep-rich-color",
+    "reviewer_email": "customer1013@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "kaos-hijau-army-olive-drab-military-style",
+    "reviewer_email": "customer854@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kaos-hijau-army-olive-drab-military-style",
+    "reviewer_email": "customer1302@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+    "reviewer_email": "customer587@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "kaos-biru-denim-indigo-washed-look",
+    "reviewer_email": "customer2653@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+    "reviewer_email": "customer1144@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "kaos-orange-coral-vibrant-energy",
+    "reviewer_email": "customer1866@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kaos-ungu-royal-purple-luxury-tone",
+    "reviewer_email": "customer2304@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+    "reviewer_email": "customer2466@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+    "reviewer_email": "customer383@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "reviewer_email": "customer641@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "reviewer_email": "customer2456@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kaos-graphic-typography-bold-statement-black",
+    "reviewer_email": "customer75@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+    "reviewer_email": "customer2532@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+    "reviewer_email": "customer520@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+    "reviewer_email": "customer2649@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+    "reviewer_email": "customer174@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+    "reviewer_email": "customer1637@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+    "reviewer_email": "customer990@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kaos-henley-3-button-grey-marl-classic",
+    "reviewer_email": "customer2476@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kaos-henley-3-button-grey-marl-classic",
+    "reviewer_email": "customer2504@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+    "reviewer_email": "customer1862@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kaos-long-sleeve-white-thermal-base-layer",
+    "reviewer_email": "customer1795@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "kemeja-linen-putih-summer-breathable",
+    "reviewer_email": "customer2169@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "kemeja-linen-beige-natural-earth-tone",
+    "reviewer_email": "customer2502@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "kemeja-linen-beige-natural-earth-tone",
+    "reviewer_email": "customer1999@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kemeja-linen-beige-natural-earth-tone",
+    "reviewer_email": "customer865@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kemeja-chambray-biru-denim-light-casual",
+    "reviewer_email": "customer631@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kemeja-flanel-hitam-grey-plaid-classic",
+    "reviewer_email": "customer1111@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kemeja-flanel-hitam-grey-plaid-classic",
+    "reviewer_email": "customer2401@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "kemeja-flanel-merah-burgundy-check-warm",
+    "reviewer_email": "customer1995@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kemeja-flanel-merah-burgundy-check-warm",
+    "reviewer_email": "customer302@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-oxford-putih-solid-versatile",
+    "reviewer_email": "customer803@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "kemeja-oxford-biru-muda-sky-blue-preppy",
+    "reviewer_email": "customer1615@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kemeja-oxford-biru-muda-sky-blue-preppy",
+    "reviewer_email": "customer299@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-cuban-collar-batik-print-modern",
+    "reviewer_email": "customer1707@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kemeja-cuban-collar-floral-tropical-resort",
+    "reviewer_email": "customer884@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-corduroy-coklat-tan-vintage-retro",
+    "reviewer_email": "customer1781@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kemeja-corduroy-coklat-tan-vintage-retro",
+    "reviewer_email": "customer596@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kemeja-seersucker-stripe-putih-navy-prep",
+    "reviewer_email": "customer1781@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kemeja-denim-shirt-indigo-medium-wash",
+    "reviewer_email": "customer596@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kemeja-denim-shirt-indigo-medium-wash",
+    "reviewer_email": "customer1348@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kemeja-twill-khaki-utility-work-wear",
+    "reviewer_email": "customer378@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kemeja-poplin-putih-crisp-easy-care",
+    "reviewer_email": "customer2543@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+    "reviewer_email": "customer1275@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+    "reviewer_email": "customer1610@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+    "reviewer_email": "customer1325@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kemeja-ghingham-check-mini-pattern-navy",
+    "reviewer_email": "customer1150@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kemeja-ghingham-check-mini-pattern-navy",
+    "reviewer_email": "customer2481@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kemeja-ghingham-check-mini-pattern-navy",
+    "reviewer_email": "customer1438@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "kemeja-rayon-motif-abstract-modern-art",
+    "reviewer_email": "customer2583@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "kemeja-koko-muslim-putih-simple-elegant",
+    "reviewer_email": "customer1432@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "kemeja-koko-muslim-putih-simple-elegant",
+    "reviewer_email": "customer2671@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kemeja-koko-muslim-cream-embroidery-premium",
+    "reviewer_email": "customer1662@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "kemeja-bowling-retro-vintage-70s-style",
+    "reviewer_email": "customer1432@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "kemeja-paisley-print-bohemian-free-spirit",
+    "reviewer_email": "customer497@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kemeja-paisley-print-bohemian-free-spirit",
+    "reviewer_email": "customer1308@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kemeja-linen-blend-olive-green-outdoor",
+    "reviewer_email": "customer719@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kemeja-jacquard-textured-pattern-navy-luxe",
+    "reviewer_email": "customer2390@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kemeja-jacquard-textured-pattern-navy-luxe",
+    "reviewer_email": "customer338@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kaos-graphic-band-merch-style-vintage-rock",
+    "reviewer_email": "customer2003@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "kaos-pocket-oversized-hitam-street-essential",
+    "reviewer_email": "customer854@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "kaos-pocket-oversized-hitam-street-essential",
+    "reviewer_email": "customer2041@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "kaos-pocket-oversized-hitam-street-essential",
+    "reviewer_email": "customer299@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "kaos-crop-boxy-cropped-trend-fashion",
+    "reviewer_email": "customer719@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "kaos-crop-boxy-cropped-trend-fashion",
+    "reviewer_email": "customer2649@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "kaos-raglan-3-4-baseball-sleeve-sporty",
+    "reviewer_email": "customer1742@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kaos-raglan-3-4-baseball-sleeve-sporty",
+    "reviewer_email": "customer1153@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kaos-striped-breton-french-navy-white-classic",
+    "reviewer_email": "customer1348@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kaos-striped-breton-french-navy-white-classic",
+    "reviewer_email": "customer1411@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "kemeja-short-sleeve-casual-white-everyday",
+    "reviewer_email": "customer302@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kemeja-short-sleeve-casual-white-everyday",
+    "reviewer_email": "customer4@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "kaos-vintage-wash-distressed-faded-black",
+    "reviewer_email": "customer1204@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kaos-vintage-wash-distressed-faded-black",
+    "reviewer_email": "customer629@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  }
+]

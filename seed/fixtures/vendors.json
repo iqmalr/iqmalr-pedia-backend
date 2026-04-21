@@ -1,0 +1,3148 @@
+[
+  {
+    "owner_email": "vendor.abc-foods@example.com",
+    "store_name": "Abc Foods",
+    "slug": "abc-foods",
+    "description": "Toko resmi Abc Foods di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000003",
+      "account_holder": "PT Abc Foods"
+    }
+  },
+  {
+    "owner_email": "vendor.abc-heinz@example.com",
+    "store_name": "Abc Heinz",
+    "slug": "abc-heinz",
+    "description": "Toko resmi Abc Heinz di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000010",
+      "account_holder": "PT Abc Heinz"
+    }
+  },
+  {
+    "owner_email": "vendor.acer-store@example.com",
+    "store_name": "Acer Store",
+    "slug": "acer-store",
+    "description": "Toko resmi Acer Store di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000017",
+      "account_holder": "PT Acer Store"
+    }
+  },
+  {
+    "owner_email": "vendor.active-gear-id@example.com",
+    "store_name": "Active Gear Id",
+    "slug": "active-gear-id",
+    "description": "Toko resmi Active Gear Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000024",
+      "account_holder": "PT Active Gear Id"
+    }
+  },
+  {
+    "owner_email": "vendor.aerofurnitur@example.com",
+    "store_name": "Aerofurnitur",
+    "slug": "aerofurnitur",
+    "description": "Toko resmi Aerofurnitur di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000031",
+      "account_holder": "PT Aerofurnitur"
+    }
+  },
+  {
+    "owner_email": "vendor.amazfit-indonesia@example.com",
+    "store_name": "Amazfit Indonesia",
+    "slug": "amazfit-indonesia",
+    "description": "Toko resmi Amazfit Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000038",
+      "account_holder": "PT Amazfit Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.anker-indonesia@example.com",
+    "store_name": "Anker Indonesia",
+    "slug": "anker-indonesia",
+    "description": "Toko resmi Anker Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000045",
+      "account_holder": "PT Anker Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.apple-id@example.com",
+    "store_name": "Apple Id",
+    "slug": "apple-id",
+    "description": "Toko resmi Apple Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000052",
+      "account_holder": "PT Apple Id"
+    }
+  },
+  {
+    "owner_email": "vendor.apple-indonesia@example.com",
+    "store_name": "Apple Indonesia",
+    "slug": "apple-indonesia",
+    "description": "Toko resmi Apple Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000059",
+      "account_holder": "PT Apple Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.aqua-japan@example.com",
+    "store_name": "Aqua Japan",
+    "slug": "aqua-japan",
+    "description": "Toko resmi Aqua Japan di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000066",
+      "account_holder": "PT Aqua Japan"
+    }
+  },
+  {
+    "owner_email": "vendor.arteco-furnitur@example.com",
+    "store_name": "Arteco Furnitur",
+    "slug": "arteco-furnitur",
+    "description": "Toko resmi Arteco Furnitur di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000073",
+      "account_holder": "PT Arteco Furnitur"
+    }
+  },
+  {
+    "owner_email": "vendor.asus-indonesia@example.com",
+    "store_name": "Asus Indonesia",
+    "slug": "asus-indonesia",
+    "description": "Toko resmi Asus Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000080",
+      "account_holder": "PT Asus Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.asus-official@example.com",
+    "store_name": "Asus Official",
+    "slug": "asus-official",
+    "description": "Toko resmi Asus Official di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000087",
+      "account_holder": "PT Asus Official"
+    }
+  },
+  {
+    "owner_email": "vendor.audio-technica-id@example.com",
+    "store_name": "Audio Technica Id",
+    "slug": "audio-technica-id",
+    "description": "Toko resmi Audio Technica Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000094",
+      "account_holder": "PT Audio Technica Id"
+    }
+  },
+  {
+    "owner_email": "vendor.aukey-indonesia@example.com",
+    "store_name": "Aukey Indonesia",
+    "slug": "aukey-indonesia",
+    "description": "Toko resmi Aukey Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000101",
+      "account_holder": "PT Aukey Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.avoskin-beauty@example.com",
+    "store_name": "Avoskin Beauty",
+    "slug": "avoskin-beauty",
+    "description": "Toko resmi Avoskin Beauty di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000108",
+      "account_holder": "PT Avoskin Beauty"
+    }
+  },
+  {
+    "owner_email": "vendor.awei-indonesia@example.com",
+    "store_name": "Awei Indonesia",
+    "slug": "awei-indonesia",
+    "description": "Toko resmi Awei Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000115",
+      "account_holder": "PT Awei Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.baseus-official@example.com",
+    "store_name": "Baseus Official",
+    "slug": "baseus-official",
+    "description": "Toko resmi Baseus Official di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000122",
+      "account_holder": "PT Baseus Official"
+    }
+  },
+  {
+    "owner_email": "vendor.basic-apparel-id@example.com",
+    "store_name": "Basic Apparel Id",
+    "slug": "basic-apparel-id",
+    "description": "Toko resmi Basic Apparel Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000129",
+      "account_holder": "PT Basic Apparel Id"
+    }
+  },
+  {
+    "owner_email": "vendor.beatxp-indonesia@example.com",
+    "store_name": "Beatxp Indonesia",
+    "slug": "beatxp-indonesia",
+    "description": "Toko resmi Beatxp Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000136",
+      "account_holder": "PT Beatxp Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.bike-zone-id@example.com",
+    "store_name": "Bike Zone Id",
+    "slug": "bike-zone-id",
+    "description": "Toko resmi Bike Zone Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000143",
+      "account_holder": "PT Bike Zone Id"
+    }
+  },
+  {
+    "owner_email": "vendor.blackmores-indonesia@example.com",
+    "store_name": "Blackmores Indonesia",
+    "slug": "blackmores-indonesia",
+    "description": "Toko resmi Blackmores Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000150",
+      "account_holder": "PT Blackmores Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.bo-at-indonesia@example.com",
+    "store_name": "Bo At Indonesia",
+    "slug": "bo-at-indonesia",
+    "description": "Toko resmi Bo At Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000157",
+      "account_holder": "PT Bo At Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.boatstorm-indonesia@example.com",
+    "store_name": "Boatstorm Indonesia",
+    "slug": "boatstorm-indonesia",
+    "description": "Toko resmi Boatstorm Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000164",
+      "account_holder": "PT Boatstorm Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.bogasari-flour@example.com",
+    "store_name": "Bogasari Flour",
+    "slug": "bogasari-flour",
+    "description": "Toko resmi Bogasari Flour di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000171",
+      "account_holder": "PT Bogasari Flour"
+    }
+  },
+  {
+    "owner_email": "vendor.boho-chic-store@example.com",
+    "store_name": "Boho Chic Store",
+    "slug": "boho-chic-store",
+    "description": "Toko resmi Boho Chic Store di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000178",
+      "account_holder": "PT Boho Chic Store"
+    }
+  },
+  {
+    "owner_email": "vendor.bonita-home@example.com",
+    "store_name": "Bonita Home",
+    "slug": "bonita-home",
+    "description": "Toko resmi Bonita Home di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000185",
+      "account_holder": "PT Bonita Home"
+    }
+  },
+  {
+    "owner_email": "vendor.bose-indonesia@example.com",
+    "store_name": "Bose Indonesia",
+    "slug": "bose-indonesia",
+    "description": "Toko resmi Bose Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000192",
+      "account_holder": "PT Bose Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.boxliving-id@example.com",
+    "store_name": "Boxliving Id",
+    "slug": "boxliving-id",
+    "description": "Toko resmi Boxliving Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000199",
+      "account_holder": "PT Boxliving Id"
+    }
+  },
+  {
+    "owner_email": "vendor.casual-girly-id@example.com",
+    "store_name": "Casual Girly Id",
+    "slug": "casual-girly-id",
+    "description": "Toko resmi Casual Girly Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000206",
+      "account_holder": "PT Casual Girly Id"
+    }
+  },
+  {
+    "owner_email": "vendor.casual-mens-id@example.com",
+    "store_name": "Casual Mens Id",
+    "slug": "casual-mens-id",
+    "description": "Toko resmi Casual Mens Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000213",
+      "account_holder": "PT Casual Mens Id"
+    }
+  },
+  {
+    "owner_email": "vendor.casual-wear-id@example.com",
+    "store_name": "Casual Wear Id",
+    "slug": "casual-wear-id",
+    "description": "Toko resmi Casual Wear Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000220",
+      "account_holder": "PT Casual Wear Id"
+    }
+  },
+  {
+    "owner_email": "vendor.changhong-id@example.com",
+    "store_name": "Changhong Id",
+    "slug": "changhong-id",
+    "description": "Toko resmi Changhong Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000227",
+      "account_holder": "PT Changhong Id"
+    }
+  },
+  {
+    "owner_email": "vendor.chitato-indonesia@example.com",
+    "store_name": "Chitato Indonesia",
+    "slug": "chitato-indonesia",
+    "description": "Toko resmi Chitato Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000234",
+      "account_holder": "PT Chitato Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.classic-apparel-id@example.com",
+    "store_name": "Classic Apparel Id",
+    "slug": "classic-apparel-id",
+    "description": "Toko resmi Classic Apparel Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000241",
+      "account_holder": "PT Classic Apparel Id"
+    }
+  },
+  {
+    "owner_email": "vendor.classic-man-co@example.com",
+    "store_name": "Classic Man Co",
+    "slug": "classic-man-co",
+    "description": "Toko resmi Classic Man Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000248",
+      "account_holder": "PT Classic Man Co"
+    }
+  },
+  {
+    "owner_email": "vendor.corporate-attire-id@example.com",
+    "store_name": "Corporate Attire Id",
+    "slug": "corporate-attire-id",
+    "description": "Toko resmi Corporate Attire Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000255",
+      "account_holder": "PT Corporate Attire Id"
+    }
+  },
+  {
+    "owner_email": "vendor.corsair-gaming@example.com",
+    "store_name": "Corsair Gaming",
+    "slug": "corsair-gaming",
+    "description": "Toko resmi Corsair Gaming di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000262",
+      "account_holder": "PT Corsair Gaming"
+    }
+  },
+  {
+    "owner_email": "vendor.cosmos-indonesia@example.com",
+    "store_name": "Cosmos Indonesia",
+    "slug": "cosmos-indonesia",
+    "description": "Toko resmi Cosmos Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000269",
+      "account_holder": "PT Cosmos Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.cotton-premium-id@example.com",
+    "store_name": "Cotton Premium Id",
+    "slug": "cotton-premium-id",
+    "description": "Toko resmi Cotton Premium Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000276",
+      "account_holder": "PT Cotton Premium Id"
+    }
+  },
+  {
+    "owner_email": "vendor.courts-indonesia@example.com",
+    "store_name": "Courts Indonesia",
+    "slug": "courts-indonesia",
+    "description": "Toko resmi Courts Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000283",
+      "account_holder": "PT Courts Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.crossbeats-indonesia@example.com",
+    "store_name": "Crossbeats Indonesia",
+    "slug": "crossbeats-indonesia",
+    "description": "Toko resmi Crossbeats Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000290",
+      "account_holder": "PT Crossbeats Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.cycle-gear-pro@example.com",
+    "store_name": "Cycle Gear Pro",
+    "slug": "cycle-gear-pro",
+    "description": "Toko resmi Cycle Gear Pro di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000297",
+      "account_holder": "PT Cycle Gear Pro"
+    }
+  },
+  {
+    "owner_email": "vendor.davos-spices@example.com",
+    "store_name": "Davos Spices",
+    "slug": "davos-spices",
+    "description": "Toko resmi Davos Spices di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000304",
+      "account_holder": "PT Davos Spices"
+    }
+  },
+  {
+    "owner_email": "vendor.deko-prima@example.com",
+    "store_name": "Deko Prima",
+    "slug": "deko-prima",
+    "description": "Toko resmi Deko Prima di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000311",
+      "account_holder": "PT Deko Prima"
+    }
+  },
+  {
+    "owner_email": "vendor.dell-indonesia@example.com",
+    "store_name": "Dell Indonesia",
+    "slug": "dell-indonesia",
+    "description": "Toko resmi Dell Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000318",
+      "account_holder": "PT Dell Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.delmonte-id@example.com",
+    "store_name": "Delmonte Id",
+    "slug": "delmonte-id",
+    "description": "Toko resmi Delmonte Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000325",
+      "account_holder": "PT Delmonte Id"
+    }
+  },
+  {
+    "owner_email": "vendor.denim-industries@example.com",
+    "store_name": "Denim Industries",
+    "slug": "denim-industries",
+    "description": "Toko resmi Denim Industries di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000332",
+      "account_holder": "PT Denim Industries"
+    }
+  },
+  {
+    "owner_email": "vendor.denpoo-indonesia@example.com",
+    "store_name": "Denpoo Indonesia",
+    "slug": "denpoo-indonesia",
+    "description": "Toko resmi Denpoo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000339",
+      "account_holder": "PT Denpoo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.dizo-indonesia@example.com",
+    "store_name": "Dizo Indonesia",
+    "slug": "dizo-indonesia",
+    "description": "Toko resmi Dizo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000346",
+      "account_holder": "PT Dizo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.dua-kelinci@example.com",
+    "store_name": "Dua Kelinci",
+    "slug": "dua-kelinci",
+    "description": "Toko resmi Dua Kelinci di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000353",
+      "account_holder": "PT Dua Kelinci"
+    }
+  },
+  {
+    "owner_email": "vendor.edifier-indonesia@example.com",
+    "store_name": "Edifier Indonesia",
+    "slug": "edifier-indonesia",
+    "description": "Toko resmi Edifier Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000360",
+      "account_holder": "PT Edifier Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.elegant-woman-co@example.com",
+    "store_name": "Elegant Woman Co",
+    "slug": "elegant-woman-co",
+    "description": "Toko resmi Elegant Woman Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000367",
+      "account_holder": "PT Elegant Woman Co"
+    }
+  },
+  {
+    "owner_email": "vendor.emina-cosmetics@example.com",
+    "store_name": "Emina Cosmetics",
+    "slug": "emina-cosmetics",
+    "description": "Toko resmi Emina Cosmetics di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000374",
+      "account_holder": "PT Emina Cosmetics"
+    }
+  },
+  {
+    "owner_email": "vendor.emture-nutrition@example.com",
+    "store_name": "Emture Nutrition",
+    "slug": "emture-nutrition",
+    "description": "Toko resmi Emture Nutrition di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000381",
+      "account_holder": "PT Emture Nutrition"
+    }
+  },
+  {
+    "owner_email": "vendor.erigo-fashion@example.com",
+    "store_name": "Erigo Fashion",
+    "slug": "erigo-fashion",
+    "description": "Toko resmi Erigo Fashion di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000388",
+      "account_holder": "PT Erigo Fashion"
+    }
+  },
+  {
+    "owner_email": "vendor.erigo-indonesia@example.com",
+    "store_name": "Erigo Indonesia",
+    "slug": "erigo-indonesia",
+    "description": "Toko resmi Erigo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000395",
+      "account_holder": "PT Erigo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.escentica-id@example.com",
+    "store_name": "Escentica Id",
+    "slug": "escentica-id",
+    "description": "Toko resmi Escentica Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000402",
+      "account_holder": "PT Escentica Id"
+    }
+  },
+  {
+    "owner_email": "vendor.esr-indonesia@example.com",
+    "store_name": "Esr Indonesia",
+    "slug": "esr-indonesia",
+    "description": "Toko resmi Esr Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000409",
+      "account_holder": "PT Esr Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.essenza-indonesia@example.com",
+    "store_name": "Essenza Indonesia",
+    "slug": "essenza-indonesia",
+    "description": "Toko resmi Essenza Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000416",
+      "account_holder": "PT Essenza Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.executive-shirts-co@example.com",
+    "store_name": "Executive Shirts Co",
+    "slug": "executive-shirts-co",
+    "description": "Toko resmi Executive Shirts Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000423",
+      "account_holder": "PT Executive Shirts Co"
+    }
+  },
+  {
+    "owner_email": "vendor.executive-wear@example.com",
+    "store_name": "Executive Wear",
+    "slug": "executive-wear",
+    "description": "Toko resmi Executive Wear di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000430",
+      "account_holder": "PT Executive Wear"
+    }
+  },
+  {
+    "owner_email": "vendor.expo-furnitur@example.com",
+    "store_name": "Expo Furnitur",
+    "slug": "expo-furnitur",
+    "description": "Toko resmi Expo Furnitur di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000437",
+      "account_holder": "PT Expo Furnitur"
+    }
+  },
+  {
+    "owner_email": "vendor.fashion-store-id@example.com",
+    "store_name": "Fashion Store Id",
+    "slug": "fashion-store-id",
+    "description": "Toko resmi Fashion Store Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000444",
+      "account_holder": "PT Fashion Store Id"
+    }
+  },
+  {
+    "owner_email": "vendor.fata-home-textile@example.com",
+    "store_name": "Fata Home Textile",
+    "slug": "fata-home-textile",
+    "description": "Toko resmi Fata Home Textile di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000451",
+      "account_holder": "PT Fata Home Textile"
+    }
+  },
+  {
+    "owner_email": "vendor.fire-boltt-indonesia@example.com",
+    "store_name": "Fire Boltt Indonesia",
+    "slug": "fire-boltt-indonesia",
+    "description": "Toko resmi Fire Boltt Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000458",
+      "account_holder": "PT Fire Boltt Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.fit-indonesia@example.com",
+    "store_name": "Fit Indonesia",
+    "slug": "fit-indonesia",
+    "description": "Toko resmi Fit Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000465",
+      "account_holder": "PT Fit Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.fitstyle-indonesia@example.com",
+    "store_name": "Fitstyle Indonesia",
+    "slug": "fitstyle-indonesia",
+    "description": "Toko resmi Fitstyle Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000472",
+      "account_holder": "PT Fitstyle Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.formal-wear-id@example.com",
+    "store_name": "Formal Wear Id",
+    "slug": "formal-wear-id",
+    "description": "Toko resmi Formal Wear Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000479",
+      "account_holder": "PT Formal Wear Id"
+    }
+  },
+  {
+    "owner_email": "vendor.furninova-id@example.com",
+    "store_name": "Furninova Id",
+    "slug": "furninova-id",
+    "description": "Toko resmi Furninova Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000486",
+      "account_holder": "PT Furninova Id"
+    }
+  },
+  {
+    "owner_email": "vendor.garmin-indonesia@example.com",
+    "store_name": "Garmin Indonesia",
+    "slug": "garmin-indonesia",
+    "description": "Toko resmi Garmin Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000493",
+      "account_holder": "PT Garmin Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.gea-indonesia@example.com",
+    "store_name": "Gea Indonesia",
+    "slug": "gea-indonesia",
+    "description": "Toko resmi Gea Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000500",
+      "account_holder": "PT Gea Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.gizmore-indonesia@example.com",
+    "store_name": "Gizmore Indonesia",
+    "slug": "gizmore-indonesia",
+    "description": "Toko resmi Gizmore Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000507",
+      "account_holder": "PT Gizmore Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.good-day@example.com",
+    "store_name": "Good Day",
+    "slug": "good-day",
+    "description": "Toko resmi Good Day di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000514",
+      "account_holder": "PT Good Day"
+    }
+  },
+  {
+    "owner_email": "vendor.google-indonesia@example.com",
+    "store_name": "Google Indonesia",
+    "slug": "google-indonesia",
+    "description": "Toko resmi Google Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000521",
+      "account_holder": "PT Google Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.goya-biscuit@example.com",
+    "store_name": "Goya Biscuit",
+    "slug": "goya-biscuit",
+    "description": "Toko resmi Goya Biscuit di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000528",
+      "account_holder": "PT Goya Biscuit"
+    }
+  },
+  {
+    "owner_email": "vendor.graver-indonesia@example.com",
+    "store_name": "Graver Indonesia",
+    "slug": "graver-indonesia",
+    "description": "Toko resmi Graver Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000535",
+      "account_holder": "PT Graver Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.gulaku-official@example.com",
+    "store_name": "Gulaku Official",
+    "slug": "gulaku-official",
+    "description": "Toko resmi Gulaku Official di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000542",
+      "account_holder": "PT Gulaku Official"
+    }
+  },
+  {
+    "owner_email": "vendor.hammel-indonesia@example.com",
+    "store_name": "Hammel Indonesia",
+    "slug": "hammel-indonesia",
+    "description": "Toko resmi Hammel Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000549",
+      "account_holder": "PT Hammel Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.haylou-indonesia@example.com",
+    "store_name": "Haylou Indonesia",
+    "slug": "haylou-indonesia",
+    "description": "Toko resmi Haylou Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000556",
+      "account_holder": "PT Haylou Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.hemofarm-indonesia@example.com",
+    "store_name": "Hemofarm Indonesia",
+    "slug": "hemofarm-indonesia",
+    "description": "Toko resmi Hemofarm Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000563",
+      "account_holder": "PT Hemofarm Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.hijab-style-indo@example.com",
+    "store_name": "Hijab Style Indo",
+    "slug": "hijab-style-indo",
+    "description": "Toko resmi Hijab Style Indo di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000570",
+      "account_holder": "PT Hijab Style Indo"
+    }
+  },
+  {
+    "owner_email": "vendor.himalaya-indonesia@example.com",
+    "store_name": "Himalaya Indonesia",
+    "slug": "himalaya-indonesia",
+    "description": "Toko resmi Himalaya Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000577",
+      "account_holder": "PT Himalaya Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.home-co-id@example.com",
+    "store_name": "Home Co Id",
+    "slug": "home-co-id",
+    "description": "Toko resmi Home Co Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000584",
+      "account_holder": "PT Home Co Id"
+    }
+  },
+  {
+    "owner_email": "vendor.homyped-id@example.com",
+    "store_name": "Homyped Id",
+    "slug": "homyped-id",
+    "description": "Toko resmi Homyped Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000591",
+      "account_holder": "PT Homyped Id"
+    }
+  },
+  {
+    "owner_email": "vendor.honor-indonesia@example.com",
+    "store_name": "Honor Indonesia",
+    "slug": "honor-indonesia",
+    "description": "Toko resmi Honor Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000598",
+      "account_holder": "PT Honor Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.house-of-organix@example.com",
+    "store_name": "House Of Organix",
+    "slug": "house-of-organix",
+    "description": "Toko resmi House Of Organix di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000605",
+      "account_holder": "PT House Of Organix"
+    }
+  },
+  {
+    "owner_email": "vendor.hp-indonesia@example.com",
+    "store_name": "Hp Indonesia",
+    "slug": "hp-indonesia",
+    "description": "Toko resmi Hp Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000612",
+      "account_holder": "PT Hp Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.huawei-indonesia@example.com",
+    "store_name": "Huawei Indonesia",
+    "slug": "huawei-indonesia",
+    "description": "Toko resmi Huawei Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000619",
+      "account_holder": "PT Huawei Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.hyperx-gaming@example.com",
+    "store_name": "Hyperx Gaming",
+    "slug": "hyperx-gaming",
+    "description": "Toko resmi Hyperx Gaming di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000626",
+      "account_holder": "PT Hyperx Gaming"
+    }
+  },
+  {
+    "owner_email": "vendor.ikea-indonesia@example.com",
+    "store_name": "Ikea Indonesia",
+    "slug": "ikea-indonesia",
+    "description": "Toko resmi Ikea Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000633",
+      "account_holder": "PT Ikea Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.imilab-indonesia@example.com",
+    "store_name": "Imilab Indonesia",
+    "slug": "imilab-indonesia",
+    "description": "Toko resmi Imilab Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000640",
+      "account_holder": "PT Imilab Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.indofood-official@example.com",
+    "store_name": "Indofood Official",
+    "slug": "indofood-official",
+    "description": "Toko resmi Indofood Official di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000647",
+      "account_holder": "PT Indofood Official"
+    }
+  },
+  {
+    "owner_email": "vendor.indomie-official@example.com",
+    "store_name": "Indomie Official",
+    "slug": "indomie-official",
+    "description": "Toko resmi Indomie Official di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000654",
+      "account_holder": "PT Indomie Official"
+    }
+  },
+  {
+    "owner_email": "vendor.indomilk-dairy@example.com",
+    "store_name": "Indomilk Dairy",
+    "slug": "indomilk-dairy",
+    "description": "Toko resmi Indomilk Dairy di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000661",
+      "account_holder": "PT Indomilk Dairy"
+    }
+  },
+  {
+    "owner_email": "vendor.infinix-indonesia@example.com",
+    "store_name": "Infinix Indonesia",
+    "slug": "infinix-indonesia",
+    "description": "Toko resmi Infinix Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000668",
+      "account_holder": "PT Infinix Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.informa-living@example.com",
+    "store_name": "Informa Living",
+    "slug": "informa-living",
+    "description": "Toko resmi Informa Living di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000675",
+      "account_holder": "PT Informa Living"
+    }
+  },
+  {
+    "owner_email": "vendor.jabra-indonesia@example.com",
+    "store_name": "Jabra Indonesia",
+    "slug": "jabra-indonesia",
+    "description": "Toko resmi Jabra Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000682",
+      "account_holder": "PT Jabra Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.jaket-grosir-id@example.com",
+    "store_name": "Jaket Grosir Id",
+    "slug": "jaket-grosir-id",
+    "description": "Toko resmi Jaket Grosir Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000689",
+      "account_holder": "PT Jaket Grosir Id"
+    }
+  },
+  {
+    "owner_email": "vendor.jbl-indonesia@example.com",
+    "store_name": "Jbl Indonesia",
+    "slug": "jbl-indonesia",
+    "description": "Toko resmi Jbl Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000696",
+      "account_holder": "PT Jbl Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.jlab-indonesia@example.com",
+    "store_name": "Jlab Indonesia",
+    "slug": "jlab-indonesia",
+    "description": "Toko resmi Jlab Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000703",
+      "account_holder": "PT Jlab Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.joyroom-indonesia@example.com",
+    "store_name": "Joyroom Indonesia",
+    "slug": "joyroom-indonesia",
+    "description": "Toko resmi Joyroom Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000710",
+      "account_holder": "PT Joyroom Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.kahfi-parfume@example.com",
+    "store_name": "Kahfi Parfume",
+    "slug": "kahfi-parfume",
+    "description": "Toko resmi Kahfi Parfume di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000717",
+      "account_holder": "PT Kahfi Parfume"
+    }
+  },
+  {
+    "owner_email": "vendor.kalbe-health@example.com",
+    "store_name": "Kalbe Health",
+    "slug": "kalbe-health",
+    "description": "Toko resmi Kalbe Health di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000724",
+      "account_holder": "PT Kalbe Health"
+    }
+  },
+  {
+    "owner_email": "vendor.kapal-api@example.com",
+    "store_name": "Kapal Api",
+    "slug": "kapal-api",
+    "description": "Toko resmi Kapal Api di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000731",
+      "account_holder": "PT Kapal Api"
+    }
+  },
+  {
+    "owner_email": "vendor.kendrasprei@example.com",
+    "store_name": "Kendrasprei",
+    "slug": "kendrasprei",
+    "description": "Toko resmi Kendrasprei di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000738",
+      "account_holder": "PT Kendrasprei"
+    }
+  },
+  {
+    "owner_email": "vendor.khong-guan-brands@example.com",
+    "store_name": "Khong Guan Brands",
+    "slug": "khong-guan-brands",
+    "description": "Toko resmi Khong Guan Brands di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000745",
+      "account_holder": "PT Khong Guan Brands"
+    }
+  },
+  {
+    "owner_email": "vendor.kieslect-indonesia@example.com",
+    "store_name": "Kieslect Indonesia",
+    "slug": "kieslect-indonesia",
+    "description": "Toko resmi Kieslect Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000752",
+      "account_holder": "PT Kieslect Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.kirin-indonesia@example.com",
+    "store_name": "Kirin Indonesia",
+    "slug": "kirin-indonesia",
+    "description": "Toko resmi Kirin Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000759",
+      "account_holder": "PT Kirin Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.kitchen-basic@example.com",
+    "store_name": "Kitchen Basic",
+    "slug": "kitchen-basic",
+    "description": "Toko resmi Kitchen Basic di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000766",
+      "account_holder": "PT Kitchen Basic"
+    }
+  },
+  {
+    "owner_email": "vendor.kopi-nusantara-id@example.com",
+    "store_name": "Kopi Nusantara Id",
+    "slug": "kopi-nusantara-id",
+    "description": "Toko resmi Kopi Nusantara Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000773",
+      "account_holder": "PT Kopi Nusantara Id"
+    }
+  },
+  {
+    "owner_email": "vendor.kospet-indonesia@example.com",
+    "store_name": "Kospet Indonesia",
+    "slug": "kospet-indonesia",
+    "description": "Toko resmi Kospet Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000780",
+      "account_holder": "PT Kospet Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.ladyrose-home@example.com",
+    "store_name": "Ladyrose Home",
+    "slug": "ladyrose-home",
+    "description": "Toko resmi Ladyrose Home di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000787",
+      "account_holder": "PT Ladyrose Home"
+    }
+  },
+  {
+    "owner_email": "vendor.leafindonesia@example.com",
+    "store_name": "Leafindonesia",
+    "slug": "leafindonesia",
+    "description": "Toko resmi Leafindonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000794",
+      "account_holder": "PT Leafindonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.lenovo-indonesia@example.com",
+    "store_name": "Lenovo Indonesia",
+    "slug": "lenovo-indonesia",
+    "description": "Toko resmi Lenovo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000801",
+      "account_holder": "PT Lenovo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.lexar-parfums@example.com",
+    "store_name": "Lexar Parfums",
+    "slug": "lexar-parfums",
+    "description": "Toko resmi Lexar Parfums di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000808",
+      "account_holder": "PT Lexar Parfums"
+    }
+  },
+  {
+    "owner_email": "vendor.local-brands-co@example.com",
+    "store_name": "Local Brands Co",
+    "slug": "local-brands-co",
+    "description": "Toko resmi Local Brands Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000815",
+      "account_holder": "PT Local Brands Co"
+    }
+  },
+  {
+    "owner_email": "vendor.locknlock-id@example.com",
+    "store_name": "Locknlock Id",
+    "slug": "locknlock-id",
+    "description": "Toko resmi Locknlock Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000822",
+      "account_holder": "PT Locknlock Id"
+    }
+  },
+  {
+    "owner_email": "vendor.logitech-indonesia@example.com",
+    "store_name": "Logitech Indonesia",
+    "slug": "logitech-indonesia",
+    "description": "Toko resmi Logitech Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000829",
+      "account_holder": "PT Logitech Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.maison-indonesia@example.com",
+    "store_name": "Maison Indonesia",
+    "slug": "maison-indonesia",
+    "description": "Toko resmi Maison Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000836",
+      "account_holder": "PT Maison Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.malkist-abadi@example.com",
+    "store_name": "Malkist Abadi",
+    "slug": "malkist-abadi",
+    "description": "Toko resmi Malkist Abadi di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000843",
+      "account_holder": "PT Malkist Abadi"
+    }
+  },
+  {
+    "owner_email": "vendor.maspion-official@example.com",
+    "store_name": "Maspion Official",
+    "slug": "maspion-official",
+    "description": "Toko resmi Maspion Official di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000850",
+      "account_holder": "PT Maspion Official"
+    }
+  },
+  {
+    "owner_email": "vendor.maxell-indonesia@example.com",
+    "store_name": "Maxell Indonesia",
+    "slug": "maxell-indonesia",
+    "description": "Toko resmi Maxell Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000857",
+      "account_holder": "PT Maxell Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.maxim-valentino@example.com",
+    "store_name": "Maxim Valentino",
+    "slug": "maxim-valentino",
+    "description": "Toko resmi Maxim Valentino di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000864",
+      "account_holder": "PT Maxim Valentino"
+    }
+  },
+  {
+    "owner_email": "vendor.max-tea@example.com",
+    "store_name": "Max Tea",
+    "slug": "max-tea",
+    "description": "Toko resmi Max Tea di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000871",
+      "account_holder": "PT Max Tea"
+    }
+  },
+  {
+    "owner_email": "vendor.mayora-indo@example.com",
+    "store_name": "Mayora Indo",
+    "slug": "mayora-indo",
+    "description": "Toko resmi Mayora Indo di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000878",
+      "account_holder": "PT Mayora Indo"
+    }
+  },
+  {
+    "owner_email": "vendor.mifa-indonesia@example.com",
+    "store_name": "Mifa Indonesia",
+    "slug": "mifa-indonesia",
+    "description": "Toko resmi Mifa Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000885",
+      "account_holder": "PT Mifa Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.miyako-indonesia@example.com",
+    "store_name": "Miyako Indonesia",
+    "slug": "miyako-indonesia",
+    "description": "Toko resmi Miyako Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000892",
+      "account_holder": "PT Miyako Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.modena-kitchen@example.com",
+    "store_name": "Modena Kitchen",
+    "slug": "modena-kitchen",
+    "description": "Toko resmi Modena Kitchen di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000899",
+      "account_holder": "PT Modena Kitchen"
+    }
+  },
+  {
+    "owner_email": "vendor.mondelez-indo@example.com",
+    "store_name": "Mondelez Indo",
+    "slug": "mondelez-indo",
+    "description": "Toko resmi Mondelez Indo di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000906",
+      "account_holder": "PT Mondelez Indo"
+    }
+  },
+  {
+    "owner_email": "vendor.motion-sportswear@example.com",
+    "store_name": "Motion Sportswear",
+    "slug": "motion-sportswear",
+    "description": "Toko resmi Motion Sportswear di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000913",
+      "account_holder": "PT Motion Sportswear"
+    }
+  },
+  {
+    "owner_email": "vendor.motorola-indonesia@example.com",
+    "store_name": "Motorola Indonesia",
+    "slug": "motorola-indonesia",
+    "description": "Toko resmi Motorola Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000920",
+      "account_holder": "PT Motorola Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.ms-glow@example.com",
+    "store_name": "Ms Glow",
+    "slug": "ms-glow",
+    "description": "Toko resmi Ms Glow di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000927",
+      "account_holder": "PT Ms Glow"
+    }
+  },
+  {
+    "owner_email": "vendor.mylove-sprei@example.com",
+    "store_name": "Mylove Sprei",
+    "slug": "mylove-sprei",
+    "description": "Toko resmi Mylove Sprei di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000934",
+      "account_holder": "PT Mylove Sprei"
+    }
+  },
+  {
+    "owner_email": "vendor.nabati-indonesia@example.com",
+    "store_name": "Nabati Indonesia",
+    "slug": "nabati-indonesia",
+    "description": "Toko resmi Nabati Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000941",
+      "account_holder": "PT Nabati Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.nature-health-id@example.com",
+    "store_name": "Nature Health Id",
+    "slug": "nature-health-id",
+    "description": "Toko resmi Nature Health Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000000948",
+      "account_holder": "PT Nature Health Id"
+    }
+  },
+  {
+    "owner_email": "vendor.nature-s-bounty-id@example.com",
+    "store_name": "Nature S Bounty Id",
+    "slug": "nature-s-bounty-id",
+    "description": "Toko resmi Nature S Bounty Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000000955",
+      "account_holder": "PT Nature S Bounty Id"
+    }
+  },
+  {
+    "owner_email": "vendor.nestle-indo@example.com",
+    "store_name": "Nestle Indo",
+    "slug": "nestle-indo",
+    "description": "Toko resmi Nestle Indo di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000000962",
+      "account_holder": "PT Nestle Indo"
+    }
+  },
+  {
+    "owner_email": "vendor.nissin-indo@example.com",
+    "store_name": "Nissin Indo",
+    "slug": "nissin-indo",
+    "description": "Toko resmi Nissin Indo di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000000969",
+      "account_holder": "PT Nissin Indo"
+    }
+  },
+  {
+    "owner_email": "vendor.nitori-indonesia@example.com",
+    "store_name": "Nitori Indonesia",
+    "slug": "nitori-indonesia",
+    "description": "Toko resmi Nitori Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000000976",
+      "account_holder": "PT Nitori Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.noise-indonesia@example.com",
+    "store_name": "Noise Indonesia",
+    "slug": "noise-indonesia",
+    "description": "Toko resmi Noise Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000000983",
+      "account_holder": "PT Noise Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.nokia-indonesia@example.com",
+    "store_name": "Nokia Indonesia",
+    "slug": "nokia-indonesia",
+    "description": "Toko resmi Nokia Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000000990",
+      "account_holder": "PT Nokia Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.nothing-indonesia@example.com",
+    "store_name": "Nothing Indonesia",
+    "slug": "nothing-indonesia",
+    "description": "Toko resmi Nothing Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000000997",
+      "account_holder": "PT Nothing Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.nusantara-beverage@example.com",
+    "store_name": "Nusantara Beverage",
+    "slug": "nusantara-beverage",
+    "description": "Toko resmi Nusantara Beverage di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001004",
+      "account_holder": "PT Nusantara Beverage"
+    }
+  },
+  {
+    "owner_email": "vendor.nusantara-scents@example.com",
+    "store_name": "Nusantara Scents",
+    "slug": "nusantara-scents",
+    "description": "Toko resmi Nusantara Scents di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001011",
+      "account_holder": "PT Nusantara Scents"
+    }
+  },
+  {
+    "owner_email": "vendor.nutella-id@example.com",
+    "store_name": "Nutella Id",
+    "slug": "nutella-id",
+    "description": "Toko resmi Nutella Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001018",
+      "account_holder": "PT Nutella Id"
+    }
+  },
+  {
+    "owner_email": "vendor.office-lady-id@example.com",
+    "store_name": "Office Lady Id",
+    "slug": "office-lady-id",
+    "description": "Toko resmi Office Lady Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001025",
+      "account_holder": "PT Office Lady Id"
+    }
+  },
+  {
+    "owner_email": "vendor.olaf-indonesia@example.com",
+    "store_name": "Olaf Indonesia",
+    "slug": "olaf-indonesia",
+    "description": "Toko resmi Olaf Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001032",
+      "account_holder": "PT Olaf Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.olivia-furniture@example.com",
+    "store_name": "Olivia Furniture",
+    "slug": "olivia-furniture",
+    "description": "Toko resmi Olivia Furniture di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001039",
+      "account_holder": "PT Olivia Furniture"
+    }
+  },
+  {
+    "owner_email": "vendor.olympia-sports@example.com",
+    "store_name": "Olympia Sports",
+    "slug": "olympia-sports",
+    "description": "Toko resmi Olympia Sports di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001046",
+      "account_holder": "PT Olympia Sports"
+    }
+  },
+  {
+    "owner_email": "vendor.oneplus-indonesia@example.com",
+    "store_name": "Oneplus Indonesia",
+    "slug": "oneplus-indonesia",
+    "description": "Toko resmi Oneplus Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001053",
+      "account_holder": "PT Oneplus Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.oppo-indonesia@example.com",
+    "store_name": "Oppo Indonesia",
+    "slug": "oppo-indonesia",
+    "description": "Toko resmi Oppo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001060",
+      "account_holder": "PT Oppo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.oraimo-indonesia@example.com",
+    "store_name": "Oraimo Indonesia",
+    "slug": "oraimo-indonesia",
+    "description": "Toko resmi Oraimo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001067",
+      "account_holder": "PT Oraimo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.orex-snack@example.com",
+    "store_name": "Orex Snack",
+    "slug": "orex-snack",
+    "description": "Toko resmi Orex Snack di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001074",
+      "account_holder": "PT Orex Snack"
+    }
+  },
+  {
+    "owner_email": "vendor.oxo-indonesia@example.com",
+    "store_name": "Oxo Indonesia",
+    "slug": "oxo-indonesia",
+    "description": "Toko resmi Oxo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001081",
+      "account_holder": "PT Oxo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.oxone-indonesia@example.com",
+    "store_name": "Oxone Indonesia",
+    "slug": "oxone-indonesia",
+    "description": "Toko resmi Oxone Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001088",
+      "account_holder": "PT Oxone Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.panasonic-indonesia@example.com",
+    "store_name": "Panasonic Indonesia",
+    "slug": "panasonic-indonesia",
+    "description": "Toko resmi Panasonic Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001095",
+      "account_holder": "PT Panasonic Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.pedal-nusantara@example.com",
+    "store_name": "Pedal Nusantara",
+    "slug": "pedal-nusantara",
+    "description": "Toko resmi Pedal Nusantara di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001102",
+      "account_holder": "PT Pedal Nusantara"
+    }
+  },
+  {
+    "owner_email": "vendor.philips-kitchen@example.com",
+    "store_name": "Philips Kitchen",
+    "slug": "philips-kitchen",
+    "description": "Toko resmi Philips Kitchen di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001109",
+      "account_holder": "PT Philips Kitchen"
+    }
+  },
+  {
+    "owner_email": "vendor.poco-indonesia@example.com",
+    "store_name": "Poco Indonesia",
+    "slug": "poco-indonesia",
+    "description": "Toko resmi Poco Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001116",
+      "account_holder": "PT Poco Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.polo-indonesia@example.com",
+    "store_name": "Polo Indonesia",
+    "slug": "polo-indonesia",
+    "description": "Toko resmi Polo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001123",
+      "account_holder": "PT Polo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.portronics-indonesia@example.com",
+    "store_name": "Portronics Indonesia",
+    "slug": "portronics-indonesia",
+    "description": "Toko resmi Portronics Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001130",
+      "account_holder": "PT Portronics Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.power-fit-store@example.com",
+    "store_name": "Power Fit Store",
+    "slug": "power-fit-store",
+    "description": "Toko resmi Power Fit Store di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001137",
+      "account_holder": "PT Power Fit Store"
+    }
+  },
+  {
+    "owner_email": "vendor.premium-beans-co@example.com",
+    "store_name": "Premium Beans Co",
+    "slug": "premium-beans-co",
+    "description": "Toko resmi Premium Beans Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001144",
+      "account_holder": "PT Premium Beans Co"
+    }
+  },
+  {
+    "owner_email": "vendor.premium-denim-co@example.com",
+    "store_name": "Premium Denim Co",
+    "slug": "premium-denim-co",
+    "description": "Toko resmi Premium Denim Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001151",
+      "account_holder": "PT Premium Denim Co"
+    }
+  },
+  {
+    "owner_email": "vendor.premium-formal-co@example.com",
+    "store_name": "Premium Formal Co",
+    "slug": "premium-formal-co",
+    "description": "Toko resmi Premium Formal Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001158",
+      "account_holder": "PT Premium Formal Co"
+    }
+  },
+  {
+    "owner_email": "vendor.premium-ladies-co@example.com",
+    "store_name": "Premium Ladies Co",
+    "slug": "premium-ladies-co",
+    "description": "Toko resmi Premium Ladies Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001165",
+      "account_holder": "PT Premium Ladies Co"
+    }
+  },
+  {
+    "owner_email": "vendor.premium-outer-id@example.com",
+    "store_name": "Premium Outer Id",
+    "slug": "premium-outer-id",
+    "description": "Toko resmi Premium Outer Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001172",
+      "account_holder": "PT Premium Outer Id"
+    }
+  },
+  {
+    "owner_email": "vendor.premium-polo-co@example.com",
+    "store_name": "Premium Polo Co",
+    "slug": "premium-polo-co",
+    "description": "Toko resmi Premium Polo Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001179",
+      "account_holder": "PT Premium Polo Co"
+    }
+  },
+  {
+    "owner_email": "vendor.premium-rice-co@example.com",
+    "store_name": "Premium Rice Co",
+    "slug": "premium-rice-co",
+    "description": "Toko resmi Premium Rice Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001186",
+      "account_holder": "PT Premium Rice Co"
+    }
+  },
+  {
+    "owner_email": "vendor.pro-design-id@example.com",
+    "store_name": "Pro Design Id",
+    "slug": "pro-design-id",
+    "description": "Toko resmi Pro Design Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001193",
+      "account_holder": "PT Pro Design Id"
+    }
+  },
+  {
+    "owner_email": "vendor.pTron-indonesia@example.com",
+    "store_name": "Ptron Indonesia",
+    "slug": "pTron-indonesia",
+    "description": "Toko resmi Ptron Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001200",
+      "account_holder": "PT Ptron Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.qcy-indonesia@example.com",
+    "store_name": "Qcy Indonesia",
+    "slug": "qcy-indonesia",
+    "description": "Toko resmi Qcy Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001207",
+      "account_holder": "PT Qcy Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.razer-store@example.com",
+    "store_name": "Razer Store",
+    "slug": "razer-store",
+    "description": "Toko resmi Razer Store di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001214",
+      "account_holder": "PT Razer Store"
+    }
+  },
+  {
+    "owner_email": "vendor.realme-indonesia@example.com",
+    "store_name": "Realme Indonesia",
+    "slug": "realme-indonesia",
+    "description": "Toko resmi Realme Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001221",
+      "account_holder": "PT Realme Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.remax-indonesia@example.com",
+    "store_name": "Remax Indonesia",
+    "slug": "remax-indonesia",
+    "description": "Toko resmi Remax Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001228",
+      "account_holder": "PT Remax Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.ritz-crackers@example.com",
+    "store_name": "Ritz Crackers",
+    "slug": "ritz-crackers",
+    "description": "Toko resmi Ritz Crackers di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001235",
+      "account_holder": "PT Ritz Crackers"
+    }
+  },
+  {
+    "owner_email": "vendor.robot-indonesia@example.com",
+    "store_name": "Robot Indonesia",
+    "slug": "robot-indonesia",
+    "description": "Toko resmi Robot Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001242",
+      "account_holder": "PT Robot Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.rock-indonesia@example.com",
+    "store_name": "Rock Indonesia",
+    "slug": "rock-indonesia",
+    "description": "Toko resmi Rock Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001249",
+      "account_holder": "PT Rock Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.rockspace-indonesia@example.com",
+    "store_name": "Rockspace Indonesia",
+    "slug": "rockspace-indonesia",
+    "description": "Toko resmi Rockspace Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001256",
+      "account_holder": "PT Rockspace Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.royco-seasoning@example.com",
+    "store_name": "Royco Seasoning",
+    "slug": "royco-seasoning",
+    "description": "Toko resmi Royco Seasoning di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001263",
+      "account_holder": "PT Royco Seasoning"
+    }
+  },
+  {
+    "owner_email": "vendor.samsung-indonesia@example.com",
+    "store_name": "Samsung Indonesia",
+    "slug": "samsung-indonesia",
+    "description": "Toko resmi Samsung Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001270",
+      "account_holder": "PT Samsung Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.samsung-storage@example.com",
+    "store_name": "Samsung Storage",
+    "slug": "samsung-storage",
+    "description": "Toko resmi Samsung Storage di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001277",
+      "account_holder": "PT Samsung Storage"
+    }
+  },
+  {
+    "owner_email": "vendor.sanggar-rasa-id@example.com",
+    "store_name": "Sanggar Rasa Id",
+    "slug": "sanggar-rasa-id",
+    "description": "Toko resmi Sanggar Rasa Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001284",
+      "account_holder": "PT Sanggar Rasa Id"
+    }
+  },
+  {
+    "owner_email": "vendor.sankenic-indonesia@example.com",
+    "store_name": "Sankenic Indonesia",
+    "slug": "sankenic-indonesia",
+    "description": "Toko resmi Sankenic Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001291",
+      "account_holder": "PT Sankenic Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.sanken-indonesia@example.com",
+    "store_name": "Sanken Indonesia",
+    "slug": "sanken-indonesia",
+    "description": "Toko resmi Sanken Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001298",
+      "account_holder": "PT Sanken Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.scanpan-id@example.com",
+    "store_name": "Scanpan Id",
+    "slug": "scanpan-id",
+    "description": "Toko resmi Scanpan Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001305",
+      "account_holder": "PT Scanpan Id"
+    }
+  },
+  {
+    "owner_email": "vendor.scarlett-whitening@example.com",
+    "store_name": "Scarlett Whitening",
+    "slug": "scarlett-whitening",
+    "description": "Toko resmi Scarlett Whitening di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001312",
+      "account_holder": "PT Scarlett Whitening"
+    }
+  },
+  {
+    "owner_email": "vendor.seki-id@example.com",
+    "store_name": "Seki Id",
+    "slug": "seki-id",
+    "description": "Toko resmi Seki Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001319",
+      "account_holder": "PT Seki Id"
+    }
+  },
+  {
+    "owner_email": "vendor.sennheiser-id@example.com",
+    "store_name": "Sennheiser Id",
+    "slug": "sennheiser-id",
+    "description": "Toko resmi Sennheiser Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001326",
+      "account_holder": "PT Sennheiser Id"
+    }
+  },
+  {
+    "owner_email": "vendor.sharpe-indonesia@example.com",
+    "store_name": "Sharpe Indonesia",
+    "slug": "sharpe-indonesia",
+    "description": "Toko resmi Sharpe Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001333",
+      "account_holder": "PT Sharpe Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.shirt-lab-id@example.com",
+    "store_name": "Shirt Lab Id",
+    "slug": "shirt-lab-id",
+    "description": "Toko resmi Shirt Lab Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001340",
+      "account_holder": "PT Shirt Lab Id"
+    }
+  },
+  {
+    "owner_email": "vendor.signora-id@example.com",
+    "store_name": "Signora Id",
+    "slug": "signora-id",
+    "description": "Toko resmi Signora Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001347",
+      "account_holder": "PT Signora Id"
+    }
+  },
+  {
+    "owner_email": "vendor.silverqueen-chocolate@example.com",
+    "store_name": "Silverqueen Chocolate",
+    "slug": "silverqueen-chocolate",
+    "description": "Toko resmi Silverqueen Chocolate di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001354",
+      "account_holder": "PT Silverqueen Chocolate"
+    }
+  },
+  {
+    "owner_email": "vendor.skippy-id@example.com",
+    "store_name": "Skippy Id",
+    "slug": "skippy-id",
+    "description": "Toko resmi Skippy Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001361",
+      "account_holder": "PT Skippy Id"
+    }
+  },
+  {
+    "owner_email": "vendor.skullcandy-indonesia@example.com",
+    "store_name": "Skullcandy Indonesia",
+    "slug": "skullcandy-indonesia",
+    "description": "Toko resmi Skullcandy Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001368",
+      "account_holder": "PT Skullcandy Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.somethinc-beauty@example.com",
+    "store_name": "Somethinc Beauty",
+    "slug": "somethinc-beauty",
+    "description": "Toko resmi Somethinc Beauty di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001375",
+      "account_holder": "PT Somethinc Beauty"
+    }
+  },
+  {
+    "owner_email": "vendor.sony-indonesia@example.com",
+    "store_name": "Sony Indonesia",
+    "slug": "sony-indonesia",
+    "description": "Toko resmi Sony Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001382",
+      "account_holder": "PT Sony Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.soundpeats-indonesia@example.com",
+    "store_name": "Soundpeats Indonesia",
+    "slug": "soundpeats-indonesia",
+    "description": "Toko resmi Soundpeats Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001389",
+      "account_holder": "PT Soundpeats Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.spigen-indonesia@example.com",
+    "store_name": "Spigen Indonesia",
+    "slug": "spigen-indonesia",
+    "description": "Toko resmi Spigen Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001396",
+      "account_holder": "PT Spigen Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.sport-gear-pro@example.com",
+    "store_name": "Sport Gear Pro",
+    "slug": "sport-gear-pro",
+    "description": "Toko resmi Sport Gear Pro di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001403",
+      "account_holder": "PT Sport Gear Pro"
+    }
+  },
+  {
+    "owner_email": "vendor.sportstyle-id@example.com",
+    "store_name": "Sportstyle Id",
+    "slug": "sportstyle-id",
+    "description": "Toko resmi Sportstyle Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001410",
+      "account_holder": "PT Sportstyle Id"
+    }
+  },
+  {
+    "owner_email": "vendor.steelseries-id@example.com",
+    "store_name": "Steelseries Id",
+    "slug": "steelseries-id",
+    "description": "Toko resmi Steelseries Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001417",
+      "account_holder": "PT Steelseries Id"
+    }
+  },
+  {
+    "owner_email": "vendor.streetstyle-id@example.com",
+    "store_name": "Streetstyle Id",
+    "slug": "streetstyle-id",
+    "description": "Toko resmi Streetstyle Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001424",
+      "account_holder": "PT Streetstyle Id"
+    }
+  },
+  {
+    "owner_email": "vendor.street-style-id@example.com",
+    "store_name": "Street Style Id",
+    "slug": "street-style-id",
+    "description": "Toko resmi Street Style Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001431",
+      "account_holder": "PT Street Style Id"
+    }
+  },
+  {
+    "owner_email": "vendor.sunco-indonesia@example.com",
+    "store_name": "Sunco Indonesia",
+    "slug": "sunco-indonesia",
+    "description": "Toko resmi Sunco Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001438",
+      "account_holder": "PT Sunco Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.supra-kitchen@example.com",
+    "store_name": "Supra Kitchen",
+    "slug": "supra-kitchen",
+    "description": "Toko resmi Supra Kitchen di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001445",
+      "account_holder": "PT Supra Kitchen"
+    }
+  },
+  {
+    "owner_email": "vendor.tango-wafer@example.com",
+    "store_name": "Tango Wafer",
+    "slug": "tango-wafer",
+    "description": "Toko resmi Tango Wafer di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001452",
+      "account_holder": "PT Tango Wafer"
+    }
+  },
+  {
+    "owner_email": "vendor.tecno-indonesia@example.com",
+    "store_name": "Tecno Indonesia",
+    "slug": "tecno-indonesia",
+    "description": "Toko resmi Tecno Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001459",
+      "account_holder": "PT Tecno Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.tefal-indonesia@example.com",
+    "store_name": "Tefal Indonesia",
+    "slug": "tefal-indonesia",
+    "description": "Toko resmi Tefal Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001466",
+      "account_holder": "PT Tefal Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.terry-palmer-id@example.com",
+    "store_name": "Terry Palmer Id",
+    "slug": "terry-palmer-id",
+    "description": "Toko resmi Terry Palmer Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001473",
+      "account_holder": "PT Terry Palmer Id"
+    }
+  },
+  {
+    "owner_email": "vendor.tiens-indonesia@example.com",
+    "store_name": "Tiens Indonesia",
+    "slug": "tiens-indonesia",
+    "description": "Toko resmi Tiens Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001480",
+      "account_holder": "PT Tiens Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.toko-suplemen-fit@example.com",
+    "store_name": "Toko Suplemen Fit",
+    "slug": "toko-suplemen-fit",
+    "description": "Toko resmi Toko Suplemen Fit di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001487",
+      "account_holder": "PT Toko Suplemen Fit"
+    }
+  },
+  {
+    "owner_email": "vendor.torabika@example.com",
+    "store_name": "Torabika",
+    "slug": "torabika",
+    "description": "Toko resmi Torabika di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001494",
+      "account_holder": "PT Torabika"
+    }
+  },
+  {
+    "owner_email": "vendor.toshita-indonesia@example.com",
+    "store_name": "Toshita Indonesia",
+    "slug": "toshita-indonesia",
+    "description": "Toko resmi Toshita Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001501",
+      "account_holder": "PT Toshita Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.tozo-indonesia@example.com",
+    "store_name": "Tozo Indonesia",
+    "slug": "tozo-indonesia",
+    "description": "Toko resmi Tozo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001508",
+      "account_holder": "PT Tozo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.tronsmart-indonesia@example.com",
+    "store_name": "Tronsmart Indonesia",
+    "slug": "tronsmart-indonesia",
+    "description": "Toko resmi Tronsmart Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001515",
+      "account_holder": "PT Tronsmart Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.ugreen-indonesia@example.com",
+    "store_name": "Ugreen Indonesia",
+    "slug": "ugreen-indonesia",
+    "description": "Toko resmi Ugreen Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001522",
+      "account_holder": "PT Ugreen Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.ultra-milk@example.com",
+    "store_name": "Ultra Milk",
+    "slug": "ultra-milk",
+    "description": "Toko resmi Ultra Milk di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001529",
+      "account_holder": "PT Ultra Milk"
+    }
+  },
+  {
+    "owner_email": "vendor.urban-femme-id@example.com",
+    "store_name": "Urban Femme Id",
+    "slug": "urban-femme-id",
+    "description": "Toko resmi Urban Femme Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001536",
+      "account_holder": "PT Urban Femme Id"
+    }
+  },
+  {
+    "owner_email": "vendor.urban-icon@example.com",
+    "store_name": "Urban Icon",
+    "slug": "urban-icon",
+    "description": "Toko resmi Urban Icon di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001543",
+      "account_holder": "PT Urban Icon"
+    }
+  },
+  {
+    "owner_email": "vendor.urban-menswear@example.com",
+    "store_name": "Urban Menswear",
+    "slug": "urban-menswear",
+    "description": "Toko resmi Urban Menswear di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001550",
+      "account_holder": "PT Urban Menswear"
+    }
+  },
+  {
+    "owner_email": "vendor.urban-state@example.com",
+    "store_name": "Urban State",
+    "slug": "urban-state",
+    "description": "Toko resmi Urban State di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001557",
+      "account_holder": "PT Urban State"
+    }
+  },
+  {
+    "owner_email": "vendor.urban-tees-co@example.com",
+    "store_name": "Urban Tees Co",
+    "slug": "urban-tees-co",
+    "description": "Toko resmi Urban Tees Co di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001564",
+      "account_holder": "PT Urban Tees Co"
+    }
+  },
+  {
+    "owner_email": "vendor.urban-threads-id@example.com",
+    "store_name": "Urban Threads Id",
+    "slug": "urban-threads-id",
+    "description": "Toko resmi Urban Threads Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001571",
+      "account_holder": "PT Urban Threads Id"
+    }
+  },
+  {
+    "owner_email": "vendor.urbn-indonesia@example.com",
+    "store_name": "Urbn Indonesia",
+    "slug": "urbn-indonesia",
+    "description": "Toko resmi Urbn Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001578",
+      "account_holder": "PT Urbn Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.velvet-fashion-id@example.com",
+    "store_name": "Velvet Fashion Id",
+    "slug": "velvet-fashion-id",
+    "description": "Toko resmi Velvet Fashion Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001585",
+      "account_holder": "PT Velvet Fashion Id"
+    }
+  },
+  {
+    "owner_email": "vendor.vicenza-kitchen@example.com",
+    "store_name": "Vicenza Kitchen",
+    "slug": "vicenza-kitchen",
+    "description": "Toko resmi Vicenza Kitchen di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001592",
+      "account_holder": "PT Vicenza Kitchen"
+    }
+  },
+  {
+    "owner_email": "vendor.vivo-indonesia@example.com",
+    "store_name": "Vivo Indonesia",
+    "slug": "vivo-indonesia",
+    "description": "Toko resmi Vivo Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Yogyakarta",
+    "province": "DI Yogyakarta",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001599",
+      "account_holder": "PT Vivo Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.wardah-beauty@example.com",
+    "store_name": "Wardah Beauty",
+    "slug": "wardah-beauty",
+    "description": "Toko resmi Wardah Beauty di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Medan",
+    "province": "Sumatera Utara",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001606",
+      "account_holder": "PT Wardah Beauty"
+    }
+  },
+  {
+    "owner_email": "vendor.warung-kopi-tradisional@example.com",
+    "store_name": "Warung Kopi Tradisional",
+    "slug": "warung-kopi-tradisional",
+    "description": "Toko resmi Warung Kopi Tradisional di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Semarang",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001613",
+      "account_holder": "PT Warung Kopi Tradisional"
+    }
+  },
+  {
+    "owner_email": "vendor.wellness-lab-id@example.com",
+    "store_name": "Wellness Lab Id",
+    "slug": "wellness-lab-id",
+    "description": "Toko resmi Wellness Lab Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Makassar",
+    "province": "Sulawesi Selatan",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001620",
+      "account_holder": "PT Wellness Lab Id"
+    }
+  },
+  {
+    "owner_email": "vendor.west-elm-id@example.com",
+    "store_name": "West Elm Id",
+    "slug": "west-elm-id",
+    "description": "Toko resmi West Elm Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Denpasar",
+    "province": "Bali",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001627",
+      "account_holder": "PT West Elm Id"
+    }
+  },
+  {
+    "owner_email": "vendor.willow-home@example.com",
+    "store_name": "Willow Home",
+    "slug": "willow-home",
+    "description": "Toko resmi Willow Home di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Malang",
+    "province": "Jawa Timur",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001634",
+      "account_holder": "PT Willow Home"
+    }
+  },
+  {
+    "owner_email": "vendor.wings-indonesia@example.com",
+    "store_name": "Wings Indonesia",
+    "slug": "wings-indonesia",
+    "description": "Toko resmi Wings Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Palembang",
+    "province": "Sumatera Selatan",
+    "bank_account": {
+      "bank_name": "BRI",
+      "account_number": "1000001641",
+      "account_holder": "PT Wings Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.workwear-indo@example.com",
+    "store_name": "Workwear Indo",
+    "slug": "workwear-indo",
+    "description": "Toko resmi Workwear Indo di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Tangerang",
+    "province": "Banten",
+    "bank_account": {
+      "bank_name": "BNI",
+      "account_number": "1000001648",
+      "account_holder": "PT Workwear Indo"
+    }
+  },
+  {
+    "owner_email": "vendor.xiaomi-indonesia@example.com",
+    "store_name": "Xiaomi Indonesia",
+    "slug": "xiaomi-indonesia",
+    "description": "Toko resmi Xiaomi Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bekasi",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "CIMB Niaga",
+      "account_number": "1000001655",
+      "account_holder": "PT Xiaomi Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.yoshikawa-id@example.com",
+    "store_name": "Yoshikawa Id",
+    "slug": "yoshikawa-id",
+    "description": "Toko resmi Yoshikawa Id di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Depok",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Permata",
+      "account_number": "1000001662",
+      "account_holder": "PT Yoshikawa Id"
+    }
+  },
+  {
+    "owner_email": "vendor.yzer-indonesia@example.com",
+    "store_name": "Yzer Indonesia",
+    "slug": "yzer-indonesia",
+    "description": "Toko resmi Yzer Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bogor",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Bank Danamon",
+      "account_number": "1000001669",
+      "account_holder": "PT Yzer Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.zatar-parfum@example.com",
+    "store_name": "Zatar Parfum",
+    "slug": "zatar-parfum",
+    "description": "Toko resmi Zatar Parfum di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Solo",
+    "province": "Jawa Tengah",
+    "bank_account": {
+      "bank_name": "BSI",
+      "account_number": "1000001676",
+      "account_holder": "PT Zatar Parfum"
+    }
+  },
+  {
+    "owner_email": "vendor.zeblaze-indonesia@example.com",
+    "store_name": "Zeblaze Indonesia",
+    "slug": "zeblaze-indonesia",
+    "description": "Toko resmi Zeblaze Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "bank_account": {
+      "bank_name": "BCA",
+      "account_number": "1000001683",
+      "account_holder": "PT Zeblaze Indonesia"
+    }
+  },
+  {
+    "owner_email": "vendor.zebronics-indonesia@example.com",
+    "store_name": "Zebronics Indonesia",
+    "slug": "zebronics-indonesia",
+    "description": "Toko resmi Zebronics Indonesia di IqmalrPedia. Menyediakan produk berkualitas dengan harga terbaik.",
+    "city": "Bandung",
+    "province": "Jawa Barat",
+    "bank_account": {
+      "bank_name": "Mandiri",
+      "account_number": "1000001690",
+      "account_holder": "PT Zebronics Indonesia"
+    }
+  }
+]

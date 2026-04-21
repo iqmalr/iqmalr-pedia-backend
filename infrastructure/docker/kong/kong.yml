@@ -38,6 +38,8 @@ services:
           - /swagger/users
         strip_path: false
 
+  # Vendor service: JWT validation handled internally by vendor-service
+  # (RequireAuth / OptionalAuth middleware), not at Kong level.
   - name: vendor-service
     url: http://vendor-service:8083
     routes:
@@ -47,15 +49,6 @@ services:
           - /api/v1/invitations
         strip_path: false
         regex_priority: 10
-        plugins:
-          - name: jwt
-            config:
-              key_claim_name: iss
-              claims_to_verify:
-                - exp
-              secret_is_base64: false
-              header_names:
-                - authorization
       - name: vendor-uploads-route
         paths:
           - /uploads

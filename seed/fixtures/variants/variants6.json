@@ -1,0 +1,1626 @@
+[
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "S Pink Floral",
+    "sku": "VLT-MDF-CF01-SPF",
+    "options": {"size": "S", "color": "Pink Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "S Blue Floral",
+    "sku": "VLT-MDF-CF01-SBF",
+    "options": {"size": "S", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "M Pink Floral",
+    "sku": "VLT-MDF-CF01-MPF",
+    "options": {"size": "M", "color": "Pink Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "M Blue Floral",
+    "sku": "VLT-MDF-CF01-MBF",
+    "options": {"size": "M", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "M Yellow Floral",
+    "sku": "VLT-MDF-CF01-MYF",
+    "options": {"size": "M", "color": "Yellow Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "L Pink Floral",
+    "sku": "VLT-MDF-CF01-LPF",
+    "options": {"size": "L", "color": "Pink Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "L Blue Floral",
+    "sku": "VLT-MDF-CF01-LBF",
+    "options": {"size": "L", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "XL Pink Floral",
+    "sku": "VLT-MDF-CF01-XLPF",
+    "options": {"size": "XL", "color": "Pink Floral"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "XL Blue Floral",
+    "sku": "VLT-MDF-CF01-XLBF",
+    "options": {"size": "XL", "color": "Blue Floral"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "name": "XXL Pink Floral",
+    "sku": "VLT-MDF-CF01-XXPF",
+    "options": {"size": "XXL", "color": "Pink Floral"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "S Hitam",
+    "sku": "VLT-MDE-P02-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "S Navy",
+    "sku": "VLT-MDE-P02-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "M Hitam",
+    "sku": "VLT-MDE-P02-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "M Navy",
+    "sku": "VLT-MDE-P02-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "M Maroon",
+    "sku": "VLT-MDE-P02-MMR",
+    "options": {"size": "M", "color": "Maroon"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "L Hitam",
+    "sku": "VLT-MDE-P02-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "L Navy",
+    "sku": "VLT-MDE-P02-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "XL Hitam",
+    "sku": "VLT-MDE-P02-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "XL Navy",
+    "sku": "VLT-MDE-P02-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "name": "XXL Hitam",
+    "sku": "VLT-MDE-P02-XXHK",
+    "options": {"size": "XXL", "color": "Hitam"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "S Coklat Batik",
+    "sku": "VLT-MDL-B03-SCB",
+    "options": {"size": "S", "color": "Coklat Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "S Biru Batik",
+    "sku": "VLT-MDL-B03-SBB",
+    "options": {"size": "S", "color": "Biru Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "M Coklat Batik",
+    "sku": "VLT-MDL-B03-MCB",
+    "options": {"size": "M", "color": "Coklat Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "M Biru Batik",
+    "sku": "VLT-MDL-B03-MBB",
+    "options": {"size": "M", "color": "Biru Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "M Hitam Batik",
+    "sku": "VLT-MDL-B03-MHB",
+    "options": {"size": "M", "color": "Hitam Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "L Coklat Batik",
+    "sku": "VLT-MDL-B03-LCB",
+    "options": {"size": "L", "color": "Coklat Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "L Biru Batik",
+    "sku": "VLT-MDL-B03-LBB",
+    "options": {"size": "L", "color": "Biru Batik"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "XL Coklat Batik",
+    "sku": "VLT-MDL-B03-XLCB",
+    "options": {"size": "XL", "color": "Coklat Batik"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "XL Biru Batik",
+    "sku": "VLT-MDL-B03-XLBB",
+    "options": {"size": "XL", "color": "Biru Batik"},
+    "price_adjustment": 20000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "name": "XXL Coklat Batik",
+    "sku": "VLT-MDL-B03-XXCB",
+    "options": {"size": "XXL", "color": "Coklat Batik"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "S Hitam",
+    "sku": "LBC-BDP-L04-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "S Merah",
+    "sku": "LBC-BDP-L04-SMR",
+    "options": {"size": "S", "color": "Merah"},
+    "price_adjustment": 30000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "M Hitam",
+    "sku": "LBC-BDP-L04-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "M Merah",
+    "sku": "LBC-BDP-L04-MMR",
+    "options": {"size": "M", "color": "Merah"},
+    "price_adjustment": 30000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "M Navy",
+    "sku": "LBC-BDP-L04-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "L Hitam",
+    "sku": "LBC-BDP-L04-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "L Merah",
+    "sku": "LBC-BDP-L04-LMR",
+    "options": {"size": "L", "color": "Merah"},
+    "price_adjustment": 30000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "L Navy",
+    "sku": "LBC-BDP-L04-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "XL Hitam",
+    "sku": "LBC-BDP-L04-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "XL Merah",
+    "sku": "LBC-BDP-L04-XLMR",
+    "options": {"size": "XL", "color": "Merah"},
+    "price_adjustment": 50000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "name": "XXL Hitam",
+    "sku": "LBC-BDP-L04-XXHK",
+    "options": {"size": "XXL", "color": "Hitam"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "S Putih",
+    "sku": "LBC-SDK-K05-SPU",
+    "options": {"size": "S", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "S Light Blue",
+    "sku": "LBC-SDK-K05-SLB",
+    "options": {"size": "S", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "M Putih",
+    "sku": "LBC-SDK-K05-MPU",
+    "options": {"size": "M", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "M Light Blue",
+    "sku": "LBC-SDK-K05-MLB",
+    "options": {"size": "M", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "M Khaki",
+    "sku": "LBC-SDK-K05-MKH",
+    "options": {"size": "M", "color": "Khaki"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "L Putih",
+    "sku": "LBC-SDK-K05-LPU",
+    "options": {"size": "L", "color": "Putih"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "L Light Blue",
+    "sku": "LBC-SDK-K05-LLB",
+    "options": {"size": "L", "color": "Light Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "XL Putih",
+    "sku": "LBC-SDK-K05-XLPU",
+    "options": {"size": "XL", "color": "Putih"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "XL Light Blue",
+    "sku": "LBC-SDK-K05-XLLB",
+    "options": {"size": "XL", "color": "Light Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "name": "XXL Putih",
+    "sku": "LBC-SDK-K05-XXPU",
+    "options": {"size": "XXL", "color": "Putih"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "S Hitam",
+    "sku": "LBC-WRP-W06-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "S Coklat",
+    "sku": "LBC-WRP-W06-SCk",
+    "options": {"size": "S", "color": "Coklat"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "M Hitam",
+    "sku": "LBC-WRP-W06-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "M Coklat",
+    "sku": "LBC-WRP-W06-MCK",
+    "options": {"size": "M", "color": "Coklat"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "M Olive",
+    "sku": "LBC-WRP-W06-MOL",
+    "options": {"size": "M", "color": "Olive"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "L Hitam",
+    "sku": "LBC-WRP-W06-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "L Coklat",
+    "sku": "LBC-WRP-W06-LCK",
+    "options": {"size": "L", "color": "Coklat"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "XL Hitam",
+    "sku": "LBC-WRP-W06-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "XL Coklat",
+    "sku": "LBC-WRP-W06-XLCK",
+    "options": {"size": "XL", "color": "Coklat"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "name": "XXL Hitam",
+    "sku": "LBC-WRP-W06-XXHK",
+    "options": {"size": "XXL", "color": "Hitam"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "S Dusty Pink",
+    "sku": "HJS-TDM-P07-SDP",
+    "options": {"size": "S", "color": "Dusty Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "S Cream",
+    "sku": "HJS-TDM-P07-SCR",
+    "options": {"size": "S", "color": "Cream"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "M Dusty Pink",
+    "sku": "HJS-TDM-P07-MDP",
+    "options": {"size": "M", "color": "Dusty Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "M Cream",
+    "sku": "HJS-TDM-P07-MCR",
+    "options": {"size": "M", "color": "Cream"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "M Navy",
+    "sku": "HJS-TDM-P07-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "L Dusty Pink",
+    "sku": "HJS-TDM-P07-LDP",
+    "options": {"size": "L", "color": "Dusty Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "L Cream",
+    "sku": "HJS-TDM-P07-LCR",
+    "options": {"size": "L", "color": "Cream"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "L Navy",
+    "sku": "HJS-TDM-P07-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "XL Dusty Pink",
+    "sku": "HJS-TDM-P07-XLDP",
+    "options": {"size": "XL", "color": "Dusty Pink"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "XL Cream",
+    "sku": "HJS-TDM-P07-XLCR",
+    "options": {"size": "XL", "color": "Cream"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "name": "XXL Dusty Pink",
+    "sku": "HJS-TDM-P07-XXDP",
+    "options": {"size": "XXL", "color": "Dusty Pink"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "S Hitam",
+    "sku": "HJS-GPS-S08-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "S Navy",
+    "sku": "HJS-GPS-S08-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "M Hitam",
+    "sku": "HJS-GPS-S08-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "M Navy",
+    "sku": "HJS-GPS-S08-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "M Moca",
+    "sku": "HJS-GPS-S08-MMC",
+    "options": {"size": "M", "color": "Moca"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "L Hitam",
+    "sku": "HJS-GPS-S08-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "L Navy",
+    "sku": "HJS-GPS-S08-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "L Moca",
+    "sku": "HJS-GPS-S08-LMC",
+    "options": {"size": "L", "color": "Moca"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "XL Hitam",
+    "sku": "HJS-GPS-S08-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "XL Navy",
+    "sku": "HJS-GPS-S08-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "name": "XXL Hitam",
+    "sku": "HJS-GPS-S08-XXHK",
+    "options": {"size": "XXL", "color": "Hitam"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "S Gold",
+    "sku": "HJS-DPB-B09-SGD",
+    "options": {"size": "S", "color": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "S Silver",
+    "sku": "HJS-DPB-B09-SSV",
+    "options": {"size": "S", "color": "Silver"},
+    "price_adjustment": 30000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "M Gold",
+    "sku": "HJS-DPB-B09-MGD",
+    "options": {"size": "M", "color": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "M Silver",
+    "sku": "HJS-DPB-B09-MSV",
+    "options": {"size": "M", "color": "Silver"},
+    "price_adjustment": 30000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "M Maroon",
+    "sku": "HJS-DPB-B09-MMR",
+    "options": {"size": "M", "color": "Maroon"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "L Gold",
+    "sku": "HJS-DPB-B09-LGD",
+    "options": {"size": "L", "color": "Gold"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "L Silver",
+    "sku": "HJS-DPB-B09-LSV",
+    "options": {"size": "L", "color": "Silver"},
+    "price_adjustment": 30000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "L Maroon",
+    "sku": "HJS-DPB-B09-LMR",
+    "options": {"size": "L", "color": "Maroon"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "XL Gold",
+    "sku": "HJS-DPB-B09-XLGD",
+    "options": {"size": "XL", "color": "Gold"},
+    "price_adjustment": 20000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "name": "XL Maroon",
+    "sku": "HJS-DPB-B09-XLMR",
+    "options": {"size": "XL", "color": "Maroon"},
+    "price_adjustment": 20000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "S Champagne",
+    "sku": "UFS-SDS-M10-SCH",
+    "options": {"size": "S", "color": "Champagne"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "S Hitam",
+    "sku": "UFS-SDS-M10-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "M Champagne",
+    "sku": "UFS-SDS-M10-MCH",
+    "options": {"size": "M", "color": "Champagne"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "M Hitam",
+    "sku": "UFS-SDS-M10-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "M Emerald",
+    "sku": "UFS-SDS-M10-MEM",
+    "options": {"size": "M", "color": "Emerald"},
+    "price_adjustment": 30000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "L Champagne",
+    "sku": "UFS-SDS-M10-LCH",
+    "options": {"size": "L", "color": "Champagne"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "L Hitam",
+    "sku": "UFS-SDS-M10-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "XL Champagne",
+    "sku": "UFS-SDS-M10-XLCH",
+    "options": {"size": "XL", "color": "Champagne"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "XL Hitam",
+    "sku": "UFS-SDS-M10-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "name": "XXL Champagne",
+    "sku": "UFS-SDS-M10-XXCH",
+    "options": {"size": "XXL", "color": "Champagne"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "S White",
+    "sku": "UFS-SDB-B11-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "S Lavender",
+    "sku": "UFS-SDB-B11-SLV",
+    "options": {"size": "S", "color": "Lavender"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "M White",
+    "sku": "UFS-SDB-B11-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "M Lavender",
+    "sku": "UFS-SDB-B11-MLV",
+    "options": {"size": "M", "color": "Lavender"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "M Sage Green",
+    "sku": "UFS-SDB-B11-MSG",
+    "options": {"size": "M", "color": "Sage Green"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "L White",
+    "sku": "UFS-SDB-B11-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "L Lavender",
+    "sku": "UFS-SDB-B11-LLV",
+    "options": {"size": "L", "color": "Lavender"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "XL White",
+    "sku": "UFS-SDB-B11-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "XL Lavender",
+    "sku": "UFS-SDB-B11-XLLV",
+    "options": {"size": "XL", "color": "Lavender"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "name": "XXL White",
+    "sku": "UFS-SDB-B11-XXWH",
+    "options": {"size": "XXL", "color": "White"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "S White",
+    "sku": "UFS-OSD-O12-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "S Coral",
+    "sku": "UFS-OSD-O12-SCR",
+    "options": {"size": "S", "color": "Coral"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "M White",
+    "sku": "UFS-OSD-O12-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "M Coral",
+    "sku": "UFS-OSD-O12-MCR",
+    "options": {"size": "M", "color": "Coral"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "M Mustard",
+    "sku": "UFS-OSD-O12-MMU",
+    "options": {"size": "M", "color": "Mustard"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "L White",
+    "sku": "UFS-OSD-O12-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "L Coral",
+    "sku": "UFS-OSD-O12-LCR",
+    "options": {"size": "L", "color": "Coral"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "XL White",
+    "sku": "UFS-OSD-O12-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "XL Coral",
+    "sku": "UFS-OSD-O12-XLCR",
+    "options": {"size": "XL", "color": "Coral"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "name": "XXL White",
+    "sku": "UFS-OSD-O12-XXWH",
+    "options": {"size": "XXL", "color": "White"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "S Midnight Blue",
+    "sku": "PRL-CDM-C13-SMB",
+    "options": {"size": "S", "color": "Midnight Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "S Burgundy",
+    "sku": "PRL-CDM-C13-SBG",
+    "options": {"size": "S", "color": "Burgundy"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "M Midnight Blue",
+    "sku": "PRL-CDM-C13-MMB",
+    "options": {"size": "M", "color": "Midnight Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "M Burgundy",
+    "sku": "PRL-CDM-C13-MBG",
+    "options": {"size": "M", "color": "Burgundy"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "M Emerald Green",
+    "sku": "PRL-CDM-C13-MEG",
+    "options": {"size": "M", "color": "Emerald Green"},
+    "price_adjustment": 30000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "L Midnight Blue",
+    "sku": "PRL-CDM-C13-LMB",
+    "options": {"size": "L", "color": "Midnight Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "L Burgundy",
+    "sku": "PRL-CDM-C13-LBG",
+    "options": {"size": "L", "color": "Burgundy"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "XL Midnight Blue",
+    "sku": "PRL-CDM-C13-XLMB",
+    "options": {"size": "XL", "color": "Midnight Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "XL Burgundy",
+    "sku": "PRL-CDM-C13-XLBG",
+    "options": {"size": "XL", "color": "Burgundy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "name": "XXL Midnight Blue",
+    "sku": "PRL-CDM-C13-XXMB",
+    "options": {"size": "XXL", "color": "Midnight Blue"},
+    "price_adjustment": 40000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "S Blush Pink",
+    "sku": "PRL-LDR-R14-SBP",
+    "options": {"size": "S", "color": "Blush Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "S Ivory",
+    "sku": "PRL-LDR-R14-SIV",
+    "options": {"size": "S", "color": "Ivory"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "M Blush Pink",
+    "sku": "PRL-LDR-R14-MBP",
+    "options": {"size": "M", "color": "Blush Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "M Ivory",
+    "sku": "PRL-LDR-R14-MIV",
+    "options": {"size": "M", "color": "Ivory"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "M Champagne",
+    "sku": "PRL-LDR-R14-MCH",
+    "options": {"size": "M", "color": "Champagne"},
+    "price_adjustment": 30000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "L Blush Pink",
+    "sku": "PRL-LDR-R14-LBP",
+    "options": {"size": "L", "color": "Blush Pink"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "L Ivory",
+    "sku": "PRL-LDR-R14-LIV",
+    "options": {"size": "L", "color": "Ivory"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "XL Blush Pink",
+    "sku": "PRL-LDR-R14-XLBP",
+    "options": {"size": "XL", "color": "Blush Pink"},
+    "price_adjustment": 20000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "XL Ivory",
+    "sku": "PRL-LDR-R14-XLIV",
+    "options": {"size": "XL", "color": "Ivory"},
+    "price_adjustment": 20000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "name": "XXL Blush Pink",
+    "sku": "PRL-LDR-R14-XXBP",
+    "options": {"size": "XXL", "color": "Blush Pink"},
+    "price_adjustment": 40000,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "S Yellow Tropical",
+    "sku": "PRL-SCS-S15-SYT",
+    "options": {"size": "S", "color": "Yellow Tropical"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "S Blue Floral",
+    "sku": "PRL-SCS-S15-SBF",
+    "options": {"size": "S", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "M Yellow Tropical",
+    "sku": "PRL-SCS-S15-MYT",
+    "options": {"size": "M", "color": "Yellow Tropical"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "M Blue Floral",
+    "sku": "PRL-SCS-S15-MBF",
+    "options": {"size": "M", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "M Orange Sunset",
+    "sku": "PRL-SCS-S15-MOS",
+    "options": {"size": "M", "color": "Orange Sunset"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "L Yellow Tropical",
+    "sku": "PRL-SCS-S15-LYT",
+    "options": {"size": "L", "color": "Yellow Tropical"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "L Blue Floral",
+    "sku": "PRL-SCS-S15-LBF",
+    "options": {"size": "L", "color": "Blue Floral"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "XL Yellow Tropical",
+    "sku": "PRL-SCS-S15-XLYT",
+    "options": {"size": "XL", "color": "Yellow Tropical"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "XL Blue Floral",
+    "sku": "PRL-SCS-S15-XLBF",
+    "options": {"size": "XL", "color": "Blue Floral"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "name": "XXL Yellow Tropical",
+    "sku": "PRL-SCS-S15-XYT",
+    "options": {"size": "XXL", "color": "Yellow Tropical"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "S Boho Print",
+    "sku": "BHC-BMD-B16-SBP",
+    "options": {"size": "S", "color": "Boho Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "S Terracotta",
+    "sku": "BHC-BMD-B16-STR",
+    "options": {"size": "S", "color": "Terracotta"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "M Boho Print",
+    "sku": "BHC-BMD-B16-MBP",
+    "options": {"size": "M", "color": "Boho Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "M Terracotta",
+    "sku": "BHC-BMD-B16-MTR",
+    "options": {"size": "M", "color": "Terracotta"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "M Olive Ethnic",
+    "sku": "BHC-BMD-B16-MOE",
+    "options": {"size": "M", "color": "Olive Ethnic"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "L Boho Print",
+    "sku": "BHC-BMD-B16-LBP",
+    "options": {"size": "L", "color": "Boho Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "L Terracotta",
+    "sku": "BHC-BMD-B16-LTR",
+    "options": {"size": "L", "color": "Terracotta"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "XL Boho Print",
+    "sku": "BHC-BMD-B16-XLBP",
+    "options": {"size": "XL", "color": "Boho Print"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "XL Terracotta",
+    "sku": "BHC-BMD-B16-XLTR",
+    "options": {"size": "XL", "color": "Terracotta"},
+    "price_adjustment": 20000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "name": "XXL Boho Print",
+    "sku": "BHC-BMD-B16-XXBP",
+    "options": {"size": "XXL", "color": "Boho Print"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "S Bold Print",
+    "sku": "BHC-KDL-K17-SBP",
+    "options": {"size": "S", "color": "Bold Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "S Black Base",
+    "sku": "BHC-KDL-K17-SBB",
+    "options": {"size": "S", "color": "Black Base"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "M Bold Print",
+    "sku": "BHC-KDL-K17-MBP",
+    "options": {"size": "M", "color": "Bold Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "M Black Base",
+    "sku": "BHC-KDL-K17-MBB",
+    "options": {"size": "M", "color": "Black Base"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "M Turquoise",
+    "sku": "BHC-KDL-K17-MTU",
+    "options": {"size": "M", "color": "Turquoise"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "L Bold Print",
+    "sku": "BHC-KDL-K17-LBP",
+    "options": {"size": "L", "color": "Bold Print"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "L Black Base",
+    "sku": "BHC-KDL-K17-LBB",
+    "options": {"size": "L", "color": "Black Base"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "XL Bold Print",
+    "sku": "BHC-KDL-K17-XLBP",
+    "options": {"size": "XL", "color": "Bold Print"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "XL Black Base",
+    "sku": "BHC-KDL-K17-XLBB",
+    "options": {"size": "XL", "color": "Black Base"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "name": "XXL Bold Print",
+    "sku": "BHC-KDL-K17-XXBP",
+    "options": {"size": "XXL", "color": "Bold Print"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "S Hitam",
+    "sku": "OLF-SDK-K18-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "S Navy",
+    "sku": "OLF-SDK-K18-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "M Hitam",
+    "sku": "OLF-SDK-K18-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "M Navy",
+    "sku": "OLF-SDK-K18-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "M Grey",
+    "sku": "OLF-SDK-K18-MGR",
+    "options": {"size": "M", "color": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "L Hitam",
+    "sku": "OLF-SDK-K18-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "L Navy",
+    "sku": "OLF-SDK-K18-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "XL Hitam",
+    "sku": "OLF-SDK-K18-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "XL Navy",
+    "sku": "OLF-SDK-K18-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "name": "XXL Hitam",
+    "sku": "OLF-SDK-K18-XXHK",
+    "options": {"size": "XXL", "color": "Hitam"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "S Hitam",
+    "sku": "OLF-BDF-F19-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "S White",
+    "sku": "OLF-BDF-F19-SWH",
+    "options": {"size": "S", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "M Hitam",
+    "sku": "OLF-BDF-F19-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "M White",
+    "sku": "OLF-BDF-F19-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "M Beige",
+    "sku": "OLF-BDF-F19-MBG",
+    "options": {"size": "M", "color": "Beige"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "L Hitam",
+    "sku": "OLF-BDF-F19-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "L White",
+    "sku": "OLF-BDF-F19-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "XL Hitam",
+    "sku": "OLF-BDF-F19-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "XL White",
+    "sku": "OLF-BDF-F19-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "name": "XXL Hitam",
+    "sku": "OLF-BDF-F19-XXHK",
+    "options": {"size": "XXL", "color": "Hitam"},
+    "price_adjustment": 40000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "S Hitam",
+    "sku": "OLF-PDS-S20-SHK",
+    "options": {"size": "S", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "S Navy",
+    "sku": "OLF-PDS-S20-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "M Hitam",
+    "sku": "OLF-PDS-S20-MHK",
+    "options": {"size": "M", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "M Navy",
+    "sku": "OLF-PDS-S20-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "M Wine Red",
+    "sku": "OLF-PDS-S20-MWR",
+    "options": {"size": "M", "color": "Wine Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "L Hitam",
+    "sku": "OLF-PDS-S20-LHK",
+    "options": {"size": "L", "color": "Hitam"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "L Navy",
+    "sku": "OLF-PDS-S20-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "XL Hitam",
+    "sku": "OLF-PDS-S20-XLHK",
+    "options": {"size": "XL", "color": "Hitam"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "XL Navy",
+    "sku": "OLF-PDS-S20-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "name": "XXL Hitam",
+    "sku": "OLF-PDS-S20-XXHK",
+    "options": {"size": "XXL", "color": "Hitam"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  }
+]

@@ -1,0 +1,1031 @@
+[
+  {
+    "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+    "reviewer_email": "customer2059@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+    "reviewer_email": "customer1379@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "reviewer_email": "customer1633@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "reviewer_email": "customer1383@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+    "reviewer_email": "customer136@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+    "reviewer_email": "customer76@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "erigo-parka-winter-jacket-tebal-hijau-army",
+    "reviewer_email": "customer954@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "erigo-windbreaker-lightweight-navy-sporty",
+    "reviewer_email": "customer2063@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "erigo-blazer-slim-fit-formal-hitam-polos",
+    "reviewer_email": "customer450@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "reviewer_email": "customer880@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "reviewer_email": "customer36@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+    "reviewer_email": "customer2669@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+    "reviewer_email": "customer2366@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+    "reviewer_email": "customer297@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+    "reviewer_email": "customer2690@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+    "reviewer_email": "customer1445@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+    "reviewer_email": "customer854@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+    "reviewer_email": "customer769@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+    "reviewer_email": "customer1341@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+    "reviewer_email": "customer1155@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+    "reviewer_email": "customer119@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "denim-industries-patchwork-denim-jacket-unique-design",
+    "reviewer_email": "customer1570@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+    "reviewer_email": "customer1890@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+    "reviewer_email": "customer2610@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+    "reviewer_email": "customer954@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+    "reviewer_email": "customer969@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+    "reviewer_email": "customer703@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+    "reviewer_email": "customer2134@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+    "reviewer_email": "customer2265@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "reviewer_email": "customer496@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "reviewer_email": "customer939@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+    "reviewer_email": "customer482@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+    "reviewer_email": "customer1376@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+    "reviewer_email": "customer1086@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+    "reviewer_email": "customer1097@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "classic-man-trench-coat-double-breasted-camel",
+    "reviewer_email": "customer854@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "reviewer_email": "customer485@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "reviewer_email": "customer1531@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+    "reviewer_email": "customer1169@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+    "reviewer_email": "customer973@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+    "reviewer_email": "customer1890@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+    "reviewer_email": "customer600@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+    "reviewer_email": "customer2009@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+    "reviewer_email": "customer1164@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "reviewer_email": "customer492@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "reviewer_email": "customer1305@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+    "reviewer_email": "customer993@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+    "reviewer_email": "customer744@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+    "reviewer_email": "customer1045@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+    "reviewer_email": "customer744@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+    "reviewer_email": "customer1892@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+    "reviewer_email": "customer2685@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "premium-outer-genuine-leather-biker-black-cowhide",
+    "reviewer_email": "customer2555@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+    "reviewer_email": "customer279@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+    "reviewer_email": "customer272@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "reviewer_email": "customer1265@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "reviewer_email": "customer1154@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+    "reviewer_email": "customer1974@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+    "reviewer_email": "customer769@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+    "reviewer_email": "customer1584@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+    "reviewer_email": "customer1213@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+    "reviewer_email": "customer2243@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+    "reviewer_email": "customer2061@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+    "reviewer_email": "customer1588@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+    "reviewer_email": "customer1045@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+    "reviewer_email": "customer640@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "reviewer_email": "customer1055@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "reviewer_email": "customer1213@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+    "reviewer_email": "customer1034@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "denim-industries-western-pearl-snap-jacket-indigo",
+    "reviewer_email": "customer708@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+    "reviewer_email": "customer605@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+    "reviewer_email": "customer873@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+    "reviewer_email": "customer1531@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+    "reviewer_email": "customer1440@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+    "reviewer_email": "customer2660@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "reviewer_email": "customer1383@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "reviewer_email": "customer2527@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+    "reviewer_email": "customer595@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+    "reviewer_email": "customer1445@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+    "reviewer_email": "customer239@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+    "reviewer_email": "customer531@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "classic-man-car-coat-single-breasted-navy-compact",
+    "reviewer_email": "customer411@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+    "reviewer_email": "customer2062@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+    "reviewer_email": "customer400@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+    "reviewer_email": "customer687@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+    "reviewer_email": "customer1383@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+    "reviewer_email": "customer2073@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+    "reviewer_email": "customer1119@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+    "reviewer_email": "customer993@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+    "reviewer_email": "customer2600@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "reviewer_email": "customer2193@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "reviewer_email": "customer678@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+    "reviewer_email": "customer695@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "reviewer_email": "customer1161@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "reviewer_email": "customer1599@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+    "reviewer_email": "customer1718@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+    "reviewer_email": "customer868@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+    "reviewer_email": "customer149@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+    "reviewer_email": "customer1383@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+    "reviewer_email": "customer1892@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+    "reviewer_email": "customer800@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+    "reviewer_email": "customer1265@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "reviewer_email": "customer1830@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "reviewer_email": "customer24@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+    "reviewer_email": "customer873@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+    "reviewer_email": "customer840@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+    "reviewer_email": "customer2104@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+    "reviewer_email": "customer2591@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+    "reviewer_email": "customer2170@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+    "reviewer_email": "customer482@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "reviewer_email": "customer279@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "reviewer_email": "customer640@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+    "reviewer_email": "customer485@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "reviewer_email": "customer2243@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "reviewer_email": "customer545@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+    "reviewer_email": "customer2492@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+    "reviewer_email": "customer400@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+    "reviewer_email": "customer930@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+    "reviewer_email": "customer239@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+    "reviewer_email": "customer429@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+    "reviewer_email": "customer829@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+    "reviewer_email": "customer1830@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+    "reviewer_email": "customer287@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "jaket-grosir-parka-anak-remaja-trendy-hitam-simple",
+    "reviewer_email": "customer1341@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "jaket-grosir-bomber-baseball-varsity-maroon-gold",
+    "reviewer_email": "customer2270@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+    "reviewer_email": "customer697@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "reviewer_email": "customer2148@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "reviewer_email": "customer388@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+    "reviewer_email": "customer624@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "reviewer_email": "customer2190@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "reviewer_email": "customer450@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+    "reviewer_email": "customer253@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+    "reviewer_email": "customer2321@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+    "reviewer_email": "customer390@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "reviewer_email": "customer1449@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "reviewer_email": "customer868@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+    "reviewer_email": "customer628@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+    "reviewer_email": "customer918@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+    "reviewer_email": "customer1097@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "urban-threads-tech-jacket-multi-pocket-functional-black",
+    "reviewer_email": "customer2616@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+    "reviewer_email": "customer2099@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+    "reviewer_email": "customer1778@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+    "reviewer_email": "customer249@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "reviewer_email": "customer2669@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "reviewer_email": "customer2590@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+    "reviewer_email": "customer2394@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "premium-outer-linen-safari-jacket-neutral-stone-explorer",
+    "reviewer_email": "customer873@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  }
+]

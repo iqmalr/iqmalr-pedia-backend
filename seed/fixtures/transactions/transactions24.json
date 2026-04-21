@@ -1,0 +1,2270 @@
+[
+  {
+    "customer_email": "customer1251@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-vitamin-c-500mg",
+        "variant_name": "150 Tablets",
+        "quantity": 1,
+        "price": 280000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1251",
+      "phone": "085170324909",
+      "address_line1": "Jl. Thamrin No. 52 RT 02/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1282@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-vitamin-c-500mg",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 200000
+      },
+      {
+        "product_slug": "kalbe-cerebrofort-multivitamin-otak",
+        "variant_name": "30 Softgels",
+        "quantity": 2,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1282",
+      "phone": "083966289087",
+      "address_line1": "Jl. Rambutan No. 46 RT 06/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2519@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-vitamin-c-500mg",
+        "variant_name": "150 Tablets",
+        "quantity": 2,
+        "price": 280000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2519",
+      "phone": "086541209523",
+      "address_line1": "Jl. Rambutan No. 195 RT 03/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer882@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-zinc-capsules",
+        "variant_name": "120 Capsules",
+        "quantity": 1,
+        "price": 350000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 882",
+      "phone": "085146746411",
+      "address_line1": "Jl. Melati No. 161 RT 08/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1405@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-wellness-c-1000mg-effervescent",
+        "variant_name": "Lemon",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1405",
+      "phone": "083313987617",
+      "address_line1": "Jl. Kartini No. 133 RT 04/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer764@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-wellness-c-1000mg-effervescent",
+        "variant_name": "Box 3 Tubes",
+        "quantity": 1,
+        "price": 120000
+      },
+      {
+        "product_slug": "blackmores-vision-support-lutein",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 353000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 764",
+      "phone": "084367367412",
+      "address_line1": "Jl. Veteran No. 87 RT 04/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2225@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-wellness-c-1000mg-effervescent",
+        "variant_name": "Orange",
+        "quantity": 1,
+        "price": 85000
+      },
+      {
+        "product_slug": "emture-magnesium-glycinate",
+        "variant_name": "180 Tablets",
+        "quantity": 2,
+        "price": 280000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2225",
+      "phone": "088385176769",
+      "address_line1": "Jl. Cendrawasih No. 110 RT 03/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer23@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-ashwagandha-60-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 175000
+      },
+      {
+        "product_slug": "blackmores-joint-health-glucosamine",
+        "variant_name": "180 Tablets",
+        "quantity": 1,
+        "price": 483000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 23",
+      "phone": "087208098333",
+      "address_line1": "Jl. Flamboyan No. 50 RT 08/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer223@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-fish-oil-1000mg",
+        "variant_name": "200 Softgels",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 223",
+      "phone": "083655715483",
+      "address_line1": "Jl. Diponegoro No. 135 RT 01/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1325@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-fish-oil-1000mg",
+        "variant_name": "100 Softgels",
+        "quantity": 1,
+        "price": 280000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1325",
+      "phone": "083199547361",
+      "address_line1": "Jl. Sudirman No. 36 RT 09/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2258@example.com",
+    "items": [
+      {
+        "product_slug": "emture-collagen-drink-powder",
+        "variant_name": "Lychee 200g",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2258",
+      "phone": "082646421758",
+      "address_line1": "Jl. Sudirman No. 16 RT 05/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1178@example.com",
+    "items": [
+      {
+        "product_slug": "emture-collagen-drink-powder",
+        "variant_name": "Strawberry 200g",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1178",
+      "phone": "088512789277",
+      "address_line1": "Jl. Flamboyan No. 119 RT 10/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer599@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-multivitamin-daily",
+        "variant_name": "30 Tablets",
+        "quantity": 1,
+        "price": 298000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 599",
+      "phone": "084539749248",
+      "address_line1": "Jl. Ahmad Yani No. 160 RT 01/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer72@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-multivitamin-daily",
+        "variant_name": "125 Tablets",
+        "quantity": 1,
+        "price": 553000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 72",
+      "phone": "089483317702",
+      "address_line1": "Jl. Pahlawan No. 17 RT 05/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1454@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-multivitamin-daily",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 408000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1454",
+      "phone": "087110165897",
+      "address_line1": "Jl. Gatot Subroto No. 72 RT 08/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2619@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-nutrient-calcium-powder",
+        "variant_name": "Vanilla 10 Sachets",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2619",
+      "phone": "089566345160",
+      "address_line1": "Jl. Mangga No. 147 RT 08/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2383@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-fitkom-b-complex",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2383",
+      "phone": "083850490259",
+      "address_line1": "Jl. Cendrawasih No. 52 RT 10/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer682@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-fitkom-b-complex",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 682",
+      "phone": "081596219879",
+      "address_line1": "Jl. Mangga No. 151 RT 02/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1426@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-brahmi-60-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 155000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1426",
+      "phone": "089277966844",
+      "address_line1": "Jl. Merdeka No. 117 RT 04/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer227@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-brahmi-60-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 155000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 227",
+      "phone": "088313127871",
+      "address_line1": "Jl. Imam Bonjol No. 119 RT 02/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer371@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-vitamin-d3-1000-iu",
+        "variant_name": "120 Softgels",
+        "quantity": 1,
+        "price": 183000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 371",
+      "phone": "083292551130",
+      "address_line1": "Jl. Cendrawasih No. 149 RT 05/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer823@example.com",
+    "items": [
+      {
+        "product_slug": "emture-whey-protein-isolate-500g",
+        "variant_name": "Matcha 500g",
+        "quantity": 1,
+        "price": 405000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 823",
+      "phone": "083896026101",
+      "address_line1": "Jl. Anggrek No. 185 RT 06/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1129@example.com",
+    "items": [
+      {
+        "product_slug": "emture-whey-protein-isolate-500g",
+        "variant_name": "Vanilla 500g",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1129",
+      "phone": "086541502344",
+      "address_line1": "Jl. Imam Bonjol No. 61 RT 03/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer375@example.com",
+    "items": [
+      {
+        "product_slug": "emture-whey-protein-isolate-500g",
+        "variant_name": "Chocolate 500g",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 375",
+      "phone": "086021773160",
+      "address_line1": "Jl. Kartini No. 192 RT 01/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer408@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-evening-primrose-oil-1000mg",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 245000
+      },
+      {
+        "product_slug": "kalbe-enervon-c-multivitamin",
+        "variant_name": "100 Tablets",
+        "quantity": 2,
+        "price": 186000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 408",
+      "phone": "086060479208",
+      "address_line1": "Jl. Rambutan No. 74 RT 03/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1013@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-evening-primrose-oil-1000mg",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1013",
+      "phone": "087722132409",
+      "address_line1": "Jl. Melati No. 16 RT 03/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2439@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-spirulina-capsules",
+        "variant_name": "100 Capsules",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2439",
+      "phone": "084828848832",
+      "address_line1": "Jl. Gatot Subroto No. 145 RT 01/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2414@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-spirulina-capsules",
+        "variant_name": "100 Capsules",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2414",
+      "phone": "082987528380",
+      "address_line1": "Jl. Kartini No. 173 RT 08/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer668@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-spirulina-capsules",
+        "variant_name": "75 Tablets",
+        "quantity": 1,
+        "price": 345000
+      },
+      {
+        "product_slug": "himalaya-brahmi-60-capsules",
+        "variant_name": "120 Capsules",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 668",
+      "phone": "081845870016",
+      "address_line1": "Jl. Dahlia No. 168 RT 08/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer222@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-joss-c-1000mg-tablet-kunyah",
+        "variant_name": "Box 3 Blister 36 Tablets",
+        "quantity": 1,
+        "price": 57000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 222",
+      "phone": "087475698702",
+      "address_line1": "Jl. Anggrek No. 64 RT 09/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1871@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-joss-c-1000mg-tablet-kunyah",
+        "variant_name": "12 Tablets",
+        "quantity": 1,
+        "price": 35000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1871",
+      "phone": "084640184713",
+      "address_line1": "Jl. Ahmad Yani No. 178 RT 01/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer640@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-tulsi-holy-basil-60-capsules",
+        "variant_name": "120 Capsules",
+        "quantity": 1,
+        "price": 203000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 640",
+      "phone": "082164663235",
+      "address_line1": "Jl. Melati No. 144 RT 05/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer417@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-tulsi-holy-basil-60-capsules",
+        "variant_name": "120 Capsules",
+        "quantity": 1,
+        "price": 203000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 417",
+      "phone": "083953792934",
+      "address_line1": "Jl. Thamrin No. 175 RT 01/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1838@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-tulsi-holy-basil-60-capsules",
+        "variant_name": "120 Capsules",
+        "quantity": 2,
+        "price": 203000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1838",
+      "phone": "088209468695",
+      "address_line1": "Jl. Kenanga No. 183 RT 10/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer438@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-vitamin-e-400-iu",
+        "variant_name": "100 Softgels",
+        "quantity": 1,
+        "price": 237000
+      },
+      {
+        "product_slug": "natures-bounty-fish-oil-1000mg",
+        "variant_name": "200 Softgels",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 438",
+      "phone": "084250388121",
+      "address_line1": "Jl. Merdeka No. 3 RT 05/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer85@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-vitamin-e-400-iu",
+        "variant_name": "200 Softgels",
+        "quantity": 1,
+        "price": 317000
+      },
+      {
+        "product_slug": "kalbe-wellness-c-1000mg-effervescent",
+        "variant_name": "Orange",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 85",
+      "phone": "082632220706",
+      "address_line1": "Jl. Mangga No. 162 RT 05/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2508@example.com",
+    "items": [
+      {
+        "product_slug": "emture-glutathione-capsule",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 275000
+      },
+      {
+        "product_slug": "kalbe-fitkom-b-complex",
+        "variant_name": "60 Tablets",
+        "quantity": 2,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2508",
+      "phone": "088306443647",
+      "address_line1": "Jl. Pemuda No. 6 RT 06/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2612@example.com",
+    "items": [
+      {
+        "product_slug": "emture-glutathione-capsule",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 370000
+      },
+      {
+        "product_slug": "himalaya-gokshura-60-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 2,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2612",
+      "phone": "082426106300",
+      "address_line1": "Jl. Mawar No. 34 RT 08/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer968@example.com",
+    "items": [
+      {
+        "product_slug": "emture-glutathione-capsule",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 275000
+      },
+      {
+        "product_slug": "blackmores-bio-c-1000mg",
+        "variant_name": "150 Tablets",
+        "quantity": 2,
+        "price": 296000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 968",
+      "phone": "082105329930",
+      "address_line1": "Jl. Veteran No. 81 RT 05/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1673@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-odourless-garlic-oil",
+        "variant_name": "90 Tablets",
+        "quantity": 1,
+        "price": 178000
+      },
+      {
+        "product_slug": "emture-apple-cider-vinegar-capsules",
+        "variant_name": "90 Capsules",
+        "quantity": 1,
+        "price": 193000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1673",
+      "phone": "084140064661",
+      "address_line1": "Jl. Kartini No. 18 RT 03/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2135@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-odourless-garlic-oil",
+        "variant_name": "90 Tablets",
+        "quantity": 2,
+        "price": 178000
+      },
+      {
+        "product_slug": "himalaya-womens-wellness-60-tablets",
+        "variant_name": "120 Tablets",
+        "quantity": 1,
+        "price": 273000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2135",
+      "phone": "089742453891",
+      "address_line1": "Jl. Diponegoro No. 177 RT 02/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer427@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-double-cellulose-tablets",
+        "variant_name": "70 Tablets",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 427",
+      "phone": "085846740501",
+      "address_line1": "Jl. Merdeka No. 183 RT 04/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2189@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-double-cellulose-tablets",
+        "variant_name": "140 Tablets",
+        "quantity": 1,
+        "price": 323000
+      },
+      {
+        "product_slug": "natures-bounty-calcium-600mg-plus-d3",
+        "variant_name": "120 Tablets",
+        "quantity": 1,
+        "price": 227000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2189",
+      "phone": "087522463129",
+      "address_line1": "Jl. Gatot Subroto No. 30 RT 02/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer743@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-double-cellulose-tablets",
+        "variant_name": "140 Tablets",
+        "quantity": 1,
+        "price": 323000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 743",
+      "phone": "084829687206",
+      "address_line1": "Jl. Kenanga No. 34 RT 02/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer773@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-promuno-immune-booster",
+        "variant_name": "60 Capsules",
+        "quantity": 2,
+        "price": 113000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 773",
+      "phone": "082116012462",
+      "address_line1": "Jl. Diponegoro No. 71 RT 01/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1424@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-liv-52-ds-100-tablets",
+        "variant_name": "200 Tablets",
+        "quantity": 1,
+        "price": 280000
+      },
+      {
+        "product_slug": "natures-bounty-iron-65mg-b-complex",
+        "variant_name": "100 Tablets",
+        "quantity": 1,
+        "price": 187000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1424",
+      "phone": "088722044597",
+      "address_line1": "Jl. Merdeka No. 175 RT 02/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer208@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-liv-52-ds-100-tablets",
+        "variant_name": "100 Tablets",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 208",
+      "phone": "086320757435",
+      "address_line1": "Jl. Melati No. 27 RT 08/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2475@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-calcium-600mg-plus-d3",
+        "variant_name": "120 Tablets",
+        "quantity": 2,
+        "price": 227000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2475",
+      "phone": "083236415266",
+      "address_line1": "Jl. Kenanga No. 59 RT 07/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer807@example.com",
+    "items": [
+      {
+        "product_slug": "emture-magnesium-glycinate",
+        "variant_name": "90 Tablets",
+        "quantity": 1,
+        "price": 216000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 807",
+      "phone": "081019200002",
+      "address_line1": "Jl. Ahmad Yani No. 103 RT 08/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2164@example.com",
+    "items": [
+      {
+        "product_slug": "emture-magnesium-glycinate",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 168000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2164",
+      "phone": "086005462535",
+      "address_line1": "Jl. Kartini No. 184 RT 05/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2344@example.com",
+    "items": [
+      {
+        "product_slug": "emture-magnesium-glycinate",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 168000
+      },
+      {
+        "product_slug": "natures-bounty-vitamin-d3-1000-iu",
+        "variant_name": "60 Softgels",
+        "quantity": 2,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2344",
+      "phone": "087622174219",
+      "address_line1": "Jl. Mangga No. 105 RT 04/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2572@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-bio-c-1000mg",
+        "variant_name": "150 Tablets",
+        "quantity": 2,
+        "price": 296000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2572",
+      "phone": "081339573323",
+      "address_line1": "Jl. Gatot Subroto No. 22 RT 04/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1579@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-bio-c-1000mg",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 198000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1579",
+      "phone": "083466575420",
+      "address_line1": "Jl. Thamrin No. 68 RT 04/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer413@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-grape-seed-extract",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 413",
+      "phone": "086338473648",
+      "address_line1": "Jl. Ahmad Yani No. 37 RT 02/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2576@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-grape-seed-extract",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2576",
+      "phone": "084170502672",
+      "address_line1": "Jl. Veteran No. 185 RT 10/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2279@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-grape-seed-extract",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 473000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2279",
+      "phone": "089357265588",
+      "address_line1": "Jl. Diponegoro No. 21 RT 01/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2154@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-enervon-c-multivitamin",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 140000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2154",
+      "phone": "085489094045",
+      "address_line1": "Jl. Pahlawan No. 199 RT 02/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2354@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-gokshura-60-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2354",
+      "phone": "085925157780",
+      "address_line1": "Jl. Thamrin No. 46 RT 04/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2688@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-gokshura-60-capsules",
+        "variant_name": "120 Capsules",
+        "quantity": 1,
+        "price": 210000
+      },
+      {
+        "product_slug": "blackmores-bio-c-1000mg",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 198000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2688",
+      "phone": "088880551293",
+      "address_line1": "Jl. Mawar No. 109 RT 01/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer953@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-iron-65mg-b-complex",
+        "variant_name": "100 Tablets",
+        "quantity": 1,
+        "price": 187000
+      },
+      {
+        "product_slug": "tiens-hypoglicemic-capsules",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 315000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 953",
+      "phone": "087697160688",
+      "address_line1": "Jl. Imam Bonjol No. 135 RT 05/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2281@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-iron-65mg-b-complex",
+        "variant_name": "100 Tablets",
+        "quantity": 2,
+        "price": 187000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2281",
+      "phone": "085251292967",
+      "address_line1": "Jl. Diponegoro No. 121 RT 04/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1685@example.com",
+    "items": [
+      {
+        "product_slug": "emture-biotin-5000mcg-hair-skin-nails",
+        "variant_name": "60 Softgels",
+        "quantity": 1,
+        "price": 176000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1685",
+      "phone": "085788054562",
+      "address_line1": "Jl. Pemuda No. 90 RT 09/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1764@example.com",
+    "items": [
+      {
+        "product_slug": "emture-biotin-5000mcg-hair-skin-nails",
+        "variant_name": "60 Softgels",
+        "quantity": 1,
+        "price": 176000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1764",
+      "phone": "081728555054",
+      "address_line1": "Jl. Imam Bonjol No. 122 RT 08/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1475@example.com",
+    "items": [
+      {
+        "product_slug": "emture-biotin-5000mcg-hair-skin-nails",
+        "variant_name": "30 Softgels",
+        "quantity": 1,
+        "price": 128000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1475",
+      "phone": "081510687762",
+      "address_line1": "Jl. Flamboyan No. 20 RT 10/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1113@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-pregnancy-breastfeeding-gold",
+        "variant_name": "180 Capsules",
+        "quantity": 1,
+        "price": 520000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1113",
+      "phone": "088470052527",
+      "address_line1": "Jl. Sudirman No. 45 RT 07/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer453@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-tianshi-slimming-capsules",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 453",
+      "phone": "086594871231",
+      "address_line1": "Jl. Cendrawasih No. 186 RT 09/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2028@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-tianshi-slimming-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 373000
+      },
+      {
+        "product_slug": "kalbe-promuno-immune-booster",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 113000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2028",
+      "phone": "089153810738",
+      "address_line1": "Jl. Merdeka No. 73 RT 05/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1059@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-tianshi-slimming-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 373000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1059",
+      "phone": "087377737712",
+      "address_line1": "Jl. Imam Bonjol No. 98 RT 06/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1828@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-cerebrofort-multivitamin-otak",
+        "variant_name": "60 Softgels",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1828",
+      "phone": "088769707124",
+      "address_line1": "Jl. Dahlia No. 28 RT 10/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1057@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-cerebrofort-multivitamin-otak",
+        "variant_name": "60 Softgels",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1057",
+      "phone": "081264692161",
+      "address_line1": "Jl. Cendrawasih No. 87 RT 01/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer268@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-cerebrofort-multivitamin-otak",
+        "variant_name": "30 Softgels",
+        "quantity": 1,
+        "price": 65000
+      },
+      {
+        "product_slug": "natures-bounty-probiotic-10-strains",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 268",
+      "phone": "087747441817",
+      "address_line1": "Jl. Pahlawan No. 62 RT 04/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1031@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-mens-wellness-60-tablets",
+        "variant_name": "120 Tablets",
+        "quantity": 1,
+        "price": 297000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1031",
+      "phone": "082380132026",
+      "address_line1": "Jl. Thamrin No. 10 RT 05/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer613@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-coq10-100mg",
+        "variant_name": "90 Softgels",
+        "quantity": 1,
+        "price": 410000
+      },
+      {
+        "product_slug": "emture-apple-cider-vinegar-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 148000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 613",
+      "phone": "082983400243",
+      "address_line1": "Jl. Kenanga No. 150 RT 05/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer244@example.com",
+    "items": [
+      {
+        "product_slug": "emture-apple-cider-vinegar-capsules",
+        "variant_name": "90 Capsules",
+        "quantity": 2,
+        "price": 193000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 244",
+      "phone": "083837038050",
+      "address_line1": "Jl. Melati No. 27 RT 03/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer159@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-joint-health-glucosamine",
+        "variant_name": "120 Tablets",
+        "quantity": 1,
+        "price": 410000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 159",
+      "phone": "089846550270",
+      "address_line1": "Jl. Sudirman No. 60 RT 01/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer126@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-cordyceps-capsules",
+        "variant_name": "50 Capsules",
+        "quantity": 2,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 126",
+      "phone": "086573832851",
+      "address_line1": "Jl. Merdeka No. 193 RT 10/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1491@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-diabetasol-for-diabetic",
+        "variant_name": "30 Sachets",
+        "quantity": 1,
+        "price": 176000
+      },
+      {
+        "product_slug": "natures-bounty-calcium-600mg-plus-d3",
+        "variant_name": "120 Tablets",
+        "quantity": 2,
+        "price": 227000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1491",
+      "phone": "088212567709",
+      "address_line1": "Jl. Diponegoro No. 2 RT 09/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer102@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-womens-wellness-60-tablets",
+        "variant_name": "120 Tablets",
+        "quantity": 1,
+        "price": 273000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 102",
+      "phone": "089895900763",
+      "address_line1": "Jl. Sudirman No. 168 RT 01/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1002@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-womens-wellness-60-tablets",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1002",
+      "phone": "088047863271",
+      "address_line1": "Jl. Pahlawan No. 154 RT 02/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer397@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-melatonin-3mg",
+        "variant_name": "60 Tablets Mini",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 397",
+      "phone": "082695425435",
+      "address_line1": "Jl. Gatot Subroto No. 15 RT 09/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1032@example.com",
+    "items": [
+      {
+        "product_slug": "emture-turmeric-curcumin-extract",
+        "variant_name": "90 Capsules",
+        "quantity": 1,
+        "price": 206000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1032",
+      "phone": "088121063925",
+      "address_line1": "Jl. Ahmad Yani No. 77 RT 09/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2594@example.com",
+    "items": [
+      {
+        "product_slug": "emture-turmeric-curcumin-extract",
+        "variant_name": "90 Capsules",
+        "quantity": 1,
+        "price": 206000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2594",
+      "phone": "084455870269",
+      "address_line1": "Jl. Imam Bonjol No. 161 RT 03/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1374@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-super-strength-horsetail-silica",
+        "variant_name": "50 Tablets",
+        "quantity": 1,
+        "price": 225000
+      },
+      {
+        "product_slug": "kalbe-fitkom-b-complex",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1374",
+      "phone": "082435416876",
+      "address_line1": "Jl. Kenanga No. 186 RT 02/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2018@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-super-strength-horsetail-silica",
+        "variant_name": "50 Tablets",
+        "quantity": 2,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2018",
+      "phone": "082320911290",
+      "address_line1": "Jl. Diponegoro No. 165 RT 06/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1046@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-vitaline-softgel",
+        "variant_name": "60 Softgels",
+        "quantity": 1,
+        "price": 447000
+      },
+      {
+        "product_slug": "blackmores-joint-health-glucosamine",
+        "variant_name": "180 Tablets",
+        "quantity": 1,
+        "price": 483000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1046",
+      "phone": "089571922547",
+      "address_line1": "Jl. Gatot Subroto No. 90 RT 07/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1885@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-vitaline-softgel",
+        "variant_name": "60 Softgels",
+        "quantity": 1,
+        "price": 447000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1885",
+      "phone": "089469424922",
+      "address_line1": "Jl. Cendrawasih No. 26 RT 02/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer149@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-vitaline-softgel",
+        "variant_name": "30 Softgels",
+        "quantity": 1,
+        "price": 355000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 149",
+      "phone": "086332066348",
+      "address_line1": "Jl. Mawar No. 112 RT 10/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer983@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-fitkom-zinc-tablet",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 64000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 983",
+      "phone": "081737811109",
+      "address_line1": "Jl. Flamboyan No. 32 RT 07/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2079@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-fitkom-zinc-tablet",
+        "variant_name": "30 Tablets",
+        "quantity": 1,
+        "price": 42000
+      },
+      {
+        "product_slug": "blackmores-super-strength-horsetail-silica",
+        "variant_name": "50 Tablets",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2079",
+      "phone": "084179516416",
+      "address_line1": "Jl. Veteran No. 106 RT 05/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1903@example.com",
+    "items": [
+      {
+        "product_slug": "kalbe-fitkom-zinc-tablet",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 64000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1903",
+      "phone": "085748002159",
+      "address_line1": "Jl. Sudirman No. 198 RT 05/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer763@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-confido-60-tablets",
+        "variant_name": "60 Tablets",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 763",
+      "phone": "088528765477",
+      "address_line1": "Jl. Mangga No. 166 RT 02/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer421@example.com",
+    "items": [
+      {
+        "product_slug": "himalaya-confido-60-tablets",
+        "variant_name": "60 Tablets",
+        "quantity": 2,
+        "price": 165000
+      },
+      {
+        "product_slug": "kalbe-wellness-c-1000mg-effervescent",
+        "variant_name": "Lemon",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 421",
+      "phone": "089472824876",
+      "address_line1": "Jl. Gatot Subroto No. 152 RT 08/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer682@example.com",
+    "items": [
+      {
+        "product_slug": "natures-bounty-probiotic-10-strains",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 313000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 682",
+      "phone": "087737215507",
+      "address_line1": "Jl. Mawar No. 140 RT 08/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer238@example.com",
+    "items": [
+      {
+        "product_slug": "emture-green-superfood-powder",
+        "variant_name": "400g Original",
+        "quantity": 1,
+        "price": 326000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 238",
+      "phone": "089430341697",
+      "address_line1": "Jl. Dahlia No. 111 RT 05/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer608@example.com",
+    "items": [
+      {
+        "product_slug": "emture-green-superfood-powder",
+        "variant_name": "400g Original",
+        "quantity": 1,
+        "price": 326000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 608",
+      "phone": "083639690846",
+      "address_line1": "Jl. Cendrawasih No. 56 RT 03/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2449@example.com",
+    "items": [
+      {
+        "product_slug": "emture-green-superfood-powder",
+        "variant_name": "400g Original",
+        "quantity": 1,
+        "price": 326000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2449",
+      "phone": "082862934220",
+      "address_line1": "Jl. Mangga No. 73 RT 02/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer229@example.com",
+    "items": [
+      {
+        "product_slug": "blackmores-vision-support-lutein",
+        "variant_name": "30 Capsules",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 229",
+      "phone": "081992626864",
+      "address_line1": "Jl. Imam Bonjol No. 65 RT 10/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1169@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-hypoglicemic-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 397000
+      },
+      {
+        "product_slug": "blackmores-vitamin-c-500mg",
+        "variant_name": "30 Tablets",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1169",
+      "phone": "081556896637",
+      "address_line1": "Jl. Imam Bonjol No. 97 RT 07/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1819@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-hypoglicemic-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 397000
+      },
+      {
+        "product_slug": "natures-bounty-iron-65mg-b-complex",
+        "variant_name": "50 Tablets",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1819",
+      "phone": "081650443698",
+      "address_line1": "Jl. Anggrek No. 164 RT 05/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1873@example.com",
+    "items": [
+      {
+        "product_slug": "tiens-hypoglicemic-capsules",
+        "variant_name": "60 Capsules",
+        "quantity": 1,
+        "price": 397000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1873",
+      "phone": "082988471498",
+      "address_line1": "Jl. Pemuda No. 128 RT 07/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  }
+]

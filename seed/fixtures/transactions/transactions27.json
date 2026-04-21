@@ -1,0 +1,3956 @@
+[
+  {
+    "customer_email": "customer1146@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1146",
+      "phone": "082436046743",
+      "address_line1": "Jl. Dahlia No. 44 RT 10/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2059@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-classic-denim-jacket-pria-biru-washed",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2059",
+      "phone": "087245359243",
+      "address_line1": "Jl. Kartini No. 164 RT 01/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2332@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 465000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2332",
+      "phone": "082864756862",
+      "address_line1": "Jl. Rambutan No. 9 RT 03/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1633@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1633",
+      "phone": "089026096845",
+      "address_line1": "Jl. Thamrin No. 57 RT 07/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1383@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 285000
+      },
+      {
+        "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 291000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1383",
+      "phone": "085558331387",
+      "address_line1": "Jl. Imam Bonjol No. 71 RT 04/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer136@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 305000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 136",
+      "phone": "087158374058",
+      "address_line1": "Jl. Pahlawan No. 146 RT 01/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer76@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 495000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 76",
+      "phone": "085053628376",
+      "address_line1": "Jl. Kenanga No. 195 RT 03/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2090@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-leather-jacket-pu-synthetic-coklat-vintage",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 495000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2090",
+      "phone": "088585038410",
+      "address_line1": "Jl. Melati No. 17 RT 09/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer954@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-parka-winter-jacket-tebal-hijau-army",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 550000
+      },
+      {
+        "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 315000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 954",
+      "phone": "082621615076",
+      "address_line1": "Jl. Mangga No. 114 RT 04/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2063@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-windbreaker-lightweight-navy-sporty",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 260000
+      },
+      {
+        "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2063",
+      "phone": "082635325667",
+      "address_line1": "Jl. Pahlawan No. 101 RT 01/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer450@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-blazer-slim-fit-formal-hitam-polos",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 420000
+      },
+      {
+        "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 895000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 450",
+      "phone": "083577960275",
+      "address_line1": "Jl. Merdeka No. 22 RT 09/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer880@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 455000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 880",
+      "phone": "083894946288",
+      "address_line1": "Jl. Gatot Subroto No. 127 RT 01/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2029@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 455000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2029",
+      "phone": "087165184996",
+      "address_line1": "Jl. Mawar No. 90 RT 07/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer36@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 505000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 36",
+      "phone": "088946585286",
+      "address_line1": "Jl. Cendrawasih No. 24 RT 05/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2366@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 295000
+      },
+      {
+        "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 415000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2366",
+      "phone": "087128705621",
+      "address_line1": "Jl. Gatot Subroto No. 51 RT 06/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer297@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-coach-jacket-twill-cotton-khaki-casual",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 295000
+      },
+      {
+        "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 297",
+      "phone": "083050416866",
+      "address_line1": "Jl. Diponegoro No. 84 RT 03/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2690@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2690",
+      "phone": "084209951167",
+      "address_line1": "Jl. Anggrek No. 99 RT 02/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer854@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 379000
+      },
+      {
+        "product_slug": "classic-man-trench-coat-double-breasted-camel",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 795000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 854",
+      "phone": "087817787019",
+      "address_line1": "Jl. Mawar No. 92 RT 04/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer769@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-trucker-jacket-dark-indigo-raw",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 404000
+      },
+      {
+        "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 3325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 769",
+      "phone": "082313872457",
+      "address_line1": "Jl. Kartini No. 83 RT 02/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1011@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 429000
+      },
+      {
+        "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 2450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1011",
+      "phone": "087933897748",
+      "address_line1": "Jl. Cendrawasih No. 165 RT 05/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1155@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 299000
+      },
+      {
+        "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1155",
+      "phone": "083511026783",
+      "address_line1": "Jl. Diponegoro No. 145 RT 01/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer119@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-overshirt-denim-shirt-jacket-light-blue",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 119",
+      "phone": "087729656738",
+      "address_line1": "Jl. Mangga No. 151 RT 08/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1570@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-patchwork-denim-jacket-unique-design",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 559000
+      },
+      {
+        "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 725000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1570",
+      "phone": "088579375155",
+      "address_line1": "Jl. Kartini No. 139 RT 07/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1304@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1304",
+      "phone": "089897457181",
+      "address_line1": "Jl. Melati No. 9 RT 04/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2191@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2191",
+      "phone": "085483938117",
+      "address_line1": "Jl. Flamboyan No. 43 RT 06/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2617@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2617",
+      "phone": "088345579472",
+      "address_line1": "Jl. Pemuda No. 185 RT 09/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1034@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 430000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1034",
+      "phone": "088386695686",
+      "address_line1": "Jl. Diponegoro No. 134 RT 08/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1595@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1595",
+      "phone": "089619085760",
+      "address_line1": "Jl. Rambutan No. 10 RT 02/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2610@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2610",
+      "phone": "088873420934",
+      "address_line1": "Jl. Flamboyan No. 187 RT 07/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer969@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 315000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 969",
+      "phone": "086391419775",
+      "address_line1": "Jl. Kenanga No. 172 RT 01/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2108@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-harrington-jacket-tartan-lining-black",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 315000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2108",
+      "phone": "087084874139",
+      "address_line1": "Jl. Kartini No. 136 RT 04/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2420@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2420",
+      "phone": "085897704635",
+      "address_line1": "Jl. Thamrin No. 26 RT 07/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer703@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 703",
+      "phone": "084860539354",
+      "address_line1": "Jl. Gatot Subroto No. 24 RT 09/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2265@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-corduroy-jacket-wide-wale-brown-vintage",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2265",
+      "phone": "084331883749",
+      "address_line1": "Jl. Kartini No. 187 RT 08/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer939@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 377000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 939",
+      "phone": "088577464938",
+      "address_line1": "Jl. Dahlia No. 199 RT 10/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer496@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 355000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 496",
+      "phone": "089872889800",
+      "address_line1": "Jl. Pemuda No. 102 RT 09/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer482@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-utility-jacket-multi-pocket-cargo-grey",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 355000
+      },
+      {
+        "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 305000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 482",
+      "phone": "085258725072",
+      "address_line1": "Jl. Kenanga No. 167 RT 08/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1376@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-linen-blend-blazer-unstructured-beige",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1376",
+      "phone": "083181824103",
+      "address_line1": "Jl. Dahlia No. 150 RT 02/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1086@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 895000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1086",
+      "phone": "085296525220",
+      "address_line1": "Jl. Flamboyan No. 67 RT 09/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1097@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-wool-overcoat-long-charcoal-formal",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 895000
+      },
+      {
+        "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 453000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1097",
+      "phone": "083060445606",
+      "address_line1": "Jl. Cendrawasih No. 182 RT 09/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1223@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-trench-coat-double-breasted-camel",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 795000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1223",
+      "phone": "085035761811",
+      "address_line1": "Jl. Gatot Subroto No. 3 RT 07/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1588@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-trench-coat-double-breasted-camel",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 795000
+      },
+      {
+        "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1588",
+      "phone": "083782034012",
+      "address_line1": "Jl. Ahmad Yani No. 43 RT 06/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1284@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 685000
+      },
+      {
+        "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 480000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1284",
+      "phone": "081201144020",
+      "address_line1": "Jl. Mangga No. 18 RT 02/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer485@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 717000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 485",
+      "phone": "088994200910",
+      "address_line1": "Jl. Mangga No. 148 RT 01/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1169@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 685000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1169",
+      "phone": "089632925839",
+      "address_line1": "Jl. Gatot Subroto No. 32 RT 01/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer973@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 925000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 973",
+      "phone": "084402602144",
+      "address_line1": "Jl. Thamrin No. 132 RT 09/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2596@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-chesterfield-coat-velvet-collar-black",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 925000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2596",
+      "phone": "083248646868",
+      "address_line1": "Jl. Veteran No. 134 RT 07/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer730@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 581000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 730",
+      "phone": "087126839161",
+      "address_line1": "Jl. Cendrawasih No. 15 RT 06/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1890@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 525000
+      },
+      {
+        "product_slug": "denim-industries-black-denim-jacket-coated-wax-finish",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1890",
+      "phone": "086055372834",
+      "address_line1": "Jl. Flamboyan No. 168 RT 08/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer600@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-tweed-blazer-herringbone-pattern-brown",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 525000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 600",
+      "phone": "088302065849",
+      "address_line1": "Jl. Kartini No. 65 RT 01/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1164@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1164",
+      "phone": "086675171964",
+      "address_line1": "Jl. Rambutan No. 26 RT 03/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2009@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-hoodie-jumper-polos-hitam-basic",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2009",
+      "phone": "083299744896",
+      "address_line1": "Jl. Merdeka No. 92 RT 05/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer993@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 137000
+      },
+      {
+        "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 993",
+      "phone": "087575491467",
+      "address_line1": "Jl. Mangga No. 67 RT 07/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer492@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 1510000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 492",
+      "phone": "086102095085",
+      "address_line1": "Jl. Pemuda No. 97 RT 09/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1305@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1305",
+      "phone": "087403988978",
+      "address_line1": "Jl. Diponegoro No. 75 RT 07/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer744@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 185000
+      },
+      {
+        "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 744",
+      "phone": "087991807157",
+      "address_line1": "Jl. Rambutan No. 105 RT 02/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1045@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-parka-canvas-tebal-premium-navy",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 221000
+      },
+      {
+        "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 187000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1045",
+      "phone": "085654064769",
+      "address_line1": "Jl. Mawar No. 198 RT 09/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer25@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 25",
+      "phone": "081961317726",
+      "address_line1": "Jl. Flamboyan No. 15 RT 02/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer152@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 152",
+      "phone": "086520054711",
+      "address_line1": "Jl. Flamboyan No. 183 RT 03/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1178@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-bomber-semi-kulit-synthetic-black-glossy",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1178",
+      "phone": "083169899257",
+      "address_line1": "Jl. Imam Bonjol No. 103 RT 05/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2685@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 231000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2685",
+      "phone": "082897429072",
+      "address_line1": "Jl. Anggrek No. 54 RT 08/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1892@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-varsity-letterman-wool-leather-sleeve",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 195000
+      },
+      {
+        "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 935000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1892",
+      "phone": "083676498775",
+      "address_line1": "Jl. Veteran No. 160 RT 09/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2555@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-genuine-leather-biker-black-cowhide",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 1950000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2555",
+      "phone": "086003520108",
+      "address_line1": "Jl. Flamboyan No. 24 RT 02/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer272@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 1340000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 272",
+      "phone": "081506318842",
+      "address_line1": "Jl. Kenanga No. 151 RT 10/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer352@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 1340000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 352",
+      "phone": "082135015213",
+      "address_line1": "Jl. Mawar No. 84 RT 06/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer788@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 2510000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 788",
+      "phone": "084768844973",
+      "address_line1": "Jl. Mawar No. 64 RT 08/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1154@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 2450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1154",
+      "phone": "088367456743",
+      "address_line1": "Jl. Thamrin No. 27 RT 10/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1974@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 2570000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1974",
+      "phone": "082332613837",
+      "address_line1": "Jl. Mangga No. 131 RT 05/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1525@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 3325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1525",
+      "phone": "085527684255",
+      "address_line1": "Jl. Veteran No. 17 RT 04/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1584@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-cashmere-overcoat-camel-luxe-long",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 3400000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1584",
+      "phone": "089749420511",
+      "address_line1": "Jl. Anggrek No. 123 RT 06/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2134@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 2150000
+      },
+      {
+        "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2134",
+      "phone": "084707192697",
+      "address_line1": "Jl. Rambutan No. 69 RT 03/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2243@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 270000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2243",
+      "phone": "087983189928",
+      "address_line1": "Jl. Anggrek No. 168 RT 08/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1456@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1456",
+      "phone": "089896500404",
+      "address_line1": "Jl. Pahlawan No. 29 RT 01/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1393@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 275000
+      },
+      {
+        "product_slug": "erigo-track-jacket-retro-stripe-side-panel-green",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1393",
+      "phone": "082726864383",
+      "address_line1": "Jl. Pemuda No. 83 RT 06/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2190@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 311000
+      },
+      {
+        "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 895000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2190",
+      "phone": "085382590569",
+      "address_line1": "Jl. Mawar No. 171 RT 01/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2061@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-flannel-shirt-jacket-heavy-brushed-red-plaid",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 293000
+      },
+      {
+        "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 430000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2061",
+      "phone": "083058607032",
+      "address_line1": "Jl. Rambutan No. 11 RT 04/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2278@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2278",
+      "phone": "082609359688",
+      "address_line1": "Jl. Imam Bonjol No. 3 RT 07/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer653@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 653",
+      "phone": "082712043850",
+      "address_line1": "Jl. Thamrin No. 119 RT 02/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2381@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2381",
+      "phone": "082373578656",
+      "address_line1": "Jl. Mangga No. 119 RT 10/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1826@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 187000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1826",
+      "phone": "086448972091",
+      "address_line1": "Jl. Mangga No. 112 RT 10/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1213@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 295000
+      },
+      {
+        "product_slug": "premium-outer-shearling-sheepskin-aviator-brown-tan",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 2280000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1213",
+      "phone": "082618684896",
+      "address_line1": "Jl. Dahlia No. 86 RT 07/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1034@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1034",
+      "phone": "086153898975",
+      "address_line1": "Jl. Kenanga No. 182 RT 01/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1055@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-quilted-liner-jacket-diamond-stitch-burgundy",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1055",
+      "phone": "083937784827",
+      "address_line1": "Jl. Mawar No. 190 RT 03/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer708@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-western-pearl-snap-jacket-indigo",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 708",
+      "phone": "087578974121",
+      "address_line1": "Jl. Rambutan No. 65 RT 08/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer605@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 389000
+      },
+      {
+        "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 605",
+      "phone": "089409714171",
+      "address_line1": "Jl. Anggrek No. 109 RT 07/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2123@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 414000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2123",
+      "phone": "081463165565",
+      "address_line1": "Jl. Thamrin No. 193 RT 05/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1379@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 439000
+      },
+      {
+        "product_slug": "erigo-bomber-jacket-premium-hitam-pilot-style",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 465000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1379",
+      "phone": "088343202641",
+      "address_line1": "Jl. Ahmad Yani No. 178 RT 01/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer682@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 339000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 682",
+      "phone": "081119708207",
+      "address_line1": "Jl. Dahlia No. 22 RT 08/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1531@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 339000
+      },
+      {
+        "product_slug": "classic-man-peacoat-wool-blend-navy-short",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 685000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1531",
+      "phone": "087854973733",
+      "address_line1": "Jl. Mangga No. 40 RT 10/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer481@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 339000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 481",
+      "phone": "088426931460",
+      "address_line1": "Jl. Thamrin No. 29 RT 06/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1440@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1440",
+      "phone": "085009069175",
+      "address_line1": "Jl. Flamboyan No. 78 RT 10/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer595@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 425000
+      },
+      {
+        "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 291000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 595",
+      "phone": "088254045027",
+      "address_line1": "Jl. Dahlia No. 140 RT 05/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2660@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-teddy-faux-fur-jacket-oversized-beige",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2660",
+      "phone": "086700196077",
+      "address_line1": "Jl. Anggrek No. 67 RT 06/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2527@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 307000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2527",
+      "phone": "085224646919",
+      "address_line1": "Jl. Pahlawan No. 200 RT 08/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2589@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-nylon-windrunner-swoosh-style-black",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 291000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2589",
+      "phone": "083417192801",
+      "address_line1": "Jl. Cendrawasih No. 44 RT 03/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer239@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 345000
+      },
+      {
+        "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 239",
+      "phone": "089726320165",
+      "address_line1": "Jl. Flamboyan No. 60 RT 08/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer278@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 278",
+      "phone": "083917064265",
+      "address_line1": "Jl. Veteran No. 39 RT 06/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1445@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-boxy-work-jacket-duck-canvas-khaki",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 365000
+      },
+      {
+        "product_slug": "erigo-vest-rompi-tactical-hitam-multi-pocket",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1445",
+      "phone": "088582709752",
+      "address_line1": "Jl. Gatot Subroto No. 88 RT 09/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer531@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 375000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 531",
+      "phone": "082703718381",
+      "address_line1": "Jl. Melati No. 157 RT 01/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer632@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-suede-look-jacket-microsuede-tan",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 375000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 632",
+      "phone": "086435367984",
+      "address_line1": "Jl. Mawar No. 145 RT 09/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer411@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-car-coat-single-breasted-navy-compact",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 627000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 411",
+      "phone": "084056047176",
+      "address_line1": "Jl. Diponegoro No. 130 RT 03/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2062@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 645000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2062",
+      "phone": "086472869155",
+      "address_line1": "Jl. Rambutan No. 66 RT 01/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1012@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 645000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1012",
+      "phone": "086684068396",
+      "address_line1": "Jl. Mangga No. 81 RT 03/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2584@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 645000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2584",
+      "phone": "087210013360",
+      "address_line1": "Jl. Rambutan No. 135 RT 03/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer687@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 1195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 687",
+      "phone": "084974688959",
+      "address_line1": "Jl. Merdeka No. 74 RT 10/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2073@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 155000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2073",
+      "phone": "083972212816",
+      "address_line1": "Jl. Melati No. 63 RT 09/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1119@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 170000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1119",
+      "phone": "084618960865",
+      "address_line1": "Jl. Cendrawasih No. 21 RT 04/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2104@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-hoodie-zipper-printing-ready-hitam",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 170000
+      },
+      {
+        "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 240000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2104",
+      "phone": "084553044832",
+      "address_line1": "Jl. Pemuda No. 19 RT 02/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2600@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-rompi-hoodie-tank-top-sleeveless-grey",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2600",
+      "phone": "087691366677",
+      "address_line1": "Jl. Dahlia No. 14 RT 04/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2193@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2193",
+      "phone": "087809181030",
+      "address_line1": "Jl. Kartini No. 96 RT 01/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer695@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 695",
+      "phone": "084978252391",
+      "address_line1": "Jl. Thamrin No. 68 RT 07/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer678@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-jaket-sukarelawan-seragam-kampus-navy",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 678",
+      "phone": "086874634563",
+      "address_line1": "Jl. Cendrawasih No. 83 RT 01/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1599@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1599",
+      "phone": "085004703233",
+      "address_line1": "Jl. Anggrek No. 179 RT 09/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1718@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 115000
+      },
+      {
+        "product_slug": "jaket-grosir-parasut-taslan-waterproof-bolak-balik",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 137000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1718",
+      "phone": "085253577209",
+      "address_line1": "Jl. Mawar No. 196 RT 04/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1161@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-sweater-rajut-crew-neck-knit-maroon",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1161",
+      "phone": "086983103858",
+      "address_line1": "Jl. Diponegoro No. 31 RT 02/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer149@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 149",
+      "phone": "083969789519",
+      "address_line1": "Jl. Sudirman No. 61 RT 06/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1383@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-technical-fleece-grid-polartec-black",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 895000
+      },
+      {
+        "product_slug": "classic-man-dinner-jacket-smoking-tuxedo-black-satin",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 1240000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1383",
+      "phone": "083559393549",
+      "address_line1": "Jl. Sudirman No. 66 RT 03/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1265@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 1295000
+      },
+      {
+        "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 2450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1265",
+      "phone": "088178125958",
+      "address_line1": "Jl. Melati No. 75 RT 09/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer800@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-insulated-hybrid-jacket-stretch-olive",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 1195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 800",
+      "phone": "087363966438",
+      "address_line1": "Jl. Veteran No. 194 RT 10/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1344@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 1705000
+      },
+      {
+        "product_slug": "urban-threads-anorak-pullover-half-zip-forest-green",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1344",
+      "phone": "085989154832",
+      "address_line1": "Jl. Rambutan No. 195 RT 08/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer24@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 1650000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 24",
+      "phone": "085228971799",
+      "address_line1": "Jl. Pemuda No. 96 RT 02/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer873@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 1760000
+      },
+      {
+        "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 439000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 873",
+      "phone": "085164209640",
+      "address_line1": "Jl. Pemuda No. 122 RT 04/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer840@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 840",
+      "phone": "089904732216",
+      "address_line1": "Jl. Diponegoro No. 107 RT 03/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2216@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 255000
+      },
+      {
+        "product_slug": "erigo-fleece-jacket-full-zip-polar-teal",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2216",
+      "phone": "082094389104",
+      "address_line1": "Jl. Anggrek No. 55 RT 07/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1904@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-jersey-jacket-mesh-panel-sports-black-white",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1904",
+      "phone": "089346540593",
+      "address_line1": "Jl. Pemuda No. 55 RT 01/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2591@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 351000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2591",
+      "phone": "089803406497",
+      "address_line1": "Jl. Pemuda No. 54 RT 04/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1150@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-chenille-jacket-textured-soft-mustard-yellow",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 351000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1150",
+      "phone": "082619554970",
+      "address_line1": "Jl. Cendrawasih No. 167 RT 03/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2170@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 305000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2170",
+      "phone": "088917207422",
+      "address_line1": "Jl. Cendrawasih No. 89 RT 04/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer485@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 485",
+      "phone": "089473654378",
+      "address_line1": "Jl. Veteran No. 135 RT 09/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer640@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 249000
+      },
+      {
+        "product_slug": "erigo-rain-jacket-transparent-pvc-clear-waterproof",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 640",
+      "phone": "089141056707",
+      "address_line1": "Jl. Mawar No. 118 RT 05/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer279@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-selvedge-denim-vest-sleeveless-indigo",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 249000
+      },
+      {
+        "product_slug": "premium-outer-down-jacket-90-duck-down-fill-navy",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 1385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 279",
+      "phone": "086515040369",
+      "address_line1": "Jl. Cendrawasih No. 119 RT 08/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2492@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2492",
+      "phone": "087906252644",
+      "address_line1": "Jl. Pemuda No. 3 RT 01/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer545@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 545",
+      "phone": "086447098895",
+      "address_line1": "Jl. Veteran No. 31 RT 02/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2243@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-acid-wash-denim-jacket-80s-neon-fade",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 393000
+      },
+      {
+        "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 2510000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2243",
+      "phone": "086585831616",
+      "address_line1": "Jl. Thamrin No. 113 RT 03/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer930@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 495000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 930",
+      "phone": "083366014757",
+      "address_line1": "Jl. Pemuda No. 178 RT 06/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer400@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-velvet-blazer-evening-wear-emerald-green",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 495000
+      },
+      {
+        "product_slug": "classic-man-norfolk-jacket-center-vent-tweed-brown",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 715000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 400",
+      "phone": "084755326805",
+      "address_line1": "Jl. Imam Bonjol No. 117 RT 02/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2593@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2593",
+      "phone": "081008252461",
+      "address_line1": "Jl. Dahlia No. 172 RT 08/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer948@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-camo-print-field-jacket-woodland-pattern",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 365000
+      },
+      {
+        "product_slug": "premium-outer-technical-shell-jacket-gore-tex-mountain",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 2450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 948",
+      "phone": "088927452882",
+      "address_line1": "Jl. Diponegoro No. 78 RT 03/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer829@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 445000
+      },
+      {
+        "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 790000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 829",
+      "phone": "084736580604",
+      "address_line1": "Jl. Flamboyan No. 123 RT 08/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer119@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 445000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 119",
+      "phone": "088682539410",
+      "address_line1": "Jl. Gatot Subroto No. 11 RT 06/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer429@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-boucle-texture-jacket-chunky-knit-cream",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 395000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 429",
+      "phone": "087470578749",
+      "address_line1": "Jl. Kartini No. 172 RT 04/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2163@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 1450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2163",
+      "phone": "089800017611",
+      "address_line1": "Jl. Imam Bonjol No. 19 RT 03/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1950@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 1570000
+      },
+      {
+        "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1950",
+      "phone": "084745826837",
+      "address_line1": "Jl. Sudirman No. 150 RT 06/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1830@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-inverness-cape-cloak-wool-blend-charcoal",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 1450000
+      },
+      {
+        "product_slug": "premium-outer-wool-bomber-tailored-italian-charcoal",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 1650000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1830",
+      "phone": "081751115304",
+      "address_line1": "Jl. Gatot Subroto No. 133 RT 09/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer287@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-duffle-coat-toggle-fastening-camel-classic",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 757000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 287",
+      "phone": "087224953012",
+      "address_line1": "Jl. Merdeka No. 112 RT 05/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1341@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-parka-anak-remaja-trendy-hitam-simple",
+        "variant_name": "XXL",
+        "quantity": 2,
+        "price": 169000
+      },
+      {
+        "product_slug": "denim-industries-sherpa-lined-denim-jacket-cream",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 454000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1341",
+      "phone": "088580650507",
+      "address_line1": "Jl. Mawar No. 136 RT 01/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2270@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-bomber-baseball-varsity-maroon-gold",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2270",
+      "phone": "087808717627",
+      "address_line1": "Jl. Kartini No. 98 RT 02/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1106@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "denim-industries-white-denim-jacket-bleached-summer",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 339000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1106",
+      "phone": "082732635984",
+      "address_line1": "Jl. Kenanga No. 154 RT 04/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer697@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-windbreaker-stripes-color-block-rainbow",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 147000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 697",
+      "phone": "081302682827",
+      "address_line1": "Jl. Mawar No. 55 RT 02/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2148@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 695000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2148",
+      "phone": "082544930947",
+      "address_line1": "Jl. Gatot Subroto No. 122 RT 06/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer624@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 695000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 624",
+      "phone": "086353861122",
+      "address_line1": "Jl. Kenanga No. 179 RT 02/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer388@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-reversible-down-liner-vest-navy-tan",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 730000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 388",
+      "phone": "082074534292",
+      "address_line1": "Jl. Mawar No. 14 RT 04/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer253@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-merino-wool-cardigan-fine-knit-charcoal",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 980000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 253",
+      "phone": "088642053610",
+      "address_line1": "Jl. Veteran No. 145 RT 09/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2321@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 303000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2321",
+      "phone": "085809282133",
+      "address_line1": "Jl. Rambutan No. 125 RT 01/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1733@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1733",
+      "phone": "089568727833",
+      "address_line1": "Jl. Mangga No. 181 RT 06/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2694@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-shacket-oversized-shirt-jacket-flannel-check",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 321000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2694",
+      "phone": "089882717852",
+      "address_line1": "Jl. Pemuda No. 156 RT 04/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2507@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2507",
+      "phone": "085785618004",
+      "address_line1": "Jl. Veteran No. 10 RT 04/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer390@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 390",
+      "phone": "085408083095",
+      "address_line1": "Jl. Flamboyan No. 2 RT 01/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer607@example.com",
+    "items": [
+      {
+        "product_slug": "erigo-puffer-vest-sleeveless-quilted-black-minimal",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 607",
+      "phone": "082033083589",
+      "address_line1": "Jl. Flamboyan No. 2 RT 06/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1449@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 381000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1449",
+      "phone": "083283358526",
+      "address_line1": "Jl. Ahmad Yani No. 165 RT 01/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer628@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 403000
+      },
+      {
+        "product_slug": "erigo-canvas-chore-jacket-rigid-workwear-olive-drab",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 628",
+      "phone": "084627435551",
+      "address_line1": "Jl. Ahmad Yani No. 144 RT 04/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer868@example.com",
+    "items": [
+      {
+        "product_slug": "denim-industries-colored-denim-jacket-olive-green-unique",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 403000
+      },
+      {
+        "product_slug": "jaket-grosir-cardigan-rajut-button-front-navy-thick",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 868",
+      "phone": "085280654565",
+      "address_line1": "Jl. Ahmad Yani No. 25 RT 02/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer918@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-herringbone-work-jacket-japanese-fabric-brown",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 918",
+      "phone": "081958962222",
+      "address_line1": "Jl. Pahlawan No. 85 RT 10/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2616@example.com",
+    "items": [
+      {
+        "product_slug": "urban-threads-tech-jacket-multi-pocket-functional-black",
+        "variant_name": "L",
+        "quantity": 1,
+        "price": 445000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2616",
+      "phone": "084158596266",
+      "address_line1": "Jl. Thamrin No. 30 RT 06/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2099@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 951000
+      },
+      {
+        "product_slug": "erigo-hoodie-zipper-fleece-abu-misty",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2099",
+      "phone": "085634995156",
+      "address_line1": "Jl. Imam Bonjol No. 147 RT 03/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2386@example.com",
+    "items": [
+      {
+        "product_slug": "classic-man-crombie-coat-formal-wool-navy-blue",
+        "variant_name": "S",
+        "quantity": 1,
+        "price": 875000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2386",
+      "phone": "081181515792",
+      "address_line1": "Jl. Kartini No. 39 RT 01/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer249@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 180000
+      },
+      {
+        "product_slug": "denim-industries-distressed-ripped-denim-jacket-vintage",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 414000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 249",
+      "phone": "081008184519",
+      "address_line1": "Jl. Mangga No. 96 RT 07/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1778@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-hoodie-oversized-drop-shoulder-sand-beige",
+        "variant_name": "L",
+        "quantity": 2,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1778",
+      "phone": "081405360732",
+      "address_line1": "Jl. Anggrek No. 23 RT 07/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2394@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+        "variant_name": "XL",
+        "quantity": 1,
+        "price": 303000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2394",
+      "phone": "082200834503",
+      "address_line1": "Jl. Veteran No. 37 RT 04/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2669@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+        "variant_name": "XXL",
+        "quantity": 1,
+        "price": 321000
+      },
+      {
+        "product_slug": "erigo-puffer-jacket-quilted-oversized-maroon",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 455000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2669",
+      "phone": "089825751867",
+      "address_line1": "Jl. Kenanga No. 134 RT 04/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2590@example.com",
+    "items": [
+      {
+        "product_slug": "jaket-grosir-jaket-motor-touring-biker-protector-black",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2590",
+      "phone": "083757231138",
+      "address_line1": "Jl. Veteran No. 8 RT 02/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer873@example.com",
+    "items": [
+      {
+        "product_slug": "premium-outer-linen-safari-jacket-neutral-stone-explorer",
+        "variant_name": "S",
+        "quantity": 2,
+        "price": 795000
+      },
+      {
+        "product_slug": "urban-threads-ma-1-flight-jacket-reversible-olive",
+        "variant_name": "XL",
+        "quantity": 2,
+        "price": 407000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 873",
+      "phone": "088566368945",
+      "address_line1": "Jl. Merdeka No. 173 RT 08/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  }
+]

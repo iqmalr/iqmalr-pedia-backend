@@ -1,0 +1,3068 @@
+[
+  {
+    "customer_email": "customer606@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-special-original",
+        "variant_name": "Box 40pcs",
+        "quantity": 1,
+        "price": 3000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 606",
+      "phone": "088735562098",
+      "address_line1": "Jl. Mangga No. 123 RT 08/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1260@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-special-original",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 3500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1260",
+      "phone": "082176686952",
+      "address_line1": "Jl. Rambutan No. 192 RT 04/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer463@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-special-original",
+        "variant_name": "Multipack 5pcs",
+        "quantity": 2,
+        "price": 3500
+      },
+      {
+        "product_slug": "oreo-thin-dark-cocoa-95g",
+        "variant_name": "Family Pack 10x95g",
+        "quantity": 2,
+        "price": 47000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 463",
+      "phone": "086705012138",
+      "address_line1": "Jl. Gatot Subroto No. 54 RT 09/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2510@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-rendang",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 3800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2510",
+      "phone": "087143055070",
+      "address_line1": "Jl. Rambutan No. 86 RT 01/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1774@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-rendang",
+        "variant_name": "Multipack 5pcs",
+        "quantity": 1,
+        "price": 3800
+      },
+      {
+        "product_slug": "good-day-strawberry-box-10x30g",
+        "variant_name": "Box 10 sachets",
+        "quantity": 1,
+        "price": 24000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1774",
+      "phone": "087171278054",
+      "address_line1": "Jl. Anggrek No. 103 RT 01/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2285@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-aceh",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 4000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2285",
+      "phone": "084359951639",
+      "address_line1": "Jl. Dahlia No. 136 RT 03/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer152@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-aceh",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 4000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 152",
+      "phone": "081779020973",
+      "address_line1": "Jl. Kartini No. 172 RT 09/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1283@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-mi-goreng-aceh",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 4000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1283",
+      "phone": "088129961503",
+      "address_line1": "Jl. Kenanga No. 165 RT 05/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer490@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-rebus-kaldu-ayam",
+        "variant_name": "Multipack 5pcs",
+        "quantity": 1,
+        "price": 3200
+      },
+      {
+        "product_slug": "skippy-peanut-butter-smooth-175g-jar",
+        "variant_name": "Jar 175g",
+        "quantity": 1,
+        "price": 42000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 490",
+      "phone": "085800062207",
+      "address_line1": "Jl. Pemuda No. 168 RT 10/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer525@example.com",
+    "items": [
+      {
+        "product_slug": "indomie-rebus-kaldu-ayam",
+        "variant_name": "Multipack 5pcs",
+        "quantity": 1,
+        "price": 3200
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 525",
+      "phone": "087046393477",
+      "address_line1": "Jl. Anggrek No. 130 RT 10/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1489@example.com",
+    "items": [
+      {
+        "product_slug": "chitato-sapi-pedas",
+        "variant_name": "Pouch 70g",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1489",
+      "phone": "089574039096",
+      "address_line1": "Jl. Mawar No. 9 RT 05/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer502@example.com",
+    "items": [
+      {
+        "product_slug": "chitato-bbq",
+        "variant_name": "Pouch 70g",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 502",
+      "phone": "081689862561",
+      "address_line1": "Jl. Kartini No. 51 RT 10/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1676@example.com",
+    "items": [
+      {
+        "product_slug": "chitato-keju",
+        "variant_name": "Pouch 72g",
+        "quantity": 1,
+        "price": 9000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1676",
+      "phone": "089361340152",
+      "address_line1": "Jl. Rambutan No. 72 RT 04/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer522@example.com",
+    "items": [
+      {
+        "product_slug": "nabi-salted-egg",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 6500
+      },
+      {
+        "product_slug": "indomie-rebus-kaldu-ayam",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 3200
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 522",
+      "phone": "088384126083",
+      "address_line1": "Jl. Kenanga No. 84 RT 02/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1839@example.com",
+    "items": [
+      {
+        "product_slug": "nabati-cheese-wafer",
+        "variant_name": "Pack 24pcs Family",
+        "quantity": 1,
+        "price": 17000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1839",
+      "phone": "083201786914",
+      "address_line1": "Jl. Pahlawan No. 199 RT 08/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer27@example.com",
+    "items": [
+      {
+        "product_slug": "nabati-cheese-wafer",
+        "variant_name": "Pack 12pcs",
+        "quantity": 1,
+        "price": 6000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 27",
+      "phone": "084996562046",
+      "address_line1": "Jl. Ahmad Yani No. 74 RT 05/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer717@example.com",
+    "items": [
+      {
+        "product_slug": "nabati-cheese-wafer",
+        "variant_name": "Pack 12pcs",
+        "quantity": 2,
+        "price": 6000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 717",
+      "phone": "085903770863",
+      "address_line1": "Jl. Kartini No. 115 RT 03/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2486@example.com",
+    "items": [
+      {
+        "product_slug": "nabati-chocolate-coated-wafer",
+        "variant_name": "Pack 12pcs",
+        "quantity": 2,
+        "price": 7000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2486",
+      "phone": "081270369065",
+      "address_line1": "Jl. Flamboyan No. 19 RT 03/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer291@example.com",
+    "items": [
+      {
+        "product_slug": "nabati-chocolate-coated-wafer",
+        "variant_name": "Pack 24pcs",
+        "quantity": 1,
+        "price": 19000
+      },
+      {
+        "product_slug": "indomie-mi-goreng-rendang",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 3800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 291",
+      "phone": "086186543075",
+      "address_line1": "Jl. Pemuda No. 123 RT 08/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1506@example.com",
+    "items": [
+      {
+        "product_slug": "tango-wafer-coklat",
+        "variant_name": "Pouch 200g",
+        "quantity": 2,
+        "price": 4500
+      },
+      {
+        "product_slug": "nissin-wafer-strawberry-56g",
+        "variant_name": "Pouch 56g",
+        "quantity": 1,
+        "price": 7000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1506",
+      "phone": "085857989183",
+      "address_line1": "Jl. Imam Bonjol No. 144 RT 02/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer133@example.com",
+    "items": [
+      {
+        "product_slug": "tango-wafer-vanila",
+        "variant_name": "Pouch 340g Jumbo",
+        "quantity": 1,
+        "price": 12200
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 133",
+      "phone": "088694051397",
+      "address_line1": "Jl. Cendrawasih No. 34 RT 05/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1388@example.com",
+    "items": [
+      {
+        "product_slug": "tango-wafer-vanila",
+        "variant_name": "Pouch 200g",
+        "quantity": 1,
+        "price": 4200
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1388",
+      "phone": "081518968633",
+      "address_line1": "Jl. Cendrawasih No. 165 RT 09/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1044@example.com",
+    "items": [
+      {
+        "product_slug": "tango-wafer-strawberry",
+        "variant_name": "Pouch 200g",
+        "quantity": 1,
+        "price": 4500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1044",
+      "phone": "089678300422",
+      "address_line1": "Jl. Pahlawan No. 101 RT 07/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2630@example.com",
+    "items": [
+      {
+        "product_slug": "orex-roa-asin",
+        "variant_name": "Pouch 176g Family",
+        "quantity": 1,
+        "price": 15500
+      },
+      {
+        "product_slug": "nabati-chocolate-coated-wafer",
+        "variant_name": "Pack 24pcs",
+        "quantity": 1,
+        "price": 19000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2630",
+      "phone": "086514273997",
+      "address_line1": "Jl. Pemuda No. 57 RT 07/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2121@example.com",
+    "items": [
+      {
+        "product_slug": "orex-roa-asin",
+        "variant_name": "Pouch 176g Family",
+        "quantity": 1,
+        "price": 15500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2121",
+      "phone": "089947063778",
+      "address_line1": "Jl. Merdeka No. 102 RT 04/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2649@example.com",
+    "items": [
+      {
+        "product_slug": "orex-roa-asin",
+        "variant_name": "Pouch 176g Family",
+        "quantity": 2,
+        "price": 15500
+      },
+      {
+        "product_slug": "indomie-mi-goreng-special-original",
+        "variant_name": "Box 40pcs",
+        "quantity": 1,
+        "price": 3000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2649",
+      "phone": "084490802999",
+      "address_line1": "Jl. Merdeka No. 113 RT 07/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2481@example.com",
+    "items": [
+      {
+        "product_slug": "orex-roa-balado",
+        "variant_name": "Pouch 88g",
+        "quantity": 1,
+        "price": 5500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2481",
+      "phone": "085093858238",
+      "address_line1": "Jl. Sudirman No. 195 RT 09/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1373@example.com",
+    "items": [
+      {
+        "product_slug": "orex-roa-balado",
+        "variant_name": "Pouch 88g",
+        "quantity": 1,
+        "price": 5500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1373",
+      "phone": "088541376521",
+      "address_line1": "Jl. Kenanga No. 133 RT 05/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer920@example.com",
+    "items": [
+      {
+        "product_slug": "orex-roa-keju",
+        "variant_name": "Pouch 180g Family",
+        "quantity": 1,
+        "price": 17000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 920",
+      "phone": "081436082191",
+      "address_line1": "Jl. Rambutan No. 141 RT 04/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer519@example.com",
+    "items": [
+      {
+        "product_slug": "orex-roa-keju",
+        "variant_name": "Pouch 90g",
+        "quantity": 1,
+        "price": 6000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 519",
+      "phone": "084929224467",
+      "address_line1": "Jl. Anggrek No. 53 RT 05/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2170@example.com",
+    "items": [
+      {
+        "product_slug": "malkist-abadi-cokelat-klasik",
+        "variant_name": "Bar 18g",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2170",
+      "phone": "081254967227",
+      "address_line1": "Jl. Kenanga No. 189 RT 08/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer658@example.com",
+    "items": [
+      {
+        "product_slug": "malkist-abadi-cokelat-klasik",
+        "variant_name": "Bar 18g",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 658",
+      "phone": "085121685427",
+      "address_line1": "Jl. Sudirman No. 113 RT 01/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1458@example.com",
+    "items": [
+      {
+        "product_slug": "malkist-abadi-cokelat-klasik",
+        "variant_name": "Bar 18g",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1458",
+      "phone": "087941662054",
+      "address_line1": "Jl. Cendrawasih No. 169 RT 09/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1821@example.com",
+    "items": [
+      {
+        "product_slug": "malkist-abadi-dark-chocolate-almond",
+        "variant_name": "Bar 18g",
+        "quantity": 2,
+        "price": 14000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1821",
+      "phone": "087027235315",
+      "address_line1": "Jl. Kartini No. 124 RT 08/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer988@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-cashew-milk-chocolate-bar",
+        "variant_name": "Bar 67g Regular",
+        "quantity": 1,
+        "price": 8000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 988",
+      "phone": "089279837543",
+      "address_line1": "Jl. Cendrawasih No. 195 RT 02/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2470@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-cashew-milk-chocolate-bar",
+        "variant_name": "Bar 67g Regular",
+        "quantity": 1,
+        "price": 8000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2470",
+      "phone": "087775715623",
+      "address_line1": "Jl. Gatot Subroto No. 22 RT 05/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1373@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-bitter-almond-chocolate",
+        "variant_name": "Bar 67g",
+        "quantity": 1,
+        "price": 9500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1373",
+      "phone": "081363375816",
+      "address_line1": "Jl. Veteran No. 124 RT 01/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer532@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-bitter-almond-chocolate",
+        "variant_name": "Bar 67g",
+        "quantity": 2,
+        "price": 9500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 532",
+      "phone": "089319478236",
+      "address_line1": "Jl. Ahmad Yani No. 132 RT 08/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1633@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-chunky-nut-bar-jumbo",
+        "variant_name": "Bar 67g",
+        "quantity": 1,
+        "price": 15000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1633",
+      "phone": "081123176214",
+      "address_line1": "Jl. Dahlia No. 181 RT 07/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2191@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-chunky-nut-bar-jumbo",
+        "variant_name": "Bar 134g Super Jumbo",
+        "quantity": 1,
+        "price": 40000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2191",
+      "phone": "088606788035",
+      "address_line1": "Jl. Dahlia No. 80 RT 08/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer269@example.com",
+    "items": [
+      {
+        "product_slug": "silverqueen-chunky-nut-bar-jumbo",
+        "variant_name": "Bar 134g Super Jumbo",
+        "quantity": 2,
+        "price": 40000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 269",
+      "phone": "081138419015",
+      "address_line1": "Jl. Sudirman No. 169 RT 10/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1776@example.com",
+    "items": [
+      {
+        "product_slug": "del-monte-fruit-cocktail-can-243g",
+        "variant_name": "Can 850g Family",
+        "quantity": 1,
+        "price": 73500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1776",
+      "phone": "084434178768",
+      "address_line1": "Jl. Cendrawasih No. 12 RT 03/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2284@example.com",
+    "items": [
+      {
+        "product_slug": "del-monte-fruit-cocktail-can-243g",
+        "variant_name": "Can 243g Standard",
+        "quantity": 2,
+        "price": 18500
+      },
+      {
+        "product_slug": "chitato-sapi-pedas",
+        "variant_name": "Pouch 135g Jumbo",
+        "quantity": 2,
+        "price": 13500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2284",
+      "phone": "088514449594",
+      "address_line1": "Jl. Pemuda No. 195 RT 07/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer672@example.com",
+    "items": [
+      {
+        "product_slug": "del-monte-fruit-cocktail-can-243g",
+        "variant_name": "Can 850g Family",
+        "quantity": 1,
+        "price": 73500
+      },
+      {
+        "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+        "variant_name": "Botol 180ml",
+        "quantity": 1,
+        "price": 5000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 672",
+      "phone": "081968549692",
+      "address_line1": "Jl. Merdeka No. 116 RT 10/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1393@example.com",
+    "items": [
+      {
+        "product_slug": "del-monte-peach-slices-light-syrup-can-822g",
+        "variant_name": "Can 2.36kg Bulk",
+        "quantity": 2,
+        "price": 202000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1393",
+      "phone": "082493805409",
+      "address_line1": "Jl. Pemuda No. 122 RT 04/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1604@example.com",
+    "items": [
+      {
+        "product_slug": "del-monte-peach-slices-light-syrup-can-822g",
+        "variant_name": "Can 822g",
+        "quantity": 1,
+        "price": 22000
+      },
+      {
+        "product_slug": "ultra-milk-yoghurt-drink-blueberry-200ml",
+        "variant_name": "Botol 200ml",
+        "quantity": 1,
+        "price": 4800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1604",
+      "phone": "084254317680",
+      "address_line1": "Jl. Pahlawan No. 150 RT 03/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer586@example.com",
+    "items": [
+      {
+        "product_slug": "dua-kelinci-shrimp-flavor-crackers",
+        "variant_name": "Pack 75g",
+        "quantity": 1,
+        "price": 5000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 586",
+      "phone": "085825559338",
+      "address_line1": "Jl. Imam Bonjol No. 81 RT 05/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1926@example.com",
+    "items": [
+      {
+        "product_slug": "dua-kelinci-shrimp-flavor-crackers",
+        "variant_name": "Pack 75g",
+        "quantity": 1,
+        "price": 5000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1926",
+      "phone": "086105888563",
+      "address_line1": "Jl. Pemuda No. 87 RT 01/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer285@example.com",
+    "items": [
+      {
+        "product_slug": "dua-kelinci-shrimp-flavor-crackers",
+        "variant_name": "Pack 75g",
+        "quantity": 1,
+        "price": 5000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 285",
+      "phone": "084191416222",
+      "address_line1": "Jl. Diponegoro No. 39 RT 07/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1163@example.com",
+    "items": [
+      {
+        "product_slug": "dua-kelinci-cheese-crackers",
+        "variant_name": "Pack 72g",
+        "quantity": 2,
+        "price": 4800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1163",
+      "phone": "084564514066",
+      "address_line1": "Jl. Thamrin No. 158 RT 01/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer763@example.com",
+    "items": [
+      {
+        "product_slug": "dua-kelinci-cheese-crackers",
+        "variant_name": "Pack 72g",
+        "quantity": 1,
+        "price": 4800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 763",
+      "phone": "083591568600",
+      "address_line1": "Jl. Cendrawasih No. 69 RT 04/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2216@example.com",
+    "items": [
+      {
+        "product_slug": "dua-kelinci-chocolate-coated-crackers",
+        "variant_name": "Pack 160g Family",
+        "quantity": 1,
+        "price": 15500
+      },
+      {
+        "product_slug": "ultra-milk-yoghurt-drink-blueberry-200ml",
+        "variant_name": "Botol 200ml",
+        "quantity": 1,
+        "price": 4800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2216",
+      "phone": "084351664354",
+      "address_line1": "Jl. Rambutan No. 101 RT 04/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2154@example.com",
+    "items": [
+      {
+        "product_slug": "ultra-milk-uht-full-cream-250ml",
+        "variant_name": "Botol 250ml",
+        "quantity": 1,
+        "price": 4500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2154",
+      "phone": "081689231328",
+      "address_line1": "Jl. Kartini No. 104 RT 07/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1670@example.com",
+    "items": [
+      {
+        "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+        "variant_name": "Pack 6x180ml",
+        "quantity": 1,
+        "price": 17000
+      },
+      {
+        "product_slug": "ultra-milk-yoghurt-drink-blueberry-200ml",
+        "variant_name": "Botol 200ml",
+        "quantity": 1,
+        "price": 4800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1670",
+      "phone": "088655566955",
+      "address_line1": "Jl. Cendrawasih No. 63 RT 07/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1975@example.com",
+    "items": [
+      {
+        "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+        "variant_name": "Pack 6x180ml",
+        "quantity": 1,
+        "price": 17000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1975",
+      "phone": "087594916378",
+      "address_line1": "Jl. Rambutan No. 84 RT 07/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1126@example.com",
+    "items": [
+      {
+        "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+        "variant_name": "Pack 6x180ml",
+        "quantity": 1,
+        "price": 17000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1126",
+      "phone": "089686036193",
+      "address_line1": "Jl. Gatot Subroto No. 117 RT 10/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer500@example.com",
+    "items": [
+      {
+        "product_slug": "ultra-milk-yoghurt-drink-blueberry-200ml",
+        "variant_name": "Botol 200ml",
+        "quantity": 1,
+        "price": 4800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 500",
+      "phone": "082710717666",
+      "address_line1": "Jl. Cendrawasih No. 118 RT 10/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2438@example.com",
+    "items": [
+      {
+        "product_slug": "abc-heinz-sambal-135ml-bottle",
+        "variant_name": "Botol 135ml",
+        "quantity": 1,
+        "price": 7500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2438",
+      "phone": "086794877586",
+      "address_line1": "Jl. Flamboyan No. 53 RT 02/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1844@example.com",
+    "items": [
+      {
+        "product_slug": "abc-heinz-sambal-135ml-bottle",
+        "variant_name": "Botol 135ml",
+        "quantity": 1,
+        "price": 7500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1844",
+      "phone": "086818737405",
+      "address_line1": "Jl. Mawar No. 41 RT 02/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer339@example.com",
+    "items": [
+      {
+        "product_slug": "abc-heinz-sambal-135ml-bottle",
+        "variant_name": "Refill 200ml",
+        "quantity": 2,
+        "price": 12500
+      },
+      {
+        "product_slug": "kitkat-mini-10pcs-pack-100g",
+        "variant_name": "Tin 200g (20x10g)",
+        "quantity": 1,
+        "price": 63000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 339",
+      "phone": "082152488645",
+      "address_line1": "Jl. Sudirman No. 185 RT 07/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer999@example.com",
+    "items": [
+      {
+        "product_slug": "abc-heinz-kecap-manis-275ml-bottle",
+        "variant_name": "Refill 560ml Pouch",
+        "quantity": 2,
+        "price": 34500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 999",
+      "phone": "083068213874",
+      "address_line1": "Jl. Diponegoro No. 124 RT 06/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer184@example.com",
+    "items": [
+      {
+        "product_slug": "abc-heinz-saos-tiram-135ml",
+        "variant_name": "Refill Tube 200ml",
+        "quantity": 1,
+        "price": 14000
+      },
+      {
+        "product_slug": "indomie-mi-goreng-aceh",
+        "variant_name": "Bungkus Single",
+        "quantity": 1,
+        "price": 4000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 184",
+      "phone": "089827135444",
+      "address_line1": "Jl. Merdeka No. 91 RT 05/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2188@example.com",
+    "items": [
+      {
+        "product_slug": "goya-biskuit-marie-gold-200g",
+        "variant_name": "Pack 400g Tin",
+        "quantity": 1,
+        "price": 27500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2188",
+      "phone": "086162625462",
+      "address_line1": "Jl. Veteran No. 111 RT 05/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer921@example.com",
+    "items": [
+      {
+        "product_slug": "goya-biskuit-marie-gold-200g",
+        "variant_name": "Pack 400g Tin",
+        "quantity": 1,
+        "price": 27500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 921",
+      "phone": "084790682585",
+      "address_line1": "Jl. Mangga No. 146 RT 09/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer96@example.com",
+    "items": [
+      {
+        "product_slug": "goya-biskuit-marie-gold-200g",
+        "variant_name": "Pack 200g Tin",
+        "quantity": 1,
+        "price": 9500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 96",
+      "phone": "086826933600",
+      "address_line1": "Jl. Kenanga No. 172 RT 05/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1938@example.com",
+    "items": [
+      {
+        "product_slug": "goya-butter-cookies-150g",
+        "variant_name": "Tin 150g",
+        "quantity": 1,
+        "price": 11000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1938",
+      "phone": "089810095529",
+      "address_line1": "Jl. Kenanga No. 84 RT 01/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1852@example.com",
+    "items": [
+      {
+        "product_slug": "goya-butter-cookies-150g",
+        "variant_name": "Tin 300g",
+        "quantity": 2,
+        "price": 29000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1852",
+      "phone": "083045959949",
+      "address_line1": "Jl. Thamrin No. 110 RT 03/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer897@example.com",
+    "items": [
+      {
+        "product_slug": "goya-chocolate-chip-cookies-170g",
+        "variant_name": "Pack 340g Twin",
+        "quantity": 1,
+        "price": 35000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 897",
+      "phone": "086377669753",
+      "address_line1": "Jl. Gatot Subroto No. 11 RT 10/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer789@example.com",
+    "items": [
+      {
+        "product_slug": "goya-chocolate-chip-cookies-170g",
+        "variant_name": "Pack 340g Twin",
+        "quantity": 1,
+        "price": 35000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 789",
+      "phone": "084564897204",
+      "address_line1": "Jl. Pemuda No. 19 RT 02/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2672@example.com",
+    "items": [
+      {
+        "product_slug": "khong-guan-cracker-225g",
+        "variant_name": "Pack 225g",
+        "quantity": 2,
+        "price": 7500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2672",
+      "phone": "082719657439",
+      "address_line1": "Jl. Dahlia No. 168 RT 03/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer722@example.com",
+    "items": [
+      {
+        "product_slug": "khong-guan-chocolate-coated-biscuit-200g",
+        "variant_name": "Pack 200g",
+        "quantity": 1,
+        "price": 9000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 722",
+      "phone": "089170916667",
+      "address_line1": "Jl. Mawar No. 30 RT 05/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1894@example.com",
+    "items": [
+      {
+        "product_slug": "khong-guan-chocolate-coated-biscuit-200g",
+        "variant_name": "Pack 200g",
+        "quantity": 1,
+        "price": 9000
+      },
+      {
+        "product_slug": "indomie-mi-goreng-aceh",
+        "variant_name": "Bungkus Single",
+        "quantity": 2,
+        "price": 4000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1894",
+      "phone": "088589978530",
+      "address_line1": "Jl. Flamboyan No. 2 RT 07/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2335@example.com",
+    "items": [
+      {
+        "product_slug": "khong-guan-peanut-candy-180g",
+        "variant_name": "Roll 180g",
+        "quantity": 1,
+        "price": 6000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2335",
+      "phone": "081930977107",
+      "address_line1": "Jl. Pemuda No. 190 RT 10/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer651@example.com",
+    "items": [
+      {
+        "product_slug": "khong-guan-peanut-candy-180g",
+        "variant_name": "Roll 180g",
+        "quantity": 1,
+        "price": 6000
+      },
+      {
+        "product_slug": "good-day-classic-box-10x32g",
+        "variant_name": "Box 10 sachets",
+        "quantity": 2,
+        "price": 24000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 651",
+      "phone": "087798295963",
+      "address_line1": "Jl. Cendrawasih No. 128 RT 03/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1042@example.com",
+    "items": [
+      {
+        "product_slug": "khong-guan-peanut-candy-180g",
+        "variant_name": "Roll 180g",
+        "quantity": 2,
+        "price": 6000
+      },
+      {
+        "product_slug": "kitkat-mini-10pcs-pack-100g",
+        "variant_name": "Pack 100g (10x10g)",
+        "quantity": 1,
+        "price": 28000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1042",
+      "phone": "083980508580",
+      "address_line1": "Jl. Mawar No. 47 RT 04/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1228@example.com",
+    "items": [
+      {
+        "product_slug": "oreo-original-66g-pack",
+        "variant_name": "Pack 66g Flow",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1228",
+      "phone": "086699788156",
+      "address_line1": "Jl. Imam Bonjol No. 151 RT 03/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1585@example.com",
+    "items": [
+      {
+        "product_slug": "oreo-original-66g-pack",
+        "variant_name": "Pack 66g Flow",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1585",
+      "phone": "087673349497",
+      "address_line1": "Jl. Veteran No. 69 RT 07/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer387@example.com",
+    "items": [
+      {
+        "product_slug": "oreo-original-66g-pack",
+        "variant_name": "Pack 66g Flow",
+        "quantity": 1,
+        "price": 8500
+      },
+      {
+        "product_slug": "kapalapi-kopi-susu-sachet-20x20g",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 2,
+        "price": 86000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 387",
+      "phone": "083316890652",
+      "address_line1": "Jl. Pemuda No. 104 RT 06/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer684@example.com",
+    "items": [
+      {
+        "product_slug": "oreo-strawberry-cheesecake-53g",
+        "variant_name": "Family Pack 12x53g",
+        "quantity": 1,
+        "price": 43500
+      },
+      {
+        "product_slug": "indomie-mi-goreng-rendang",
+        "variant_name": "Multipack 5pcs",
+        "quantity": 2,
+        "price": 3800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 684",
+      "phone": "086479417016",
+      "address_line1": "Jl. Kenanga No. 141 RT 10/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1234@example.com",
+    "items": [
+      {
+        "product_slug": "oreo-strawberry-cheesecake-53g",
+        "variant_name": "Family Pack 12x53g",
+        "quantity": 2,
+        "price": 43500
+      },
+      {
+        "product_slug": "indomie-mi-goreng-special-original",
+        "variant_name": "Box 40pcs",
+        "quantity": 2,
+        "price": 3000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1234",
+      "phone": "084965870744",
+      "address_line1": "Jl. Anggrek No. 132 RT 04/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1401@example.com",
+    "items": [
+      {
+        "product_slug": "oreo-strawberry-cheesecake-53g",
+        "variant_name": "Pack 53g",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1401",
+      "phone": "087101533814",
+      "address_line1": "Jl. Imam Bonjol No. 109 RT 08/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1196@example.com",
+    "items": [
+      {
+        "product_slug": "oreo-thin-dark-cocoa-95g",
+        "variant_name": "Family Pack 10x95g",
+        "quantity": 1,
+        "price": 47000
+      },
+      {
+        "product_slug": "nabati-chocolate-coated-wafer",
+        "variant_name": "Pack 24pcs",
+        "quantity": 1,
+        "price": 19000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1196",
+      "phone": "085144949548",
+      "address_line1": "Jl. Diponegoro No. 77 RT 02/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2563@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-classic-4-finger-42g",
+        "variant_name": "Single Bar 42g",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2563",
+      "phone": "088277157686",
+      "address_line1": "Jl. Ahmad Yani No. 165 RT 09/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer592@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-classic-4-finger-42g",
+        "variant_name": "Single Bar 42g",
+        "quantity": 1,
+        "price": 12000
+      },
+      {
+        "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+        "variant_name": "Botol 180ml",
+        "quantity": 1,
+        "price": 5000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 592",
+      "phone": "089166033732",
+      "address_line1": "Jl. Gatot Subroto No. 181 RT 07/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2634@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-classic-4-finger-42g",
+        "variant_name": "Single Bar 42g",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2634",
+      "phone": "083127144354",
+      "address_line1": "Jl. Sudirman No. 163 RT 03/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2461@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-matcha-green-tea-41g",
+        "variant_name": "Single Bar 41g",
+        "quantity": 1,
+        "price": 13000
+      },
+      {
+        "product_slug": "oreo-original-66g-pack",
+        "variant_name": "Pack 66g Flow",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2461",
+      "phone": "087910826873",
+      "address_line1": "Jl. Melati No. 157 RT 06/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer206@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-matcha-green-tea-41g",
+        "variant_name": "Box 18 Bars",
+        "quantity": 1,
+        "price": 193000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 206",
+      "phone": "082861591436",
+      "address_line1": "Jl. Veteran No. 152 RT 06/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1096@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-mini-10pcs-pack-100g",
+        "variant_name": "Pack 100g (10x10g)",
+        "quantity": 1,
+        "price": 28000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1096",
+      "phone": "088972640009",
+      "address_line1": "Jl. Veteran No. 178 RT 03/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1308@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-mini-10pcs-pack-100g",
+        "variant_name": "Pack 100g (10x10g)",
+        "quantity": 1,
+        "price": 28000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1308",
+      "phone": "083755215604",
+      "address_line1": "Jl. Anggrek No. 158 RT 07/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2009@example.com",
+    "items": [
+      {
+        "product_slug": "kitkat-mini-10pcs-pack-100g",
+        "variant_name": "Tin 200g (20x10g)",
+        "quantity": 1,
+        "price": 63000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2009",
+      "phone": "082522479102",
+      "address_line1": "Jl. Sudirman No. 101 RT 10/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2615@example.com",
+    "items": [
+      {
+        "product_slug": "mayora-kopiko-coffee-candy-roll-200g",
+        "variant_name": "Roll 400g Tin",
+        "quantity": 2,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2615",
+      "phone": "084394893404",
+      "address_line1": "Jl. Pemuda No. 11 RT 07/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2072@example.com",
+    "items": [
+      {
+        "product_slug": "mayora-kopiko-chocolate-roll-200g",
+        "variant_name": "Roll 200g",
+        "quantity": 2,
+        "price": 12000
+      },
+      {
+        "product_slug": "ultra-milk-yoghurt-drink-blueberry-200ml",
+        "variant_name": "Botol 200ml",
+        "quantity": 1,
+        "price": 4800
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2072",
+      "phone": "087792729638",
+      "address_line1": "Jl. Cendrawasih No. 94 RT 02/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer926@example.com",
+    "items": [
+      {
+        "product_slug": "mayora-kopiko-chocolate-roll-200g",
+        "variant_name": "Roll 200g",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 926",
+      "phone": "085455248128",
+      "address_line1": "Jl. Mangga No. 30 RT 04/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1956@example.com",
+    "items": [
+      {
+        "product_slug": "mayora-astor-prott-peanut-160g",
+        "variant_name": "Pack 160g (16 sticks)",
+        "quantity": 1,
+        "price": 8000
+      },
+      {
+        "product_slug": "mayora-kopiko-chocolate-roll-200g",
+        "variant_name": "Roll 200g",
+        "quantity": 2,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1956",
+      "phone": "084936633463",
+      "address_line1": "Jl. Rambutan No. 64 RT 10/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2032@example.com",
+    "items": [
+      {
+        "product_slug": "mayora-astor-prott-peanut-160g",
+        "variant_name": "Pack 320g Tin",
+        "quantity": 1,
+        "price": 26000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2032",
+      "phone": "081080779768",
+      "address_line1": "Jl. Pahlawan No. 13 RT 10/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1656@example.com",
+    "items": [
+      {
+        "product_slug": "mayora-astor-prott-peanut-160g",
+        "variant_name": "Pack 160g (16 sticks)",
+        "quantity": 1,
+        "price": 8000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1656",
+      "phone": "089415935667",
+      "address_line1": "Jl. Thamrin No. 63 RT 03/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2573@example.com",
+    "items": [
+      {
+        "product_slug": "astor-prott-chocolate-wafer-sticks-160g",
+        "variant_name": "Pack 320g Tin",
+        "quantity": 1,
+        "price": 26500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2573",
+      "phone": "083238544260",
+      "address_line1": "Jl. Flamboyan No. 156 RT 07/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1711@example.com",
+    "items": [
+      {
+        "product_slug": "astor-prott-chocolate-wafer-sticks-160g",
+        "variant_name": "Pack 320g Tin",
+        "quantity": 1,
+        "price": 26500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1711",
+      "phone": "088694990825",
+      "address_line1": "Jl. Ahmad Yani No. 145 RT 10/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1556@example.com",
+    "items": [
+      {
+        "product_slug": "astor-prott-chocolate-wafer-sticks-160g",
+        "variant_name": "Pack 160g (16 sticks)",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1556",
+      "phone": "087694028325",
+      "address_line1": "Jl. Dahlia No. 23 RT 02/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer343@example.com",
+    "items": [
+      {
+        "product_slug": "max-tea-teh-tarikk-celup-sachet-25gx20",
+        "variant_name": "Box 20 sachets",
+        "quantity": 1,
+        "price": 22000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 343",
+      "phone": "083180869754",
+      "address_line1": "Jl. Rambutan No. 172 RT 08/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer945@example.com",
+    "items": [
+      {
+        "product_slug": "max-tea-teh-tarikk-celup-sachet-25gx20",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 1,
+        "price": 102000
+      },
+      {
+        "product_slug": "oreo-thin-dark-cocoa-95g",
+        "variant_name": "Pack 95g",
+        "quantity": 2,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 945",
+      "phone": "082140702238",
+      "address_line1": "Jl. Anggrek No. 31 RT 10/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1844@example.com",
+    "items": [
+      {
+        "product_slug": "max-tea-teh-tarikk-celup-sachet-25gx20",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 2,
+        "price": 102000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1844",
+      "phone": "086316287877",
+      "address_line1": "Jl. Merdeka No. 134 RT 01/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2228@example.com",
+    "items": [
+      {
+        "product_slug": "max-tea-jasmine-green-tea-sachet-2gx25",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 1,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2228",
+      "phone": "081377182376",
+      "address_line1": "Jl. Mangga No. 169 RT 08/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer894@example.com",
+    "items": [
+      {
+        "product_slug": "max-tea-jasmine-green-tea-sachet-2gx25",
+        "variant_name": "Box 25 sachets",
+        "quantity": 1,
+        "price": 15000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 894",
+      "phone": "081198186571",
+      "address_line1": "Jl. Sudirman No. 29 RT 03/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1542@example.com",
+    "items": [
+      {
+        "product_slug": "max-tea-jasmine-green-tea-sachet-2gx25",
+        "variant_name": "Box 25 sachets",
+        "quantity": 1,
+        "price": 15000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1542",
+      "phone": "081296702311",
+      "address_line1": "Jl. Pahlawan No. 156 RT 01/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1396@example.com",
+    "items": [
+      {
+        "product_slug": "kapal-api-kopi-kapal-api-sachet-20x17g",
+        "variant_name": "Box 20 sachets",
+        "quantity": 1,
+        "price": 18000
+      },
+      {
+        "product_slug": "abc-heinz-sambal-135ml-bottle",
+        "variant_name": "Refill 200ml",
+        "quantity": 1,
+        "price": 12500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1396",
+      "phone": "083140726460",
+      "address_line1": "Jl. Mangga No. 106 RT 06/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2452@example.com",
+    "items": [
+      {
+        "product_slug": "kapal-api-kopi-kapal-api-sachet-20x17g",
+        "variant_name": "Box 20 sachets",
+        "quantity": 1,
+        "price": 18000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2452",
+      "phone": "082067417664",
+      "address_line1": "Jl. Flamboyan No. 93 RT 03/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer659@example.com",
+    "items": [
+      {
+        "product_slug": "kapalapi-kopi-susu-sachet-20x20g",
+        "variant_name": "Box 20 sachets",
+        "quantity": 1,
+        "price": 16000
+      },
+      {
+        "product_slug": "kitkat-mini-10pcs-pack-100g",
+        "variant_name": "Pack 100g (10x10g)",
+        "quantity": 1,
+        "price": 28000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 659",
+      "phone": "088811587927",
+      "address_line1": "Jl. Flamboyan No. 106 RT 03/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2111@example.com",
+    "items": [
+      {
+        "product_slug": "kapalapi-kopi-susu-sachet-20x20g",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 2,
+        "price": 86000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2111",
+      "phone": "085612625999",
+      "address_line1": "Jl. Anggrek No. 84 RT 06/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1960@example.com",
+    "items": [
+      {
+        "product_slug": "kapalapi-kopi-susu-sachet-20x20g",
+        "variant_name": "Box 20 sachets",
+        "quantity": 1,
+        "price": 16000
+      },
+      {
+        "product_slug": "malkist-abadi-cokelat-klasik",
+        "variant_name": "Bar 36g",
+        "quantity": 1,
+        "price": 20000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1960",
+      "phone": "086776612107",
+      "address_line1": "Jl. Rambutan No. 45 RT 09/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer21@example.com",
+    "items": [
+      {
+        "product_slug": "torabika-classic-sachet-20x17g",
+        "variant_name": "Box 20 sachets",
+        "quantity": 1,
+        "price": 19000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 21",
+      "phone": "082625179683",
+      "address_line1": "Jl. Merdeka No. 129 RT 02/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1519@example.com",
+    "items": [
+      {
+        "product_slug": "torabika-classic-sachet-20x17g",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 1,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1519",
+      "phone": "084352151252",
+      "address_line1": "Jl. Gatot Subroto No. 88 RT 02/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1590@example.com",
+    "items": [
+      {
+        "product_slug": "torabika-classic-sachet-20x17g",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 1,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1590",
+      "phone": "088940145238",
+      "address_line1": "Jl. Mangga No. 43 RT 05/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2017@example.com",
+    "items": [
+      {
+        "product_slug": "torabika-susu-gula-aren-sachet-20x20g",
+        "variant_name": "Box 20 sachets",
+        "quantity": 2,
+        "price": 17000
+      },
+      {
+        "product_slug": "mayora-kopiko-chocolate-roll-200g",
+        "variant_name": "Roll 400g Tin",
+        "quantity": 1,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2017",
+      "phone": "082853191660",
+      "address_line1": "Jl. Kenanga No. 177 RT 10/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer593@example.com",
+    "items": [
+      {
+        "product_slug": "good-day-classic-box-10x32g",
+        "variant_name": "Box 10 sachets",
+        "quantity": 1,
+        "price": 24000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 593",
+      "phone": "085340039521",
+      "address_line1": "Jl. Merdeka No. 162 RT 10/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1477@example.com",
+    "items": [
+      {
+        "product_slug": "good-day-classic-box-10x32g",
+        "variant_name": "Box 10 sachets",
+        "quantity": 2,
+        "price": 24000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1477",
+      "phone": "083959864577",
+      "address_line1": "Jl. Flamboyan No. 77 RT 09/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2536@example.com",
+    "items": [
+      {
+        "product_slug": "good-day-strawberry-box-10x30g",
+        "variant_name": "Carton 50 sachets",
+        "quantity": 2,
+        "price": 104000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2536",
+      "phone": "082098382730",
+      "address_line1": "Jl. Gatot Subroto No. 26 RT 09/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1788@example.com",
+    "items": [
+      {
+        "product_slug": "good-day-strawberry-box-10x30g",
+        "variant_name": "Carton 50 sachets",
+        "quantity": 2,
+        "price": 104000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1788",
+      "phone": "082686959891",
+      "address_line1": "Jl. Imam Bonjol No. 8 RT 01/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2263@example.com",
+    "items": [
+      {
+        "product_slug": "good-day-cheese-box-10x34g",
+        "variant_name": "Box 10 sachets",
+        "quantity": 1,
+        "price": 25000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2263",
+      "phone": "086839787796",
+      "address_line1": "Jl. Ahmad Yani No. 36 RT 08/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1388@example.com",
+    "items": [
+      {
+        "product_slug": "good-day-cheese-box-10x34g",
+        "variant_name": "Box 10 sachets",
+        "quantity": 1,
+        "price": 25000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1388",
+      "phone": "086057371802",
+      "address_line1": "Jl. Mawar No. 185 RT 03/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer182@example.com",
+    "items": [
+      {
+        "product_slug": "nissin-wafer-classic-56g",
+        "variant_name": "Pouch 56g",
+        "quantity": 1,
+        "price": 7000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 182",
+      "phone": "088110109077",
+      "address_line1": "Jl. Ahmad Yani No. 34 RT 08/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1461@example.com",
+    "items": [
+      {
+        "product_slug": "nissin-wafer-classic-56g",
+        "variant_name": "Family Pack 12x56g",
+        "quantity": 1,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1461",
+      "phone": "088862436443",
+      "address_line1": "Jl. Rambutan No. 55 RT 10/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2206@example.com",
+    "items": [
+      {
+        "product_slug": "nissin-wafer-chocolate-56g",
+        "variant_name": "Pouch 56g",
+        "quantity": 1,
+        "price": 7500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2206",
+      "phone": "088312540668",
+      "address_line1": "Jl. Ahmad Yani No. 70 RT 01/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2689@example.com",
+    "items": [
+      {
+        "product_slug": "nissin-wafer-chocolate-56g",
+        "variant_name": "Family Pack 12x56g",
+        "quantity": 1,
+        "price": 32500
+      },
+      {
+        "product_slug": "max-tea-teh-tarikk-celup-sachet-25gx20",
+        "variant_name": "Carton 100 sachets",
+        "quantity": 1,
+        "price": 102000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2689",
+      "phone": "081566601600",
+      "address_line1": "Jl. Thamrin No. 28 RT 02/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2235@example.com",
+    "items": [
+      {
+        "product_slug": "nissin-wafer-strawberry-56g",
+        "variant_name": "Family Pack 12x56g",
+        "quantity": 1,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2235",
+      "phone": "083317907571",
+      "address_line1": "Jl. Mawar No. 107 RT 07/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2698@example.com",
+    "items": [
+      {
+        "product_slug": "nissin-wafer-strawberry-56g",
+        "variant_name": "Pouch 56g",
+        "quantity": 1,
+        "price": 7000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2698",
+      "phone": "085050400103",
+      "address_line1": "Jl. Kenanga No. 103 RT 01/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1262@example.com",
+    "items": [
+      {
+        "product_slug": "nissin-wafer-strawberry-56g",
+        "variant_name": "Family Pack 12x56g",
+        "quantity": 1,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1262",
+      "phone": "084391564587",
+      "address_line1": "Jl. Dahlia No. 83 RT 08/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2399@example.com",
+    "items": [
+      {
+        "product_slug": "ritz-original-crackers-135g",
+        "variant_name": "Tin 135g",
+        "quantity": 1,
+        "price": 18000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2399",
+      "phone": "081843724450",
+      "address_line1": "Jl. Dahlia No. 114 RT 03/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer54@example.com",
+    "items": [
+      {
+        "product_slug": "ritz-original-crackers-135g",
+        "variant_name": "Tin 135g",
+        "quantity": 1,
+        "price": 18000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 54",
+      "phone": "083589664576",
+      "address_line1": "Jl. Diponegoro No. 143 RT 01/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer38@example.com",
+    "items": [
+      {
+        "product_slug": "ritz-original-crackers-135g",
+        "variant_name": "Tin 270g Family",
+        "quantity": 1,
+        "price": 51000
+      },
+      {
+        "product_slug": "chitato-sapi-pedas",
+        "variant_name": "Pouch 70g",
+        "quantity": 1,
+        "price": 8500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 38",
+      "phone": "087503918127",
+      "address_line1": "Jl. Gatot Subroto No. 135 RT 04/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer138@example.com",
+    "items": [
+      {
+        "product_slug": "ritz-cheese-sandwich-crackers-143g",
+        "variant_name": "Tin 143g",
+        "quantity": 1,
+        "price": 20000
+      },
+      {
+        "product_slug": "chitato-keju",
+        "variant_name": "Pouch 145g Jumbo",
+        "quantity": 1,
+        "price": 14500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 138",
+      "phone": "085576462780",
+      "address_line1": "Jl. Dahlia No. 188 RT 02/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer908@example.com",
+    "items": [
+      {
+        "product_slug": "ritz-minis-original-200g",
+        "variant_name": "Tin 500g Bulk",
+        "quantity": 2,
+        "price": 60500
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 908",
+      "phone": "085096460593",
+      "address_line1": "Jl. Mawar No. 16 RT 03/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2078@example.com",
+    "items": [
+      {
+        "product_slug": "skippy-peanut-butter-smooth-175g-jar",
+        "variant_name": "Jar 175g",
+        "quantity": 2,
+        "price": 42000
+      },
+      {
+        "product_slug": "mayora-kopiko-chocolate-roll-200g",
+        "variant_name": "Roll 200g",
+        "quantity": 1,
+        "price": 12000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2078",
+      "phone": "082679782907",
+      "address_line1": "Jl. Cendrawasih No. 170 RT 03/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1905@example.com",
+    "items": [
+      {
+        "product_slug": "skippy-peanut-butter-smooth-175g-jar",
+        "variant_name": "Jar 175g",
+        "quantity": 1,
+        "price": 42000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1905",
+      "phone": "086768078031",
+      "address_line1": "Jl. Flamboyan No. 47 RT 07/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1480@example.com",
+    "items": [
+      {
+        "product_slug": "skippy-peanut-butter-crunchy-175g-jar",
+        "variant_name": "Jar 340g Big",
+        "quantity": 2,
+        "price": 87000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1480",
+      "phone": "083970561928",
+      "address_line1": "Jl. Mangga No. 24 RT 08/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer929@example.com",
+    "items": [
+      {
+        "product_slug": "nutella-hazelnut-spread-350g-jar",
+        "variant_name": "Jar 350g",
+        "quantity": 1,
+        "price": 55000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 929",
+      "phone": "088966508469",
+      "address_line1": "Jl. Pahlawan No. 145 RT 02/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  }
+]

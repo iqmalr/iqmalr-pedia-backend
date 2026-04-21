@@ -1,0 +1,2249 @@
+[
+  {
+    "customer_email": "customer912@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-s24-ultra-5g",
+        "variant_name": "256GB Titanium Black",
+        "quantity": 1,
+        "price": 21999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 912",
+      "phone": "081382156056",
+      "address_line1": "Jl. Mawar No. 133 RT 05/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2185@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-s24-ultra-5g",
+        "variant_name": "512GB Titanium Black",
+        "quantity": 1,
+        "price": 23499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2185",
+      "phone": "083852151918",
+      "address_line1": "Jl. Mangga No. 66 RT 06/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer127@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-s24-ultra-5g",
+        "variant_name": "256GB Titanium Gray",
+        "quantity": 1,
+        "price": 21999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 127",
+      "phone": "086073727890",
+      "address_line1": "Jl. Thamrin No. 13 RT 04/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer162@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-a54-5g",
+        "variant_name": "256GB Awesome Violet",
+        "quantity": 1,
+        "price": 6499000
+      },
+      {
+        "product_slug": "google-pixel-8a",
+        "variant_name": "128GB Bay",
+        "quantity": 1,
+        "price": 6499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 162",
+      "phone": "082685233478",
+      "address_line1": "Jl. Kenanga No. 25 RT 10/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer634@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-a54-5g",
+        "variant_name": "128GB Awesome Graphite",
+        "quantity": 1,
+        "price": 5999000
+      },
+      {
+        "product_slug": "iphone-14-pro-max",
+        "variant_name": "256GB Gold",
+        "quantity": 1,
+        "price": 21999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 634",
+      "phone": "082114645478",
+      "address_line1": "Jl. Mangga No. 18 RT 07/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer843@example.com",
+    "items": [
+      {
+        "product_slug": "xiaomi-14-pro",
+        "variant_name": "512GB Green",
+        "quantity": 1,
+        "price": 16699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 843",
+      "phone": "089226569464",
+      "address_line1": "Jl. Sudirman No. 121 RT 08/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1912@example.com",
+    "items": [
+      {
+        "product_slug": "xiaomi-14-pro",
+        "variant_name": "512GB Black",
+        "quantity": 1,
+        "price": 16499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1912",
+      "phone": "088312229459",
+      "address_line1": "Jl. Veteran No. 15 RT 04/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2423@example.com",
+    "items": [
+      {
+        "product_slug": "xiaomi-14-pro",
+        "variant_name": "512GB Black",
+        "quantity": 1,
+        "price": 16499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2423",
+      "phone": "086546911636",
+      "address_line1": "Jl. Pemuda No. 30 RT 08/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1451@example.com",
+    "items": [
+      {
+        "product_slug": "redmi-note-13-pro-5g",
+        "variant_name": "256GB Midnight Black",
+        "quantity": 2,
+        "price": 4699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1451",
+      "phone": "085863987111",
+      "address_line1": "Jl. Gatot Subroto No. 44 RT 03/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1898@example.com",
+    "items": [
+      {
+        "product_slug": "oppo-find-x7-ultra",
+        "variant_name": "512GB Ocean Blue",
+        "quantity": 1,
+        "price": 20499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1898",
+      "phone": "086665827969",
+      "address_line1": "Jl. Dahlia No. 141 RT 02/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer163@example.com",
+    "items": [
+      {
+        "product_slug": "oppo-reno11-pro-5g",
+        "variant_name": "256GB Rock Grey",
+        "quantity": 2,
+        "price": 8999000
+      },
+      {
+        "product_slug": "iphone-15-pro-max",
+        "variant_name": "256GB Blue Titanium",
+        "quantity": 1,
+        "price": 24999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 163",
+      "phone": "087254451958",
+      "address_line1": "Jl. Pemuda No. 150 RT 06/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1762@example.com",
+    "items": [
+      {
+        "product_slug": "oppo-reno11-pro-5g",
+        "variant_name": "256GB Rock Grey",
+        "quantity": 2,
+        "price": 8999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1762",
+      "phone": "085105097937",
+      "address_line1": "Jl. Mangga No. 38 RT 07/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2401@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-x100-pro",
+        "variant_name": "256GB Startrail Blue",
+        "quantity": 1,
+        "price": 16999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2401",
+      "phone": "089063244335",
+      "address_line1": "Jl. Mawar No. 148 RT 01/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1614@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-x100-pro",
+        "variant_name": "512GB Asteroid Black",
+        "quantity": 2,
+        "price": 18499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1614",
+      "phone": "082881525197",
+      "address_line1": "Jl. Gatot Subroto No. 15 RT 05/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer298@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-v29-5g",
+        "variant_name": "256GB Noble Black",
+        "quantity": 1,
+        "price": 6499000
+      },
+      {
+        "product_slug": "motorola-moto-g84-5g",
+        "variant_name": "128GB Ice Blue",
+        "quantity": 1,
+        "price": 3599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 298",
+      "phone": "088367669253",
+      "address_line1": "Jl. Flamboyan No. 79 RT 06/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1108@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-v29-5g",
+        "variant_name": "128GB Noble Black",
+        "quantity": 1,
+        "price": 5999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1108",
+      "phone": "085363991531",
+      "address_line1": "Jl. Mangga No. 172 RT 08/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1837@example.com",
+    "items": [
+      {
+        "product_slug": "realme-gt5-pro",
+        "variant_name": "256GB Dark Silver",
+        "quantity": 1,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1837",
+      "phone": "087421172402",
+      "address_line1": "Jl. Diponegoro No. 25 RT 04/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1117@example.com",
+    "items": [
+      {
+        "product_slug": "realme-gt5-pro",
+        "variant_name": "256GB Racing White",
+        "quantity": 1,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1117",
+      "phone": "084405029571",
+      "address_line1": "Jl. Imam Bonjol No. 148 RT 04/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2546@example.com",
+    "items": [
+      {
+        "product_slug": "realme-gt5-pro",
+        "variant_name": "256GB Dark Silver",
+        "quantity": 1,
+        "price": 12999000
+      },
+      {
+        "product_slug": "iphone-se-gen-3",
+        "variant_name": "256GB Midnight",
+        "quantity": 1,
+        "price": 8699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2546",
+      "phone": "083579913849",
+      "address_line1": "Jl. Kartini No. 83 RT 10/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1524@example.com",
+    "items": [
+      {
+        "product_slug": "realme-c67-5g",
+        "variant_name": "128GB Sunny Oasis",
+        "quantity": 2,
+        "price": 3299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1524",
+      "phone": "084511868188",
+      "address_line1": "Jl. Pahlawan No. 175 RT 01/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer868@example.com",
+    "items": [
+      {
+        "product_slug": "realme-c67-5g",
+        "variant_name": "256GB Sunny Oasis",
+        "quantity": 2,
+        "price": 3599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 868",
+      "phone": "085920080842",
+      "address_line1": "Jl. Veteran No. 145 RT 08/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1760@example.com",
+    "items": [
+      {
+        "product_slug": "infinix-gt-20-pro",
+        "variant_name": "512GB Quantum Black",
+        "quantity": 1,
+        "price": 5099000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1760",
+      "phone": "088214252745",
+      "address_line1": "Jl. Veteran No. 86 RT 09/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer748@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-pro-max",
+        "variant_name": "512GB Natural Titanium",
+        "quantity": 2,
+        "price": 26999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 748",
+      "phone": "086550483888",
+      "address_line1": "Jl. Kenanga No. 124 RT 01/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1423@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-pro-max",
+        "variant_name": "1TB Natural Titanium",
+        "quantity": 1,
+        "price": 28999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1423",
+      "phone": "086053270329",
+      "address_line1": "Jl. Melati No. 64 RT 04/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1791@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-pro-max",
+        "variant_name": "256GB Blue Titanium",
+        "quantity": 1,
+        "price": 24999000
+      },
+      {
+        "product_slug": "iphone-se-gen-3",
+        "variant_name": "64GB Midnight",
+        "quantity": 1,
+        "price": 7499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1791",
+      "phone": "081156707711",
+      "address_line1": "Jl. Kenanga No. 130 RT 06/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1035@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-pro",
+        "variant_name": "128GB Blue Titanium",
+        "quantity": 1,
+        "price": 20999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1035",
+      "phone": "088354396629",
+      "address_line1": "Jl. Sudirman No. 161 RT 03/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1358@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-plus",
+        "variant_name": "128GB Green",
+        "quantity": 1,
+        "price": 17999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1358",
+      "phone": "088344206278",
+      "address_line1": "Jl. Pemuda No. 6 RT 10/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1976@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-plus",
+        "variant_name": "128GB Green",
+        "quantity": 2,
+        "price": 17999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1976",
+      "phone": "086190271458",
+      "address_line1": "Jl. Mangga No. 39 RT 02/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer411@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15-plus",
+        "variant_name": "128GB Blue",
+        "quantity": 2,
+        "price": 17999000
+      },
+      {
+        "product_slug": "iphone-14-pro",
+        "variant_name": "128GB Space Black",
+        "quantity": 1,
+        "price": 18999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 411",
+      "phone": "087069867082",
+      "address_line1": "Jl. Veteran No. 113 RT 05/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer70@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15",
+        "variant_name": "128GB Green",
+        "quantity": 1,
+        "price": 14999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 70",
+      "phone": "082312951113",
+      "address_line1": "Jl. Mangga No. 23 RT 05/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1363@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15",
+        "variant_name": "128GB Blue",
+        "quantity": 1,
+        "price": 14999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1363",
+      "phone": "084816091945",
+      "address_line1": "Jl. Cendrawasih No. 55 RT 07/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1315@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-15",
+        "variant_name": "512GB Black",
+        "quantity": 1,
+        "price": 17399000
+      },
+      {
+        "product_slug": "samsung-galaxy-s23-fe",
+        "variant_name": "128GB Mint",
+        "quantity": 1,
+        "price": 9499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1315",
+      "phone": "087263816749",
+      "address_line1": "Jl. Kartini No. 181 RT 01/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer480@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14",
+        "variant_name": "128GB Purple",
+        "quantity": 1,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 480",
+      "phone": "088374685554",
+      "address_line1": "Jl. Veteran No. 135 RT 05/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1118@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14",
+        "variant_name": "256GB Midnight",
+        "quantity": 2,
+        "price": 13999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1118",
+      "phone": "086786434965",
+      "address_line1": "Jl. Anggrek No. 75 RT 09/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer567@example.com",
+    "items": [
+      {
+        "product_slug": "oneplus-12",
+        "variant_name": "512GB Flowy Silver",
+        "quantity": 1,
+        "price": 15299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 567",
+      "phone": "088619114548",
+      "address_line1": "Jl. Thamrin No. 116 RT 02/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer769@example.com",
+    "items": [
+      {
+        "product_slug": "oneplus-12",
+        "variant_name": "512GB Flowy Silver",
+        "quantity": 1,
+        "price": 15299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 769",
+      "phone": "083736890293",
+      "address_line1": "Jl. Kartini No. 49 RT 04/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer690@example.com",
+    "items": [
+      {
+        "product_slug": "oneplus-nord-ce4-lite-5g",
+        "variant_name": "128GB Mega Blue",
+        "quantity": 1,
+        "price": 3999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 690",
+      "phone": "088188723674",
+      "address_line1": "Jl. Imam Bonjol No. 25 RT 09/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1327@example.com",
+    "items": [
+      {
+        "product_slug": "google-pixel-8-pro",
+        "variant_name": "256GB Obsidian",
+        "quantity": 1,
+        "price": 19499000
+      },
+      {
+        "product_slug": "realme-12-pro-plus-5g",
+        "variant_name": "128GB Submarine Blue",
+        "quantity": 1,
+        "price": 6999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1327",
+      "phone": "083866355868",
+      "address_line1": "Jl. Kenanga No. 103 RT 01/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1048@example.com",
+    "items": [
+      {
+        "product_slug": "google-pixel-8-pro",
+        "variant_name": "1TB Obsidian",
+        "quantity": 2,
+        "price": 22799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1048",
+      "phone": "087102306767",
+      "address_line1": "Jl. Pahlawan No. 110 RT 04/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2104@example.com",
+    "items": [
+      {
+        "product_slug": "google-pixel-8a",
+        "variant_name": "128GB Charcoal",
+        "quantity": 1,
+        "price": 6499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2104",
+      "phone": "083948175702",
+      "address_line1": "Jl. Anggrek No. 77 RT 02/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1149@example.com",
+    "items": [
+      {
+        "product_slug": "google-pixel-8a",
+        "variant_name": "128GB Bay",
+        "quantity": 1,
+        "price": 6499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1149",
+      "phone": "086184216978",
+      "address_line1": "Jl. Thamrin No. 23 RT 04/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1591@example.com",
+    "items": [
+      {
+        "product_slug": "google-pixel-8a",
+        "variant_name": "128GB Bay",
+        "quantity": 1,
+        "price": 6499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1591",
+      "phone": "089358091813",
+      "address_line1": "Jl. Flamboyan No. 122 RT 02/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer69@example.com",
+    "items": [
+      {
+        "product_slug": "poco-x6-pro-5g",
+        "variant_name": "256GB Grey",
+        "quantity": 1,
+        "price": 5299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 69",
+      "phone": "084000897612",
+      "address_line1": "Jl. Pemuda No. 29 RT 02/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer732@example.com",
+    "items": [
+      {
+        "product_slug": "poco-m6-pro-5g",
+        "variant_name": "128GB Black",
+        "quantity": 1,
+        "price": 3499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 732",
+      "phone": "083322027019",
+      "address_line1": "Jl. Diponegoro No. 186 RT 05/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2269@example.com",
+    "items": [
+      {
+        "product_slug": "poco-m6-pro-5g",
+        "variant_name": "128GB Purple",
+        "quantity": 1,
+        "price": 3499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2269",
+      "phone": "082971540716",
+      "address_line1": "Jl. Pemuda No. 51 RT 02/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer927@example.com",
+    "items": [
+      {
+        "product_slug": "poco-m6-pro-5g",
+        "variant_name": "256GB Black",
+        "quantity": 1,
+        "price": 3799000
+      },
+      {
+        "product_slug": "iphone-15",
+        "variant_name": "128GB Yellow",
+        "quantity": 2,
+        "price": 14999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 927",
+      "phone": "083420297470",
+      "address_line1": "Jl. Cendrawasih No. 177 RT 08/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer430@example.com",
+    "items": [
+      {
+        "product_slug": "tecno-camon-30-premier",
+        "variant_name": "512GB Black",
+        "quantity": 1,
+        "price": 6699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 430",
+      "phone": "084560539896",
+      "address_line1": "Jl. Dahlia No. 32 RT 02/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2660@example.com",
+    "items": [
+      {
+        "product_slug": "tecno-camon-30-premier",
+        "variant_name": "256GB Black",
+        "quantity": 1,
+        "price": 5999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2660",
+      "phone": "089405339486",
+      "address_line1": "Jl. Mawar No. 41 RT 10/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1648@example.com",
+    "items": [
+      {
+        "product_slug": "tecno-camon-30-premier",
+        "variant_name": "256GB Leather Brown",
+        "quantity": 1,
+        "price": 6199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1648",
+      "phone": "086990750310",
+      "address_line1": "Jl. Kenanga No. 93 RT 10/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2494@example.com",
+    "items": [
+      {
+        "product_slug": "tecno-spark-20-pro-plus",
+        "variant_name": "128GB Starry Gold",
+        "quantity": 1,
+        "price": 2799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2494",
+      "phone": "087939124361",
+      "address_line1": "Jl. Veteran No. 112 RT 09/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer104@example.com",
+    "items": [
+      {
+        "product_slug": "nokia-g60-5g",
+        "variant_name": "256GB Ice Blue",
+        "quantity": 1,
+        "price": 3699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 104",
+      "phone": "087355780771",
+      "address_line1": "Jl. Imam Bonjol No. 30 RT 01/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer621@example.com",
+    "items": [
+      {
+        "product_slug": "nokia-g60-5g",
+        "variant_name": "128GB Ice Blue",
+        "quantity": 1,
+        "price": 3299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 621",
+      "phone": "086212741030",
+      "address_line1": "Jl. Rambutan No. 161 RT 05/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2302@example.com",
+    "items": [
+      {
+        "product_slug": "nokia-c32",
+        "variant_name": "128GB Rose Gold",
+        "quantity": 1,
+        "price": 1899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2302",
+      "phone": "087323384364",
+      "address_line1": "Jl. Diponegoro No. 12 RT 06/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2659@example.com",
+    "items": [
+      {
+        "product_slug": "nokia-c32",
+        "variant_name": "128GB Ocean Blue",
+        "quantity": 1,
+        "price": 1899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2659",
+      "phone": "081638395626",
+      "address_line1": "Jl. Ahmad Yani No. 149 RT 02/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1842@example.com",
+    "items": [
+      {
+        "product_slug": "nokia-c32",
+        "variant_name": "128GB Ocean Blue",
+        "quantity": 1,
+        "price": 1899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1842",
+      "phone": "086586765528",
+      "address_line1": "Jl. Imam Bonjol No. 70 RT 09/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer944@example.com",
+    "items": [
+      {
+        "product_slug": "motorola-edge-40-pro",
+        "variant_name": "1TB Interstellar Black",
+        "quantity": 1,
+        "price": 14899000
+      },
+      {
+        "product_slug": "asus-rog-phone-8-pro",
+        "variant_name": "512GB Silver Pink",
+        "quantity": 2,
+        "price": 20299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 944",
+      "phone": "083835251084",
+      "address_line1": "Jl. Ahmad Yani No. 190 RT 04/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer555@example.com",
+    "items": [
+      {
+        "product_slug": "motorola-moto-g84-5g",
+        "variant_name": "128GB Viva Magenta",
+        "quantity": 1,
+        "price": 3599000
+      },
+      {
+        "product_slug": "realme-12-pro-plus-5g",
+        "variant_name": "128GB Submarine Blue",
+        "quantity": 1,
+        "price": 6999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 555",
+      "phone": "085309001705",
+      "address_line1": "Jl. Melati No. 19 RT 01/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1681@example.com",
+    "items": [
+      {
+        "product_slug": "motorola-moto-g84-5g",
+        "variant_name": "256GB Viva Magenta",
+        "quantity": 1,
+        "price": 3949000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1681",
+      "phone": "083894296976",
+      "address_line1": "Jl. Cendrawasih No. 95 RT 04/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1979@example.com",
+    "items": [
+      {
+        "product_slug": "motorola-moto-g84-5g",
+        "variant_name": "128GB Viva Magenta",
+        "quantity": 1,
+        "price": 3599000
+      },
+      {
+        "product_slug": "google-pixel-8-pro",
+        "variant_name": "512GB Obsidian",
+        "quantity": 2,
+        "price": 21199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1979",
+      "phone": "087773902933",
+      "address_line1": "Jl. Gatot Subroto No. 128 RT 07/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1683@example.com",
+    "items": [
+      {
+        "product_slug": "asus-rog-phone-8-pro",
+        "variant_name": "512GB Silver Pink",
+        "quantity": 1,
+        "price": 20299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1683",
+      "phone": "084738518615",
+      "address_line1": "Jl. Pemuda No. 40 RT 09/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1315@example.com",
+    "items": [
+      {
+        "product_slug": "asus-rog-phone-8-pro",
+        "variant_name": "512GB Silver Pink",
+        "quantity": 2,
+        "price": 20299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1315",
+      "phone": "082894288983",
+      "address_line1": "Jl. Imam Bonjol No. 179 RT 10/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2012@example.com",
+    "items": [
+      {
+        "product_slug": "asus-rog-phone-8-pro",
+        "variant_name": "512GB Phantom Black",
+        "quantity": 1,
+        "price": 19999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2012",
+      "phone": "086981658555",
+      "address_line1": "Jl. Melati No. 137 RT 06/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer588@example.com",
+    "items": [
+      {
+        "product_slug": "asus-zenfone-10",
+        "variant_name": "256GB Black",
+        "quantity": 1,
+        "price": 10999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 588",
+      "phone": "085817242291",
+      "address_line1": "Jl. Pahlawan No. 141 RT 09/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2134@example.com",
+    "items": [
+      {
+        "product_slug": "asus-zenfone-10",
+        "variant_name": "512GB Black",
+        "quantity": 1,
+        "price": 12099000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2134",
+      "phone": "089141130837",
+      "address_line1": "Jl. Mangga No. 155 RT 10/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1081@example.com",
+    "items": [
+      {
+        "product_slug": "nothing-phone-2a",
+        "variant_name": "128GB Black",
+        "quantity": 1,
+        "price": 5499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1081",
+      "phone": "088810935145",
+      "address_line1": "Jl. Mangga No. 9 RT 07/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer222@example.com",
+    "items": [
+      {
+        "product_slug": "nothing-phone-2a",
+        "variant_name": "256GB Black",
+        "quantity": 1,
+        "price": 5949000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 222",
+      "phone": "081426804167",
+      "address_line1": "Jl. Rambutan No. 98 RT 06/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer75@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-z-fold5",
+        "variant_name": "512GB Phantom Black",
+        "quantity": 1,
+        "price": 35999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 75",
+      "phone": "081120419012",
+      "address_line1": "Jl. Flamboyan No. 67 RT 07/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer55@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-z-fold5",
+        "variant_name": "512GB Phantom Black",
+        "quantity": 2,
+        "price": 35999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 55",
+      "phone": "086121576183",
+      "address_line1": "Jl. Thamrin No. 181 RT 02/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer841@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-z-flip5",
+        "variant_name": "512GB Lavender",
+        "quantity": 1,
+        "price": 16999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 841",
+      "phone": "083137942561",
+      "address_line1": "Jl. Pemuda No. 138 RT 03/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer930@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-z-flip5",
+        "variant_name": "256GB Mint",
+        "quantity": 1,
+        "price": 15999000
+      },
+      {
+        "product_slug": "iphone-14",
+        "variant_name": "128GB Midnight",
+        "quantity": 2,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 930",
+      "phone": "084809085061",
+      "address_line1": "Jl. Mangga No. 113 RT 06/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2317@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-s23-fe",
+        "variant_name": "128GB Mint",
+        "quantity": 1,
+        "price": 9499000
+      },
+      {
+        "product_slug": "iphone-14-pro",
+        "variant_name": "128GB Space Black",
+        "quantity": 1,
+        "price": 18999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2317",
+      "phone": "082800563535",
+      "address_line1": "Jl. Gatot Subroto No. 85 RT 06/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer13@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-s23-fe",
+        "variant_name": "256GB Graphite",
+        "quantity": 1,
+        "price": 10199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 13",
+      "phone": "082772710531",
+      "address_line1": "Jl. Mawar No. 61 RT 07/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1952@example.com",
+    "items": [
+      {
+        "product_slug": "samsung-galaxy-s23-fe",
+        "variant_name": "256GB Graphite",
+        "quantity": 2,
+        "price": 10199000
+      },
+      {
+        "product_slug": "google-pixel-8a",
+        "variant_name": "128GB Bay",
+        "quantity": 1,
+        "price": 6499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1952",
+      "phone": "083684579361",
+      "address_line1": "Jl. Rambutan No. 64 RT 06/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2489@example.com",
+    "items": [
+      {
+        "product_slug": "xiaomi-14",
+        "variant_name": "1TB Black",
+        "quantity": 2,
+        "price": 14699000
+      },
+      {
+        "product_slug": "nokia-g60-5g",
+        "variant_name": "256GB Ice Blue",
+        "quantity": 2,
+        "price": 3699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2489",
+      "phone": "088468333784",
+      "address_line1": "Jl. Imam Bonjol No. 106 RT 04/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer330@example.com",
+    "items": [
+      {
+        "product_slug": "xiaomi-14",
+        "variant_name": "256GB Black",
+        "quantity": 1,
+        "price": 11999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 330",
+      "phone": "088702028060",
+      "address_line1": "Jl. Veteran No. 190 RT 09/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer377@example.com",
+    "items": [
+      {
+        "product_slug": "oppo-find-n3-flip",
+        "variant_name": "512GB Chic Black",
+        "quantity": 1,
+        "price": 14199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 377",
+      "phone": "082060643487",
+      "address_line1": "Jl. Mangga No. 169 RT 09/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2252@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-x-fold3-pro",
+        "variant_name": "1TB Black",
+        "quantity": 1,
+        "price": 27499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2252",
+      "phone": "085099976788",
+      "address_line1": "Jl. Merdeka No. 88 RT 08/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1151@example.com",
+    "items": [
+      {
+        "product_slug": "vivo-x-fold3-pro",
+        "variant_name": "1TB Black",
+        "quantity": 2,
+        "price": 27499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1151",
+      "phone": "082971840314",
+      "address_line1": "Jl. Cendrawasih No. 78 RT 10/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1797@example.com",
+    "items": [
+      {
+        "product_slug": "realme-12-pro-plus-5g",
+        "variant_name": "128GB Submarine Blue",
+        "quantity": 2,
+        "price": 6999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1797",
+      "phone": "089335334163",
+      "address_line1": "Jl. Merdeka No. 153 RT 07/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1411@example.com",
+    "items": [
+      {
+        "product_slug": "realme-12-pro-plus-5g",
+        "variant_name": "256GB Submarine Blue",
+        "quantity": 1,
+        "price": 7499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1411",
+      "phone": "084287000142",
+      "address_line1": "Jl. Sudirman No. 190 RT 06/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer960@example.com",
+    "items": [
+      {
+        "product_slug": "realme-12-pro-plus-5g",
+        "variant_name": "256GB Submarine Blue",
+        "quantity": 1,
+        "price": 7499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 960",
+      "phone": "081182819971",
+      "address_line1": "Jl. Imam Bonjol No. 33 RT 04/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2670@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14-pro-max",
+        "variant_name": "256GB Gold",
+        "quantity": 1,
+        "price": 21999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2670",
+      "phone": "088267126517",
+      "address_line1": "Jl. Thamrin No. 95 RT 02/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1200@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14-pro-max",
+        "variant_name": "256GB Space Black",
+        "quantity": 1,
+        "price": 21999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1200",
+      "phone": "082435305895",
+      "address_line1": "Jl. Kenanga No. 145 RT 01/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2321@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14-pro-max",
+        "variant_name": "512GB Space Black",
+        "quantity": 1,
+        "price": 23999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2321",
+      "phone": "085380709129",
+      "address_line1": "Jl. Dahlia No. 108 RT 05/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer977@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14-pro",
+        "variant_name": "512GB Space Black",
+        "quantity": 2,
+        "price": 22599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 977",
+      "phone": "086480667978",
+      "address_line1": "Jl. Anggrek No. 89 RT 01/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2679@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14-pro",
+        "variant_name": "512GB Space Black",
+        "quantity": 1,
+        "price": 22599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2679",
+      "phone": "082512613328",
+      "address_line1": "Jl. Sudirman No. 174 RT 05/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer782@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14-pro",
+        "variant_name": "128GB Space Black",
+        "quantity": 1,
+        "price": 18999000
+      },
+      {
+        "product_slug": "oppo-find-x7-ultra",
+        "variant_name": "1TB Ocean Blue",
+        "quantity": 2,
+        "price": 22199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 782",
+      "phone": "084050746455",
+      "address_line1": "Jl. Mangga No. 118 RT 07/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2094@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-14-plus",
+        "variant_name": "256GB Midnight",
+        "quantity": 1,
+        "price": 16099000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2094",
+      "phone": "087913360147",
+      "address_line1": "Jl. Imam Bonjol No. 9 RT 10/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer189@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-13",
+        "variant_name": "128GB Pink",
+        "quantity": 1,
+        "price": 10999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 189",
+      "phone": "086552489283",
+      "address_line1": "Jl. Dahlia No. 19 RT 01/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer827@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-13",
+        "variant_name": "128GB Midnight",
+        "quantity": 1,
+        "price": 10999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 827",
+      "phone": "084640291463",
+      "address_line1": "Jl. Melati No. 38 RT 06/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2431@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-13",
+        "variant_name": "128GB Blue",
+        "quantity": 1,
+        "price": 10999000
+      },
+      {
+        "product_slug": "poco-m6-pro-5g",
+        "variant_name": "256GB Black",
+        "quantity": 1,
+        "price": 3799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2431",
+      "phone": "087222860983",
+      "address_line1": "Jl. Merdeka No. 30 RT 04/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1843@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-se-gen-3",
+        "variant_name": "256GB Midnight",
+        "quantity": 1,
+        "price": 8699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1843",
+      "phone": "089762180182",
+      "address_line1": "Jl. Rambutan No. 62 RT 04/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1276@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-se-gen-3",
+        "variant_name": "64GB Starlight",
+        "quantity": 1,
+        "price": 7499000
+      },
+      {
+        "product_slug": "tecno-spark-20-pro-plus",
+        "variant_name": "128GB Dark Fantasy",
+        "quantity": 1,
+        "price": 2799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1276",
+      "phone": "086427799897",
+      "address_line1": "Jl. Melati No. 119 RT 01/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1002@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-se-gen-3",
+        "variant_name": "256GB Midnight",
+        "quantity": 1,
+        "price": 8699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1002",
+      "phone": "084744213553",
+      "address_line1": "Jl. Sudirman No. 80 RT 02/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1560@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-13-mini",
+        "variant_name": "128GB Starlight",
+        "quantity": 1,
+        "price": 9999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1560",
+      "phone": "084605967224",
+      "address_line1": "Jl. Flamboyan No. 128 RT 07/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2488@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-13-mini",
+        "variant_name": "128GB Green",
+        "quantity": 1,
+        "price": 9999000
+      },
+      {
+        "product_slug": "iphone-14",
+        "variant_name": "128GB Starlight",
+        "quantity": 1,
+        "price": 12999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2488",
+      "phone": "087409472372",
+      "address_line1": "Jl. Mangga No. 15 RT 02/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1093@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-13-mini",
+        "variant_name": "128GB Midnight",
+        "quantity": 2,
+        "price": 9999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1093",
+      "phone": "081253285398",
+      "address_line1": "Jl. Gatot Subroto No. 33 RT 09/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer256@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-12",
+        "variant_name": "64GB Black",
+        "quantity": 1,
+        "price": 8999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 256",
+      "phone": "084027929068",
+      "address_line1": "Jl. Pemuda No. 35 RT 09/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer113@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-12",
+        "variant_name": "64GB Black",
+        "quantity": 1,
+        "price": 8999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 113",
+      "phone": "087550045101",
+      "address_line1": "Jl. Merdeka No. 176 RT 05/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer148@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-11",
+        "variant_name": "64GB Black",
+        "quantity": 1,
+        "price": 6999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 148",
+      "phone": "082858812714",
+      "address_line1": "Jl. Pemuda No. 73 RT 06/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer481@example.com",
+    "items": [
+      {
+        "product_slug": "iphone-11",
+        "variant_name": "128GB Black",
+        "quantity": 2,
+        "price": 7699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 481",
+      "phone": "088652914209",
+      "address_line1": "Jl. Mawar No. 118 RT 10/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  }
+]

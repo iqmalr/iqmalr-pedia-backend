@@ -1,0 +1,618 @@
+[
+  {
+    "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+    "reviewer_email": "customer1914@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+    "reviewer_email": "customer2443@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+    "reviewer_email": "customer1868@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "mylove-sprei-motif-bunga-katun-cvc-180x200cm",
+    "reviewer_email": "customer2382@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "mylove-sprei-motif-bunga-katun-cvc-180x200cm",
+    "reviewer_email": "customer654@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "mylove-set-sprei-sarung-bantal-guling-3in1",
+    "reviewer_email": "customer668@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "kendra-sprei-katun-jepang-100-cotton-160x200",
+    "reviewer_email": "customer1963@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+    "reviewer_email": "customer672@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+    "reviewer_email": "customer51@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+    "reviewer_email": "customer365@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "bonita-sprei-microfiber-emboss-3d-160x200cm",
+    "reviewer_email": "customer845@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+    "reviewer_email": "customer1485@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+    "reviewer_email": "customer2172@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "ladyrose-sprei-katun-bamboo-180x200-king-size",
+    "reviewer_email": "customer811@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "ladyrose-quilted-comforter-set-5in1-queen",
+    "reviewer_email": "customer668@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "ladyrose-quilted-comforter-set-5in1-queen",
+    "reviewer_email": "customer1874@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "fata-sprei-waterproof-pelindung-kasur-160x200",
+    "reviewer_email": "customer2606@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "fata-selimut-microfiber-tebal-winter-200x220",
+    "reviewer_email": "customer1509@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "fata-selimut-microfiber-tebal-winter-200x220",
+    "reviewer_email": "customer2531@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "terry-palmer-handuk-mandi-premium-70x140cm",
+    "reviewer_email": "customer635@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "terry-palmer-handuk-muka-set-isi-3-34x75cm",
+    "reviewer_email": "customer2434@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "terry-palmer-handuk-sport-quick-dry-35x75cm",
+    "reviewer_email": "customer50@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+    "reviewer_email": "customer2172@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+    "reviewer_email": "customer355@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+    "reviewer_email": "customer213@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "essenza-tirai-shower-polyester-waterproof-180x200cm",
+    "reviewer_email": "customer2145@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "essenza-tirai-shower-polyester-waterproof-180x200cm",
+    "reviewer_email": "customer365@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "essenza-jubah-mandi-kimono-cotton-xl",
+    "reviewer_email": "customer1282@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "ikea-dvala-flat-sheet-150x250cm-white",
+    "reviewer_email": "customer1828@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "ikea-dvala-flat-sheet-150x250cm-white",
+    "reviewer_email": "customer1504@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+    "reviewer_email": "customer1026@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+    "reviewer_email": "customer1787@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+    "reviewer_email": "customer2681@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "ikea-salviken-bath-sheet-100x150cm",
+    "reviewer_email": "customer266@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "ikea-toftbo-bath-mat-50x80cm-grey",
+    "reviewer_email": "customer950@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+    "reviewer_email": "customer793@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+    "reviewer_email": "customer705@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "informa-set-handuk-egyptian-cotton-500gsm-4pcs",
+    "reviewer_email": "customer1868@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "olivia-sprei-polkadot-katun-cvc-120x200-single",
+    "reviewer_email": "customer1418@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "olivia-sprei-polkadot-katun-cvc-120x200-single",
+    "reviewer_email": "customer271@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+    "reviewer_email": "customer1649@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+    "reviewer_email": "customer694@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+    "reviewer_email": "customer760@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+    "reviewer_email": "customer1282@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+    "reviewer_email": "customer243@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "homyped-guling-latex-full-35x100cm",
+    "reviewer_email": "customer2558@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "homyped-guling-latex-full-35x100cm",
+    "reviewer_email": "customer864@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "homyped-guling-latex-full-35x100cm",
+    "reviewer_email": "customer2045@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "homyped-protector-kasur-waterproof-encasement",
+    "reviewer_email": "customer1815@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+    "reviewer_email": "customer762@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+    "reviewer_email": "customer1021@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+    "reviewer_email": "customer186@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "aero-weighted-blanket-7kg-150x200cm",
+    "reviewer_email": "customer190@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "graver-set-handuk-bamboo-fiber-3pcs-premium",
+    "reviewer_email": "customer1996@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "graver-set-handuk-bamboo-fiber-3pcs-premium",
+    "reviewer_email": "customer1158@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "graver-shower-curtain-peva-eco-friendly-180x180cm",
+    "reviewer_email": "customer2022@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "deko-prima-sprei-motif-kartun-anak-100x200x20",
+    "reviewer_email": "customer821@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "deko-prima-selimut-panel-bulu-halus-150x200",
+    "reviewer_email": "customer1724@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "prodesign-sprei-percale-hotel-style-200x200-super-king",
+    "reviewer_email": "customer2588@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "prodesign-sprei-percale-hotel-style-200x200-super-king",
+    "reviewer_email": "customer1873@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "prodesign-sprei-percale-hotel-style-200x200-super-king",
+    "reviewer_email": "customer882@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "prodesign-bath-towel-set-egyptian-cotton-600gsm-3pcs",
+    "reviewer_email": "customer1605@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "prodesign-bath-towel-set-egyptian-cotton-600gsm-3pcs",
+    "reviewer_email": "customer1273@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "prodesign-bath-towel-set-egyptian-cotton-600gsm-3pcs",
+    "reviewer_email": "customer1787@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+    "reviewer_email": "customer431@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+    "reviewer_email": "customer271@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "urban-icon-keset-rubber-anti-slip-60x40cm-door-mat",
+    "reviewer_email": "customer713@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "urban-icon-keset-rubber-anti-slip-60x40cm-door-mat",
+    "reviewer_email": "customer1874@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "west-elm-belgian-flax-linen-sheet-set-queen",
+    "reviewer_email": "customer1521@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "west-elm-sculpted-cable-knit-throw-blanket",
+    "reviewer_email": "customer105@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+    "reviewer_email": "customer1414@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+    "reviewer_email": "customer2427@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+    "reviewer_email": "customer1158@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "courts-handuk-set-keluarga-8pcs-mixed-sizes",
+    "reviewer_email": "customer821@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "courts-handuk-set-keluarga-8pcs-mixed-sizes",
+    "reviewer_email": "customer1860@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "expo-sprei-katun-egypt-400tc-180x200-king",
+    "reviewer_email": "customer1156@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "expo-sprei-katun-egypt-400tc-180x200-king",
+    "reviewer_email": "customer393@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "expo-selimut-down-alternative-220gsm-super-light",
+    "reviewer_email": "customer1704@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+    "reviewer_email": "customer1354@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "willow-waffle-weave-bath-towel-set-4pcs",
+    "reviewer_email": "customer625@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "nitori-sprei-double-gauze-cotton-160x200-japanese",
+    "reviewer_email": "customer1418@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "nitori-sprei-double-gauze-cotton-160x200-japanese",
+    "reviewer_email": "customer113@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "nitori-imabari-towel-gold-label-bath-63x120cm",
+    "reviewer_email": "customer2434@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "boxliving-organic-cotton-sheet-set-full",
+    "reviewer_email": "customer223@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "boxliving-organic-cotton-sheet-set-full",
+    "reviewer_email": "customer1914@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "boxliving-linen-waffle-bath-mat-50x80cm-set-2",
+    "reviewer_email": "customer2096@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "boxliving-linen-waffle-bath-mat-50x80cm-set-2",
+    "reviewer_email": "customer2186@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "boxliving-linen-waffle-bath-mat-50x80cm-set-2",
+    "reviewer_email": "customer2511@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  }
+]

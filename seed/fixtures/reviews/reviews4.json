@@ -1,0 +1,471 @@
+[
+  {
+    "product_slug": "kemeja-formal-putih-slim-fit-cotton-stretch",
+    "reviewer_email": "customer2655@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kemeja-formal-putih-slim-fit-cotton-stretch",
+    "reviewer_email": "customer1998@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kemeja-formal-biru-muda-light-blue-regular-fit",
+    "reviewer_email": "customer1198@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kemeja-formal-biru-dongker-navy-blue-executive",
+    "reviewer_email": "customer1238@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kemeja-formal-putih-classic-fit-non-iron-premium",
+    "reviewer_email": "customer1833@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kemeja-formal-pink-soft-rose-business-casual",
+    "reviewer_email": "customer1145@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "kemeja-formal-abu-abu-grey-melange-modern-professional",
+    "reviewer_email": "customer2496@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kemeja-formal-abu-abu-grey-melange-modern-professional",
+    "reviewer_email": "customer1777@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kemeja-formal-striping-putih-navy-banker-stripe",
+    "reviewer_email": "customer1193@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kemeja-formal-striping-putih-navy-banker-stripe",
+    "reviewer_email": "customer2063@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kemeja-formal-striping-putih-merah-power-stripe",
+    "reviewer_email": "customer1335@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kemeja-formal-ghingham-check-mini-navy-preppy",
+    "reviewer_email": "customer82@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kemeja-formal-egyptian-cotton-luxury-white",
+    "reviewer_email": "customer2548@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kemeja-formal-twill-putil-heavy-duty-executive",
+    "reviewer_email": "customer2073@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "kemeja-formal-twill-putil-heavy-duty-executive",
+    "reviewer_email": "customer1972@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "kemeja-formal-herringbone-blue-pattern-texture",
+    "reviewer_email": "customer136@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kemeja-formal-herringbone-blue-pattern-texture",
+    "reviewer_email": "customer1116@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "kemeja-formal-lengan-pendek-white-short-sleeve-office",
+    "reviewer_email": "customer1346@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kemeja-formal-lengan-pendek-white-short-sleeve-office",
+    "reviewer_email": "customer1937@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kemeja-formal-lengan-pendek-light-blue-daily-office",
+    "reviewer_email": "customer1124@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kemeja-formal-lengan-pendek-light-blue-daily-office",
+    "reviewer_email": "customer1893@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "kemeja-formal-lengan-pendek-light-blue-daily-office",
+    "reviewer_email": "customer1708@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kemeja-formal-french-cuff-double-cuff-white-luxe",
+    "reviewer_email": "customer702@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-formal-french-cuff-double-cuff-white-luxe",
+    "reviewer_email": "customer1745@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kemeja-formal-french-cuff-double-cuff-white-luxe",
+    "reviewer_email": "customer1674@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kemeja-formal-spread-collar-wide-collar-modern",
+    "reviewer_email": "customer1218@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kemeja-formal-spread-collar-wide-collar-modern",
+    "reviewer_email": "customer1601@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kemeja-formal-button-down-collar-ivy-league-style",
+    "reviewer_email": "customer1844@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kemeja-formal-button-down-collar-ivy-league-style",
+    "reviewer_email": "customer1871@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "kemeja-formal-tab-collar-executive-dress-shirt",
+    "reviewer_email": "customer1343@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kemeja-formal-tab-collar-executive-dress-shirt",
+    "reviewer_email": "customer2042@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "kemeja-formal-tab-collar-executive-dress-shirt",
+    "reviewer_email": "customer524@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "kemeja-formal-wing-tip-collar-tuxedo-shirt",
+    "reviewer_email": "customer2479@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-formal-wing-tip-collar-tuxedo-shirt",
+    "reviewer_email": "customer1880@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kemeja-formal-club-collar-round-collar-vintage-revival",
+    "reviewer_email": "customer1009@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "kemeja-formal-burgundy-wine-red-bold-statement",
+    "reviewer_email": "customer478@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kemeja-formal-burgundy-wine-red-bold-statement",
+    "reviewer_email": "customer1736@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "kemeja-formal-lavender-purple-sophisticated-modern",
+    "reviewer_email": "customer1708@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "kemeja-formal-black-black-tie-optional-event",
+    "reviewer_email": "customer979@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kemeja-formal-black-black-tie-optional-event",
+    "reviewer_email": "customer969@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "kemeja-formal-cream-off-white-warm-alternative",
+    "reviewer_email": "customer106@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kemeja-formal-windowpane-check-blue-white-grid",
+    "reviewer_email": "customer660@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "kemeja-formal-glen-plaid-subtle-heritage-pattern",
+    "reviewer_email": "customer1116@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kemeja-formal-pin-dot-micro-pattern-navy-base",
+    "reviewer_email": "customer529@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "kemeja-formal-dobby-textured-weave-white-premium",
+    "reviewer_email": "customer43@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kemeja-formal-slim-fit-stretch-navy-comfort-move",
+    "reviewer_email": "customer2025@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kemeja-formal-regular-fit-light-green-fresh-accent",
+    "reviewer_email": "customer263@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kemeja-formal-regular-fit-light-green-fresh-accent",
+    "reviewer_email": "customer1757@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kemeja-formal-regular-fit-light-green-fresh-accent",
+    "reviewer_email": "customer780@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kemeja-formal-cutaway-collar-extreme-spread-modern",
+    "reviewer_email": "customer1591@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kemeja-formal-penny-collar-small-round-casual-formal",
+    "reviewer_email": "customer602@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kemeja-formal-penny-collar-small-round-casual-formal",
+    "reviewer_email": "customer1261@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "kemeja-formal-penny-collar-small-round-casual-formal",
+    "reviewer_email": "customer191@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "kemeja-formal-tencel-blend-eco-friendly-sustainable",
+    "reviewer_email": "customer434@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "kemeja-formal-tencel-blend-eco-friendly-sustainable",
+    "reviewer_email": "customer1674@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kemeja-formal-tencel-blend-eco-friendly-sustainable",
+    "reviewer_email": "customer684@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kemeja-formal-linen-blend-summer-wedding-guest",
+    "reviewer_email": "customer250@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kemeja-formal-performance-coolmax-active-professional",
+    "reviewer_email": "customer1855@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kemeja-formal-performance-coolmax-active-professional",
+    "reviewer_email": "customer336@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "kemeja-formal-oxford-cloth-button-down-preppy-classic",
+    "reviewer_email": "customer1193@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kemeja-formal-oxford-cloth-button-down-preppy-classic",
+    "reviewer_email": "customer2665@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "kemeja-formal-peach-finish-ultra-soft-skin-friendly",
+    "reviewer_email": "customer2537@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "kemeja-formal-peach-finish-ultra-soft-skin-friendly",
+    "reviewer_email": "customer2655@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "kemeja-formal-teal-blue-ocean-depth-unique-color",
+    "reviewer_email": "customer2562@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "kemeja-formal-charcoal-grey-dark-professional-base",
+    "reviewer_email": "customer1456@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "kemeja-formal-powder-blue-sky-inspired-soft-tone",
+    "reviewer_email": "customer106@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kemeja-formal-powder-blue-sky-inspired-soft-tone",
+    "reviewer_email": "customer1972@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  }
+]

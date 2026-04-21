@@ -1,0 +1,534 @@
+[
+  {
+    "product_slug": "kopi-arabica-gayo-aceh-whole-bean-premium",
+    "reviewer_email": "customer1295@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kopi-arabica-gayo-aceh-whole-bean-premium",
+    "reviewer_email": "customer79@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "kopi-robusta-lampung-dark-roast-bubuk",
+    "reviewer_email": "customer1234@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+    "reviewer_email": "customer93@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kopi-susu-gula-aren-instant-sachet",
+    "reviewer_email": "customer2408@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "teh-hijau-green-tea-sencha-jepang",
+    "reviewer_email": "customer1378@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "teh-hijau-green-tea-sencha-jepang",
+    "reviewer_email": "customer952@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "teh-hitam-black-tea-earl-grey-classic",
+    "reviewer_email": "customer1072@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kopi-tubruk-java-preanger-coarse-ground",
+    "reviewer_email": "customer2307@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+    "reviewer_email": "customer659@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+    "reviewer_email": "customer79@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+    "reviewer_email": "customer1378@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kopi-arabica-kintamani-bali-single-origin",
+    "reviewer_email": "customer1158@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kopi-arabica-kintamani-bali-single-origin",
+    "reviewer_email": "customer577@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "kopi-espresso-blend-italia-style-beans",
+    "reviewer_email": "customer1022@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "teh-oolong-tie-guan-yin-iron-goddess",
+    "reviewer_email": "customer834@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "teh-oolong-tie-guan-yin-iron-goddess",
+    "reviewer_email": "customer10@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+    "reviewer_email": "customer863@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+    "reviewer_email": "customer1648@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "teh-puerh-aged-fermented-tea-cake",
+    "reviewer_email": "customer2392@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+    "reviewer_email": "customer359@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+    "reviewer_email": "customer5@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+    "reviewer_email": "customer185@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "kopi-cold-brew-concentrate-bottle-ready-to-drink",
+    "reviewer_email": "customer659@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "teh-celup-herbal-peppermint-refreshing",
+    "reviewer_email": "customer2150@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+    "reviewer_email": "customer899@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+    "reviewer_email": "customer841@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+    "reviewer_email": "customer949@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "kopi-sachet-exresso-3-in-1-original",
+    "reviewer_email": "customer636@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "teh-tarik-malaysian-style-powder-mix",
+    "reviewer_email": "customer1347@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kopi-arabica-papua-wamena-organic-certified",
+    "reviewer_email": "customer636@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "teh-putih-white-tea-silver-needle-premium",
+    "reviewer_email": "customer689@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "teh-putih-white-tea-silver-needle-premium",
+    "reviewer_email": "customer863@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "teh-putih-white-tea-silver-needle-premium",
+    "reviewer_email": "customer731@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+    "reviewer_email": "customer2482@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+    "reviewer_email": "customer577@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+    "reviewer_email": "customer1210@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+    "reviewer_email": "customer1871@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+    "reviewer_email": "customer55@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+    "reviewer_email": "customer5@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+    "reviewer_email": "customer2668@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "kopi-decaf-swiss-water-process-ground",
+    "reviewer_email": "customer949@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "kopi-decaf-swiss-water-process-ground",
+    "reviewer_email": "customer237@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "teh-chamomile-calming-sleep-aid-herbal",
+    "reviewer_email": "customer645@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "teh-chamomile-calming-sleep-aid-herbal",
+    "reviewer_email": "customer212@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "thai-milk-tea-powder-cha-yen-authentic",
+    "reviewer_email": "customer274@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+    "reviewer_email": "customer1347@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+    "reviewer_email": "customer1863@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+    "reviewer_email": "customer479@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+    "reviewer_email": "customer2219@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+    "reviewer_email": "customer285@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+    "reviewer_email": "customer1858@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kopi-arabica-ethiopia-yirgacheffe-light-roast",
+    "reviewer_email": "customer732@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kopi-arabica-ethiopia-yirgacheffe-light-roast",
+    "reviewer_email": "customer2144@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "teh-darjeeling-first-flush-black-tea",
+    "reviewer_email": "customer1506@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "teh-darjeeling-first-flush-black-tea",
+    "reviewer_email": "customer1419@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "teh-darjeeling-first-flush-black-tea",
+    "reviewer_email": "customer1054@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "kopi-v60-drip-bag-single-serve-filter",
+    "reviewer_email": "customer2294@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "teh-chai-masala-indian-spiced-milk-tea",
+    "reviewer_email": "customer2472@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+    "reviewer_email": "customer2402@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+    "reviewer_email": "customer10@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+    "reviewer_email": "customer1892@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kopi-latte-art-kit-barista-home-starter",
+    "reviewer_email": "customer1054@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "teh-green-tea-matcha-latte-powder-blend",
+    "reviewer_email": "customer2312@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "teh-green-tea-matcha-latte-powder-blend",
+    "reviewer_email": "customer821@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "teh-fruit-infusion-mixed-berries-vitamin",
+    "reviewer_email": "customer2224@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kopi-bubuk-instan-tanpa-gula-sugar-free",
+    "reviewer_email": "customer1489@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kopi-bubuk-instan-tanpa-gula-sugar-free",
+    "reviewer_email": "customer841@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "teh-celup-ekonomis-family-pack-value",
+    "reviewer_email": "customer1176@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "teh-celup-ekonomis-family-pack-value",
+    "reviewer_email": "customer899@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kopi-arabica-colombia-supremo-reserve",
+    "reviewer_email": "customer2668@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "teh-english-breakfast-full-bodied-strong",
+    "reviewer_email": "customer1871@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "teh-english-breakfast-full-bodied-strong",
+    "reviewer_email": "customer23@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kopi-sachet-kopi-hitam-strong-extra-bold",
+    "reviewer_email": "customer1029@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "teh-ginseng-panax-energy-boosting-herbal",
+    "reviewer_email": "customer543@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "teh-ginseng-panax-energy-boosting-herbal",
+    "reviewer_email": "customer1043@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  }
+]

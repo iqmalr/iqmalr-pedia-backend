@@ -1,0 +1,464 @@
+[
+  {
+    "product_slug": "polo-shirt-classic-navy-blue-premium",
+    "reviewer_email": "customer363@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "polo-shirt-classic-navy-blue-premium",
+    "reviewer_email": "customer554@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "polo-shirt-putih-bersih-essential",
+    "reviewer_email": "customer1987@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "polo-shirt-putih-bersih-essential",
+    "reviewer_email": "customer1825@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "polo-shirt-hitam-slim-fit-elegan",
+    "reviewer_email": "customer1257@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "polo-shirt-hitam-slim-fit-elegan",
+    "reviewer_email": "customer853@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "polo-shirt-hitam-slim-fit-elegan",
+    "reviewer_email": "customer2386@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "polo-shirt-merah-maroon-bold",
+    "reviewer_email": "customer1555@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "polo-shirt-abu-abu-muda-casual",
+    "reviewer_email": "customer1571@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "polo-shirt-abu-abu-muda-casual",
+    "reviewer_email": "customer706@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+    "reviewer_email": "customer294@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+    "reviewer_email": "customer1345@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+    "reviewer_email": "customer2589@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "polo-shirt-hijau-army-tactical-style",
+    "reviewer_email": "customer890@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "polo-shirt-coklat-khaki-earth-tone",
+    "reviewer_email": "customer919@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "polo-shirt-biru-dongker-professional",
+    "reviewer_email": "customer46@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "polo-shirt-biru-dongker-professional",
+    "reviewer_email": "customer2264@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "polo-shirt-orange-coral-vibrant",
+    "reviewer_email": "customer2377@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "polo-shirt-orange-coral-vibrant",
+    "reviewer_email": "customer1396@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "polo-shirt-ungu-royal-luxury",
+    "reviewer_email": "customer1544@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "polo-shirt-ungu-royal-luxury",
+    "reviewer_email": "customer1208@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "polo-shirt-pink-dusty-soft-aesthetic",
+    "reviewer_email": "customer1897@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "polo-shirt-tosca-teal-refreshing",
+    "reviewer_email": "customer1365@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "polo-shirt-tosca-teal-refreshing",
+    "reviewer_email": "customer1486@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "polo-shirt-cream-offwhite-minimalis",
+    "reviewer_email": "customer1220@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "polo-shirt-biru-denim-classic-rugged",
+    "reviewer_email": "customer1381@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "polo-shirt-hijau-mint-pastel-soft",
+    "reviewer_email": "customer508@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "polo-shirt-hijau-mint-pastel-soft",
+    "reviewer_email": "customer1471@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "polo-shirt-charcoal-grey-sophisticated",
+    "reviewer_email": "customer90@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "polo-shirt-burgundy-wine-rich",
+    "reviewer_email": "customer1237@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "polo-shirt-burgundy-wine-rich",
+    "reviewer_email": "customer2524@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "polo-shirt-biru-electric-bold-statement",
+    "reviewer_email": "customer1612@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "polo-shirt-biru-electric-bold-statement",
+    "reviewer_email": "customer2491@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "polo-shirt-olive-green-nature-inspired",
+    "reviewer_email": "customer275@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "polo-shirt-striped-navy-white-classic",
+    "reviewer_email": "customer1554@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "polo-shirt-striped-navy-white-classic",
+    "reviewer_email": "customer1820@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "polo-shirt-embroidered-logo-premium-black",
+    "reviewer_email": "customer1277@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "polo-shirt-embroidered-logo-premium-black",
+    "reviewer_email": "customer1387@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "polo-shirt-pocket-detail-casual-grey",
+    "reviewer_email": "customer105@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "polo-shirt-pocket-detail-casual-grey",
+    "reviewer_email": "customer1261@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "polo-shirt-contrast-collar-bold-red",
+    "reviewer_email": "customer72@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "polo-shirt-long-sleeve-classic-navy",
+    "reviewer_email": "customer116@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "polo-shirt-long-sleeve-classic-navy",
+    "reviewer_email": "customer1746@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "polo-shirt-dry-fit-sport-active-blue",
+    "reviewer_email": "customer72@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "polo-shirt-check-pattern-earth-brown",
+    "reviewer_email": "customer1446@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "polo-shirt-zipper-placket-modern-black",
+    "reviewer_email": "customer2640@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "polo-shirt-zipper-placket-modern-black",
+    "reviewer_email": "customer2184@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "polo-shirt-henley-style-casual-white",
+    "reviewer_email": "customer276@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "polo-shirt-henley-style-casual-white",
+    "reviewer_email": "customer1699@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "polo-shirt-color-block-teal-orange",
+    "reviewer_email": "customer2450@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "polo-shirt-mercerized-cotton-luxury-burgundy",
+    "reviewer_email": "customer142@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "polo-shirt-linen-blend-summer-beige",
+    "reviewer_email": "customer1471@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "polo-shirt-golf-performance-forest-green",
+    "reviewer_email": "customer2@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "polo-shirt-retro-vintage-wash-indigo",
+    "reviewer_email": "customer1257@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "polo-shirt-retro-vintage-wash-indigo",
+    "reviewer_email": "customer1697@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "polo-shirt-retro-vintage-wash-indigo",
+    "reviewer_email": "customer363@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "polo-shirt-double-stripe-preppy-navy",
+    "reviewer_email": "customer1897@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "polo-shirt-mesh-panel-athletic-charcoal",
+    "reviewer_email": "customer1764@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "polo-shirt-oxford-texture-solid-white",
+    "reviewer_email": "customer2565@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "polo-shirt-oxford-texture-solid-white",
+    "reviewer_email": "customer185@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "polo-shirt-oxford-texture-solid-white",
+    "reviewer_email": "customer1543@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "polo-shirt-tropical-print-hawaiian-blue",
+    "reviewer_email": "customer912@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "polo-shirt-tropical-print-hawaiian-blue",
+    "reviewer_email": "customer846@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "polo-shirt-tropical-print-hawaiian-blue",
+    "reviewer_email": "customer1849@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "polo-shirt-heavyweight-rugby-style-maroon",
+    "reviewer_email": "customer635@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "polo-shirt-tonal-camo-sage-green",
+    "reviewer_email": "customer1775@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  }
+]
