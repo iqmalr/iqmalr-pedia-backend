@@ -5,25 +5,35 @@ import (
 	"fmt"
 
 	"github.com/iqmalr/iqmalr-pedia/user-service/config"
-	"github.com/jackc/pgx/v5/pgxpool"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
 )
 
-type Pool struct {
-	*pgxpool.Pool
-}
-
-func Connect(ctx context.Context, cfg config.DatabaseConfig) (*Pool, error) {
-	pool, err := pgxpool.New(ctx, cfg.DSN())
+func Connect(ctx context.Context, cfg config.DatabaseConfig) (*gorm.DB, error) {
+	db, err := gorm.Open(postgres.Open(cfg.DSN()), &gorm.Config{
+		SkipDefaultTransaction: true,
+	})
 	if err != nil {
-		return nil, fmt.Errorf("pgxpool new: %w", err)
+		return nil, fmt.Errorf("gorm open: %w", err)
 	}
-	if err := pool.Ping(ctx); err != nil {
-		pool.Close()
+	sqlDB, err := db.DB()
+	if err != nil {
+		return nil, fmt.Errorf("gorm sql db: %w", err)
+	}
+	if err := sqlDB.PingContext(ctx); err != nil {
+		_ = sqlDB.Close()
 		return nil, fmt.Errorf("ping: %w", err)
 	}
-	return &Pool{Pool: pool}, nil
+	return db, nil
 }
 
-func (p *Pool) Ping(ctx context.Context) error {
-	return p.Pool.Ping(ctx)
+func Close(db *gorm.DB) error {
+	if db == nil {
+		return nil
+	}
+	sqlDB, err := db.DB()
+	if err != nil {
+		return err
+	}
+	return sqlDB.Close()
 }

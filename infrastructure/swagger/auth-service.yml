@@ -1,0 +1,942 @@
+openapi: 3.0.3
+
+info:
+  title: Auth Service API
+  version: 1.0.0
+  description: >
+    Authentication, authorization, and token management for IqmalrPedia.
+    Base URL: `/api/v1/auth`. Port: 8082.
+
+servers:
+  - url: http://localhost:8082
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong gateway)
+
+tags:
+  - name: Auth
+    description: Authentication and token operations
+  - name: System
+    description: Health and readiness probes
+
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT access token. Obtain via POST /api/v1/auth/login.
+        Include as: `Authorization: Bearer <access_token>`
+
+  # -------------------------------------------------------------------------
+  # Reusable schemas
+  # -------------------------------------------------------------------------
+  schemas:
+
+    # --- Request bodies ---
+
+    RegisterRequest:
+      type: object
+      required:
+        - email
+        - password
+        - confirm_password
+        - full_name
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 255
+          example: user@example.com
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          example: SecurePass123!
+        confirm_password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          example: SecurePass123!
+          description: Must match password field exactly.
+        full_name:
+          type: string
+          minLength: 3
+          maxLength: 255
+          example: John Doe
+        role:
+          type: string
+          enum: [customer, vendor]
+          default: customer
+          example: customer
+          description: Optional. Defaults to customer.
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        password:
+          type: string
+          minLength: 1
+          example: SecurePass123!
+        remember_me:
+          type: boolean
+          default: false
+          example: false
+          description: When true, extends refresh token expiry to 90 days.
+
+    RefreshRequest:
+      type: object
+      required:
+        - refresh_token
+      properties:
+        refresh_token:
+          type: string
+          example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+
+    ForgotPasswordRequest:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          format: email
+          example: user@example.com
+
+    ResetPasswordRequest:
+      type: object
+      required:
+        - token
+        - password
+        - confirm_password
+      properties:
+        token:
+          type: string
+          example: reset_token_from_email
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          example: NewSecurePass123!
+        confirm_password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          example: NewSecurePass123!
+
+    VerifyEmailRequest:
+      type: object
+      required:
+        - token
+      properties:
+        token:
+          type: string
+          example: verification_token_from_email
+
+    ResendVerificationRequest:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          format: email
+          example: user@example.com
+
+    # --- Domain objects ---
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        full_name:
+          type: string
+          example: John Doe
+        role:
+          type: string
+          enum: [customer, vendor, admin]
+          example: customer
+        is_verified:
+          type: boolean
+          example: true
+        avatar_url:
+          type: string
+          nullable: true
+          example: "https://cdn.iqmalrpedia.com/avatars/user.jpg"
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2025-01-18T15:00:00Z"
+
+    TokensResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        refresh_token:
+          type: string
+          example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        token_type:
+          type: string
+          example: Bearer
+        expires_in:
+          type: integer
+          format: int64
+          description: Seconds until the access token expires.
+          example: 900
+
+    # --- Response envelope helpers ---
+
+    Meta:
+      type: object
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-01-18T10:00:00Z"
+
+    ErrorDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          example: email
+        message:
+          type: string
+          example: email is required
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          example: VALIDATION_ERROR
+        message:
+          type: string
+          example: Validation failed
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ErrorDetail'
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          $ref: '#/components/schemas/Error'
+        meta:
+          $ref: '#/components/schemas/Meta'
+
+    # --- Typed success responses (matching dto wrapper structs) ---
+
+    RegisterSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: "Registration successful. Please verify your email."
+        data:
+          type: object
+          properties:
+            user:
+              $ref: '#/components/schemas/UserResponse'
+        meta:
+          $ref: '#/components/schemas/Meta'
+
+    LoginSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Login successful
+        data:
+          type: object
+          properties:
+            user:
+              $ref: '#/components/schemas/UserResponse'
+            tokens:
+              $ref: '#/components/schemas/TokensResponse'
+        meta:
+          $ref: '#/components/schemas/Meta'
+
+    RefreshSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Token refreshed successfully
+        data:
+          type: object
+          properties:
+            access_token:
+              type: string
+              example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+            refresh_token:
+              type: string
+              example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+            token_type:
+              type: string
+              example: Bearer
+            expires_in:
+              type: integer
+              format: int64
+              example: 900
+        meta:
+          $ref: '#/components/schemas/Meta'
+
+    MeSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: User retrieved successfully
+        data:
+          type: object
+          properties:
+            user:
+              $ref: '#/components/schemas/UserResponse'
+        meta:
+          $ref: '#/components/schemas/Meta'
+
+    SimpleSuccessResponse:
+      type: object
+      description: Success response with a null data field.
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Operation successful
+        data:
+          nullable: true
+          example: null
+        meta:
+          $ref: '#/components/schemas/Meta'
+
+    VerifyEmailSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Email verified successfully
+        data:
+          type: object
+          properties:
+            user:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  example: 550e8400-e29b-41d4-a716-446655440000
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                is_verified:
+                  type: boolean
+                  example: true
+        meta:
+          $ref: '#/components/schemas/Meta'
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+
+    ReadyResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ready
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+
+  # --- System ---
+
+  /health:
+    get:
+      tags: [System]
+      summary: Health check
+      description: Liveness probe. Returns 200 when the service process is running.
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is alive.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /ready:
+    get:
+      tags: [System]
+      summary: Readiness check
+      description: Readiness probe. Returns 200 when the service is ready to serve traffic.
+      operationId: readinessCheck
+      responses:
+        '200':
+          description: Service is ready.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadyResponse'
+
+  # --- Auth ---
+
+  /api/v1/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      description: >
+        Creates a new user account and sends an email verification link.
+        Rate limit: 5 requests per hour per IP.
+      operationId: register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              email: user@example.com
+              password: SecurePass123!
+              confirm_password: SecurePass123!
+              full_name: John Doe
+              role: customer
+      responses:
+        '201':
+          description: User registered. Email verification required before login.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterSuccessResponse'
+        '400':
+          description: Validation error (missing fields, password mismatch, etc.).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VALIDATION_ERROR
+                  message: Validation failed
+                  details:
+                    - field: email
+                      message: email must be a valid email address
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '409':
+          description: Email already registered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: CONFLICT
+                  message: Email already registered
+                  details:
+                    - field: email
+                      message: This email is already in use
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '429':
+          description: Rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login
+      description: >
+        Authenticates a user and returns a JWT access token and refresh token.
+        Rate limit: 5 attempts per 10 minutes per IP (brute-force protection).
+        After 5 failed attempts the account is locked for 15 minutes.
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              email: user@example.com
+              password: SecurePass123!
+              remember_me: false
+      responses:
+        '200':
+          description: Login successful. Access and refresh tokens returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginSuccessResponse'
+        '400':
+          description: Validation error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Invalid credentials.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: INVALID_CREDENTIALS
+                  message: Invalid email or password
+                  details:
+                    - field: ""
+                      message: "4 attempts remaining"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '403':
+          description: Email not verified.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: EMAIL_NOT_VERIFIED
+                  message: Please verify your email before logging in
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '423':
+          description: Account temporarily locked after too many failed attempts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: ACCOUNT_LOCKED
+                  message: Account temporarily locked due to multiple failed login attempts
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '429':
+          description: Rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout
+      description: >
+        Invalidates the current access token and the associated refresh token.
+        The token is blacklisted in Redis until it expires.
+      operationId: logout
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Logout successful. Tokens revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimpleSuccessResponse'
+              example:
+                success: true
+                message: Logout successful
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '401':
+          description: Missing or invalid access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      description: >
+        Issues a new access token (and rotates the refresh token) using a valid refresh token.
+        Refresh tokens are single-use — the old token is blacklisted on success.
+      operationId: refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+            example:
+              refresh_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      responses:
+        '200':
+          description: New access and refresh tokens returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshSuccessResponse'
+        '400':
+          description: Validation error (missing refresh_token).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Refresh token invalid, expired, or blacklisted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: TOKEN_BLACKLISTED
+                  message: Refresh token has been revoked
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+
+  /api/v1/auth/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Forgot password
+      description: >
+        Sends a password reset link to the given email address if an account exists.
+        Response is always 200 to prevent email enumeration.
+        Rate limit: 3 requests per hour per IP.
+      operationId: forgotPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+            example:
+              email: user@example.com
+      responses:
+        '200':
+          description: >
+            Request accepted. If the email is registered, a reset link is sent.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimpleSuccessResponse'
+              example:
+                success: true
+                message: "If the email exists, a password reset link has been sent"
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '400':
+          description: Validation error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/auth/reset-password:
+    post:
+      tags: [Auth]
+      summary: Reset password
+      description: >
+        Resets the user's password using the token from the reset email.
+        NOTE: This endpoint is not yet implemented and returns 501.
+      operationId: resetPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+            example:
+              token: abc123resettoken
+              password: NewSecurePass123!
+              confirm_password: NewSecurePass123!
+      responses:
+        '200':
+          description: Password reset successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimpleSuccessResponse'
+              example:
+                success: true
+                message: "Password reset successful. Please login with your new password."
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '400':
+          description: Invalid or expired reset token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VALIDATION_ERROR
+                  message: Invalid or expired reset token
+                  details:
+                    - field: token
+                      message: Token has expired
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '501':
+          description: Not yet implemented.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/auth/verify-email:
+    post:
+      tags: [Auth]
+      summary: Verify email
+      description: >
+        Verifies a user's email address using the token from the verification email.
+      operationId: verifyEmail
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+            example:
+              token: abc123verificationtoken
+      responses:
+        '200':
+          description: Email verified successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyEmailSuccessResponse'
+        '400':
+          description: Token missing or structurally invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '410':
+          description: Token expired or already used.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VALIDATION_ERROR
+                  message: Verification token has expired
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+
+  /api/v1/auth/resend-verification:
+    post:
+      tags: [Auth]
+      summary: Resend verification email
+      description: >
+        Re-sends the email verification link to the given address if the account
+        exists and is not yet verified.
+        Response is always 200 to prevent email enumeration.
+        Rate limit: 3 requests per hour per IP.
+      operationId: resendVerification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendVerificationRequest'
+            example:
+              email: user@example.com
+      responses:
+        '200':
+          description: >
+            Request accepted. If the account exists and is unverified, a new
+            verification email has been sent.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimpleSuccessResponse'
+              example:
+                success: true
+                message: "If the email exists and is not verified, a verification email has been sent"
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+        '400':
+          description: Validation error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current user
+      description: >
+        Returns the profile of the authenticated user extracted from the JWT.
+      operationId: getMe
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Current user returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeSuccessResponse'
+        '401':
+          description: Missing, invalid, or expired access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: UNAUTHORIZED
+                  message: Authentication required
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  timestamp: "2025-01-18T10:00:00Z"
+
+  /api/v1/auth/google:
+    get:
+      tags: [Auth]
+      summary: Initiate Google OAuth
+      description: >
+        Redirects the browser to the Google OAuth consent screen.
+        This endpoint is used by the frontend to start the OAuth flow;
+        it is not suitable for direct API calls.
+      operationId: googleInit
+      responses:
+        '302':
+          description: Redirect to Google OAuth consent screen.
+
+  /api/v1/auth/google/callback:
+    get:
+      tags: [Auth]
+      summary: Google OAuth callback
+      description: >
+        Handles the OAuth callback from Google. On success the user is logged in
+        (or created) and tokens are returned. This endpoint is called by Google,
+        not directly by the frontend.
+      operationId: googleCallback
+      parameters:
+        - name: code
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Authorization code returned by Google.
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+          description: CSRF state parameter.
+      responses:
+        '200':
+          description: OAuth login successful. Tokens returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginSuccessResponse'
+        '400':
+          description: Missing or invalid OAuth code/state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: OAuth authentication failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'

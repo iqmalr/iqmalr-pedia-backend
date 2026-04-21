@@ -421,7 +421,7 @@ Buat pesanan baru.
   "billing_address_id": "billing-address-id",
   "shipping_method_id": "shipping-method-id",
   "payment_method": "bank_transfer",
-  "payment_gateway": "midtrans",
+  "payment_gateway": "stripe",
   "coupon_code": "DISKON10",
   "notes": "Tolong packing yang rapi ya",
   "items": [
@@ -476,7 +476,7 @@ Buat pesanan baru.
     "payment": {
       "id": "payment-001",
       "payment_method": "bank_transfer",
-      "payment_gateway": "midtrans",
+      "payment_gateway": "stripe",
       "amount": 27500000,
       "status": "pending",
       "va_number": "8810012345678901",
@@ -571,7 +571,7 @@ Detail pesanan.
       {
         "id": "payment-001",
         "payment_method": "bank_transfer",
-        "payment_gateway": "midtrans",
+        "payment_gateway": "stripe",
         "amount": 27500000,
         "status": "paid",
         "paid_at": "2025-01-18T11:00:00Z",
@@ -877,7 +877,7 @@ Proses pembayaran.
     "order_id": "order-id",
     "order_number": "ORD-20250118-0001",
     "payment_method": "bank_transfer",
-    "payment_gateway": "midtrans",
+    "payment_gateway": "stripe",
     "amount": 27500000,
     "status": "pending",
     "va_number": "8810012345678901",

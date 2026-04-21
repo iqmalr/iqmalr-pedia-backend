@@ -6,37 +6,26 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
+	"gorm.io/gorm"
 )
 
 type EmailVerificationRepository struct {
-	pool *pgxpool.Pool
+	db *gorm.DB
 }
 
-func NewEmailVerificationRepository(pool *pgxpool.Pool) *EmailVerificationRepository {
-	return &EmailVerificationRepository{pool: pool}
+func NewEmailVerificationRepository(db *gorm.DB) *EmailVerificationRepository {
+	return &EmailVerificationRepository{db: db}
 }
 
 func (r *EmailVerificationRepository) Create(ctx context.Context, t *domain.EmailVerificationToken) error {
-	query := `
-		INSERT INTO email_verification_tokens (id, user_id, token_hash, email, expires_at, created_at)
-		VALUES ($1, $2, $3, $4, $5, NOW())
-	`
-	_, err := r.pool.Exec(ctx, query, t.ID, t.UserID, t.TokenHash, t.Email, t.ExpiresAt)
-	return err
+	return r.db.WithContext(ctx).Create(t).Error
 }
 
 func (r *EmailVerificationRepository) GetByTokenHash(ctx context.Context, tokenHash string) (*domain.EmailVerificationToken, error) {
-	query := `
-		SELECT id, user_id, token_hash, email, expires_at, used_at, used_ip_address, created_at
-		FROM email_verification_tokens
-		WHERE token_hash = $1 AND used_at IS NULL
-	`
 	var t domain.EmailVerificationToken
-	err := r.pool.QueryRow(ctx, query, tokenHash).Scan(
-		&t.ID, &t.UserID, &t.TokenHash, &t.Email, &t.ExpiresAt, &t.UsedAt, &t.UsedIPAddress, &t.CreatedAt,
-	)
+	err := r.db.WithContext(ctx).
+		Where("token_hash = ? AND used_at IS NULL", tokenHash).
+		First(&t).Error
 	if err != nil {
 		return nil, err
 	}
@@ -44,22 +33,16 @@ func (r *EmailVerificationRepository) GetByTokenHash(ctx context.Context, tokenH
 }
 
 func (r *EmailVerificationRepository) MarkUsed(ctx context.Context, id uuid.UUID, ipAddress *string) error {
-	query := `UPDATE email_verification_tokens SET used_at = $1, used_ip_address = $2 WHERE id = $3`
-	_, err := r.pool.Exec(ctx, query, time.Now(), ipAddress, id)
-	return err
+	return r.db.WithContext(ctx).Model(&domain.EmailVerificationToken{}).Where("id = ?", id).Updates(map[string]interface{}{
+		"used_at":           time.Now(),
+		"used_ip_address": ipAddress,
+	}).Error
 }
 
 func (r *EmailVerificationRepository) DeleteByUserID(ctx context.Context, userID uuid.UUID) error {
-	_, err := r.pool.Exec(ctx, `DELETE FROM email_verification_tokens WHERE user_id = $1`, userID)
-	return err
+	return r.db.WithContext(ctx).Where("user_id = ?", userID).Delete(&domain.EmailVerificationToken{}).Error
 }
 
 func (r *EmailVerificationRepository) DeleteByID(ctx context.Context, id uuid.UUID) error {
-	_, err := r.pool.Exec(ctx, `DELETE FROM email_verification_tokens WHERE id = $1`, id)
-	return err
-}
-
-// IsErrNoRows helps callers check for not found
-func IsErrNoRows(err error) bool {
-	return err != nil && (err == pgx.ErrNoRows)
+	return r.db.WithContext(ctx).Where("id = ?", id).Delete(&domain.EmailVerificationToken{}).Error
 }

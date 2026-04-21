@@ -8,13 +8,34 @@ import (
 	"github.com/google/uuid"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/domain"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/dto"
+	"github.com/iqmalr/iqmalr-pedia/auth-service/internal/event"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/jwt"
 	"github.com/iqmalr/iqmalr-pedia/auth-service/pkg/password"
-	"github.com/jackc/pgx/v5"
+	"gorm.io/gorm"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 	"testing"
 )
+
+// noopUserClient is a UserStatusChecker that always returns active, used in tests
+// that are not specifically testing ban-check behaviour.
+type noopUserClient struct{}
+
+func (n *noopUserClient) CheckActive(_ context.Context, _ string) (bool, string, error) {
+	return true, "active", nil
+}
+
+// newAuthServiceForTest constructs an AuthService with a no-op user client and nop logger,
+// keeping existing test signatures compact.
+func newAuthServiceForTest(
+	userRepo UserRepository,
+	refreshRepo RefreshTokenRepository,
+	evRepo EmailVerificationRepository,
+	jwtMgr JWTManager,
+) *AuthService {
+	return NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr, &noopUserClient{}, &event.NoopPublisher{}, zap.NewNop())
+}
 
 // mockUserRepo mengimplementasikan UserRepository untuk testing.
 type mockUserRepo struct {
@@ -43,7 +64,7 @@ func (m *mockUserRepo) UpdateLastLogin(ctx context.Context, id uuid.UUID) error 
 }
 
 func (m *mockUserRepo) GetByGoogleID(ctx context.Context, googleID string) (*domain.User, error) {
-	return nil, pgx.ErrNoRows
+	return nil, gorm.ErrRecordNotFound
 }
 
 func (m *mockUserRepo) UpdateVerified(ctx context.Context, id uuid.UUID, verified bool) error {
@@ -158,11 +179,11 @@ func (m *mockJWT) AccessExpirySeconds() int64 {
 }
 
 func TestAuthService_Register_Success(t *testing.T) {
-	userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows}
+	userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound}
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{accessExp: time.Now().Add(time.Hour), refreshExp: time.Now().Add(24 * time.Hour)}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.RegisterRequest{
@@ -188,7 +209,7 @@ func TestAuthService_Register_EmailExists(t *testing.T) {
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.RegisterRequest{
@@ -209,7 +230,7 @@ func TestAuthService_Register_InvalidEmail(t *testing.T) {
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.RegisterRequest{
@@ -228,11 +249,11 @@ func TestAuthService_Register_InvalidEmail(t *testing.T) {
 func TestAuthService_Register_RoleVendorAndAdmin(t *testing.T) {
 	for _, role := range []string{"vendor", "admin"} {
 		t.Run(role, func(t *testing.T) {
-			userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows}
+			userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound}
 			refreshRepo := &mockRefreshRepo{}
 			jwtMgr := &mockJWT{}
 			evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 			ctx := context.Background()
 
 			req := dto.RegisterRequest{
@@ -252,11 +273,11 @@ func TestAuthService_Register_RoleVendorAndAdmin(t *testing.T) {
 }
 
 func TestAuthService_Register_CreateError(t *testing.T) {
-	userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows, createErr: errors.New("db error")}
+	userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound, createErr: errors.New("db error")}
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.RegisterRequest{
@@ -288,7 +309,7 @@ func TestAuthService_Login_Success(t *testing.T) {
 	exp := time.Now().Add(time.Hour)
 	jwtMgr := &mockJWT{accessExp: exp, refreshExp: time.Now().Add(24 * time.Hour), expirySeconds: 3600}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.LoginRequest{Email: "user@example.com", Password: "password123"}
@@ -303,11 +324,11 @@ func TestAuthService_Login_Success(t *testing.T) {
 }
 
 func TestAuthService_Login_UserNotFound(t *testing.T) {
-	userRepo := &mockUserRepo{getByEmailErr: pgx.ErrNoRows}
+	userRepo := &mockUserRepo{getByEmailErr: gorm.ErrRecordNotFound}
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.LoginRequest{Email: "nobody@example.com", Password: "password123"}
@@ -325,7 +346,7 @@ func TestAuthService_Login_UserInactive(t *testing.T) {
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.LoginRequest{Email: "user@example.com", Password: "wrong"}
@@ -345,7 +366,7 @@ func TestAuthService_Login_WrongPassword(t *testing.T) {
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	req := dto.LoginRequest{Email: "user@example.com", Password: "wrongpassword"}
@@ -365,7 +386,7 @@ func TestAuthService_Login_WithDeviceInfo(t *testing.T) {
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	ip := "192.168.1.1"
@@ -390,7 +411,7 @@ func TestAuthService_GetUserFromAccessToken_Success(t *testing.T) {
 	jwtMgr := &mockJWT{accessClaims: claims}
 
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	resp, err := svc.GetUserFromAccessToken(ctx, "valid-token")
@@ -405,7 +426,7 @@ func TestAuthService_GetUserFromAccessToken_InvalidToken(t *testing.T) {
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{validateAccessErr: errors.New("invalid")}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	resp, err := svc.GetUserFromAccessToken(ctx, "bad-token")
@@ -423,7 +444,7 @@ func TestAuthService_GetUserFromAccessToken_UserInactive(t *testing.T) {
 	jwtMgr := &mockJWT{accessClaims: claims}
 
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	resp, err := svc.GetUserFromAccessToken(ctx, "valid-token")
@@ -444,7 +465,7 @@ func TestAuthService_Refresh_Success(t *testing.T) {
 	jwtMgr := &mockJWT{refreshClaims: refreshClaims, expirySeconds: 900}
 
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	resp, err := svc.Refresh(ctx, "valid-refresh-token")
@@ -460,7 +481,7 @@ func TestAuthService_Refresh_InvalidToken(t *testing.T) {
 	refreshRepo := &mockRefreshRepo{}
 	jwtMgr := &mockJWT{validateRefreshErr: errors.New("invalid")}
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	resp, err := svc.Refresh(ctx, "bad-refresh")
@@ -471,13 +492,13 @@ func TestAuthService_Refresh_InvalidToken(t *testing.T) {
 func TestAuthService_Refresh_NotFoundInDB(t *testing.T) {
 	userID := uuid.Must(uuid.NewV7())
 	userRepo := &mockUserRepo{}
-	refreshRepo := &mockRefreshRepo{getByHashErr: pgx.ErrNoRows}
+	refreshRepo := &mockRefreshRepo{getByHashErr: gorm.ErrRecordNotFound}
 	refreshClaims := &jwt.RefreshClaims{}
 	refreshClaims.Subject = userID.String()
 	jwtMgr := &mockJWT{refreshClaims: refreshClaims}
 
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	resp, err := svc.Refresh(ctx, "valid-but-unknown-refresh")
@@ -497,7 +518,7 @@ func TestAuthService_Refresh_UserInactive(t *testing.T) {
 	jwtMgr := &mockJWT{refreshClaims: refreshClaims}
 
 	evRepo := &mockEvRepo{}
-	svc := NewAuthService(userRepo, refreshRepo, evRepo, jwtMgr)
+	svc := newAuthServiceForTest(userRepo, refreshRepo, evRepo, jwtMgr)
 	ctx := context.Background()
 
 	resp, err := svc.Refresh(ctx, "valid-refresh")
@@ -527,7 +548,7 @@ func Test_strPtr(t *testing.T) {
 }
 
 func Test_isNotFound(t *testing.T) {
-	assert.True(t, isNotFound(pgx.ErrNoRows))
+	assert.True(t, isNotFound(gorm.ErrRecordNotFound))
 	assert.False(t, isNotFound(nil))
 	assert.False(t, isNotFound(errors.New("other")))
 }

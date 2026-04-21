@@ -11,8 +11,8 @@
 | Repo FE ()         | https://github.com/iqmalr/      |
 | Type         | Multi-Vendor E-Commerce Platform |
 | Tech Stack   | Go (Golang) + Gin Framework      |
-| Version      | 1.0.0                            |
-| Last Updated | 2026-03-03                       |
+| Version      | 1.1.0                            |
+| Last Updated | 2026-04-15                       |
 
 ---
 
@@ -84,6 +84,7 @@
 | Promotion          | `08-promotion-database.md`    | `08-promotion-service-api.md`    | `03-transaction-flow-sequence.md` | M5  |
 | Notification       | `09-notification-database.md` | `09-notification-service-api.md` | -                                 | M5  |
 | Media (Cloudinary) | `10-media-database.md`        | `10-media-service-api.md`        | -                                 | M2  |
+| Admin & Reporting  | `12-admin-database.md`        | `13-admin-service-api.md`        | -                                 | M6  |
 
 ---
 
@@ -134,6 +135,13 @@
 │ Port: 8087  │          │ Port: 8088  │          │ Port: 8089  │
 └──────┬──────┘          └──────┬──────┘          └──────┬──────┘
        │                        │                        │
+       ▼                        ▼                        │
+┌─────────────┐          ┌─────────────┐                 │
+│ Media Svc   │          │ Admin Svc   │                 │
+│ (Go/Gin)    │          │ (Go/Gin)    │                 │
+│ Port: 8090  │          │ Port: 8091  │                 │
+└──────┬──────┘          └──────┬──────┘                 │
+       │                        │                        │
        └────────────────────────┼────────────────────────┘
                                 │
                                 ▼
@@ -145,25 +153,27 @@
 │  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘         │
 │                                                                              │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
-│  │ Cloudinary  │  │ Kubernetes  │  │ Prometheus/ │  │   k6        │         │
-│  │  (Media)    │  │  (Deploy)   │  │   Grafana   │  │ (Load Test) │         │
+│  │ Cloudinary  │  │ Kubernetes  │  │ Prometheus/ │  │ Loki/       │         │
+│  │  (Media)    │  │ (K3s/VPS)   │  │  Grafana    │  │ Promtail    │         │
 │  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘         │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Microservices Overview
 
-| Service                  | Port | Database        | Description                               |
-| ------------------------ | ---- | --------------- | ----------------------------------------- |
-| **Auth Service**         | 8081 | auth_db         | Authentication, authorization, JWT tokens |
-| **User Service**         | 8082 | user_db         | User profiles, addresses, preferences     |
-| **Vendor Service**       | 8083 | vendor_db       | Vendor management, verification, payouts  |
-| **Product Service**      | 8084 | product_db      | Products, variants, categories, inventory |
-| **Search Service**       | 8085 | -               | Elasticsearch integration, search API     |
-| **Transaction Service**  | 8086 | transaction_db  | Orders, payments, cart, checkout          |
-| **Shipping Service**     | 8087 | shipping_db     | Shipping rates, tracking, RajaOngkir      |
-| **Promotion Service**    | 8088 | promotion_db    | Promotions, vouchers, loyalty points      |
-| **Notification Service** | 8089 | notification_db | Email, push, SMS, in-app notifications    |
+| Service                  | Port | Database        | Description                                    | Status |
+| ------------------------ | ---- | --------------- | ---------------------------------------------- | ------ |
+| **Auth Service**         | 8081 | auth_db         | Authentication, authorization, JWT tokens      | Done   |
+| **User Service**         | 8082 | user_db         | User profiles, addresses, preferences          | Done   |
+| **Vendor Service**       | 8083 | vendor_db       | Vendor management, verification, payouts       | Done   |
+| **Product Service**      | 8084 | product_db      | Products, variants, categories, inventory      | Done   |
+| **Search Service**       | 8085 | search_db       | Elasticsearch integration, search API          | Done   |
+| **Transaction Service**  | 8086 | transaction_db  | Orders, payments, cart, checkout               | Active |
+| **Shipping Service**     | 8087 | shipping_db     | RajaOngkir rates, province/city, address validation | Done |
+| **Promotion Service**    | 8088 | promotion_db    | Coupons, flash sales, vouchers, loyalty points | Done   |
+| **Notification Service** | 8089 | notification_db | Email (Mailtrap), in-app notifications         | Done   |
+| **Media Service**        | 8090 | media_db        | Cloudinary upload, image variants, RBAC        | Done   |
+| **Admin Service**        | 8091 | admin_db        | Admin dashboard, reports, moderation, RBAC     | Done   |
 
 ---
 
@@ -173,11 +183,11 @@
 
 | Component                   | Technology                  | Version   | Notes                               |
 | --------------------------- | --------------------------- | --------- | ----------------------------------- |
-| **Language**                | **Go (Golang)**             | **1.22+** | High performance, concurrent        |
+| **Language**                | **Go (Golang)**             | **1.26**  | High performance, concurrent        |
 | **HTTP Framework**          | **Gin**                     | **v1.9+** | Fast, minimalist web framework      |
 | **Database Driver**         | **pgx**                     | v5        | High-performance PostgreSQL driver  |
 | **ORM / Query Builder**     | **GORM**                    | v1.25     | (Opsional) Bisa diganti SQLC/Ent    |
-| **Dependency Injection**    | **Google Wire**             | v0.5      | Compile-time dependency injection   |
+| **Dependency Injection**    | **Manual (cmd/main.go)**    | -         | Simple constructor injection        |
 | **Configuration**           | **Viper**                   | v1.18     | Environment variables, config files |
 | **Validation**              | **go-playground/validator** | v10       | Tag-based validation                |
 | **Security (Sanitization)** | **Bluemonday**              | latest    | HTML sanitization (Anti-XSS)        |
@@ -217,14 +227,14 @@
 
 ### External Services
 
-| Service          | Purpose             |
-| ---------------- | ------------------- |
-| Midtrans         | Payment Gateway     |
-| RajaOngkir       | Shipping Rates      |
-| SendGrid         | Transactional Email |
-| Twilio           | SMS Notifications   |
-| Firebase         | Push Notifications  |
-| Google Analytics | Analytics           |
+| Service              | Purpose                                | Status      |
+| -------------------- | -------------------------------------- | ----------- |
+| **RajaOngkir**       | Domestic shipping rates & city data    | Integrated  |
+| **Cloudinary**       | Media upload, transformation, CDN      | Integrated  |
+| **Mailtrap**         | Transactional email (dev/staging)      | Integrated  |
+| Stripe               | Payment gateway                        | Planned (M7)|
+| Google Analytics     | Analytics                              | Planned (M7)|
+| Sentry               | Error tracking                         | Planned (M8)|
 
 ---
 
@@ -233,51 +243,41 @@
 ### Go Monorepo Structure (Recommended)
 
 ```
-iqmalrpedia/
-├── apps/
-│   ├── customer-web/          # Next.js - Customer frontend
-│   ├── vendor-web/            # Next.js - Vendor dashboard
-│   └── admin-web/             # Next.js - Admin dashboard
+iqmalr-pedia/
+├── services/                  # Backend Microservices (Go 1.26 + Gin)
+│   ├── auth-service/          # Port 8081 — JWT, OAuth, sessions
+│   ├── user-service/          # Port 8082 — profiles, addresses
+│   ├── vendor-service/        # Port 8083 — vendor management
+│   ├── product-service/       # Port 8084 — products, categories, reviews
+│   ├── search-service/        # Port 8085 — Elasticsearch search & suggest
+│   ├── transaction-service/   # Port 8086 — orders, payments, cart, checkout
+│   ├── shipping-service/      # Port 8087 — RajaOngkir, shipping cost
+│   ├── promotion-service/     # Port 8088 — coupons, flash sales, loyalty
+│   ├── notification-service/  # Port 8089 — email (Mailtrap)
+│   ├── media-service/         # Port 8090 — Cloudinary upload, variants
+│   └── admin-service/         # Port 8091 — dashboard, reports, moderation
 │
-├── services/                  # Backend Microservices (Go)
-│   ├── auth-service/
-│   ├── user-service/
-│   ├── product-service/
-│   ├── vendor-service/
-│   ├── transaction-service/
-│   ├── shipping-service/
-│   ├── promotion-service/
-│   ├── notification-service/
-│   └── search-service/
+├── iqmalr-pedia-docs/         # Project Documentation
+│   ├── api-contracts/         # API endpoint specs per service
+│   ├── database-schema/       # Database schema docs per service
+│   ├── prd-milestones/        # PRD per milestone (M1-M8)
+│   └── sequence-diagrams/     # Flow diagrams
 │
-├── pkg/                       # Shared Libraries (Global)
-│   ├── sanitizer/             # Bluemonday policies
-│   ├── middleware/            # Auth, RateLimiter, Logging
-│   ├── config/                # Config loader (Viper)
-│   ├── logger/                # Zap setup
-│   ├── utils/                 # Helper functions
-│   └── validator/             # Custom validators
-│
-├── api/                       # API Definitions
-│   └── swagger/               # OpenAPI/Swagger specs (YAML/JSON)
-│
-├── scripts/
-│   ├── k6/                    # k6 Load Test Scripts
-│   ├── sql/                   # Raw SQL queries
-│   └── makefiles/             # Build scripts
+├── tests/
+│   └── k6/                    # k6 load test scripts (auth, search, shipping, etc.)
 │
 ├── infrastructure/
-│   ├── k8s/                   # Kubernetes manifests
-│   ├── docker/                # Dockerfiles
-│   └── ansible/               # Server provisioning (Opsional)
+│   ├── docker/                # Docker configs (Kong, Postgres init)
+│   ├── k8s/                   # Kubernetes manifests (Kustomize)
+│   │   ├── base/              # Namespace, ConfigMap, Secrets, Deployments
+│   │   └── overlays/          # dev/ and prod/ patches
+│   ├── prometheus/            # prometheus.yml scrape config
+│   ├── loki/                  # Loki log aggregation config
+│   ├── promtail/              # Promtail Docker SD config
+│   └── grafana/               # Grafana provisioning (datasources)
 │
-├── docs/                      # Documentation
-│
-├── go.mod                     # Root go module
-├── go.sum
-├── Makefile                   # Task runner
-├── docker-compose.yml
-└── .golangci.yml              # Linter configuration
+├── docker-compose.yml         # Full stack: 11 services + infra + observability
+└── .golangci.yml              # golangci-lint v2 config
 ```
 
 ### Single Service Structure (Standard Go Layout)
@@ -300,10 +300,6 @@ services/auth-service/
 │   │   └── auth_repository.go
 │   └── dto/                   # Data Transfer Objects
 │
-├── wire/                      # Google Wire (Dependency Injection)
-│   ├── wire.go                # DI Setup
-│   └── wire_gen.go            # Generated file
-│
 ├── migrations/                # Database migration files (.sql)
 ├── Dockerfile
 ├── .env
@@ -316,7 +312,7 @@ services/auth-service/
 
 ### Prerequisites
 
-- **Go (Golang) 1.22+** installed
+- **Go (Golang) 1.26+** installed
 - Docker & Docker Compose installed
 - PostgreSQL installed (or use Docker)
 - Redis installed (or use Docker)
@@ -386,21 +382,25 @@ Setiap microservice didefinisikan sebagai **Deployment** object.
 **Struktur Manifests (`infrastructure/k8s/`):**
 ```text
 infrastructure/k8s/
-├── base/                    # Base manifest
-│   ├── auth-service/
-│   │   ├── deployment.yaml
-│   │   ├── service.yaml
-│   │   └── configmap.yaml
-│   └── kustomization.yaml
+├── base/
+│   ├── namespace/           # Namespace, ConfigMap, Secrets
+│   ├── infra/               # PostgreSQL, Redis, RabbitMQ, Elasticsearch
+│   ├── services/            # 11 Go service Deployments + Services
+│   └── kustomization.yml
 ├── overlays/
-│   ├── dev/                 # Patch untuk Dev
-│   └── prod/                # Patch untuk Prod
+│   ├── dev/                 # Single replica, reduced ES heap
+│   └── prod/                # 2 replicas for critical services
 ```
 
-**Spesifikasi Pod (Contoh):**
-- **Image:** Registry private (Docker Hub/ghcr.io).
-- **Resources Limits:** CPU `500m`, Memory `256Mi`.
-- **Probes:** `livenessProbe` & `readinessProbe` mengarah ke `/health` dan `/ready`.
+**Target VPS:** 4 core / 8GB RAM (k3s single-node).
+
+**Resource Budget per Go Service:**
+- **Requests:** CPU `25m`, Memory `32Mi`
+- **Limits:** CPU `150m`, Memory `128Mi`
+- **Probes:** `livenessProbe` → `/health`, `readinessProbe` → `/ready`
+- **Metrics:** `/metrics` (Prometheus promhttp)
+
+**Deploy:** `kubectl apply -k infrastructure/k8s/overlays/prod/`
 
 #### Networking & Ingress
 Karena menggunakan VPS (bukan Cloud Provider Load Balancer), strategi networking adalah:
@@ -899,17 +899,17 @@ export default function () {
 
 ### External Documentation
 
-| Topic      | Resource                                                                                 |
-| ---------- | ---------------------------------------------------------------------------------------- |
-| Go         | [https://go.dev/doc/](https://go.dev/doc/)                                               |
-| Gin        | [https://gin-gonic.com/docs/](https://gin-gonic.com/docs/)                               |
-| GORM       | [https://gorm.io/docs/](https://gorm.io/docs/)                                           |
-| Wire       | [https://github.com/google/wire](https://github.com/google/wire)                         |
-| Bluemonday | [https://github.com/microcosm-cc/bluemonday](https://github.com/microcosm-cc/bluemonday) |
-| k6         | [https://grafana.com/docs/k6/latest/](https://grafana.com/docs/k6/latest/)               |
-| Midtrans   | [https://api-docs.midtrans.com](https://api-docs.midtrans.com)                           |
-| RajaOngkir | [https://rajaongkir.com/dokumentasi](https://rajaongkir.com/dokumentasi)                 |
-| Cloudinary | [https://cloudinary.com/documentation](https://cloudinary.com/documentation)             |
+| Topic       | Resource                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------- |
+| Go          | [https://go.dev/doc/](https://go.dev/doc/)                                               |
+| Gin         | [https://gin-gonic.com/docs/](https://gin-gonic.com/docs/)                               |
+| GORM        | [https://gorm.io/docs/](https://gorm.io/docs/)                                           |
+| Bluemonday  | [https://github.com/microcosm-cc/bluemonday](https://github.com/microcosm-cc/bluemonday) |
+| k6          | [https://grafana.com/docs/k6/latest/](https://grafana.com/docs/k6/latest/)               |
+| Cloudinary  | [https://cloudinary.com/documentation](https://cloudinary.com/documentation)             |
+| RajaOngkir  | [https://rajaongkir.com/dokumentasi](https://rajaongkir.com/dokumentasi)                 |
+| Prometheus  | [https://prometheus.io/docs/](https://prometheus.io/docs/)                               |
+| Grafana     | [https://grafana.com/docs/grafana/latest/](https://grafana.com/docs/grafana/latest/)     |
 
 ---
 
@@ -924,5 +924,5 @@ export default function () {
 
 ---
 
-**Last Updated**: 2026-03-03
-**Version**: 1.0.0
+**Last Updated**: 2026-04-15
+**Version**: 1.1.0

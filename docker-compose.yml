@@ -1,12 +1,84 @@
-# IqmalrPedia - API Gateway (Kong) + optional services
-# Run auth-service (port 8081) and user-service (port 8082) on host, then:
-#   docker compose up -d
-# Single entry point : http://localhost:8000/api/v1/auth/* and /api/v1/users/*
-# Swagger UI (single): http://localhost:8080
-# Swagger via Kong   : http://localhost:8000/swagger/auth/index.html
-#                      http://localhost:8000/swagger/users/index.html
+# IqmalrPedia — Full stack: Kong + Postgres + ES + Redis + RabbitMQ + all services + Swagger UI
+# Akses gateway: http://localhost:8000/api/v1/vendors  (JWT Bearer, iss=iqmalr-access)
+# Search: http://localhost:8000/api/v1/search?q=...
+# Cart: http://localhost:8000/api/v1/cart  (Bearer atau X-Session-ID; JWT secret sama dengan Kong consumer)
+#
+# Jalankan: docker compose up -d --build
+# Pastikan user-service di host (8082) jika memakai undangan tim + INTERNAL_SERVICE_SECRET sama.
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: iqmalr
+      POSTGRES_DB: vendor_db
+    volumes:
+      - vendor_pgdata:/var/lib/postgresql/data
+      # Menambahkan transaction_db hanya saat volume Postgres pertama kali diinisialisasi. Volume yang sudah ada: `CREATE DATABASE transaction_db;` manual.
+      - ./infrastructure/docker/postgres/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vendor_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    # Tidak mem-publish 5432 ke host agar tidak bentrok dengan Postgres lokal
+    expose:
+      - "5432"
+    networks:
+      - iqmalr
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - iqmalr
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - iqmalr
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms256m -Xmx256m"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    expose:
+      - "9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - iqmalr
+
   kong:
     image: kong:3.4
     environment:
@@ -21,32 +93,477 @@ services:
       - "8443:8443"
     volumes:
       - ./infrastructure/docker/kong/kong.yml:/kong/declarative/kong.yml:ro
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     healthcheck:
       test: ["CMD", "kong", "health"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - iqmalr
 
-  # Opsi A: Swagger UI standalone — tampilkan docs auth & user dalam satu UI
-  # Akses: http://localhost:8080
-  # Gunakan dropdown di kanan atas untuk beralih antar service
+  vendor-service:
+    build:
+      context: ./services/vendor-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8083"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: vendor_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      USER_SERVICE_URL: http://user-service:8082
+      USER_SERVICE_TIMEOUT_SECONDS: "5"
+      INTERNAL_SERVICE_SECRET: dev-internal-secret
+      MEDIA_SERVICE_URL: http://media-service:3010
+      MEDIA_PUBLIC_BASE_URL: http://localhost:8000/uploads
+      APP_URL: http://localhost:3000
+      SMTP_HOST: sandbox.smtp.mailtrap.io
+      SMTP_PORT: "2525"
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      SMTP_FROM: no-reply@iqmalrpedia.com
+      STRIPE_SECRET_KEY: ""
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kong:
+        condition: service_healthy
+    expose:
+      - "8083"
+    networks:
+      - iqmalr
+
+  transaction-service:
+    build:
+      context: ./services/transaction-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8086"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: transaction_db
+      DB_SSLMODE: disable
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      SHIPPING_SERVICE_URL: http://shipping-service:8087
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kong:
+        condition: service_healthy
+    expose:
+      - "8086"
+    networks:
+      - iqmalr
+
+  admin-service:
+    build:
+      context: ./services/admin-service
+      dockerfile: Dockerfile
+    container_name: admin-service
+    environment:
+      SERVER_PORT: "8090"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: admin_db
+      DB_SSLMODE: disable
+      ADMIN_JWT_SECRET: change-me-admin-jwt-secret-min-32-chars
+      ADMIN_JWT_EXPIRY_HOURS: "8"
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      TRANSACTION_SERVICE_URL: http://transaction-service:8086
+      USER_SERVICE_URL: http://user-service:8082
+      VENDOR_SERVICE_URL: http://vendor-service:8083
+      PRODUCT_SERVICE_URL: http://product-service:8084
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+      - "8090"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8090/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - iqmalr
+    restart: unless-stopped
+
+  promotion-service:
+    build:
+      context: ./services/promotion-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8088"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: promotion_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+      - "8088"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8088/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - iqmalr
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8089"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: notification_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      SMTP_HOST: sandbox.smtp.mailtrap.io
+      SMTP_PORT: "2525"
+      SMTP_USER: ""
+      SMTP_PASS: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+      - "8089"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8089/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - iqmalr
+    restart: unless-stopped
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8081"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: auth_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      JWT_REFRESH_SECRET: change-me-refresh-secret-min-32-chars
+      JWT_ACCESS_EXPIRY: "15m"
+      JWT_REFRESH_EXPIRY: "168h"
+      USER_SERVICE_URL: http://user-service:8082
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      GOOGLE_CLIENT_ID: ""
+      GOOGLE_CLIENT_SECRET: ""
+      GOOGLE_REDIRECT_URL: http://localhost:8000/api/v1/auth/google/callback
+      GOOGLE_FRONTEND_URL: http://localhost:3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+      - "8081"
+    networks:
+      - iqmalr
+
+  user-service:
+    build:
+      context: ./services/user-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8082"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: user_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      INTERNAL_SERVICE_SECRET: dev-internal-secret
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "8082"
+    networks:
+      - iqmalr
+
+  product-service:
+    build:
+      context: ./services/product-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8084"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: product_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      VENDOR_SERVICE_URL: http://vendor-service:8083
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      MEDIA_SERVICE_URL: http://media-service:3010
+      MEDIA_PUBLIC_BASE_URL: http://localhost:8000/uploads
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+      - "8084"
+    networks:
+      - iqmalr
+
+  search-service:
+    build:
+      context: ./services/search-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8085"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: search_db
+      DB_SSLMODE: disable
+      ELASTICSEARCH_URLS: http://elasticsearch:9200
+      ES_INDEX_PRODUCTS: products
+      ES_INDEX_VENDORS: vendors
+      ES_INDEX_CATEGORIES: categories
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+      - "8085"
+    networks:
+      - iqmalr
+
+  shipping-service:
+    build:
+      context: ./services/shipping-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8087"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: shipping_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      RAJAONGKIR_API_KEY: ${RAJAONGKIR_API_KEY:-}
+      RAJAONGKIR_BASE_URL: https://api.rajaongkir.com/starter
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    expose:
+      - "8087"
+    networks:
+      - iqmalr
+
+  media-service:
+    build:
+      context: ./services/media-service
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "3010"
+      SERVER_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: iqmalr
+      DB_NAME: media_db
+      DB_SSLMODE: disable
+      JWT_ACCESS_SECRET: change-me-access-secret-min-32-chars
+      INTERNAL_API_TOKEN: change-me-internal-api-token
+      CLOUDINARY_URL: "${CLOUDINARY_URL:-}"
+      CLOUDINARY_CLOUD_NAME: "${CLOUDINARY_CLOUD_NAME:-}"
+      CLOUDINARY_API_KEY: "${CLOUDINARY_API_KEY:-}"
+      CLOUDINARY_API_SECRET: "${CLOUDINARY_API_SECRET:-}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "3010"
+    networks:
+      - iqmalr
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=15d"
+    ports:
+      - "9090:9090"
+    networks:
+      - iqmalr
+
+  loki:
+    image: grafana/loki:3.3.3
+    volumes:
+      - ./infrastructure/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+    networks:
+      - iqmalr
+
+  promtail:
+    image: grafana/promtail:3.3.3
+    volumes:
+      - ./infrastructure/promtail/promtail-config.yml:/etc/promtail/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+    networks:
+      - iqmalr
+
+  grafana:
+    image: grafana/grafana:10.4.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - iqmalr
+
   swagger-ui:
     image: swaggerapi/swagger-ui
     ports:
       - "8080:8080"
+    volumes:
+      - ./infrastructure/swagger:/usr/share/nginx/html/specs:ro
     environment:
-      # Daftar spec yang tersedia di dropdown Swagger UI
       URLS: >-
         [
-          {"url": "http://localhost:8000/swagger/auth/doc.json", "name": "Auth Service"},
-          {"url": "http://localhost:8000/swagger/users/doc.json", "name": "User Service"}
+          {"url": "/specs/auth-service.yml", "name": "Auth Service"},
+          {"url": "/specs/user-service.yml", "name": "User Service"},
+          {"url": "/specs/vendor-service.yml", "name": "Vendor Service"},
+          {"url": "/specs/product-service.yml", "name": "Product Service"},
+          {"url": "/specs/search-service.yml", "name": "Search Service"},
+          {"url": "/specs/transaction-service.yml", "name": "Transaction Service"},
+          {"url": "/specs/shipping-service.yml", "name": "Shipping Service"},
+          {"url": "/specs/promotion-service.yml", "name": "Promotion Service"},
+          {"url": "/specs/notification-service.yml", "name": "Notification Service"},
+          {"url": "/specs/media-service.yml", "name": "Media Service"},
+          {"url": "/specs/admin-service.yml", "name": "Admin Service"}
         ]
       URLS_PRIMARY_NAME: "Auth Service"
-      # Aktifkan fitur "Try it out" dan tampilkan request duration
       TRY_IT_OUT_ENABLED: "true"
       DISPLAY_REQUEST_DURATION: "true"
-    depends_on:
-      kong:
-        condition: service_healthy
+    networks:
+      - iqmalr
+
+networks:
+  iqmalr:
+    driver: bridge
+
+volumes:
+  vendor_pgdata:
+  rabbitmq_data:
+  es_data:
+  prometheus_data:
+  grafana_data:
+  loki_data:

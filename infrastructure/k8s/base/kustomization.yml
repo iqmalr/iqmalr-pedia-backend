@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: iqmalrpedia
+
+resources:
+  # Namespace & shared config
+  - namespace/namespace.yml
+  - namespace/configmap.yml
+  - namespace/secrets.yml
+
+  # Infrastructure
+  - infra/postgres.yml
+  - infra/redis.yml
+  - infra/rabbitmq.yml
+  - infra/elasticsearch.yml
+
+  # Application services
+  - services/auth-service.yml
+  - services/user-service.yml
+  - services/vendor-service.yml
+  - services/product-service.yml
+  - services/search-service.yml
+  - services/transaction-service.yml
+  - services/shipping-service.yml
+  - services/promotion-service.yml
+  - services/notification-service.yml
+  - services/media-service.yml
+  - services/admin-service.yml
+
+commonLabels:
+  app.kubernetes.io/part-of: iqmalrpedia

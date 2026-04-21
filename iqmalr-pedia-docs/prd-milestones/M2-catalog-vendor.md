@@ -54,8 +54,8 @@ Keberhasilan M2 sangat penting karena akan menentukan kemampuan platform dalam m
 - Store profile management (logo, banner, description)
 - Vendor dashboard & analytics
 - Staff management (multi-user access)
-- Payout settings
-- Store policies (shipping, return, warranty)
+- Payout settings (Bank Account management)
+- Store addresses (Warehouse, Return, Office)
 - Vendor ratings & reviews
 
 #### Product Service
@@ -64,7 +64,7 @@ Keberhasilan M2 sangat penting karena akan menentukan kemampuan platform dalam m
 - Product images & gallery
 - Category management (hierarchical)
 - Brand management
-- Dynamic product attributes
+- Dynamic product attributes (Key-Value)
 - Inventory tracking
 - Product status (draft, active, archived)
 - Bulk import/export
@@ -109,7 +109,7 @@ AND I fill in business details:
   - Business type (Individual/Company)
   - NPWP (tax ID)
   - Business address
-  - Bank account for payouts
+  - Bank account for payouts (tokenized)
   - Supporting documents (KTP, NPWP card)
 THEN my vendor application is submitted
 AND I receive a confirmation email
@@ -163,7 +163,7 @@ GIVEN I am on vendor product management page
 WHEN I click "Add Product"
 THEN I see product form with sections:
   - Basic Info (name, description, category)
-  - Pricing (price, sale price, cost price)
+  - Pricing (price, compare_price, cost_price)
   - Inventory (SKU, stock, low stock threshold)
   - Variants (if applicable)
   - Images (up to 10 images, drag to reorder)
@@ -321,7 +321,7 @@ THEN I see products in a grid (default 20 per page)
 AND each product card shows:
   - Primary image
   - Product name
-  - Price (with sale price if applicable)
+  - Price (with discount if applicable)
   - Average rating
   - Store name
 
@@ -355,7 +355,7 @@ WHEN the page loads
 THEN I see:
   - Image gallery with zoom
   - Product name
-  - Price (with discount if applicable)
+  - Price (with compare_price/discount if applicable)
   - Variant selector (if variants exist)
   - Stock status
   - Add to cart button
@@ -471,29 +471,39 @@ THEN I see message "Only verified buyers can review"
 #### Vendor Service
 
 ```sql
--- Vendors table
+-- Vendors table (aligned with vendor_db.vendor_stores)
 CREATE TABLE vendors (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID NOT NULL REFERENCES users(id),
+    owner_id UUID NOT NULL UNIQUE, -- Reference to auth_db.users.id
     name VARCHAR(255) NOT NULL,
     slug VARCHAR(255) UNIQUE NOT NULL,
     description TEXT,
     logo_url VARCHAR(500),
     banner_url VARCHAR(500),
-    business_type VARCHAR(50) NOT NULL,
-    npwp VARCHAR(20) NOT NULL,
-    status VARCHAR(50) DEFAULT 'pending',
-    verification_status VARCHAR(50) DEFAULT 'pending',
-    rating DECIMAL(3,2) DEFAULT 0.00,
+    business_type VARCHAR(50) NOT NULL, -- 'individual', 'company'
+    tax_id VARCHAR(50), -- NPWP
+    status VARCHAR(50) DEFAULT 'pending', -- 'pending', 'active', 'suspended', 'rejected'
+    
+    contact_email VARCHAR(255),
+    contact_phone VARCHAR(20),
+    
+    address_line1 VARCHAR(500),
+    city VARCHAR(100),
+    state VARCHAR(100),
+    postal_code VARCHAR(10),
+    country VARCHAR(100) DEFAULT 'Indonesia',
+    
+    rating_avg DECIMAL(3,2) DEFAULT 0.00,
     total_reviews INTEGER DEFAULT 0,
     total_products INTEGER DEFAULT 0,
-    total_sales INTEGER DEFAULT 0,
-    follower_count INTEGER DEFAULT 0,
+    total_sales DECIMAL(15,2) DEFAULT 0,
+    
+    verified_at TIMESTAMPTZ,
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW()
 );
 
--- Vendor addresses
+-- Vendor addresses (Specific warehouse/return addresses)
 CREATE TABLE vendor_addresses (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     vendor_id UUID NOT NULL REFERENCES vendors(id) ON DELETE CASCADE,
@@ -501,51 +511,49 @@ CREATE TABLE vendor_addresses (
     label VARCHAR(100),
     recipient_name VARCHAR(255) NOT NULL,
     phone VARCHAR(20) NOT NULL,
-    address TEXT NOT NULL,
-    district VARCHAR(100),
+    address_line1 TEXT NOT NULL,
     city VARCHAR(100),
-    province VARCHAR(100),
+    state VARCHAR(100),
     postal_code VARCHAR(10),
-    city_id VARCHAR(50),
     is_default BOOLEAN DEFAULT false,
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Vendor bank accounts
+-- Vendor bank accounts (Tokenized for security)
 CREATE TABLE vendor_bank_accounts (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     vendor_id UUID NOT NULL REFERENCES vendors(id) ON DELETE CASCADE,
     bank_name VARCHAR(100) NOT NULL,
-    bank_code VARCHAR(10) NOT NULL,
-    account_number VARCHAR(50) NOT NULL,
-    account_holder VARCHAR(255) NOT NULL,
+    bank_code VARCHAR(10),
+    account_holder_name VARCHAR(255) NOT NULL,
+    payout_account_token VARCHAR(512) NOT NULL, -- Token from Stripe/Xendit
+    stripe_connected_account_id VARCHAR(255), -- For Stripe Connect (acct_...)
+    last_4_digits VARCHAR(4) NOT NULL, -- Display only
     is_primary BOOLEAN DEFAULT false,
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Vendor staff
+-- Vendor staff (Team management)
 CREATE TABLE vendor_staff (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     vendor_id UUID NOT NULL REFERENCES vendors(id) ON DELETE CASCADE,
-    user_id UUID NOT NULL REFERENCES users(id),
+    user_id UUID NOT NULL,
     role VARCHAR(50) NOT NULL, -- 'owner', 'admin', 'staff'
     permissions JSONB DEFAULT '{}',
-    invited_by UUID REFERENCES users(id),
+    is_active BOOLEAN DEFAULT true,
+    invited_by UUID,
     invited_at TIMESTAMP,
     joined_at TIMESTAMP,
-    status VARCHAR(50) DEFAULT 'active',
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Vendor verifications
+-- Vendor verifications (Documents)
 CREATE TABLE vendor_verifications (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     vendor_id UUID NOT NULL REFERENCES vendors(id) ON DELETE CASCADE,
-    document_type VARCHAR(50) NOT NULL,
+    document_type VARCHAR(50) NOT NULL, -- 'ktp', 'npwp', 'siup'
     document_url VARCHAR(500) NOT NULL,
     status VARCHAR(50) DEFAULT 'pending',
-    reviewed_by UUID REFERENCES users(id),
-    reviewed_at TIMESTAMP,
     rejection_reason TEXT,
     created_at TIMESTAMP DEFAULT NOW()
 );
@@ -562,7 +570,7 @@ CREATE TABLE categories (
     description TEXT,
     parent_id UUID REFERENCES categories(id),
     level INTEGER DEFAULT 0,
-    path VARCHAR(500), -- materialized path for efficient queries
+    path VARCHAR(500), -- materialized path
     icon VARCHAR(100),
     image_url VARCHAR(500),
     position INTEGER DEFAULT 0,
@@ -592,27 +600,27 @@ CREATE TABLE products (
     slug VARCHAR(255) NOT NULL,
     sku VARCHAR(100) NOT NULL,
     description TEXT,
+    short_description VARCHAR(500), -- Aligned with API/DB
     price DECIMAL(15,2) NOT NULL,
-    sale_price DECIMAL(15,2),
+    compare_price DECIMAL(15,2), -- Aligned with API (formerly sale_price)
     cost_price DECIMAL(15,2),
-    stock INTEGER DEFAULT 0,
+    stock_quantity INTEGER DEFAULT 0,
     reserved_stock INTEGER DEFAULT 0,
-    weight INTEGER, -- in grams
-    length INTEGER, -- in cm
-    width INTEGER, -- in cm
-    height INTEGER, -- in cm
-    status VARCHAR(50) DEFAULT 'draft',
-    condition VARCHAR(50) DEFAULT 'new', -- 'new', 'used', 'refurbished'
-    rating DECIMAL(3,2) DEFAULT 0.00,
-    review_count INTEGER DEFAULT 0,
+    weight DECIMAL(8,2), -- in kg
+    length DECIMAL(8,2), -- in cm
+    width DECIMAL(8,2),
+    height DECIMAL(8,2),
+    status VARCHAR(50) DEFAULT 'draft', -- 'draft', 'pending_review', 'active', 'inactive'
+    rating_avg DECIMAL(3,2) DEFAULT 0.00,
+    total_reviews INTEGER DEFAULT 0,
     view_count INTEGER DEFAULT 0,
-    sale_count INTEGER DEFAULT 0,
-    published_at TIMESTAMP,
+    sold_count INTEGER DEFAULT 0,
+    published_at TIMESTAMPTZ,
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
-    deleted_at TIMESTAMP,
+    deleted_at TIMESTAMPTZ,
     
-    UNIQUE(vendor_id, sku)
+    UNIQUE(vendor_id, slug)
 );
 
 -- Product variants
@@ -621,12 +629,10 @@ CREATE TABLE product_variants (
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
     sku VARCHAR(100) NOT NULL,
     name VARCHAR(255),
-    option_values JSONB NOT NULL, -- {"Color": "Red", "Size": "L"}
-    price DECIMAL(15,2), -- null means use parent price
-    sale_price DECIMAL(15,2),
-    stock INTEGER DEFAULT 0,
-    reserved_stock INTEGER DEFAULT 0,
-    sku_code VARCHAR(100),
+    options JSONB NOT NULL, -- {"Color": "Red", "Size": "L"}
+    price DECIMAL(15,2), -- Override product price
+    compare_price DECIMAL(15,2), -- Aligned with API
+    stock_quantity INTEGER DEFAULT 0,
     is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMP DEFAULT NOW()
 );
@@ -635,35 +641,21 @@ CREATE TABLE product_variants (
 CREATE TABLE product_images (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-    variant_id UUID REFERENCES product_variants(id) ON DELETE CASCADE,
+    variant_id UUID REFERENCES product_variants(id) ON DELETE SET NULL,
     url VARCHAR(500) NOT NULL,
-    public_id VARCHAR(255),
+    thumbnail_url VARCHAR(500),
     position INTEGER DEFAULT 0,
     is_primary BOOLEAN DEFAULT false,
     alt_text VARCHAR(255),
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Product attributes
+-- Product attributes (Simple Key-Value)
 CREATE TABLE product_attributes (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-    attribute_id UUID REFERENCES attributes(id),
-    value TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT NOW()
-);
-
--- Attributes definition
-CREATE TABLE attributes (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name VARCHAR(255) NOT NULL,
-    slug VARCHAR(255) UNIQUE NOT NULL,
-    type VARCHAR(50) DEFAULT 'text', -- 'text', 'number', 'select', 'multiselect'
-    unit VARCHAR(50),
-    options TEXT[], -- for select/multiselect types
-    is_filterable BOOLEAN DEFAULT false,
-    is_required BOOLEAN DEFAULT false,
-    category_ids UUID[], -- categories this attribute applies to
+    attribute_key VARCHAR(100) NOT NULL,
+    attribute_value TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT NOW()
 );
 
@@ -671,14 +663,14 @@ CREATE TABLE attributes (
 CREATE TABLE product_reviews (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-    user_id UUID NOT NULL REFERENCES users(id),
+    user_id UUID NOT NULL,
     order_id UUID NOT NULL,
     rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
     title VARCHAR(255),
     comment TEXT,
     is_verified_purchase BOOLEAN DEFAULT true,
     helpful_count INTEGER DEFAULT 0,
-    status VARCHAR(50) DEFAULT 'active',
+    status VARCHAR(50) DEFAULT 'pending', -- 'pending', 'approved', 'rejected'
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
     
@@ -699,13 +691,13 @@ CREATE TABLE inventory_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     product_id UUID NOT NULL REFERENCES products(id),
     variant_id UUID REFERENCES product_variants(id),
-    change INTEGER NOT NULL, -- positive for add, negative for subtract
+    change INTEGER NOT NULL, -- positive/negative
     reason VARCHAR(100) NOT NULL,
     previous_stock INTEGER,
     new_stock INTEGER,
-    reference_type VARCHAR(50), -- 'order', 'adjustment', 'return'
+    reference_type VARCHAR(50), -- 'order', 'adjustment'
     reference_id UUID,
-    created_by UUID REFERENCES users(id),
+    created_by UUID,
     created_at TIMESTAMP DEFAULT NOW()
 );
 ```
@@ -716,55 +708,82 @@ CREATE TABLE inventory_logs (
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/vendors/apply | Apply as vendor |
-| GET | /api/v1/vendors/me | Get current vendor profile |
-| PUT | /api/v1/vendors/me | Update vendor profile |
-| POST | /api/v1/vendors/me/logo | Upload logo |
-| POST | /api/v1/vendors/me/banner | Upload banner |
-| GET | /api/v1/vendors/me/staff | List staff members |
-| POST | /api/v1/vendors/me/staff | Invite staff |
-| PUT | /api/v1/vendors/me/staff/{id} | Update staff role |
-| DELETE | /api/v1/vendors/me/staff/{id} | Remove staff |
-| GET | /api/v1/vendors/me/bank-accounts | List bank accounts |
-| POST | /api/v1/vendors/me/bank-accounts | Add bank account |
-| PUT | /api/v1/vendors/me/bank-accounts/{id} | Update bank account |
-| DELETE | /api/v1/vendors/me/bank-accounts/{id} | Delete bank account |
-| GET | /api/v1/vendors/me/addresses | List addresses |
-| POST | /api/v1/vendors/me/addresses | Add address |
-| PUT | /api/v1/vendors/me/addresses/{id} | Update address |
-| DELETE | /api/v1/vendors/me/addresses/{id} | Delete address |
-| GET | /api/v1/vendors/me/analytics | Vendor dashboard analytics |
+| POST | /api/v1/vendors | Create Vendor Store (Onboarding) |
+| GET | /api/v1/vendors | List Vendors (Public) |
+| GET | /api/v1/vendors/:id | Get Vendor by ID |
+| GET | /api/v1/vendors/slug/:slug | Get Vendor by Slug |
+| PUT | /api/v1/vendors/:id | Update Vendor |
+| PUT | /api/v1/vendors/:id/status | Update Vendor Status (Admin) |
+| POST | /api/v1/vendors/:id/logo | Upload Logo |
+| POST | /api/v1/vendors/:id/banner | Upload Banner |
+| **Team Management** | | |
+| GET | /api/v1/vendors/:id/users | Get Vendor Team |
+| POST | /api/v1/vendors/:id/invitations | Invite Team Member |
+| POST | /api/v1/invitations/:token/accept | Accept Invitation |
+| PUT | /api/v1/vendors/:vendorId/users/:userId | Update Team Member Role |
+| DELETE | /api/v1/vendors/:vendorId/users/:userId | Remove Team Member |
+| **Bank Accounts** | | |
+| GET | /api/v1/vendors/:id/bank-accounts | List Bank Accounts |
+| POST | /api/v1/vendors/:id/bank-accounts | Add Bank Account |
+| PUT | /api/v1/vendors/:vendorId/bank-accounts/:accountId | Update Bank Account |
+| DELETE | /api/v1/vendors/:vendorId/bank-accounts/:accountId | Delete Bank Account |
+| PUT | /api/v1/vendors/:vendorId/bank-accounts/:accountId/primary | Set Primary Account |
+| **Addresses** | | |
+| GET | /api/v1/vendors/:id/addresses | List Addresses |
+| POST | /api/v1/vendors/:id/addresses | Add Address |
+| PUT | /api/v1/vendors/:vendorId/addresses/:addressId | Update Address |
+| DELETE | /api/v1/vendors/:vendorId/addresses/:addressId | Delete Address |
+| **Dashboard** | | |
+| GET | /api/v1/vendors/:id/dashboard | Get Dashboard Stats |
 
-#### Product Endpoints (Vendor)
+#### Product Endpoints (Vendor & Admin)
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | /api/v1/vendor/products | List vendor's products |
-| POST | /api/v1/vendor/products | Create product |
-| GET | /api/v1/vendor/products/{id} | Get product detail |
-| PUT | /api/v1/vendor/products/{id} | Update product |
-| DELETE | /api/v1/vendor/products/{id} | Delete product |
-| PUT | /api/v1/vendor/products/{id}/publish | Publish product |
-| PUT | /api/v1/vendor/products/{id}/unpublish | Unpublish product |
-| POST | /api/v1/vendor/products/import | Bulk import |
-| GET | /api/v1/vendor/products/import/{id} | Get import status |
-| GET | /api/v1/vendor/products/export | Export products |
-| PUT | /api/v1/vendor/products/{id}/inventory | Update inventory |
+| GET | /api/v1/products | List Products (Filter by vendor_id) |
+| POST | /api/v1/products | Create Product |
+| GET | /api/v1/products/:id | Get Product by ID |
+| PUT | /api/v1/products/:id | Update Product |
+| DELETE | /api/v1/products/:id | Delete Product |
+| PUT | /api/v1/products/:id/status | Update Product Status (Admin) |
+| PUT | /api/v1/products/:id/publish | Publish Product |
+| PUT | /api/v1/products/:id/unpublish | Unpublish Product |
+| **Variants** | | |
+| GET | /api/v1/products/:id/variants | List Variants |
+| POST | /api/v1/products/:id/variants | Add Variant |
+| PUT | /api/v1/products/:productId/variants/:variantId | Update Variant |
+| DELETE | /api/v1/products/:productId/variants/:variantId | Delete Variant |
+| **Images** | | |
+| GET | /api/v1/products/:id/images | List Images |
+| POST | /api/v1/products/:id/images | Upload Image |
+| PUT | /api/v1/products/:productId/images/:imageId | Update Image |
+| DELETE | /api/v1/products/:productId/images/:imageId | Delete Image |
+| PUT | /api/v1/products/:productId/images/:imageId/primary | Set Primary Image |
+| **Inventory** | | |
+| PUT | /api/v1/products/:id/inventory | Update Inventory |
+| **Bulk Operations** | | |
+| POST | /api/v1/products/import | Import Products |
+| GET | /api/v1/products/import/:id | Get Import Status |
+| GET | /api/v1/products/export | Export Products |
 
 #### Product Endpoints (Customer)
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | /api/v1/products | List products (with filters) |
-| GET | /api/v1/products/{slug} | Get product by slug |
-| GET | /api/v1/categories | List categories |
-| GET | /api/v1/categories/{slug} | Get category by slug |
-| GET | /api/v1/categories/{slug}/products | Products by category |
-| GET | /api/v1/brands | List brands |
-| GET | /api/v1/stores/{slug} | Get vendor store |
-| GET | /api/v1/stores/{slug}/products | Products by vendor |
-| GET | /api/v1/products/{id}/reviews | Product reviews |
-| POST | /api/v1/products/{id}/reviews | Submit review |
+| GET | /api/v1/products | List Products (Public) |
+| GET | /api/v1/products/slug/:slug | Get Product by Slug |
+| GET | /api/v1/products/vendor/:vendorId | Get Products by Vendor |
+| **Categories** | | |
+| GET | /api/v1/categories | List Categories |
+| GET | /api/v1/categories/tree | Get Category Tree |
+| GET | /api/v1/categories/slug/:slug | Get Category by Slug |
+| **Brands** | | |
+| GET | /api/v1/brands | List Brands |
+| GET | /api/v1/brands/slug/:slug | Get Brand by Slug |
+| **Reviews** | | |
+| GET | /api/v1/products/:id/reviews | List Reviews |
+| POST | /api/v1/products/:id/reviews | Create Review |
+| POST | /api/v1/products/:productId/reviews/:reviewId/helpful | Mark Review Helpful |
 
 ---
 
@@ -778,8 +797,8 @@ CREATE TABLE inventory_logs (
 | PostgreSQL | 15.x | Primary database |
 | Redis | 7.x | Caching |
 | RabbitMQ | 3.12 | Event messaging |
-| Cloudinary | - | Image storage |
-| amqp091-go | v1.9 | Background jobs (message queue) |
+| Cloudinary / S3 | - | Image storage |
+| amqp091-go | v1.9 | Message queue library |
 | encoding/csv | latest | Import/export |
 
 ### 6.2 Service Dependencies

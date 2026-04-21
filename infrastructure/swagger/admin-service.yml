@@ -1,0 +1,5140 @@
+openapi: 3.0.3
+info:
+  title: Admin Service API
+  description: |
+    Back-office administration API for the IqmalrPedia e-commerce platform.
+    Covers dashboard, user/vendor/product moderation, order management,
+    disputes, reporting, and admin-user RBAC.
+
+    **Complete spec — 47/47 endpoints (Auth, Dashboard, Users, Vendors,
+    Products, Orders, Disputes, Reports, AdminUsers, Roles).**
+
+    All protected endpoints require an admin-issued JWT (separate from the
+    customer/vendor JWT issued by auth-service). Two middleware layers apply
+    to every protected route:
+    - **RequireAdmin** — validates JWT, injects `admin_id`, `admin_role`, and
+      `admin_permissions` into the request context.
+    - **AuditMiddleware** — writes a row to `admin_audit_logs` for every
+      mutating request (POST / PUT / PATCH / DELETE).
+
+    Each route additionally enforces a **RequirePermission** check; the
+    required permission string is documented per endpoint.
+  version: 1.0.0
+  contact:
+    name: IqmalrPedia Engineering
+
+servers:
+  - url: http://localhost:8090
+    description: Local development
+  - url: https://api.iqmalrpedia.com
+    description: Production (via Kong Gateway)
+
+tags:
+  - name: Auth
+    description: Admin authentication — issues admin-scoped JWTs
+  - name: Dashboard
+    description: Dashboard summary, live metrics, and alert counts (permission: dashboard.view)
+  - name: Users
+    description: Customer/vendor user management (permission varies per endpoint)
+  - name: Vendors
+    description: Vendor verification, suspension, and commission management (permission varies per endpoint)
+  - name: Products
+    description: Product listing, moderation queue, and moderation actions (permission varies per endpoint)
+  - name: Orders
+    description: Order listing, detail, status updates, and refunds (permission varies per endpoint)
+  - name: Disputes
+    description: Dispute listing and resolution (permission varies per endpoint)
+  - name: Reports
+    description: Sales, order, financial, vendor, customer, and promotion reports; CSV/XLSX export (permission varies per endpoint)
+  - name: AdminUsers
+    description: Admin user CRUD, password reset, and deactivation — super_admin role required (permission varies per endpoint)
+  - name: Roles
+    description: Role listing — super_admin role required (permission: admin_users.view)
+  - name: System
+    description: Liveness and readiness probes — no authentication required
+
+security:
+  - BearerAuth: []
+
+paths:
+
+  # ---------------------------------------------------------------------------
+  # System
+  # ---------------------------------------------------------------------------
+
+  /health:
+    get:
+      tags: [System]
+      summary: Liveness probe
+      description: Returns 200 as long as the process is running. No authentication required.
+      security: []
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /ready:
+    get:
+      tags: [System]
+      summary: Readiness probe
+      description: Checks database connectivity. Returns 503 if the database is unreachable. No authentication required.
+      security: []
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+        '503':
+          description: Database unreachable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not ready
+                  reason:
+                    type: string
+                    example: database unreachable
+
+  # ---------------------------------------------------------------------------
+  # Auth
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/auth/login:
+    post:
+      tags: [Auth]
+      summary: Admin login
+      description: |
+        Authenticates an admin user and returns a short-lived admin JWT.
+        This endpoint does not require a prior token.
+        The returned JWT is admin-scoped and must not be used with
+        customer/vendor endpoints protected by auth-service middleware.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              email: admin@iqmalrpedia.com
+              password: SecurePass1!
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginSuccessResponse'
+              example:
+                success: true
+                message: Login successful
+                data:
+                  token: eyJhbGci...
+                  expires_at: "2026-04-08T18:00:00Z"
+                  admin:
+                    id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                    email: admin@iqmalrpedia.com
+                    name: Super Admin
+                    role: super_admin
+                    permissions:
+                      - "*"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000001
+                  timestamp: "2026-04-08T10:00:00Z"
+        '400':
+          description: Validation error — missing or malformed fields
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VALIDATION_ERROR
+                  message: Validation failed
+                  details:
+                    - field: email
+                      message: invalid email format
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000001
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          description: Wrong email or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: INVALID_CREDENTIALS
+                  message: Invalid email or password
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000001
+                  timestamp: "2026-04-08T10:00:00Z"
+        '403':
+          description: Admin account is deactivated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: ADMIN_INACTIVE
+                  message: Admin account is deactivated
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000001
+                  timestamp: "2026-04-08T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Dashboard
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/dashboard:
+    get:
+      tags: [Dashboard]
+      summary: Get dashboard summary
+      description: |
+        Returns today's key metrics, 7-day and 30-day trend series, and
+        alert counts requiring admin attention.
+        Response is cached in Redis for up to 60 seconds.
+        Returns partial data (upstream-error fields set to zero) if any
+        upstream service is temporarily unavailable.
+        Requires permission: `dashboard.view`.
+      responses:
+        '200':
+          description: Dashboard data retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSuccessResponse'
+              example:
+                success: true
+                message: dashboard data retrieved
+                data:
+                  today:
+                    revenue: "4500000.00"
+                    orders: 42
+                    new_users: 15
+                    new_vendors: 2
+                  trends:
+                    revenue_7d:
+                      - date: "2026-04-01"
+                        revenue: "3200000.00"
+                    revenue_30d:
+                      - date: "2026-03-10"
+                        revenue: "2900000.00"
+                    orders_7d:
+                      - date: "2026-04-01"
+                        orders: 38
+                    users_30d:
+                      - date: "2026-03-10"
+                        users: 12
+                  alerts_count:
+                    pending_vendor_verifications: 5
+                    unresolved_disputes: 0
+                    low_stock_products: 3
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000002
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/metrics:
+    get:
+      tags: [Dashboard]
+      summary: Get live metrics
+      description: |
+        Returns today's key metrics queried live from upstream services on
+        every call (never cached). Use this endpoint for real-time monitoring
+        panels where stale cache data is unacceptable.
+        Requires permission: `dashboard.view`.
+      responses:
+        '200':
+          description: Metrics retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsSuccessResponse'
+              example:
+                success: true
+                message: metrics retrieved
+                data:
+                  revenue: "4500000.00"
+                  orders: 42
+                  new_users: 15
+                  new_vendors: 2
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000003
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/alerts:
+    get:
+      tags: [Dashboard]
+      summary: Get live alert counts
+      description: |
+        Returns counts of items requiring admin attention, queried live on
+        every call (never cached). Intended for notification badges or
+        polling integrations.
+        Requires permission: `dashboard.view`.
+      responses:
+        '200':
+          description: Alerts retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertsSuccessResponse'
+              example:
+                success: true
+                message: alerts retrieved
+                data:
+                  pending_vendor_verifications: 5
+                  unresolved_disputes: 0
+                  low_stock_products: 3
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000004
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Users
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/users:
+    get:
+      tags: [Users]
+      summary: List users
+      description: |
+        Returns a paginated list of platform users (buyers, sellers, admins).
+        `order_count` is enriched by admin-service via a batch call to
+        transaction-service.
+        Requires permission: `users.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: search
+          in: query
+          description: Search by name or email
+          schema:
+            type: string
+        - name: role
+          in: query
+          description: Filter by user role
+          schema:
+            type: string
+            enum: [buyer, seller, admin]
+        - name: status
+          in: query
+          description: Filter by account status
+          schema:
+            type: string
+            enum: [active, banned]
+        - name: sort
+          in: query
+          description: Sort field
+          schema:
+            type: string
+        - name: order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Users retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListSuccessResponse'
+              example:
+                success: true
+                message: users retrieved
+                data:
+                  data:
+                    - id: user-uuid
+                      name: John Doe
+                      email: john@example.com
+                      role: buyer
+                      status: active
+                      registered_at: "2026-01-15T08:00:00Z"
+                      last_active_at: "2026-04-07T14:22:00Z"
+                      order_count: 12
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 150
+                    total_pages: 8
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000005
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/users/{id}:
+    get:
+      tags: [Users]
+      summary: Get user details
+      description: |
+        Returns the full profile for a single user, proxied from user-service.
+        Includes address list and activity log (may be empty arrays).
+        Requires permission: `users.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: User retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserFullSuccessResponse'
+              example:
+                success: true
+                message: user retrieved
+                data:
+                  id: user-uuid
+                  name: John Doe
+                  email: john@example.com
+                  phone: "+6281234567890"
+                  role: buyer
+                  status: active
+                  banned_at: null
+                  banned_reason: null
+                  registered_at: "2026-01-15T08:00:00Z"
+                  last_active_at: "2026-04-07T14:22:00Z"
+                  addresses: []
+                  activity_log: []
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000006
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    put:
+      tags: [Users]
+      summary: Update user
+      description: |
+        Updates one or more profile fields for a user. At least one field must
+        be provided in the request body. Proxies the mutation to user-service.
+        Requires permission: `users.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+            example:
+              name: Jane Doe
+              phone: "+6289876543210"
+              role: seller
+      responses:
+        '200':
+          description: User updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: user updated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000007
+                  timestamp: "2026-04-08T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/users/{id}/ban:
+    post:
+      tags: [Users]
+      summary: Ban user
+      description: |
+        Bans a user account. The `reason` field is stored and surfaced to
+        the user if they attempt to log in. Proxies the state change to
+        user-service.
+        Requires permission: `users.ban`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BanUserRequest'
+            example:
+              reason: Repeated policy violations
+      responses:
+        '200':
+          description: User banned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: user banned
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000008
+                  timestamp: "2026-04-08T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/users/{id}/unban:
+    post:
+      tags: [Users]
+      summary: Unban user
+      description: |
+        Lifts a ban on a user account. No request body is required.
+        Proxies the state change to user-service.
+        Requires permission: `users.ban`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: User unbanned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: user unbanned
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000009
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Vendors
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/vendors:
+    get:
+      tags: [Vendors]
+      summary: List vendors
+      description: |
+        Returns a paginated list of vendor stores. `product_count` and
+        `total_sales` are enriched by admin-service via batch calls to
+        product-service and transaction-service respectively.
+        Requires permission: `vendors.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: search
+          in: query
+          description: Search by vendor name or owner email
+          schema:
+            type: string
+        - name: verification_status
+          in: query
+          description: Filter by verification status
+          schema:
+            type: string
+            enum: [pending, approved, rejected]
+        - name: status
+          in: query
+          description: Filter by operational status
+          schema:
+            type: string
+            enum: [active, suspended]
+        - name: sort
+          in: query
+          description: Sort field
+          schema:
+            type: string
+        - name: order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Vendors retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorListSuccessResponse'
+              example:
+                success: true
+                message: vendors retrieved
+                data:
+                  data:
+                    - id: vendor-uuid
+                      name: Toko Elektronik Jaya
+                      slug: toko-elektronik-jaya
+                      owner_email: owner@tej.com
+                      verification_status: approved
+                      status: active
+                      rating: 4.8
+                      review_count: 120
+                      product_count: 45
+                      total_sales: "150000000.00"
+                      commission_rate: 5.0
+                      created_at: "2025-06-01T00:00:00Z"
+                      verified_at: "2025-06-05T10:00:00Z"
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 80
+                    total_pages: 4
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000010
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/pending:
+    get:
+      tags: [Vendors]
+      summary: List pending vendors
+      description: |
+        Convenience endpoint that returns the same shape as List Vendors but
+        forces `verification_status=pending` internally — no need to pass the
+        query parameter. Intended for the verification queue UI.
+        Query parameters are identical to List Vendors (except
+        `verification_status` is ignored).
+        Requires permission: `vendors.verify`.
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Pending vendors retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorListSuccessResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/{id}:
+    get:
+      tags: [Vendors]
+      summary: Get vendor details
+      description: |
+        Returns the full vendor profile proxied from vendor-service, enriched
+        with `product_count` (product-service) and `total_sales`
+        (transaction-service).
+        Requires permission: `vendors.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Vendor retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorFullSuccessResponse'
+              example:
+                success: true
+                message: vendor retrieved
+                data:
+                  id: vendor-uuid
+                  name: Toko Elektronik Jaya
+                  slug: toko-elektronik-jaya
+                  owner_email: owner@tej.com
+                  description: Electronics retailer
+                  verification_status: approved
+                  status: active
+                  rating: 4.8
+                  review_count: 120
+                  product_count: 45
+                  total_sales: "150000000.00"
+                  commission_rate: 5.0
+                  verification_notes: null
+                  verified_at: "2025-06-05T10:00:00Z"
+                  verified_by_admin_id: admin-uuid
+                  documents: []
+                  created_at: "2025-06-01T00:00:00Z"
+                  updated_at: "2026-01-10T08:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000011
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/{id}/approve:
+    post:
+      tags: [Vendors]
+      summary: Approve vendor
+      description: |
+        Transitions a vendor's `verification_status` from `pending` to
+        `approved`. Returns 409 if the vendor is not in `pending` state.
+        The `notes` field is optional and stored as `verification_notes`.
+        Requires permission: `vendors.verify`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveVendorRequest'
+            example:
+              notes: All documents verified.
+      responses:
+        '200':
+          description: Vendor approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: vendor approved
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000012
+                  timestamp: "2026-04-08T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Vendor is not in pending state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VENDOR_STATE_CONFLICT
+                  message: Vendor is not in pending state
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000012
+                  timestamp: "2026-04-08T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/{id}/reject:
+    post:
+      tags: [Vendors]
+      summary: Reject vendor
+      description: |
+        Transitions a vendor's `verification_status` from `pending` to
+        `rejected`. Returns 409 if the vendor is not in `pending` state.
+        A human-readable `reason` (min 3 chars) is required and stored.
+        Requires permission: `vendors.verify`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectVendorRequest'
+            example:
+              reason: Missing business license
+      responses:
+        '200':
+          description: Vendor rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: vendor rejected
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000013
+                  timestamp: "2026-04-08T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Vendor is not in pending state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VENDOR_STATE_CONFLICT
+                  message: Vendor is not in pending state
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000013
+                  timestamp: "2026-04-08T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/{id}/suspend:
+    post:
+      tags: [Vendors]
+      summary: Suspend vendor
+      description: |
+        Suspends an approved vendor, preventing them from listing products or
+        accepting orders. Returns 409 if the vendor is not in `approved`
+        status. A human-readable `reason` (min 3 chars) is required.
+        Requires permission: `vendors.suspend`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SuspendVendorRequest'
+            example:
+              reason: Multiple customer complaints
+      responses:
+        '200':
+          description: Vendor suspended
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: vendor suspended
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000014
+                  timestamp: "2026-04-08T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Vendor is not in approved state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VENDOR_STATE_CONFLICT
+                  message: Vendor is not in approved state
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000014
+                  timestamp: "2026-04-08T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/{id}/activate:
+    post:
+      tags: [Vendors]
+      summary: Activate vendor
+      description: |
+        Lifts a suspension on a vendor, returning their `status` to `active`.
+        Returns 409 if the vendor is not in `suspended` status. No request body
+        is required.
+        Requires permission: `vendors.suspend`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Vendor activated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: vendor activated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000015
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Vendor is not in suspended state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: VENDOR_STATE_CONFLICT
+                  message: Vendor is not in suspended state
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000015
+                  timestamp: "2026-04-16T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/vendors/{id}/commission:
+    put:
+      tags: [Vendors]
+      summary: Update vendor commission rate
+      description: |
+        Sets the commission rate for a vendor. `rate` must be between 0 and 100
+        (inclusive), expressed as a percentage (e.g. `5.0` for 5 %).
+        Requires permission: `vendors.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCommissionRequest'
+            example:
+              rate: 7.5
+      responses:
+        '200':
+          description: Commission rate updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: commission updated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000016
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Products
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/products:
+    get:
+      tags: [Products]
+      summary: List products
+      description: |
+        Returns a paginated list of all products across all vendors. Results are
+        proxied from product-service's internal admin endpoint.
+        Requires permission: `products.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: search
+          in: query
+          description: Search by product name
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Filter by product status
+          schema:
+            type: string
+        - name: vendor_id
+          in: query
+          description: Filter by vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: category_id
+          in: query
+          description: Filter by category UUID
+          schema:
+            type: string
+            format: uuid
+        - name: sort
+          in: query
+          description: Sort field
+          schema:
+            type: string
+        - name: order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Products retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductListSuccessResponse'
+              example:
+                success: true
+                message: products retrieved
+                data:
+                  data:
+                    - id: product-uuid
+                      name: Laptop Pro 15
+                      slug: laptop-pro-15
+                      vendor_id: vendor-uuid
+                      category_id: cat-uuid
+                      price: 12999000
+                      status: active
+                      moderation_status: approved
+                      is_featured: false
+                      is_active: true
+                      created_at: "2026-02-01T08:00:00Z"
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 320
+                    total_pages: 16
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000017
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/moderation-queue:
+    get:
+      tags: [Products]
+      summary: List moderation queue
+      description: |
+        Returns a paginated list of products that require moderation action.
+        The `status` parameter defaults to `pending_review` when omitted.
+        Route is registered before `/:id` in Gin so the literal path segment
+        is never interpreted as a product UUID.
+        Requires permission: `products.moderate`.
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          description: Moderation status filter (default pending_review)
+          schema:
+            type: string
+            example: pending_review
+        - name: vendor_id
+          in: query
+          description: Filter by vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: category_id
+          in: query
+          description: Filter by category UUID
+          schema:
+            type: string
+            format: uuid
+        - name: from
+          in: query
+          description: Start of submission date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          description: End of submission date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Moderation queue retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductListSuccessResponse'
+              example:
+                success: true
+                message: moderation queue retrieved
+                data:
+                  data:
+                    - id: product-uuid
+                      name: Wireless Earbuds X
+                      slug: wireless-earbuds-x
+                      vendor_id: vendor-uuid
+                      category_id: null
+                      price: 350000
+                      status: inactive
+                      moderation_status: pending_review
+                      is_featured: false
+                      is_active: false
+                      created_at: "2026-04-15T09:00:00Z"
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 8
+                    total_pages: 1
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000018
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}:
+    get:
+      tags: [Products]
+      summary: Get product details
+      description: |
+        Returns the full product record proxied from product-service, including
+        all moderation fields (`moderation_status`, `moderation_notes`,
+        `moderated_by_admin_id`, `moderated_at`).
+        Requires permission: `products.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Product retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductFullSuccessResponse'
+              example:
+                success: true
+                message: product retrieved
+                data:
+                  id: product-uuid
+                  name: Laptop Pro 15
+                  slug: laptop-pro-15
+                  vendor_id: vendor-uuid
+                  category_id: cat-uuid
+                  sku: LP15-001
+                  description: High-performance laptop
+                  short_desc: 15-inch pro laptop
+                  price: 12999000
+                  compare_price: null
+                  currency: IDR
+                  stock_quantity: 50
+                  stock_status: in_stock
+                  status: active
+                  moderation_status: approved
+                  moderation_notes: null
+                  moderated_by_admin_id: admin-uuid
+                  moderated_at: "2026-02-02T10:00:00Z"
+                  is_featured: false
+                  is_active: true
+                  brand: ProTech
+                  rating_avg: 4.6
+                  total_reviews: 32
+                  total_sold: 18
+                  created_at: "2026-02-01T08:00:00Z"
+                  updated_at: "2026-02-02T10:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000019
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/approve:
+    post:
+      tags: [Products]
+      summary: Approve product
+      description: |
+        Transitions a product's `moderation_status` to `approved`, making the
+        product visible to buyers. Optional `notes` are stored as
+        `moderation_notes`.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Product meets all listing guidelines.
+      responses:
+        '200':
+          description: Product approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product approved
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000020
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/reject:
+    post:
+      tags: [Products]
+      summary: Reject product
+      description: |
+        Transitions a product's `moderation_status` to `rejected`. The `notes`
+        field contains the rejection reason and is stored as `moderation_notes`.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Images do not meet quality standards.
+      responses:
+        '200':
+          description: Product rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product rejected
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000021
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/request-changes:
+    post:
+      tags: [Products]
+      summary: Request changes on product
+      description: |
+        Sends the product back to the vendor for revision. Sets
+        `moderation_status` to `changes_requested`. The `notes` field is
+        required and describes what the vendor must fix; it is stored as
+        `moderation_notes`.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Please provide clearer product dimensions in the description.
+      responses:
+        '200':
+          description: Changes requested
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: changes requested
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000022
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/takedown:
+    post:
+      tags: [Products]
+      summary: Take down product
+      description: |
+        Immediately removes an approved product from public listing. Sets
+        `moderation_status` to `taken_down`. The `notes` field is required and
+        is stored as `moderation_notes` for audit purposes.
+        Requires permission: `products.moderate`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateProductRequest'
+            example:
+              notes: Counterfeit item — violates IP policy.
+      responses:
+        '200':
+          description: Product taken down
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product taken down
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000023
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/products/{id}/feature:
+    post:
+      tags: [Products]
+      summary: Toggle product featured flag
+      description: |
+        Sets or clears the `is_featured` flag on a product. Pass `featured:
+        true` to feature the product or `featured: false` to un-feature it.
+        Featured products are promoted in search results and the home page.
+        Requires permission: `products.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeatureProductRequest'
+            example:
+              featured: true
+      responses:
+        '200':
+          description: Featured flag updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: product featured status updated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000024
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Orders
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/orders:
+    get:
+      tags: [Orders]
+      summary: List orders
+      description: |
+        Returns a paginated list of orders across all vendors, proxied from
+        transaction-service's internal admin endpoint. Supports rich filtering
+        by status, payment status, vendor, user, date range, and amount range.
+        Requires permission: `orders.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          description: Filter by order status
+          schema:
+            type: string
+            example: pending
+        - name: payment_status
+          in: query
+          description: Filter by payment status
+          schema:
+            type: string
+            example: paid
+        - name: vendor_id
+          in: query
+          description: Filter by vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: user_id
+          in: query
+          description: Filter by customer user UUID
+          schema:
+            type: string
+            format: uuid
+        - name: start_date
+          in: query
+          description: Start of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: end_date
+          in: query
+          description: End of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: search
+          in: query
+          description: Search by order number
+          schema:
+            type: string
+        - name: min_amount
+          in: query
+          description: Minimum total amount (decimal string)
+          schema:
+            type: string
+            example: "50000"
+        - name: max_amount
+          in: query
+          description: Maximum total amount (decimal string)
+          schema:
+            type: string
+            example: "5000000"
+      responses:
+        '200':
+          description: Orders retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderListSuccessResponse'
+              example:
+                success: true
+                message: orders retrieved
+                data:
+                  data:
+                    - id: order-uuid
+                      order_number: ORD-20260416-0001
+                      user_id: user-uuid
+                      status: processing
+                      payment_status: paid
+                      total_amount: "1250000.00"
+                      currency: IDR
+                      created_at: "2026-04-16T08:30:00Z"
+                      updated_at: "2026-04-16T08:31:00Z"
+                  pagination:
+                    total: 1042
+                    page: 1
+                    limit: 20
+                    total_pages: 53
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000025
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/orders/{id}:
+    get:
+      tags: [Orders]
+      summary: Get order details
+      description: |
+        Returns the full order record proxied from transaction-service's
+        internal admin endpoint. The response shape is the upstream
+        transaction-service JSON pass-through and may include nested items,
+        shipping, payment, and status-history fields.
+        Requires permission: `orders.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Order retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderDetailSuccessResponse'
+              example:
+                success: true
+                message: order retrieved
+                data:
+                  id: order-uuid
+                  order_number: ORD-20260416-0001
+                  user_id: user-uuid
+                  status: processing
+                  payment_status: paid
+                  total_amount: "1250000.00"
+                  currency: IDR
+                  created_at: "2026-04-16T08:30:00Z"
+                  updated_at: "2026-04-16T08:31:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000026
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/orders/{id}/status:
+    put:
+      tags: [Orders]
+      summary: Update order status
+      description: |
+        Transitions an order's `status` to the provided value. A mandatory
+        `reason` is recorded in the audit log. An optional `tracking_number`
+        is required when setting status to `shipped`.
+        Requires permission: `orders.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrderStatusRequest'
+            example:
+              status: shipped
+              reason: Package handed to courier
+              tracking_number: JNE-20260416-001
+      responses:
+        '200':
+          description: Order status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: order status updated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000027
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/orders/{id}/refund:
+    post:
+      tags: [Orders]
+      summary: Refund order
+      description: |
+        Initiates a Stripe refund for the specified order. Both `amount`
+        (decimal string, e.g. `"50000.00"`) and `reason` are required.
+        The endpoint is idempotent when the same `Idempotency-Key` header is
+        provided. Returns the Stripe refund ID and status.
+        Requires permission: `orders.refund`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundOrderRequest'
+            example:
+              amount: "250000.00"
+              reason: Customer returned defective item
+      responses:
+        '200':
+          description: Refund initiated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefundOrderSuccessResponse'
+              example:
+                success: true
+                message: refund initiated
+                data:
+                  message: refund initiated
+                  refund_id: re_3Pq1234567890
+                  status: succeeded
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000028
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Disputes
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/disputes:
+    get:
+      tags: [Disputes]
+      summary: List disputes
+      description: |
+        Returns a paginated list of disputes proxied from transaction-service.
+        Supports filtering by order, user, status, and date range.
+        Requires permission: `disputes.view`.
+      parameters:
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: order_id
+          in: query
+          description: Filter by order UUID
+          schema:
+            type: string
+            format: uuid
+        - name: user_id
+          in: query
+          description: Filter by customer user UUID
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          description: Filter by dispute status
+          schema:
+            type: string
+            enum: [open, resolved]
+        - name: from
+          in: query
+          description: Start of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          description: End of creation date range (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Disputes retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisputeListSuccessResponse'
+              example:
+                success: true
+                message: disputes retrieved
+                data:
+                  data:
+                    - id: dispute-uuid
+                      order_id: order-uuid
+                      opened_by_user_id: user-uuid
+                      reason: Item not as described
+                      status: open
+                      resolution_notes: null
+                      resolved_by_admin_id: null
+                      resolved_at: null
+                      created_at: "2026-04-10T09:00:00Z"
+                      updated_at: "2026-04-10T09:00:00Z"
+                  pagination:
+                    total: 7
+                    page: 1
+                    limit: 20
+                    total_pages: 1
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000029
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/disputes/{id}:
+    get:
+      tags: [Disputes]
+      summary: Get dispute details
+      description: |
+        Returns the full dispute record proxied from transaction-service.
+        Requires permission: `disputes.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Dispute retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisputeDetailSuccessResponse'
+              example:
+                success: true
+                message: dispute retrieved
+                data:
+                  id: dispute-uuid
+                  order_id: order-uuid
+                  opened_by_user_id: user-uuid
+                  reason: Item not as described
+                  status: open
+                  resolution_notes: null
+                  resolved_by_admin_id: null
+                  resolved_at: null
+                  created_at: "2026-04-10T09:00:00Z"
+                  updated_at: "2026-04-10T09:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000030
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/disputes/{id}/resolve:
+    post:
+      tags: [Disputes]
+      summary: Resolve dispute
+      description: |
+        Marks a dispute as resolved and optionally initiates a Stripe refund.
+        `resolution_notes` is required. The optional `refund` block triggers a
+        partial or full refund — `refund.amount` (decimal string) is required
+        when `refund` is provided; `refund.reason` is optional.
+        Requires permission: `disputes.resolve`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveDisputeRequest'
+            example:
+              resolution_notes: Vendor confirmed item was faulty. Partial refund approved.
+              refund:
+                amount: "150000.00"
+                reason: Faulty item confirmed by vendor
+      responses:
+        '200':
+          description: Dispute resolved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: dispute resolved
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000031
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Dispute is already resolved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: DISPUTE_ALREADY_RESOLVED
+                  message: Dispute is already resolved
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000031
+                  timestamp: "2026-04-16T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Reports
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/reports/sales:
+    get:
+      tags: [Reports]
+      summary: Get sales report
+      description: |
+        Returns an aggregate sales report for the given date range. Includes
+        summary KPIs, time-series revenue, category breakdown, vendor-tier
+        breakdown, top products, and top vendors. The `from` and `to` query
+        parameters are required (RFC 3339). Optional `compare_previous=true`
+        attaches delta figures against the prior equivalent window.
+        Response is cached in Redis; pass `nocache=true` to bypass (only
+        honoured for admins with `reports.financial` permission).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: vendor_id
+          in: query
+          description: Restrict to a single vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: category_id
+          in: query
+          description: Restrict to a category UUID (resolved to product IDs internally)
+          schema:
+            type: string
+            format: uuid
+        - name: product_ids
+          in: query
+          description: Comma-separated product UUIDs to restrict the report
+          schema:
+            type: string
+            example: uuid1,uuid2
+        - name: compare_previous
+          in: query
+          description: Attach delta figures against the prior equivalent window
+          schema:
+            type: boolean
+            default: false
+        - name: nocache
+          in: query
+          description: Bypass Redis cache (only honoured for reports.financial admins)
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Sales report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesReportSuccessResponse'
+              example:
+                success: true
+                message: sales report retrieved
+                data:
+                  summary:
+                    total_revenue: 45000000.00
+                    total_orders: 420
+                    average_order_value: 107142.86
+                    unique_customers: 310
+                  comparison: null
+                  by_category:
+                    - category_id: cat-uuid
+                      name: Electronics
+                      revenue: 28000000.00
+                      orders: 210
+                  by_vendor_tier: []
+                  top_products:
+                    - product_id: product-uuid
+                      name: Laptop Pro 15
+                      units_sold: 18
+                      revenue: 233982000.00
+                  top_vendors:
+                    - vendor_id: vendor-uuid
+                      name: Toko Elektronik Jaya
+                      revenue: 28000000.00
+                      orders: 120
+                  time_series:
+                    - date: "2026-04-01"
+                      revenue: 3200000.00
+                      orders: 30
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000032
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/orders:
+    get:
+      tags: [Reports]
+      summary: Get orders report
+      description: |
+        Returns an aggregate orders report for the given date range. Includes
+        status breakdown (with percentages), fulfillment average, cancellation
+        rate, return rate, and a time-series of created/completed/cancelled
+        orders per granularity bucket. The `from` and `to` query parameters
+        are required (RFC 3339).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: vendor_id
+          in: query
+          description: Restrict to a single vendor UUID
+          schema:
+            type: string
+            format: uuid
+        - name: compare_previous
+          in: query
+          schema:
+            type: boolean
+            default: false
+        - name: nocache
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Orders report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrdersReportSuccessResponse'
+              example:
+                success: true
+                message: orders report retrieved
+                data:
+                  by_status:
+                    - status: completed
+                      count: 380
+                      percentage: 90.48
+                    - status: cancelled
+                      count: 40
+                      percentage: 9.52
+                  fulfillment_avg_hours: 18.4
+                  cancellation_rate: 0.0952
+                  return_rate: 0.02
+                  time_series:
+                    - date: "2026-04-01"
+                      created: 42
+                      completed: 38
+                      cancelled: 4
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000033
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/financial:
+    get:
+      tags: [Reports]
+      summary: Get financial report
+      description: |
+        Returns platform-level financial metrics for the given date range:
+        GMV, platform revenue breakdown (commission fees, payment fees,
+        promotion costs), payout summaries (pending and completed), refund
+        totals, and net revenue.
+        This endpoint is gated behind `reports.financial` permission and
+        honours the `nocache=true` query parameter unconditionally.
+        Requires permission: `reports.financial`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: nocache
+          in: query
+          description: Bypass Redis cache (always honoured for this endpoint)
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Financial report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialReportSuccessResponse'
+              example:
+                success: true
+                message: financial report retrieved
+                data:
+                  gmv: 45000000.00
+                  platform_revenue:
+                    commission_fees: 2250000.00
+                    payment_fees: 450000.00
+                    promotion_costs: 200000.00
+                  payouts:
+                    pending:
+                      count: 12
+                      amount: 1500000.00
+                    completed:
+                      count: 95
+                      amount: 38000000.00
+                  refunds:
+                    total_amount: 800000.00
+                    count: 8
+                  net_revenue: 1600000.00
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000034
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/vendors:
+    get:
+      tags: [Reports]
+      summary: Get vendor performance report
+      description: |
+        Returns per-vendor aggregate metrics (sales, order count, cancellation
+        rate, return rate, average rating, fulfillment time, commission earned,
+        payouts, and balance stub) for the given date range. Results are
+        paginated and sortable. The `from` and `to` parameters are required.
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: sort
+          in: query
+          description: Sort field (e.g. total_sales, order_count)
+          schema:
+            type: string
+        - name: order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Vendor report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorReportSuccessResponse'
+              example:
+                success: true
+                message: vendor report retrieved
+                data:
+                  data:
+                    - vendor_id: vendor-uuid
+                      name: Toko Elektronik Jaya
+                      total_sales: 28000000.00
+                      order_count: 120
+                      cancellation_rate: 0.05
+                      return_rate: 0.01
+                      avg_rating: 4.8
+                      avg_response_time_hours: 0.0
+                      avg_fulfillment_time_hours: 14.2
+                      commission_earned: 1400000.00
+                      total_payouts: 1200000.00
+                      current_balance: 200000.00
+                  pagination:
+                    page: 1
+                    limit: 20
+                    total: 80
+                    total_pages: 4
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000035
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/customers:
+    get:
+      tags: [Reports]
+      summary: Get customer report
+      description: |
+        Returns customer-level metrics for the given date range: new
+        registration time-series, active user counts (DAU/WAU/MAU), customer
+        segments (new/returning/vip), repeat purchase rate, average CLV,
+        cohort retention matrix (signup_month → retention percentages per
+        month offset), and acquisition channel breakdown.
+        The `from` and `to` parameters are required (RFC 3339).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+      responses:
+        '200':
+          description: Customer report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerReportSuccessResponse'
+              example:
+                success: true
+                message: customer report retrieved
+                data:
+                  new_registrations_series:
+                    - date: "2026-04-01"
+                      count: 15
+                  active_users:
+                    dau: 320
+                    wau: 320
+                    mau: 1100
+                  segments:
+                    - name: new
+                      count: 210
+                      revenue_share: 0.28
+                    - name: returning
+                      count: 850
+                      revenue_share: 0.62
+                    - name: vip
+                      count: 40
+                      revenue_share: 0.10
+                  repeat_purchase_rate: 0.42
+                  clv_avg: 320000.00
+                  cohort_retention:
+                    "2026-03": [1.0, 0.42, 0.31]
+                  acquisition_channels:
+                    - channel: organic
+                      count: 620
+                    - channel: referral
+                      count: 280
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000036
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/promotions:
+    get:
+      tags: [Reports]
+      summary: Get promotion report
+      description: |
+        Returns per-coupon metrics for all coupons active during the given date
+        range: redemption count, total discount amount, attributed revenue, and
+        computed ROI percentage (`(attributed_revenue - discount_total) /
+        discount_total * 100`). ROI returns `0.0` when `discount_total` is zero
+        to guard against divide-by-zero. The `from` and `to` parameters are
+        required (RFC 3339).
+        Requires permission: `reports.view`.
+      parameters:
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+      responses:
+        '200':
+          description: Promotion report retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromotionReportSuccessResponse'
+              example:
+                success: true
+                message: promotion report retrieved
+                data:
+                  coupons:
+                    - coupon_id: coupon-uuid
+                      code: SAVE20
+                      name: 20% Off Electronics
+                      redemptions: 142
+                      discount_total: 4260000.00
+                      attributed_revenue: 21300000.00
+                      roi_pct: 400.0
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000037
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/reports/export:
+    get:
+      tags: [Reports]
+      summary: Export report as CSV or XLSX
+      description: |
+        Streams a CSV or XLSX file for the requested report type. The response
+        body is the raw file content (not a JSON envelope). The
+        `Content-Disposition` header carries the suggested filename and
+        `Content-Type` is set to `text/csv` or
+        `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+        accordingly.
+
+        `type` and `format` are required. `from` and `to` are required. All
+        other filter parameters are optional and mirror those of the
+        corresponding JSON report endpoint.
+
+        Financial report exports (`type=financial`) additionally require the
+        `reports.financial` permission even for callers who already hold
+        `reports.view`.
+
+        Requires permission: `reports.view` (plus `reports.financial` when
+        `type=financial`).
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: Report type to export
+          schema:
+            type: string
+            enum: [sales, orders, financial, vendors, customers, promotions]
+        - name: format
+          in: query
+          required: true
+          description: Output file format
+          schema:
+            type: string
+            enum: [csv, xlsx]
+        - $ref: '#/components/parameters/ReportFrom'
+        - $ref: '#/components/parameters/ReportTo'
+        - $ref: '#/components/parameters/ReportGranularity'
+        - name: vendor_id
+          in: query
+          description: Restrict to a single vendor UUID (applicable to relevant report types)
+          schema:
+            type: string
+            format: uuid
+        - name: product_ids
+          in: query
+          description: Comma-separated product UUIDs (applicable to sales report type)
+          schema:
+            type: string
+            example: uuid1,uuid2
+      responses:
+        '200':
+          description: File streamed successfully
+          headers:
+            Content-Disposition:
+              description: Attachment filename (e.g. `attachment; filename="sales_2026-04-01_2026-04-30.csv"`)
+              schema:
+                type: string
+            Content-Type:
+              description: MIME type of the exported file
+              schema:
+                type: string
+                enum:
+                  - text/csv
+                  - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          description: Upstream service temporarily unavailable while building export data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: UPSTREAM_ERROR
+                  message: failed to generate export
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000038
+                  timestamp: "2026-04-16T10:00:00Z"
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # AdminUsers  (super_admin role required on all routes)
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/admin-users:
+    get:
+      tags: [AdminUsers]
+      summary: List admin users
+      description: |
+        Returns a paginated list of admin users. Supports filtering by role,
+        active status, and a free-text search against name and email.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      parameters:
+        - name: role_id
+          in: query
+          description: Filter by role UUID
+          schema:
+            type: string
+            format: uuid
+        - name: is_active
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+        - name: search
+          in: query
+          description: Free-text search against name and email
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Admin users retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserListSuccessResponse'
+              example:
+                success: true
+                message: admin users retrieved
+                data:
+                  data:
+                    - id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      email: manager@iqmalrpedia.com
+                      name: Content Manager
+                      is_active: true
+                      role_id: role-uuid
+                      role_name: content_manager
+                      last_login_at: "2026-04-15T09:00:00Z"
+                      created_at: "2026-01-10T08:00:00Z"
+                  total: 5
+                  page: 1
+                  limit: 20
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000039
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    post:
+      tags: [AdminUsers]
+      summary: Create admin user
+      description: |
+        Creates a new admin user with the specified role. The password must be
+        at least 8 characters and include at least one letter, one digit, and
+        one symbol. Returns 400 if the password fails validation or if the
+        specified role does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.create`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAdminUserRequest'
+            example:
+              email: newmanager@iqmalrpedia.com
+              password: "Secure@789"
+              name: New Manager
+              role_id: role-uuid
+      responses:
+        '201':
+          description: Admin user created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserSuccessResponse'
+              example:
+                success: true
+                message: admin user created
+                data:
+                  id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2b
+                  email: newmanager@iqmalrpedia.com
+                  name: New Manager
+                  is_active: true
+                  role_id: role-uuid
+                  role_name: content_manager
+                  last_login_at: null
+                  created_at: "2026-04-16T10:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000040
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}:
+    get:
+      tags: [AdminUsers]
+      summary: Get admin user
+      description: |
+        Returns the full profile of a single admin user. Returns 404 if the
+        admin user does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Admin user retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserSuccessResponse'
+              example:
+                success: true
+                message: admin user retrieved
+                data:
+                  id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  email: manager@iqmalrpedia.com
+                  name: Content Manager
+                  is_active: true
+                  role_id: role-uuid
+                  role_name: content_manager
+                  last_login_at: "2026-04-15T09:00:00Z"
+                  created_at: "2026-01-10T08:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000041
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    put:
+      tags: [AdminUsers]
+      summary: Update admin user
+      description: |
+        Updates `name` and/or `role_id` for an admin user. At least one field
+        must be provided; omitted fields are left unchanged. Returns 404 if the
+        admin user does not exist. Returns 400 if neither field is provided or
+        if the specified role does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAdminUserRequest'
+            example:
+              name: Senior Content Manager
+              role_id: new-role-uuid
+      responses:
+        '200':
+          description: Admin user updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserSuccessResponse'
+              example:
+                success: true
+                message: admin user updated
+                data:
+                  id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                  email: manager@iqmalrpedia.com
+                  name: Senior Content Manager
+                  is_active: true
+                  role_id: new-role-uuid
+                  role_name: senior_manager
+                  last_login_at: "2026-04-15T09:00:00Z"
+                  created_at: "2026-01-10T08:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000042
+                  timestamp: "2026-04-16T10:00:00Z"
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}/reset-password:
+    post:
+      tags: [AdminUsers]
+      summary: Reset admin user password
+      description: |
+        Initiates a password reset for the target admin user. A temporary
+        password is generated server-side and will be delivered via the
+        notification-service (the temporary password is NOT returned in the
+        response body). Returns 404 if the admin user does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Password reset initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResetPasswordSuccessResponse'
+              example:
+                success: true
+                message: password reset initiated; temporary password will be delivered via notification-service
+                data:
+                  message: password reset initiated; temporary password will be delivered via notification-service
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000043
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}/deactivate:
+    post:
+      tags: [AdminUsers]
+      summary: Deactivate admin user
+      description: |
+        Sets `is_active = false` on the target admin user, preventing future
+        logins. This action is recorded in the audit log. Returns 404 if the
+        admin user does not exist.
+        Requires role: `super_admin`. Requires permission: `admin_users.update`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+      responses:
+        '200':
+          description: Admin user deactivated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullDataSuccessResponse'
+              example:
+                success: true
+                message: admin user deactivated
+                data: null
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000044
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/admin-users/{id}/audit-log:
+    get:
+      tags: [AdminUsers]
+      summary: Get admin user audit log
+      description: |
+        Returns a paginated list of audit log entries written by or about the
+        specified admin user. Supports filtering by a date range (`from`/`to`)
+        and by `action` string. Results are ordered by `created_at` descending.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      parameters:
+        - $ref: '#/components/parameters/ResourceID'
+        - name: from
+          in: query
+          description: Earliest entry timestamp (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+            example: "2026-04-01T00:00:00Z"
+        - name: to
+          in: query
+          description: Latest entry timestamp (RFC 3339)
+          schema:
+            type: string
+            format: date-time
+            example: "2026-04-30T23:59:59Z"
+        - name: action
+          in: query
+          description: Filter by audit action string (e.g. admin_user.create)
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number (default 1)
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: limit
+          in: query
+          description: Items per page (default 20, max 100)
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Audit log retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogSuccessResponse'
+              example:
+                success: true
+                message: audit log retrieved
+                data:
+                  data:
+                    - id: audit-uuid
+                      admin_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+                      action: admin_user.create
+                      resource_type: admin_user
+                      resource_id: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2b
+                      payload:
+                        email: newmanager@iqmalrpedia.com
+                      ip: 203.0.113.42
+                      created_at: "2026-04-16T10:00:00Z"
+                  total: 1
+                  page: 1
+                  limit: 20
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000045
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ---------------------------------------------------------------------------
+  # Roles  (super_admin role required)
+  # ---------------------------------------------------------------------------
+
+  /api/v1/admin/roles:
+    get:
+      tags: [Roles]
+      summary: List roles
+      description: |
+        Returns the complete (un-paginated) list of admin roles with their
+        associated permissions. This endpoint is intentionally small — the
+        number of roles is bounded and does not warrant pagination.
+        Requires role: `super_admin`. Requires permission: `admin_users.view`.
+      responses:
+        '200':
+          description: Roles retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleListSuccessResponse'
+              example:
+                success: true
+                message: roles retrieved
+                data:
+                  - id: role-uuid-1
+                    name: super_admin
+                    permissions:
+                      - "*"
+                    description: Full platform access
+                    created_at: "2026-01-01T00:00:00Z"
+                    updated_at: "2026-01-01T00:00:00Z"
+                  - id: role-uuid-2
+                    name: content_manager
+                    permissions:
+                      - products.view
+                      - products.moderate
+                    description: Can moderate product listings
+                    created_at: "2026-01-01T00:00:00Z"
+                    updated_at: "2026-01-01T00:00:00Z"
+                meta:
+                  request_id: 01926f5e-3a7b-7c2c-a1e2-000000000046
+                  timestamp: "2026-04-16T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+# =============================================================================
+# Components
+# =============================================================================
+
+components:
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Admin-scoped JWT issued by POST /api/v1/admin/auth/login.
+        This token is separate from customer/vendor JWTs issued by auth-service.
+        Include as: `Authorization: Bearer <token>`
+
+  parameters:
+    ResourceID:
+      name: id
+      in: path
+      required: true
+      description: UUID of the resource
+      schema:
+        type: string
+        format: uuid
+        example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+
+    ReportFrom:
+      name: from
+      in: query
+      required: true
+      description: Start of the report date range (RFC 3339)
+      schema:
+        type: string
+        format: date-time
+        example: "2026-04-01T00:00:00Z"
+
+    ReportTo:
+      name: to
+      in: query
+      required: true
+      description: End of the report date range (RFC 3339)
+      schema:
+        type: string
+        format: date-time
+        example: "2026-04-30T23:59:59Z"
+
+    ReportGranularity:
+      name: granularity
+      in: query
+      description: Time bucket granularity for time-series fields (default day)
+      schema:
+        type: string
+        enum: [day, week, month]
+        default: day
+
+  # ---------------------------------------------------------------------------
+  # Shared response wrappers
+  # ---------------------------------------------------------------------------
+
+  responses:
+    Unauthorized:
+      description: Missing or invalid admin JWT
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: UNAUTHORIZED
+              message: Missing or invalid token
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-000000000000
+              timestamp: "2026-04-08T10:00:00Z"
+
+    Forbidden:
+      description: Authenticated but missing required permission
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: FORBIDDEN
+              message: Insufficient permissions
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-000000000000
+              timestamp: "2026-04-08T10:00:00Z"
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: NOT_FOUND
+              message: Resource not found
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-000000000000
+              timestamp: "2026-04-08T10:00:00Z"
+
+    ValidationError:
+      description: Request body failed validation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: VALIDATION_ERROR
+              message: Validation failed
+              details:
+                - field: reason
+                  message: reason is required
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-000000000000
+              timestamp: "2026-04-08T10:00:00Z"
+
+    InternalError:
+      description: Unexpected internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            success: false
+            error:
+              code: INTERNAL_ERROR
+              message: An unexpected error occurred
+            meta:
+              request_id: 01926f5e-3a7b-7c2c-a1e2-000000000000
+              timestamp: "2026-04-08T10:00:00Z"
+
+  # ---------------------------------------------------------------------------
+  # Schemas
+  # ---------------------------------------------------------------------------
+
+  schemas:
+
+    # ---- Envelope primitives -------------------------------------------------
+
+    MetaDTO:
+      type: object
+      description: Request metadata included in every response envelope
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-04-08T10:00:00Z"
+      required: [request_id, timestamp]
+
+    ErrorDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          example: email
+        message:
+          type: string
+          example: invalid email format
+
+    ErrorBody:
+      type: object
+      properties:
+        code:
+          type: string
+          example: VALIDATION_ERROR
+        message:
+          type: string
+          example: Validation failed
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ErrorDetail'
+          description: Omitted when empty
+      required: [code, message]
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          $ref: '#/components/schemas/ErrorBody'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, error, meta]
+
+    NullDataSuccessResponse:
+      type: object
+      description: Success envelope used for operations that return no payload (approve/reject/suspend/ban etc.)
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: operation completed
+        data:
+          nullable: true
+          example: null
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    PaginationDTO:
+      type: object
+      description: Pagination block included in all list responses
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          format: int64
+          example: 150
+        total_pages:
+          type: integer
+          example: 8
+      required: [page, limit, total, total_pages]
+
+    # ---- Auth ----------------------------------------------------------------
+
+    LoginRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/auth/login
+      properties:
+        email:
+          type: string
+          format: email
+          example: admin@iqmalrpedia.com
+        password:
+          type: string
+          minLength: 8
+          example: SecurePass1!
+      required: [email, password]
+
+    AdminInfoDTO:
+      type: object
+      description: Admin identity embedded in the login response
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        email:
+          type: string
+          format: email
+          example: admin@iqmalrpedia.com
+        name:
+          type: string
+          example: Super Admin
+        role:
+          type: string
+          example: super_admin
+        permissions:
+          type: array
+          items:
+            type: string
+          example: ["*"]
+      required: [id, email, name, role, permissions]
+
+    LoginResponseData:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Signed admin JWT
+          example: eyJhbGci...
+        expires_at:
+          type: string
+          format: date-time
+          example: "2026-04-08T18:00:00Z"
+        admin:
+          $ref: '#/components/schemas/AdminInfoDTO'
+      required: [token, expires_at, admin]
+
+    LoginSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Login successful
+        data:
+          $ref: '#/components/schemas/LoginResponseData'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Dashboard -----------------------------------------------------------
+
+    DashboardTodayDTO:
+      type: object
+      description: Key metrics for the current UTC day
+      properties:
+        revenue:
+          type: string
+          description: Decimal string to preserve precision
+          example: "4500000.00"
+        orders:
+          type: integer
+          format: int64
+          example: 42
+        new_users:
+          type: integer
+          format: int64
+          example: 15
+        new_vendors:
+          type: integer
+          format: int64
+          example: 2
+      required: [revenue, orders, new_users, new_vendors]
+
+    TrendPointDTO:
+      type: object
+      description: Single data point in a time-series trend array
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-04-01"
+        revenue:
+          type: string
+          description: Present only in revenue trend arrays
+          example: "3200000.00"
+        orders:
+          type: integer
+          format: int64
+          description: Present only in orders trend arrays
+          example: 38
+        users:
+          type: integer
+          format: int64
+          description: Present only in users trend arrays
+          example: 12
+      required: [date]
+
+    DashboardTrendsDTO:
+      type: object
+      description: 7-day and 30-day trend series
+      properties:
+        revenue_7d:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendPointDTO'
+        revenue_30d:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendPointDTO'
+        orders_7d:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendPointDTO'
+        users_30d:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendPointDTO'
+      required: [revenue_7d, revenue_30d, orders_7d, users_30d]
+
+    AlertsDTO:
+      type: object
+      description: Counts of items requiring admin attention
+      properties:
+        pending_vendor_verifications:
+          type: integer
+          format: int64
+          example: 5
+        unresolved_disputes:
+          type: integer
+          format: int64
+          example: 0
+        low_stock_products:
+          type: integer
+          format: int64
+          example: 3
+      required: [pending_vendor_verifications, unresolved_disputes, low_stock_products]
+
+    DashboardDTO:
+      type: object
+      properties:
+        today:
+          $ref: '#/components/schemas/DashboardTodayDTO'
+        trends:
+          $ref: '#/components/schemas/DashboardTrendsDTO'
+        alerts_count:
+          $ref: '#/components/schemas/AlertsDTO'
+      required: [today, trends, alerts_count]
+
+    DashboardSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: dashboard data retrieved
+        data:
+          $ref: '#/components/schemas/DashboardDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    MetricsDTO:
+      type: object
+      description: Live metrics queried directly from upstream services
+      properties:
+        revenue:
+          type: string
+          example: "4500000.00"
+        orders:
+          type: integer
+          format: int64
+          example: 42
+        new_users:
+          type: integer
+          format: int64
+          example: 15
+        new_vendors:
+          type: integer
+          format: int64
+          example: 2
+      required: [revenue, orders, new_users, new_vendors]
+
+    MetricsSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: metrics retrieved
+        data:
+          $ref: '#/components/schemas/MetricsDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    AlertsSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: alerts retrieved
+        data:
+          $ref: '#/components/schemas/AlertsDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Users ---------------------------------------------------------------
+
+    UserListItemDTO:
+      type: object
+      description: Single row in the admin user list
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: user-uuid
+        name:
+          type: string
+          nullable: true
+          example: John Doe
+        email:
+          type: string
+          format: email
+          nullable: true
+          example: john@example.com
+        role:
+          type: string
+          example: buyer
+        status:
+          type: string
+          enum: [active, banned]
+          example: active
+        registered_at:
+          type: string
+          format: date-time
+          example: "2026-01-15T08:00:00Z"
+        last_active_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-04-07T14:22:00Z"
+        order_count:
+          type: integer
+          format: int64
+          description: Enriched via batch call to transaction-service
+          example: 12
+      required: [id, role, status, registered_at, order_count]
+
+    UserListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    UserListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: users retrieved
+        data:
+          $ref: '#/components/schemas/UserListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    UserFullDTO:
+      type: object
+      description: Full user profile proxied from user-service
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: user-uuid
+        name:
+          type: string
+          nullable: true
+          example: John Doe
+        email:
+          type: string
+          format: email
+          nullable: true
+          example: john@example.com
+        phone:
+          type: string
+          nullable: true
+          example: "+6281234567890"
+        role:
+          type: string
+          example: buyer
+        status:
+          type: string
+          enum: [active, banned]
+          example: active
+        banned_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: null
+        banned_reason:
+          type: string
+          nullable: true
+          example: null
+        registered_at:
+          type: string
+          format: date-time
+          example: "2026-01-15T08:00:00Z"
+        last_active_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-04-07T14:22:00Z"
+        addresses:
+          type: array
+          items: {}
+          description: Address objects from user-service (may be empty)
+        activity_log:
+          type: array
+          items: {}
+          description: Activity log entries from user-service (may be empty)
+      required: [id, role, status, registered_at, addresses, activity_log]
+
+    UserFullSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: user retrieved
+        data:
+          $ref: '#/components/schemas/UserFullDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    UpdateUserRequest:
+      type: object
+      description: |
+        All fields are optional but at least one must be provided.
+        Null fields are ignored; only fields with values are updated.
+      properties:
+        name:
+          type: string
+          nullable: true
+          example: Jane Doe
+        phone:
+          type: string
+          nullable: true
+          example: "+6289876543210"
+        role:
+          type: string
+          nullable: true
+          description: Must be one of buyer, seller, or admin when provided
+          enum: [buyer, seller, admin]
+          example: seller
+
+    BanUserRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          example: Repeated policy violations
+      required: [reason]
+
+    # ---- Vendors -------------------------------------------------------------
+
+    VendorListItemDTO:
+      type: object
+      description: Single row in the admin vendor list
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        slug:
+          type: string
+          example: toko-elektronik-jaya
+        owner_email:
+          type: string
+          format: email
+          example: owner@tej.com
+        verification_status:
+          type: string
+          enum: [pending, approved, rejected]
+          example: approved
+        status:
+          type: string
+          enum: [active, suspended]
+          example: active
+        rating:
+          type: number
+          format: double
+          example: 4.8
+        review_count:
+          type: integer
+          example: 120
+        product_count:
+          type: integer
+          format: int64
+          description: Enriched via batch call to product-service
+          example: 45
+        total_sales:
+          type: string
+          description: Decimal string to preserve precision; enriched via transaction-service
+          example: "150000000.00"
+        commission_rate:
+          type: number
+          format: double
+          example: 5.0
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-06-01T00:00:00Z"
+        verified_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2025-06-05T10:00:00Z"
+      required: [id, name, slug, owner_email, verification_status, status, rating, review_count, product_count, total_sales, commission_rate, created_at]
+
+    VendorListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    VendorListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: vendors retrieved
+        data:
+          $ref: '#/components/schemas/VendorListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    VendorFullDTO:
+      type: object
+      description: Full vendor profile proxied from vendor-service, enriched with product_count and total_sales
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        slug:
+          type: string
+          example: toko-elektronik-jaya
+        owner_email:
+          type: string
+          format: email
+          example: owner@tej.com
+        description:
+          type: string
+          example: Electronics retailer
+        verification_status:
+          type: string
+          enum: [pending, approved, rejected]
+          example: approved
+        status:
+          type: string
+          enum: [active, suspended]
+          example: active
+        rating:
+          type: number
+          format: double
+          example: 4.8
+        review_count:
+          type: integer
+          example: 120
+        product_count:
+          type: integer
+          format: int64
+          example: 45
+        total_sales:
+          type: string
+          example: "150000000.00"
+        commission_rate:
+          type: number
+          format: double
+          example: 5.0
+        verification_notes:
+          type: string
+          nullable: true
+          example: null
+        verified_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2025-06-05T10:00:00Z"
+        verified_by_admin_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: admin-uuid
+        documents:
+          type: array
+          items: {}
+          description: Vendor document objects from vendor-service (currently always empty)
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-06-01T00:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-01-10T08:00:00Z"
+      required: [id, name, slug, owner_email, description, verification_status, status, rating, review_count, product_count, total_sales, commission_rate, documents, created_at, updated_at]
+
+    VendorFullSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: vendor retrieved
+        data:
+          $ref: '#/components/schemas/VendorFullDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    ApproveVendorRequest:
+      type: object
+      description: Optional body for POST /api/v1/admin/vendors/:id/approve
+      properties:
+        notes:
+          type: string
+          description: Optional verification notes stored as verification_notes
+          example: All documents verified.
+
+    RejectVendorRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          example: Missing business license
+      required: [reason]
+
+    SuspendVendorRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          example: Multiple customer complaints
+      required: [reason]
+
+    UpdateCommissionRequest:
+      type: object
+      description: Request body for PUT /api/v1/admin/vendors/:id/commission
+      properties:
+        rate:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Commission percentage between 0 and 100 inclusive
+          example: 7.5
+      required: [rate]
+
+    # ---- Products ------------------------------------------------------------
+
+    ProductListItemDTO:
+      type: object
+      description: Single row in the admin product list
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: product-uuid
+        name:
+          type: string
+          example: Laptop Pro 15
+        slug:
+          type: string
+          example: laptop-pro-15
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: cat-uuid
+        price:
+          type: number
+          format: double
+          example: 12999000
+        status:
+          type: string
+          example: active
+        moderation_status:
+          type: string
+          example: approved
+        is_featured:
+          type: boolean
+          example: false
+        is_active:
+          type: boolean
+          nullable: true
+          example: true
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-02-01T08:00:00Z"
+      required: [id, name, slug, vendor_id, price, status, moderation_status, is_featured, created_at]
+
+    ProductListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    ProductListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: products retrieved
+        data:
+          $ref: '#/components/schemas/ProductListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    ProductFullDTO:
+      type: object
+      description: Full product record proxied from product-service including all moderation fields
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: product-uuid
+        name:
+          type: string
+          example: Laptop Pro 15
+        slug:
+          type: string
+          example: laptop-pro-15
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: cat-uuid
+        sku:
+          type: string
+          nullable: true
+          example: LP15-001
+        description:
+          type: string
+          nullable: true
+          example: High-performance laptop
+        short_desc:
+          type: string
+          nullable: true
+          example: 15-inch pro laptop
+        price:
+          type: number
+          format: double
+          example: 12999000
+        compare_price:
+          type: number
+          format: double
+          nullable: true
+          example: null
+        currency:
+          type: string
+          example: IDR
+        stock_quantity:
+          type: integer
+          example: 50
+        stock_status:
+          type: string
+          example: in_stock
+        status:
+          type: string
+          example: active
+        moderation_status:
+          type: string
+          example: approved
+        moderation_notes:
+          type: string
+          nullable: true
+          example: null
+        moderated_by_admin_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: admin-uuid
+        moderated_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-02-02T10:00:00Z"
+        is_featured:
+          type: boolean
+          example: false
+        is_active:
+          type: boolean
+          nullable: true
+          example: true
+        brand:
+          type: string
+          nullable: true
+          example: ProTech
+        rating_avg:
+          type: number
+          format: double
+          example: 4.6
+        total_reviews:
+          type: integer
+          example: 32
+        total_sold:
+          type: integer
+          example: 18
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-02-01T08:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-02-02T10:00:00Z"
+      required: [id, name, slug, vendor_id, price, currency, stock_quantity, stock_status, status, moderation_status, is_featured, rating_avg, total_reviews, total_sold, created_at, updated_at]
+
+    ProductFullSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: product retrieved
+        data:
+          $ref: '#/components/schemas/ProductFullDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    ModerateProductRequest:
+      type: object
+      description: |
+        Request body for approve / reject / request-changes / takedown actions.
+        `notes` is optional for approve; required (non-empty) for reject,
+        request-changes, and takedown — enforcement is done in the handler.
+      properties:
+        notes:
+          type: string
+          description: Human-readable notes stored as moderation_notes on the product
+          example: Product meets all listing guidelines.
+
+    FeatureProductRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/products/:id/feature
+      properties:
+        featured:
+          type: boolean
+          description: true to feature the product, false to un-feature it
+          example: true
+      required: [featured]
+
+    # ---- Orders --------------------------------------------------------------
+
+    OrderAdminListItemDTO:
+      type: object
+      description: Single row in the admin order list, mirroring transaction-service domain.Order JSON
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: order-uuid
+        order_number:
+          type: string
+          example: ORD-20260416-0001
+        user_id:
+          type: string
+          format: uuid
+          example: user-uuid
+        status:
+          type: string
+          example: processing
+        payment_status:
+          type: string
+          example: paid
+        total_amount:
+          type: string
+          description: Decimal string to preserve precision
+          example: "1250000.00"
+        currency:
+          type: string
+          example: IDR
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-04-16T08:30:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-04-16T08:31:00Z"
+      required: [id, order_number, user_id, status, payment_status, total_amount, currency, created_at, updated_at]
+
+    OrderAdminListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderAdminListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    OrderListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: orders retrieved
+        data:
+          $ref: '#/components/schemas/OrderAdminListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    OrderDetailSuccessResponse:
+      type: object
+      description: |
+        Success envelope for GET /admin/orders/:id. The `data` field is a
+        pass-through of the upstream transaction-service response and may
+        include nested items, shipping, payment, and status-history objects.
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: order retrieved
+        data:
+          type: object
+          description: Full order object proxied from transaction-service (shape mirrors domain.Order)
+          additionalProperties: true
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    UpdateOrderStatusRequest:
+      type: object
+      description: Request body for PUT /api/v1/admin/orders/:id/status
+      properties:
+        status:
+          type: string
+          description: Target order status value
+          example: shipped
+        reason:
+          type: string
+          description: Human-readable reason recorded in the audit log
+          example: Package handed to courier
+        tracking_number:
+          type: string
+          nullable: true
+          description: Required when setting status to shipped
+          example: JNE-20260416-001
+      required: [status, reason]
+
+    RefundOrderRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/orders/:id/refund
+      properties:
+        amount:
+          type: string
+          description: Refund amount as decimal string (e.g. "250000.00")
+          example: "250000.00"
+        reason:
+          type: string
+          description: Human-readable refund reason
+          example: Customer returned defective item
+      required: [amount, reason]
+
+    RefundOrderResultDTO:
+      type: object
+      description: Stripe refund outcome returned by the refund endpoint
+      properties:
+        message:
+          type: string
+          example: refund initiated
+        refund_id:
+          type: string
+          description: Stripe refund ID
+          example: re_3Pq1234567890
+        status:
+          type: string
+          description: Stripe refund status
+          example: succeeded
+      required: [message, refund_id, status]
+
+    RefundOrderSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: refund initiated
+        data:
+          $ref: '#/components/schemas/RefundOrderResultDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Disputes ------------------------------------------------------------
+
+    DisputeAdminListItemDTO:
+      type: object
+      description: Single row in the admin disputes list, mirroring domain.Dispute JSON from transaction-service
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: dispute-uuid
+        order_id:
+          type: string
+          format: uuid
+          example: order-uuid
+        opened_by_user_id:
+          type: string
+          format: uuid
+          example: user-uuid
+        reason:
+          type: string
+          example: Item not as described
+        status:
+          type: string
+          enum: [open, resolved]
+          example: open
+        resolution_notes:
+          type: string
+          nullable: true
+          example: null
+        resolved_by_admin_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: null
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: null
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-04-10T09:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-04-10T09:00:00Z"
+      required: [id, order_id, opened_by_user_id, reason, status, created_at, updated_at]
+
+    DisputeAdminListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DisputeAdminListItemDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    DisputeListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: disputes retrieved
+        data:
+          $ref: '#/components/schemas/DisputeAdminListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    DisputeDetailSuccessResponse:
+      type: object
+      description: |
+        Success envelope for GET /admin/disputes/:id. The `data` field is a
+        pass-through of the upstream transaction-service dispute record.
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: dispute retrieved
+        data:
+          $ref: '#/components/schemas/DisputeAdminListItemDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    DisputeRefundInputDTO:
+      type: object
+      description: Optional refund block inside ResolveDisputeRequest
+      properties:
+        amount:
+          type: string
+          description: Refund amount as decimal string
+          example: "150000.00"
+        reason:
+          type: string
+          description: Optional refund reason
+          example: Faulty item confirmed by vendor
+      required: [amount]
+
+    ResolveDisputeRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/disputes/:id/resolve
+      properties:
+        resolution_notes:
+          type: string
+          description: Human-readable resolution notes (required)
+          example: Vendor confirmed item was faulty. Partial refund approved.
+        refund:
+          $ref: '#/components/schemas/DisputeRefundInputDTO'
+          description: Optional — triggers a Stripe refund when provided
+      required: [resolution_notes]
+
+    # ---- Reports -------------------------------------------------------------
+
+    SalesReportSummaryDTO:
+      type: object
+      properties:
+        total_revenue:
+          type: number
+          format: double
+          example: 45000000.00
+        total_orders:
+          type: integer
+          format: int64
+          example: 420
+        average_order_value:
+          type: number
+          format: double
+          example: 107142.86
+        unique_customers:
+          type: integer
+          format: int64
+          example: 310
+      required: [total_revenue, total_orders, average_order_value, unique_customers]
+
+    SalesComparisonDTO:
+      type: object
+      description: Delta figures against the prior equivalent window; present only when compare_previous=true
+      properties:
+        previous_revenue:
+          type: number
+          format: double
+          example: 38000000.00
+        revenue_delta_pct:
+          type: number
+          format: double
+          example: 18.42
+        previous_orders:
+          type: integer
+          format: int64
+          example: 360
+        orders_delta_pct:
+          type: number
+          format: double
+          example: 16.67
+      required: [previous_revenue, revenue_delta_pct, previous_orders, orders_delta_pct]
+
+    CategoryRevenueDTO:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+          example: cat-uuid
+        name:
+          type: string
+          example: Electronics
+        revenue:
+          type: number
+          format: double
+          example: 28000000.00
+        orders:
+          type: integer
+          format: int64
+          example: 210
+      required: [category_id, name, revenue, orders]
+
+    VendorTierRevenueDTO:
+      type: object
+      properties:
+        tier:
+          type: string
+          example: gold
+        revenue:
+          type: number
+          format: double
+          example: 20000000.00
+        orders:
+          type: integer
+          format: int64
+          example: 180
+      required: [tier, revenue, orders]
+
+    TopProductDTO:
+      type: object
+      properties:
+        product_id:
+          type: string
+          format: uuid
+          example: product-uuid
+        name:
+          type: string
+          example: Laptop Pro 15
+        units_sold:
+          type: integer
+          format: int64
+          example: 18
+        revenue:
+          type: number
+          format: double
+          example: 233982000.00
+      required: [product_id, name, units_sold, revenue]
+
+    TopVendorDTO:
+      type: object
+      properties:
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        revenue:
+          type: number
+          format: double
+          example: 28000000.00
+        orders:
+          type: integer
+          format: int64
+          example: 120
+      required: [vendor_id, name, revenue, orders]
+
+    SalesTimePointDTO:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-04-01"
+        revenue:
+          type: number
+          format: double
+          example: 3200000.00
+        orders:
+          type: integer
+          format: int64
+          example: 30
+      required: [date, revenue, orders]
+
+    SalesReportDTO:
+      type: object
+      properties:
+        summary:
+          $ref: '#/components/schemas/SalesReportSummaryDTO'
+        comparison:
+          $ref: '#/components/schemas/SalesComparisonDTO'
+          nullable: true
+          description: Present only when compare_previous=true
+        by_category:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryRevenueDTO'
+        by_vendor_tier:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorTierRevenueDTO'
+        top_products:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopProductDTO'
+        top_vendors:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopVendorDTO'
+        time_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/SalesTimePointDTO'
+      required: [summary, by_category, by_vendor_tier, top_products, top_vendors, time_series]
+
+    SalesReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: sales report retrieved
+        data:
+          $ref: '#/components/schemas/SalesReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    OrderStatusBucketDTO:
+      type: object
+      properties:
+        status:
+          type: string
+          example: completed
+        count:
+          type: integer
+          format: int64
+          example: 380
+        percentage:
+          type: number
+          format: double
+          example: 90.48
+      required: [status, count, percentage]
+
+    OrderTimePointDTO:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-04-01"
+        created:
+          type: integer
+          format: int64
+          example: 42
+        completed:
+          type: integer
+          format: int64
+          example: 38
+        cancelled:
+          type: integer
+          format: int64
+          example: 4
+      required: [date, created, completed, cancelled]
+
+    OrdersReportDTO:
+      type: object
+      properties:
+        by_status:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderStatusBucketDTO'
+        fulfillment_avg_hours:
+          type: number
+          format: double
+          example: 18.4
+        cancellation_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.0952
+        return_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.02
+        time_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderTimePointDTO'
+      required: [by_status, fulfillment_avg_hours, cancellation_rate, return_rate, time_series]
+
+    OrdersReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: orders report retrieved
+        data:
+          $ref: '#/components/schemas/OrdersReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    PlatformRevenueDTO:
+      type: object
+      properties:
+        commission_fees:
+          type: number
+          format: double
+          example: 2250000.00
+        payment_fees:
+          type: number
+          format: double
+          example: 450000.00
+        promotion_costs:
+          type: number
+          format: double
+          example: 200000.00
+      required: [commission_fees, payment_fees, promotion_costs]
+
+    PayoutSummaryDTO:
+      type: object
+      properties:
+        count:
+          type: integer
+          format: int64
+          example: 12
+        amount:
+          type: number
+          format: double
+          example: 1500000.00
+      required: [count, amount]
+
+    PayoutsDTO:
+      type: object
+      properties:
+        pending:
+          $ref: '#/components/schemas/PayoutSummaryDTO'
+        completed:
+          $ref: '#/components/schemas/PayoutSummaryDTO'
+      required: [pending, completed]
+
+    RefundSummaryDTO:
+      type: object
+      properties:
+        total_amount:
+          type: number
+          format: double
+          example: 800000.00
+        count:
+          type: integer
+          format: int64
+          example: 8
+      required: [total_amount, count]
+
+    FinancialReportDTO:
+      type: object
+      properties:
+        gmv:
+          type: number
+          format: double
+          example: 45000000.00
+        platform_revenue:
+          $ref: '#/components/schemas/PlatformRevenueDTO'
+        payouts:
+          $ref: '#/components/schemas/PayoutsDTO'
+        refunds:
+          $ref: '#/components/schemas/RefundSummaryDTO'
+        net_revenue:
+          type: number
+          format: double
+          example: 1600000.00
+      required: [gmv, platform_revenue, payouts, refunds, net_revenue]
+
+    FinancialReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: financial report retrieved
+        data:
+          $ref: '#/components/schemas/FinancialReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    VendorReportRowDTO:
+      type: object
+      description: Per-vendor aggregate metrics row
+      properties:
+        vendor_id:
+          type: string
+          format: uuid
+          example: vendor-uuid
+        name:
+          type: string
+          example: Toko Elektronik Jaya
+        total_sales:
+          type: number
+          format: double
+          example: 28000000.00
+        order_count:
+          type: integer
+          format: int64
+          example: 120
+        cancellation_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.05
+        return_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.01
+        avg_rating:
+          type: number
+          format: double
+          example: 4.8
+        avg_response_time_hours:
+          type: number
+          format: double
+          description: Always 0.0 — no backing column yet
+          example: 0.0
+        avg_fulfillment_time_hours:
+          type: number
+          format: double
+          example: 14.2
+        commission_earned:
+          type: number
+          format: double
+          example: 1400000.00
+        total_payouts:
+          type: number
+          format: double
+          example: 1200000.00
+        current_balance:
+          type: number
+          format: double
+          description: Stub (commission_earned - total_payouts)
+          example: 200000.00
+      required: [vendor_id, name, total_sales, order_count, cancellation_rate, return_rate, avg_rating, avg_response_time_hours, avg_fulfillment_time_hours, commission_earned, total_payouts, current_balance]
+
+    VendorReportListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorReportRowDTO'
+        pagination:
+          $ref: '#/components/schemas/PaginationDTO'
+      required: [data, pagination]
+
+    VendorReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: vendor report retrieved
+        data:
+          $ref: '#/components/schemas/VendorReportListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    CustomerRegPointDTO:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-04-01"
+        count:
+          type: integer
+          format: int64
+          example: 15
+      required: [date, count]
+
+    CustomerActiveUsersDTO:
+      type: object
+      description: |
+        DAU/WAU/MAU active user counts. DAU and WAU both use a 7-day last-login
+        window as a proxy (platforms rarely log every individual daily login).
+      properties:
+        dau:
+          type: integer
+          format: int64
+          example: 320
+        wau:
+          type: integer
+          format: int64
+          example: 320
+        mau:
+          type: integer
+          format: int64
+          example: 1100
+      required: [dau, wau, mau]
+
+    CustomerSegmentDTO:
+      type: object
+      properties:
+        name:
+          type: string
+          enum: [new, returning, vip]
+          example: returning
+        count:
+          type: integer
+          format: int64
+          example: 850
+        revenue_share:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0 of total revenue for this segment
+          example: 0.62
+      required: [name, count, revenue_share]
+
+    CustomerChannelDTO:
+      type: object
+      properties:
+        channel:
+          type: string
+          example: organic
+        count:
+          type: integer
+          format: int64
+          example: 620
+      required: [channel, count]
+
+    CustomerReportDTO:
+      type: object
+      properties:
+        new_registrations_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerRegPointDTO'
+        active_users:
+          $ref: '#/components/schemas/CustomerActiveUsersDTO'
+        segments:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerSegmentDTO'
+        repeat_purchase_rate:
+          type: number
+          format: double
+          description: Fraction 0.0–1.0
+          example: 0.42
+        clv_avg:
+          type: number
+          format: double
+          description: Average customer lifetime value
+          example: 320000.00
+        cohort_retention:
+          type: object
+          description: |
+            Retention matrix keyed by YYYY-MM signup month. Each value is an
+            array where index = month offset (0 = signup month, 1 = M+1, ...).
+          additionalProperties:
+            type: array
+            items:
+              type: number
+              format: double
+          example:
+            "2026-03": [1.0, 0.42, 0.31]
+        acquisition_channels:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerChannelDTO'
+      required: [new_registrations_series, active_users, segments, repeat_purchase_rate, clv_avg, cohort_retention, acquisition_channels]
+
+    CustomerReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: customer report retrieved
+        data:
+          $ref: '#/components/schemas/CustomerReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Promotion report ----------------------------------------------------
+
+    PromotionCouponRowDTO:
+      type: object
+      description: Per-coupon aggregate metrics row
+      properties:
+        coupon_id:
+          type: string
+          format: uuid
+          example: coupon-uuid
+        code:
+          type: string
+          example: SAVE20
+        name:
+          type: string
+          example: 20% Off Electronics
+        redemptions:
+          type: integer
+          format: int64
+          example: 142
+        discount_total:
+          type: number
+          format: double
+          description: Total discount amount applied across all redemptions
+          example: 4260000.00
+        attributed_revenue:
+          type: number
+          format: double
+          description: Revenue from orders that used this coupon
+          example: 21300000.00
+        roi_pct:
+          type: number
+          format: double
+          description: "(attributed_revenue - discount_total) / discount_total * 100. Returns 0.0 when discount_total is zero."
+          example: 400.0
+      required: [coupon_id, code, name, redemptions, discount_total, attributed_revenue, roi_pct]
+
+    PromotionReportDTO:
+      type: object
+      properties:
+        coupons:
+          type: array
+          items:
+            $ref: '#/components/schemas/PromotionCouponRowDTO'
+      required: [coupons]
+
+    PromotionReportSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: promotion report retrieved
+        data:
+          $ref: '#/components/schemas/PromotionReportDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- AdminUsers ----------------------------------------------------------
+
+    AdminUserDTO:
+      type: object
+      description: Flattened admin user with inlined role name
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        email:
+          type: string
+          format: email
+          example: manager@iqmalrpedia.com
+        name:
+          type: string
+          example: Content Manager
+        is_active:
+          type: boolean
+          example: true
+        role_id:
+          type: string
+          format: uuid
+          example: role-uuid
+        role_name:
+          type: string
+          example: content_manager
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-04-15T09:00:00Z"
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-01-10T08:00:00Z"
+      required: [id, email, name, is_active, role_id, role_name, created_at]
+
+    AdminUserListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUserDTO'
+        total:
+          type: integer
+          format: int64
+          example: 5
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+      required: [data, total, page, limit]
+
+    AdminUserListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: admin users retrieved
+        data:
+          $ref: '#/components/schemas/AdminUserListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    AdminUserSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: admin user retrieved
+        data:
+          $ref: '#/components/schemas/AdminUserDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    CreateAdminUserRequest:
+      type: object
+      description: Request body for POST /api/v1/admin/admin-users
+      properties:
+        email:
+          type: string
+          format: email
+          example: newmanager@iqmalrpedia.com
+        password:
+          type: string
+          minLength: 8
+          description: Must contain at least one letter, one digit, and one symbol
+          example: "Secure@789"
+        name:
+          type: string
+          example: New Manager
+        role_id:
+          type: string
+          format: uuid
+          example: role-uuid
+      required: [email, password, name, role_id]
+
+    UpdateAdminUserRequest:
+      type: object
+      description: |
+        Request body for PUT /api/v1/admin/admin-users/:id.
+        At least one of `name` or `role_id` must be present.
+      properties:
+        name:
+          type: string
+          nullable: true
+          example: Senior Content Manager
+        role_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: new-role-uuid
+
+    ResetPasswordResponseDTO:
+      type: object
+      properties:
+        message:
+          type: string
+          example: password reset initiated; temporary password will be delivered via notification-service
+      required: [message]
+
+    ResetPasswordSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: password reset initiated; temporary password will be delivered via notification-service
+        data:
+          $ref: '#/components/schemas/ResetPasswordResponseDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    AuditLogEntryDTO:
+      type: object
+      description: Single row from admin_audit_logs
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: audit-uuid
+        admin_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2a
+        action:
+          type: string
+          example: admin_user.create
+        resource_type:
+          type: string
+          example: admin_user
+        resource_id:
+          type: string
+          example: 01926f5e-3a7b-7c2c-a1e2-4b8d9e1f3c2b
+        payload:
+          type: object
+          description: Sanitised request payload captured at the time of the action
+          additionalProperties: true
+          example:
+            email: newmanager@iqmalrpedia.com
+        ip:
+          type: string
+          example: 203.0.113.42
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-04-16T10:00:00Z"
+      required: [id, action, resource_type, resource_id, payload, ip, created_at]
+
+    AuditLogListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLogEntryDTO'
+        total:
+          type: integer
+          format: int64
+          example: 1
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+      required: [data, total, page, limit]
+
+    AuditLogSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: audit log retrieved
+        data:
+          $ref: '#/components/schemas/AuditLogListResponse'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]
+
+    # ---- Roles ---------------------------------------------------------------
+
+    RoleDTO:
+      type: object
+      description: Admin role with its permissions
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: role-uuid-1
+        name:
+          type: string
+          example: super_admin
+        permissions:
+          type: array
+          items:
+            type: string
+          example: ["*"]
+        description:
+          type: string
+          example: Full platform access
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-01-01T00:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-01-01T00:00:00Z"
+      required: [id, name, permissions, description, created_at, updated_at]
+
+    RoleListSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: roles retrieved
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleDTO'
+        meta:
+          $ref: '#/components/schemas/MetaDTO'
+      required: [success, message, data, meta]

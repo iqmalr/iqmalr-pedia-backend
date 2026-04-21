@@ -1,0 +1,1 @@
+-- no-op: admin_users.* entries are redundant with super_admin's wildcard permission

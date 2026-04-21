@@ -6,7 +6,7 @@
 | Property     | Value                                                   |
 | ------------ | ------------------------------------------------------- |
 | Service Name | Vendor Service                                          |
-| Port         | 8084                                                    |
+| Port         | 8083                                                    |
 | Base URL     | `/api/v1/vendors`                                       |
 | Description  | Vendor stores, team management, bank accounts, settings |
 
@@ -493,9 +493,11 @@ Hapus anggota tim.
 
 ## Bank Account Management
 
+> **Keamanan & kepatuhan:** Nomor rekening lengkap **tidak** boleh dikirim ke Vendor Service. Data sensitif dikumpulkan di **frontend** dan dikirim langsung ke **payment / payout provider** (mis. Stripe Connect, Xendit, Midtrans—sesuai pilihan produk). Provider mengembalikan **token referensi** (`payout_token`); backend hanya menyimpan token itu, metadata tampilan (nama bank, kode bank, nama pemilik), dan **4 digit terakhir** untuk UI (`last_4_digits`). Ini mengurangi risiko kebocoran PII dan beban kepatuhan dibanding menyimpan nomor rekening penuh di database kita.
+
 ### 14. List Bank Accounts
 
-Daftar rekening bank vendor.
+Daftar rekening bank vendor (tanpa token gateway; nomor ditampilkan ter-mask).
 
 **Endpoint:** `GET /vendors/:id/bank-accounts`
 
@@ -513,8 +515,8 @@ Daftar rekening bank vendor.
         "id": "550e8400-e29b-41d4-a716-446655440030",
         "bank_name": "Bank Central Asia",
         "bank_code": "014",
-        "account_number": "1234567890",
-        "account_holder": "PT Toko Elektronik Jaya",
+        "masked_account": "**** 7890",
+        "account_holder_name": "PT Toko Elektronik Jaya",
         "is_primary": true,
         "is_verified": true,
         "created_at": "2025-01-01T00:00:00Z"
@@ -529,23 +531,46 @@ Daftar rekening bank vendor.
 
 ### 15. Add Bank Account
 
-Tambah rekening bank.
+Menyimpan rekening payout setelah frontend mendapatkan token dari provider.
 
 **Endpoint:** `POST /vendors/:id/bank-accounts`
 
 **Authentication:** Required (Owner or Admin)
 
+**Alur disarankan:**
+
+1. User mengisi data rekening di UI.
+2. Frontend memanggil API/SDK **provider** (bukan Vendor Service) untuk tokenisasi / verifikasi rekening.
+3. Provider mengembalikan `payout_token` (dan biasanya informasi untuk `last_4_digits`).
+4. Frontend memanggil endpoint ini dengan `payout_token` + metadata tampilan.
+
 **Request Body:**
+
+| Field | Type | Required | Description |
+| ----- | ---- | -------- | ----------- |
+| `bank_name` | string | Yes | Nama bank untuk tampilan (mis. "Bank Mandiri") |
+| `bank_code` | string | No | Kode bank (mis. "008") |
+| `payout_token` | string | Yes | Token / ID referensi dari payment gateway (bukan nomor rekening) |
+| `last_4_digits` | string | Yes | Empat digit akhir rekening, hanya angka, untuk tampilan (mis. `"4321"`) |
+| `account_holder_name` | string | Yes | Nama pemilik rekening |
+| `stripe_connected_account_id` | string | Conditional | ID akun Stripe Connect (`acct_...`). **Wajib** jika `payout_token` berupa external account `ba_*`. Untuk `tok_*`, isi jika token dibuat dalam konteks Connect (header `Stripe-Account`). |
+| `is_primary` | boolean | No | Default `false` |
+
+**Backend:** jika `STRIPE_SECRET_KEY` diset, Vendor Service memanggil API Stripe untuk memverifikasi `tok_*` (token bank) atau `ba_*` (rekening eksternal pada akun Connect). Tanpa secret key, validasi gateway dinonaktifkan (hanya untuk pengembangan lokal).
 
 ```json
 {
   "bank_name": "Bank Mandiri",
   "bank_code": "008",
-  "account_number": "0987654321",
-  "account_holder": "PT Toko Elektronik Jaya",
+  "payout_token": "tok_1ExampleFromStripeJs",
+  "last_4_digits": "4321",
+  "account_holder_name": "PT Toko Elektronik Jaya",
+  "stripe_connected_account_id": "acct_1ExampleConnectAccount",
   "is_primary": false
 }
 ```
+
+**Validasi (backend):** `payout_token` tidak boleh berupa deretan 5–20 digit saja (ditolak agar bukan pengganti nomor rekening mentah). `last_4_digits` harus cocok dengan data yang dikembalikan Stripe bila tersedia. Token duplikat per vendor mengembalikan `409 DUPLICATE_PAYOUT_TOKEN`. Error Stripe lain → `502` dengan kode `STRIPE_ERROR`.
 
 **Success Response (201 Created):**
 
@@ -556,7 +581,7 @@ Tambah rekening bank.
   "data": {
     "id": "550e8400-e29b-41d4-a716-446655440031",
     "bank_name": "Bank Mandiri",
-    "account_number": "****4321",
+    "masked_account": "**** 4321",
     "is_verified": false,
     "created_at": "2025-01-18T14:00:00Z"
   }
@@ -567,7 +592,7 @@ Tambah rekening bank.
 
 ### 16. Update Bank Account
 
-Update rekening bank.
+Update metadata rekening (bukan token gateway).
 
 **Endpoint:** `PUT /vendors/:vendorId/bank-accounts/:accountId`
 
@@ -577,7 +602,7 @@ Update rekening bank.
 
 ```json
 {
-  "account_holder": "PT Toko Elektronik Jaya Updated"
+  "account_holder_name": "PT Toko Elektronik Jaya Updated"
 }
 ```
 
@@ -789,13 +814,16 @@ Statistik dashboard vendor.
 | `TEAM_MEMBER_NOT_FOUND`       | 404         | Team member not found         |
 | `CANNOT_REMOVE_OWNER`         | 400         | Cannot remove owner from team |
 | `BANK_ACCOUNT_NOT_FOUND`      | 404         | Bank account not found        |
+| `DUPLICATE_PAYOUT_TOKEN`      | 409         | Token payout sudah terdaftar untuk vendor ini |
+| `STRIPE_ERROR`                | 502         | Gagal memanggil Stripe saat validasi token    |
+| `VALIDATION_ERROR`            | 400         | Termasuk `payout_token` / `last_4_digits` tidak valid (lihat pesan) |
 | `INVITATION_EXPIRED`          | 400         | Invitation has expired        |
 | `INVITATION_ALREADY_ACCEPTED` | 400         | Invitation already accepted   |
 
 
 ---
 
-**Document Version:** 1.0.0
-**Last Updated:** 2025-01-18
+**Document Version:** 1.1.0
+**Last Updated:** 2025-03-23
 **Previous:** [02-user-service-api.md](./02-user-service-api.md)
 **Next:** [04-product-service-api.md](./04-product-service-api.md)
