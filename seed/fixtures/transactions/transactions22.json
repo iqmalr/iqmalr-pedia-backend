@@ -1,0 +1,911 @@
+[
+  {
+    "customer_email": "customer662@example.com",
+    "items": [
+      {
+        "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+        "variant_name": "Matte Black 17 Inch",
+        "quantity": 2,
+        "price": 4999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 662",
+      "phone": "087834356210",
+      "address_line1": "Jl. Merdeka No. 106 RT 07/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer357@example.com",
+    "items": [
+      {
+        "product_slug": "helm-sepeda-road-bike-aero-lightweight",
+        "variant_name": "M Navy Blue",
+        "quantity": 1,
+        "price": 680000
+      },
+      {
+        "product_slug": "botol-minum-sepeda-bpa-free-750ml",
+        "variant_name": "Clear Black Cap",
+        "quantity": 1,
+        "price": 79000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 357",
+      "phone": "087175821438",
+      "address_line1": "Jl. Pahlawan No. 170 RT 04/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer230@example.com",
+    "items": [
+      {
+        "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+        "variant_name": "M Red White",
+        "quantity": 1,
+        "price": 384000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 230",
+      "phone": "085696089842",
+      "address_line1": "Jl. Melati No. 191 RT 08/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1823@example.com",
+    "items": [
+      {
+        "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+        "variant_name": "S Black",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "pedal-flat-platform-sealed-bearing-non-slip",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1823",
+      "phone": "087477455269",
+      "address_line1": "Jl. Gatot Subroto No. 156 RT 10/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1630@example.com",
+    "items": [
+      {
+        "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+        "variant_name": "L Red White",
+        "quantity": 1,
+        "price": 384000
+      },
+      {
+        "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+        "variant_name": "S Navy",
+        "quantity": 2,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1630",
+      "phone": "087267988199",
+      "address_line1": "Jl. Pemuda No. 144 RT 08/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer73@example.com",
+    "items": [
+      {
+        "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 419000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 73",
+      "phone": "085854705021",
+      "address_line1": "Jl. Melati No. 32 RT 06/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer780@example.com",
+    "items": [
+      {
+        "product_slug": "celana-padding-sepeda-wanita-gel-premium",
+        "variant_name": "S Navy",
+        "quantity": 2,
+        "price": 399000
+      },
+      {
+        "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+        "variant_name": "Matte Black 15 Inch",
+        "quantity": 1,
+        "price": 4999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 780",
+      "phone": "082111693059",
+      "address_line1": "Jl. Imam Bonjol No. 63 RT 01/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1516@example.com",
+    "items": [
+      {
+        "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+        "variant_name": "L Red",
+        "quantity": 1,
+        "price": 190000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1516",
+      "phone": "087245407375",
+      "address_line1": "Jl. Sudirman No. 30 RT 04/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer350@example.com",
+    "items": [
+      {
+        "product_slug": "sarung-tangan-sepeda-half-finger-gel-pad",
+        "variant_name": "L Red",
+        "quantity": 1,
+        "price": 190000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 350",
+      "phone": "087687381066",
+      "address_line1": "Jl. Thamrin No. 28 RT 01/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2580@example.com",
+    "items": [
+      {
+        "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+        "variant_name": "44",
+        "quantity": 2,
+        "price": 949000
+      },
+      {
+        "product_slug": "lampu-sepeda-led-set-depan-belakang-usb",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 189000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2580",
+      "phone": "088188862196",
+      "address_line1": "Jl. Kenanga No. 88 RT 08/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1943@example.com",
+    "items": [
+      {
+        "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+        "variant_name": "41",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1943",
+      "phone": "088743179133",
+      "address_line1": "Jl. Imam Bonjol No. 13 RT 03/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer946@example.com",
+    "items": [
+      {
+        "product_slug": "sepatu-cycling-road-clipless-spd-compatible",
+        "variant_name": "40",
+        "quantity": 1,
+        "price": 899000
+      },
+      {
+        "product_slug": "kacamata-sepeda-polarized-photochromic",
+        "variant_name": "Red Frame",
+        "quantity": 1,
+        "price": 415000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 946",
+      "phone": "087277970624",
+      "address_line1": "Jl. Merdeka No. 120 RT 04/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1022@example.com",
+    "items": [
+      {
+        "product_slug": "lampu-sepeda-led-set-depan-belakang-usb",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 189000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1022",
+      "phone": "088581484985",
+      "address_line1": "Jl. Diponegoro No. 188 RT 05/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer868@example.com",
+    "items": [
+      {
+        "product_slug": "kunci-gembok-sepeda-cable-lock-1-2m",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 868",
+      "phone": "087397685414",
+      "address_line1": "Jl. Mangga No. 9 RT 02/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2130@example.com",
+    "items": [
+      {
+        "product_slug": "pompa-sepeda-mini-portable-high-pressure",
+        "variant_name": "Silver",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "sadel-sepeda-hollow-titanium-rail-sport",
+        "variant_name": "Black",
+        "quantity": 2,
+        "price": 450000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2130",
+      "phone": "086577690481",
+      "address_line1": "Jl. Cendrawasih No. 68 RT 01/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1864@example.com",
+    "items": [
+      {
+        "product_slug": "pompa-sepeda-mini-portable-high-pressure",
+        "variant_name": "Silver",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "multi-tool-sepeda-16-in-1-hex-screwdriver-set",
+        "variant_name": "Black",
+        "quantity": 2,
+        "price": 155000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1864",
+      "phone": "089344586223",
+      "address_line1": "Jl. Thamrin No. 168 RT 03/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2458@example.com",
+    "items": [
+      {
+        "product_slug": "pompa-sepeda-mini-portable-high-pressure",
+        "variant_name": "Silver",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2458",
+      "phone": "089571864532",
+      "address_line1": "Jl. Gatot Subroto No. 78 RT 08/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2177@example.com",
+    "items": [
+      {
+        "product_slug": "botol-minum-sepeda-bpa-free-750ml",
+        "variant_name": "Navy Opaque",
+        "quantity": 1,
+        "price": 89000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2177",
+      "phone": "088277136663",
+      "address_line1": "Jl. Merdeka No. 17 RT 07/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2226@example.com",
+    "items": [
+      {
+        "product_slug": "holder-botol-sepeda-aluminum-cage",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 110000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2226",
+      "phone": "085282187884",
+      "address_line1": "Jl. Mangga No. 87 RT 02/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2210@example.com",
+    "items": [
+      {
+        "product_slug": "computer-gps-sepeda-wireless-speed-cadence",
+        "variant_name": "Black with HRM Bundle",
+        "quantity": 1,
+        "price": 1649000
+      },
+      {
+        "product_slug": "saddle-bag-under-seat-strap-on-waterproof",
+        "variant_name": "Black Reflective",
+        "quantity": 1,
+        "price": 150000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2210",
+      "phone": "088641533659",
+      "address_line1": "Jl. Veteran No. 146 RT 03/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer869@example.com",
+    "items": [
+      {
+        "product_slug": "computer-gps-sepeda-wireless-speed-cadence",
+        "variant_name": "Black with HRM Bundle",
+        "quantity": 1,
+        "price": 1649000
+      },
+      {
+        "product_slug": "sepeda-mtb-27-5-alloy-hardtail",
+        "variant_name": "Gloss Red 15 Inch",
+        "quantity": 1,
+        "price": 5149000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 869",
+      "phone": "083750906065",
+      "address_line1": "Jl. Pemuda No. 5 RT 09/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer291@example.com",
+    "items": [
+      {
+        "product_slug": "computer-gps-sepeda-wireless-speed-cadence",
+        "variant_name": "Black Unit Only",
+        "quantity": 2,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 291",
+      "phone": "081287382879",
+      "address_line1": "Jl. Rambutan No. 98 RT 03/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1975@example.com",
+    "items": [
+      {
+        "product_slug": "sadel-sepeda-hollow-titanium-rail-sport",
+        "variant_name": "White",
+        "quantity": 2,
+        "price": 475000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1975",
+      "phone": "088729960063",
+      "address_line1": "Jl. Flamboyan No. 159 RT 06/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1096@example.com",
+    "items": [
+      {
+        "product_slug": "sadel-sepeda-hollow-titanium-rail-sport",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 475000
+      },
+      {
+        "product_slug": "jersey-sepeda-pria-short-sleeve-pro",
+        "variant_name": "L Red White",
+        "quantity": 1,
+        "price": 384000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1096",
+      "phone": "088996323842",
+      "address_line1": "Jl. Pemuda No. 163 RT 03/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer477@example.com",
+    "items": [
+      {
+        "product_slug": "fender-mudguard-sepeda-mtb-front-rear-set",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 477",
+      "phone": "085190653997",
+      "address_line1": "Jl. Flamboyan No. 167 RT 02/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2372@example.com",
+    "items": [
+      {
+        "product_slug": "fender-mudguard-sepeda-mtb-front-rear-set",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2372",
+      "phone": "088041657193",
+      "address_line1": "Jl. Melati No. 127 RT 09/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer898@example.com",
+    "items": [
+      {
+        "product_slug": "fender-mudguard-sepeda-mtb-front-rear-set",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 898",
+      "phone": "082002917593",
+      "address_line1": "Jl. Rambutan No. 156 RT 03/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1867@example.com",
+    "items": [
+      {
+        "product_slug": "kacamata-sepeda-polarized-photochromic",
+        "variant_name": "Black Frame",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1867",
+      "phone": "084334997504",
+      "address_line1": "Jl. Pahlawan No. 88 RT 10/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2585@example.com",
+    "items": [
+      {
+        "product_slug": "pedal-flat-platform-sealed-bearing-non-slip",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 235000
+      },
+      {
+        "product_slug": "saddle-bag-under-seat-strap-on-waterproof",
+        "variant_name": "Black Reflective",
+        "quantity": 1,
+        "price": 150000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2585",
+      "phone": "081388588332",
+      "address_line1": "Jl. Kartini No. 145 RT 01/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer360@example.com",
+    "items": [
+      {
+        "product_slug": "pedal-flat-platform-sealed-bearing-non-slip",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 360",
+      "phone": "082904377304",
+      "address_line1": "Jl. Ahmad Yani No. 8 RT 02/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer92@example.com",
+    "items": [
+      {
+        "product_slug": "pedal-flat-platform-sealed-bearing-non-slip",
+        "variant_name": "Blue",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 92",
+      "phone": "089194231210",
+      "address_line1": "Jl. Pemuda No. 78 RT 07/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1976@example.com",
+    "items": [
+      {
+        "product_slug": "ban-luar-sepeda-road-700x28c-anti-puncture",
+        "variant_name": "All Black",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1976",
+      "phone": "082013699339",
+      "address_line1": "Jl. Merdeka No. 102 RT 04/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2399@example.com",
+    "items": [
+      {
+        "product_slug": "ban-luar-sepeda-road-700x28c-anti-puncture",
+        "variant_name": "Black Tan Wall",
+        "quantity": 1,
+        "price": 220000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2399",
+      "phone": "081701163676",
+      "address_line1": "Jl. Mangga No. 176 RT 06/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1357@example.com",
+    "items": [
+      {
+        "product_slug": "ban-luar-sepeda-road-700x28c-anti-puncture",
+        "variant_name": "All Black",
+        "quantity": 2,
+        "price": 185000
+      },
+      {
+        "product_slug": "computer-gps-sepeda-wireless-speed-cadence",
+        "variant_name": "Black Unit Only",
+        "quantity": 1,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1357",
+      "phone": "088337293978",
+      "address_line1": "Jl. Pemuda No. 173 RT 08/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer325@example.com",
+    "items": [
+      {
+        "product_slug": "tube-inner-sepeda-presta-700c-road-thin",
+        "variant_name": "Twin Pack",
+        "quantity": 1,
+        "price": 90000
+      },
+      {
+        "product_slug": "multi-tool-sepeda-16-in-1-hex-screwdriver-set",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 155000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 325",
+      "phone": "087483968120",
+      "address_line1": "Jl. Diponegoro No. 72 RT 05/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1293@example.com",
+    "items": [
+      {
+        "product_slug": "tube-inner-sepeda-presta-700c-road-thin",
+        "variant_name": "Single Pack",
+        "quantity": 1,
+        "price": 55000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1293",
+      "phone": "087060941353",
+      "address_line1": "Jl. Imam Bonjol No. 79 RT 02/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer352@example.com",
+    "items": [
+      {
+        "product_slug": "saddle-bag-under-seat-strap-on-waterproof",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "ban-luar-sepeda-road-700x28c-anti-puncture",
+        "variant_name": "Black Tan Wall",
+        "quantity": 1,
+        "price": 220000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 352",
+      "phone": "084259338713",
+      "address_line1": "Jl. Flamboyan No. 145 RT 07/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1144@example.com",
+    "items": [
+      {
+        "product_slug": "saddle-bag-under-seat-strap-on-waterproof",
+        "variant_name": "Black Reflective",
+        "quantity": 1,
+        "price": 150000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1144",
+      "phone": "085713174559",
+      "address_line1": "Jl. Dahlia No. 176 RT 08/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1333@example.com",
+    "items": [
+      {
+        "product_slug": "multi-tool-sepeda-16-in-1-hex-screwdriver-set",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1333",
+      "phone": "083938606085",
+      "address_line1": "Jl. Cendrawasih No. 57 RT 02/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  }
+]

@@ -1,0 +1,359 @@
+[
+  {
+    "product_slug": "rok-mini-denim-wanita",
+    "reviewer_email": "customer863@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "rok-mini-denim-wanita",
+    "reviewer_email": "customer1454@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "rok-mini-denim-wanita",
+    "reviewer_email": "customer2487@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "rok-midi-plisket-wanita",
+    "reviewer_email": "customer1228@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "rok-midi-plisket-wanita",
+    "reviewer_email": "customer690@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "rok-maxi-longgar-wanita",
+    "reviewer_email": "customer1341@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "rok-span-kerja-wanita",
+    "reviewer_email": "customer1528@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "rok-mini-skater-wanita",
+    "reviewer_email": "customer1560@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "rok-wrap-tie-waist-wanita",
+    "reviewer_email": "customer2394@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "rok-wrap-tie-waist-wanita",
+    "reviewer_email": "customer2222@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "rok-wrap-tie-waist-wanita",
+    "reviewer_email": "customer1113@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "rok-panjang-muslimah-wanita",
+    "reviewer_email": "customer1168@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "rok-plisket-panjang-wanita",
+    "reviewer_email": "customer942@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "rok-batik-modern-wanita",
+    "reviewer_email": "customer2261@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "rok-batik-modern-wanita",
+    "reviewer_email": "customer2628@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "rok-mini-button-front-wanita",
+    "reviewer_email": "customer879@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "rok-mini-button-front-wanita",
+    "reviewer_email": "customer839@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "rok-cargo-mini-wanita",
+    "reviewer_email": "customer2014@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "rok-cargo-mini-wanita",
+    "reviewer_email": "customer391@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "rok-asimetris-wanita",
+    "reviewer_email": "customer1729@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "rok-satin-silk-wanita",
+    "reviewer_email": "customer1596@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "rok-lace-overlay-wanita",
+    "reviewer_email": "customer1189@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "rok-high-waist-wanita",
+    "reviewer_email": "customer1564@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "rok-bohemian-printed-wanita",
+    "reviewer_email": "customer226@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "rok-bohemian-printed-wanita",
+    "reviewer_email": "customer2487@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "rok-maxi-tie-dye-wanita",
+    "reviewer_email": "customer2394@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "rok-maxi-tie-dye-wanita",
+    "reviewer_email": "customer2509@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "rok-fringe-tassel-wanita",
+    "reviewer_email": "customer1484@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "rok-fringe-tassel-wanita",
+    "reviewer_email": "customer251@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "rok-formal-straight-wanita",
+    "reviewer_email": "customer2222@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "rok-formal-straight-wanita",
+    "reviewer_email": "customer1126@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "rok-formal-straight-wanita",
+    "reviewer_email": "customer204@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "rok-a-line-kantor-wanita",
+    "reviewer_email": "customer567@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "rok-a-line-kantor-wanita",
+    "reviewer_email": "customer171@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "rok-pleated-office-wanita",
+    "reviewer_email": "customer391@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "rok-pleated-office-wanita",
+    "reviewer_email": "customer204@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "rok-pleated-office-wanita",
+    "reviewer_email": "customer1268@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "rok-tennis-mini-wanita",
+    "reviewer_email": "customer1767@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "rok-flare-midi-wanita",
+    "reviewer_email": "customer1246@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "rok-smocked-mini-wanita",
+    "reviewer_email": "customer2131@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "rok-smocked-mini-wanita",
+    "reviewer_email": "customer1082@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "rok-jeans-a-line-wanita",
+    "reviewer_email": "customer517@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "rok-jeans-a-line-wanita",
+    "reviewer_email": "customer1861@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "rok-tile-elegan-wanita",
+    "reviewer_email": "customer2031@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "rok-tile-elegan-wanita",
+    "reviewer_email": "customer1454@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "rok-sequin-glam-wanita",
+    "reviewer_email": "customer238@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "rok-sequin-glam-wanita",
+    "reviewer_email": "customer1062@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "rok-sequin-glam-wanita",
+    "reviewer_email": "customer2003@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "rok-velvet-midi-wanita",
+    "reviewer_email": "customer2349@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "rok-chain-accent-wanita",
+    "reviewer_email": "customer251@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "rok-pu-leather-wanita",
+    "reviewer_email": "customer437@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  }
+]

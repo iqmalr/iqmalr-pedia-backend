@@ -1,0 +1,604 @@
+[
+  {
+    "product_slug": "philips-air-fryer-hd925290-digital",
+    "reviewer_email": "customer246@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "philips-blender-hr222101-avance-collection",
+    "reviewer_email": "customer838@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "philips-rice-cooker-hd312832-daily-collection",
+    "reviewer_email": "customer861@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "philips-hand-mixer-hr374110-viva-collection",
+    "reviewer_email": "customer2194@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "cosmos-crj-3221-rice-cooker-18l-magic-com",
+    "reviewer_email": "customer239@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "cosmos-cb-190p-blender-3-in-1-plastic",
+    "reviewer_email": "customer379@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "cosmos-ct-127p-toaster-2-slice-automatic",
+    "reviewer_email": "customer1700@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "maspion-mt-1206-magic-com-12l-mini",
+    "reviewer_email": "customer2664@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "maspion-mt-1206-magic-com-12l-mini",
+    "reviewer_email": "customer221@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "maspion-mt-1215-blender-plastik-15l",
+    "reviewer_email": "customer2151@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "maspion-ex-981-electric-kettle-18l",
+    "reviewer_email": "customer2186@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "maspion-ex-981-electric-kettle-18l",
+    "reviewer_email": "customer68@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "sanken-sj-135sp-rice-cooker-18l-premium",
+    "reviewer_email": "customer2674@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "sanken-sj-135sp-rice-cooker-18l-premium",
+    "reviewer_email": "customer1052@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "sanken-sj-135sp-rice-cooker-18l-premium",
+    "reviewer_email": "customer1319@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "sanken-bl-181ps-blender-kaca-15l",
+    "reviewer_email": "customer2372@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "sanken-bl-181ps-blender-kaca-15l",
+    "reviewer_email": "customer1270@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "sanken-hwe-68-electric-water-dispenser-hot-normal",
+    "reviewer_email": "customer145@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "sanken-hwe-68-electric-water-dispenser-hot-normal",
+    "reviewer_email": "customer383@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "miyako-mcm-606a-magic-com-18l-3d-heating",
+    "reviewer_email": "customer2504@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "miyako-mcm-606a-magic-com-18l-3d-heating",
+    "reviewer_email": "customer2417@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "miyako-mcm-606a-magic-com-18l-3d-heating",
+    "reviewer_email": "customer518@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "miyako-bl-152plf-blender-plastik-15l-ice-crusher",
+    "reviewer_email": "customer1481@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "miyako-adk-172-electric-kettle-17l-stainless",
+    "reviewer_email": "customer2618@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "miyako-adk-172-electric-kettle-17l-stainless",
+    "reviewer_email": "customer143@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "sharp-ks-n18me-l-rice-cooker-18l-digital",
+    "reviewer_email": "customer1904@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "sharp-em-125l-w-toaster-2-slice-white",
+    "reviewer_email": "customer838@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "sharp-em-125l-w-toaster-2-slice-white",
+    "reviewer_email": "customer1476@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "oxone-ox-863-air-fryer-45l-digital",
+    "reviewer_email": "customer2641@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "oxone-ox-863-air-fryer-45l-digital",
+    "reviewer_email": "customer2527@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "oxone-ox-863-air-fryer-45l-digital",
+    "reviewer_email": "customer2645@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "oxone-ox-211-express-kettle-electric-17l",
+    "reviewer_email": "customer1235@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "oxone-ox-864n-stand-mixer-1000w-42l",
+    "reviewer_email": "customer1407@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kirin-krc-189-rice-cooker-18l-deluxe",
+    "reviewer_email": "customer997@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "kirin-krc-189-rice-cooker-18l-deluxe",
+    "reviewer_email": "customer2432@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "kirin-krc-189-rice-cooker-18l-deluxe",
+    "reviewer_email": "customer2424@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kirin-kbb-230gl-blender-glass-15l",
+    "reviewer_email": "customer766@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kirin-ket-170-electric-kettle-17l-fast-boil",
+    "reviewer_email": "customer344@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kirin-ket-170-electric-kettle-17l-fast-boil",
+    "reviewer_email": "customer1694@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "signora-scr-3602-rice-cooker-2l-digital",
+    "reviewer_email": "customer1759@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "signora-sb-133-blender-kaca-15l-heavy-duty",
+    "reviewer_email": "customer869@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "modena-af-2351-air-fryer-digital-55l",
+    "reviewer_email": "customer2222@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "modena-af-2351-air-fryer-digital-55l",
+    "reviewer_email": "customer806@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "modena-bo-2601-electric-oven-25l-convection",
+    "reviewer_email": "customer360@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "modena-ez-3501-espresso-machine-20-bar",
+    "reviewer_email": "customer2207@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "denpoo-drc-180-rice-cooker-18l-basic",
+    "reviewer_email": "customer279@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "denpoo-drc-180-rice-cooker-18l-basic",
+    "reviewer_email": "customer718@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "denpoo-drc-180-rice-cooker-18l-basic",
+    "reviewer_email": "customer2047@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "denpoo-dbl-310-blender-3-in-1-multi-function",
+    "reviewer_email": "customer591@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "denpoo-dbl-310-blender-3-in-1-multi-function",
+    "reviewer_email": "customer2050@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "denpoo-dbl-310-blender-3-in-1-multi-function",
+    "reviewer_email": "customer776@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "denpoo-dek-171-electric-kettle-17l-cordless",
+    "reviewer_email": "customer560@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "sanex-sk-188-magic-com-18l-economic",
+    "reviewer_email": "customer869@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "sanex-sk-188-magic-com-18l-economic",
+    "reviewer_email": "customer1208@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "sanex-sk-188-magic-com-18l-economic",
+    "reviewer_email": "customer246@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "sanex-sb-180-blender-plastik-15l-budget",
+    "reviewer_email": "customer2426@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "seki-sr-2800-rice-cooker-28l-large-family",
+    "reviewer_email": "customer344@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "seki-sr-2800-rice-cooker-28l-large-family",
+    "reviewer_email": "customer722@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "seki-sb-190g-blender-glass-18l-extra-large",
+    "reviewer_email": "customer1533@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "gea-rc-18ma-rice-cooker-18l-magic-com",
+    "reviewer_email": "customer893@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "gea-bl-151ps-blender-plastik-15l-with-grinder",
+    "reviewer_email": "customer2593@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "gea-bl-151ps-blender-plastik-15l-with-grinder",
+    "reviewer_email": "customer1498@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "gea-et-175-electric-kettle-17l-stainless-steel",
+    "reviewer_email": "customer1312@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "gea-et-175-electric-kettle-17l-stainless-steel",
+    "reviewer_email": "customer2527@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "gea-et-175-electric-kettle-17l-stainless-steel",
+    "reviewer_email": "customer2393@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "aqua-arj-23-rice-cooker-23l-medium",
+    "reviewer_email": "customer2457@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "aqua-ab-155g-blender-glass-15l-ice-crusher",
+    "reviewer_email": "customer106@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "aqua-ab-155g-blender-glass-15l-ice-crusher",
+    "reviewer_email": "customer2527@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "aqua-aek-172-electric-kettle-17l-premium",
+    "reviewer_email": "customer981@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "aqua-aek-172-electric-kettle-17l-premium",
+    "reviewer_email": "customer560@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "aqua-aek-172-electric-kettle-17l-premium",
+    "reviewer_email": "customer1497@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "panasonic-sr-cx108ssr-rice-cooker-1l-mini",
+    "reviewer_email": "customer689@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "panasonic-sr-cx108ssr-rice-cooker-1l-mini",
+    "reviewer_email": "customer815@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "panasonic-sr-cx108ssr-rice-cooker-1l-mini",
+    "reviewer_email": "customer221@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "panasonic-mx-ex1021-blender-glass-1l-compact",
+    "reviewer_email": "customer1904@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "panasonic-mx-ex1021-blender-glass-1l-compact",
+    "reviewer_email": "customer2663@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "panasonic-mx-ex1021-blender-glass-1l-compact",
+    "reviewer_email": "customer1148@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "panasonic-nf-gw1-electric-kettle-16l-stylish",
+    "reviewer_email": "customer690@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "panasonic-nf-gw1-electric-kettle-16l-stylish",
+    "reviewer_email": "customer591@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "toshita-trc-188-rice-cooker-18l-digital",
+    "reviewer_email": "customer2559@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "toshita-tb-196g-blender-glass-15l-powerful",
+    "reviewer_email": "customer2150@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "toshita-tb-196g-blender-glass-15l-powerful",
+    "reviewer_email": "customer1950@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "toshita-tk-168-electric-kettle-17l-fast-heat",
+    "reviewer_email": "customer2186@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "changhong-cr-18d-rice-cooker-18l-deluxe",
+    "reviewer_email": "customer2549@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "changhong-cb-175-blender-plastic-15l-standard",
+    "reviewer_email": "customer2681@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "changhong-cb-175-blender-plastic-15l-standard",
+    "reviewer_email": "customer753@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  }
+]

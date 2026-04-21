@@ -1,0 +1,965 @@
+[
+  {
+    "customer_email": "customer1017@example.com",
+    "items": [
+      {
+        "product_slug": "mini-dress-casual-floral-wanita",
+        "variant_name": "L Blue Floral",
+        "quantity": 1,
+        "price": 189000
+      },
+      {
+        "product_slug": "shirt-dress-kemeja-wanita",
+        "variant_name": "XXL Putih",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1017",
+      "phone": "089397492648",
+      "address_line1": "Jl. Kenanga No. 102 RT 01/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer589@example.com",
+    "items": [
+      {
+        "product_slug": "mini-dress-casual-floral-wanita",
+        "variant_name": "L Pink Floral",
+        "quantity": 1,
+        "price": 189000
+      },
+      {
+        "product_slug": "cocktail-dress-midi-wanita",
+        "variant_name": "M Midnight Blue",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 589",
+      "phone": "081271560664",
+      "address_line1": "Jl. Gatot Subroto No. 150 RT 01/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer303@example.com",
+    "items": [
+      {
+        "product_slug": "mini-dress-casual-floral-wanita",
+        "variant_name": "M Pink Floral",
+        "quantity": 2,
+        "price": 189000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 303",
+      "phone": "082221634001",
+      "address_line1": "Jl. Pahlawan No. 127 RT 06/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1253@example.com",
+    "items": [
+      {
+        "product_slug": "midi-dress-elegant-polos-wanita",
+        "variant_name": "XL Navy",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1253",
+      "phone": "088978577169",
+      "address_line1": "Jl. Flamboyan No. 33 RT 04/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer505@example.com",
+    "items": [
+      {
+        "product_slug": "midi-dress-elegant-polos-wanita",
+        "variant_name": "M Navy",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 505",
+      "phone": "082380207733",
+      "address_line1": "Jl. Dahlia No. 104 RT 09/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1899@example.com",
+    "items": [
+      {
+        "product_slug": "midi-dress-elegant-polos-wanita",
+        "variant_name": "XL Hitam",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1899",
+      "phone": "087803018708",
+      "address_line1": "Jl. Merdeka No. 2 RT 01/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer726@example.com",
+    "items": [
+      {
+        "product_slug": "maxi-dress-longgar-batik-wanita",
+        "variant_name": "L Biru Batik",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 726",
+      "phone": "089104430555",
+      "address_line1": "Jl. Dahlia No. 156 RT 10/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1887@example.com",
+    "items": [
+      {
+        "product_slug": "maxi-dress-longgar-batik-wanita",
+        "variant_name": "M Coklat Batik",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1887",
+      "phone": "088183795124",
+      "address_line1": "Jl. Cendrawasih No. 191 RT 06/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1493@example.com",
+    "items": [
+      {
+        "product_slug": "maxi-dress-longgar-batik-wanita",
+        "variant_name": "L Coklat Batik",
+        "quantity": 1,
+        "price": 329000
+      },
+      {
+        "product_slug": "midi-dress-elegant-polos-wanita",
+        "variant_name": "M Navy",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1493",
+      "phone": "086381806141",
+      "address_line1": "Jl. Veteran No. 118 RT 03/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer581@example.com",
+    "items": [
+      {
+        "product_slug": "bodycon-dress-party-wanita",
+        "variant_name": "M Navy",
+        "quantity": 1,
+        "price": 219000
+      },
+      {
+        "product_slug": "kaftan-dress-loose-wanita",
+        "variant_name": "M Bold Print",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 581",
+      "phone": "083505758463",
+      "address_line1": "Jl. Mawar No. 162 RT 02/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1832@example.com",
+    "items": [
+      {
+        "product_slug": "bodycon-dress-party-wanita",
+        "variant_name": "L Merah",
+        "quantity": 1,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1832",
+      "phone": "082044892468",
+      "address_line1": "Jl. Mawar No. 94 RT 02/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2534@example.com",
+    "items": [
+      {
+        "product_slug": "shirt-dress-kemeja-wanita",
+        "variant_name": "XL Putih",
+        "quantity": 1,
+        "price": 269000
+      },
+      {
+        "product_slug": "gamis-polos-simple-wanita",
+        "variant_name": "XXL Hitam",
+        "quantity": 2,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2534",
+      "phone": "087379614981",
+      "address_line1": "Jl. Pahlawan No. 36 RT 09/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2108@example.com",
+    "items": [
+      {
+        "product_slug": "shirt-dress-kemeja-wanita",
+        "variant_name": "L Light Blue",
+        "quantity": 2,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2108",
+      "phone": "082999272645",
+      "address_line1": "Jl. Rambutan No. 129 RT 06/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer951@example.com",
+    "items": [
+      {
+        "product_slug": "shirt-dress-kemeja-wanita",
+        "variant_name": "XXL Putih",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 951",
+      "phone": "086368534406",
+      "address_line1": "Jl. Flamboyan No. 151 RT 10/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2466@example.com",
+    "items": [
+      {
+        "product_slug": "wrap-dress-wanita",
+        "variant_name": "S Coklat",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2466",
+      "phone": "087195747316",
+      "address_line1": "Jl. Dahlia No. 2 RT 03/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer811@example.com",
+    "items": [
+      {
+        "product_slug": "tunik-dress-muslimah-panjang",
+        "variant_name": "L Dusty Pink",
+        "quantity": 1,
+        "price": 239000
+      },
+      {
+        "product_slug": "wrap-dress-wanita",
+        "variant_name": "M Hitam",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 811",
+      "phone": "082131549525",
+      "address_line1": "Jl. Melati No. 2 RT 08/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1469@example.com",
+    "items": [
+      {
+        "product_slug": "tunik-dress-muslimah-panjang",
+        "variant_name": "XL Dusty Pink",
+        "quantity": 1,
+        "price": 259000
+      },
+      {
+        "product_slug": "maxi-dress-longgar-batik-wanita",
+        "variant_name": "XL Coklat Batik",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1469",
+      "phone": "082690055767",
+      "address_line1": "Jl. Diponegoro No. 40 RT 06/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer470@example.com",
+    "items": [
+      {
+        "product_slug": "gamis-polos-simple-wanita",
+        "variant_name": "L Hitam",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 470",
+      "phone": "086780317336",
+      "address_line1": "Jl. Sudirman No. 78 RT 08/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer965@example.com",
+    "items": [
+      {
+        "product_slug": "dress-pesta-brokat-wanita",
+        "variant_name": "M Maroon",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 965",
+      "phone": "082987508331",
+      "address_line1": "Jl. Merdeka No. 193 RT 07/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer652@example.com",
+    "items": [
+      {
+        "product_slug": "slip-dress-satin-minimalis",
+        "variant_name": "XL Hitam",
+        "quantity": 2,
+        "price": 219000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 652",
+      "phone": "085187360360",
+      "address_line1": "Jl. Pahlawan No. 178 RT 04/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1735@example.com",
+    "items": [
+      {
+        "product_slug": "smock-dress-babydoll-wanita",
+        "variant_name": "L Lavender",
+        "quantity": 1,
+        "price": 179000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1735",
+      "phone": "086141013229",
+      "address_line1": "Jl. Mawar No. 59 RT 10/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer661@example.com",
+    "items": [
+      {
+        "product_slug": "smock-dress-babydoll-wanita",
+        "variant_name": "L White",
+        "quantity": 1,
+        "price": 179000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 661",
+      "phone": "087823048403",
+      "address_line1": "Jl. Diponegoro No. 129 RT 04/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer775@example.com",
+    "items": [
+      {
+        "product_slug": "smock-dress-babydoll-wanita",
+        "variant_name": "L Lavender",
+        "quantity": 1,
+        "price": 179000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 775",
+      "phone": "087946246865",
+      "address_line1": "Jl. Kenanga No. 78 RT 02/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2520@example.com",
+    "items": [
+      {
+        "product_slug": "off-shoulder-dress-wanita",
+        "variant_name": "S Coral",
+        "quantity": 1,
+        "price": 229000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2520",
+      "phone": "084678484123",
+      "address_line1": "Jl. Ahmad Yani No. 20 RT 04/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer526@example.com",
+    "items": [
+      {
+        "product_slug": "off-shoulder-dress-wanita",
+        "variant_name": "L White",
+        "quantity": 1,
+        "price": 229000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 526",
+      "phone": "082821300769",
+      "address_line1": "Jl. Kenanga No. 114 RT 07/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2492@example.com",
+    "items": [
+      {
+        "product_slug": "off-shoulder-dress-wanita",
+        "variant_name": "L Coral",
+        "quantity": 1,
+        "price": 229000
+      },
+      {
+        "product_slug": "midi-dress-elegant-polos-wanita",
+        "variant_name": "S Hitam",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2492",
+      "phone": "086505507428",
+      "address_line1": "Jl. Kenanga No. 24 RT 07/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1155@example.com",
+    "items": [
+      {
+        "product_slug": "cocktail-dress-midi-wanita",
+        "variant_name": "L Burgundy",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1155",
+      "phone": "087194964622",
+      "address_line1": "Jl. Mangga No. 133 RT 02/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer539@example.com",
+    "items": [
+      {
+        "product_slug": "cocktail-dress-midi-wanita",
+        "variant_name": "XXL Midnight Blue",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 539",
+      "phone": "081856110896",
+      "address_line1": "Jl. Rambutan No. 81 RT 03/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2087@example.com",
+    "items": [
+      {
+        "product_slug": "lace-dress-romantic-wanita",
+        "variant_name": "L Ivory",
+        "quantity": 1,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2087",
+      "phone": "083831832539",
+      "address_line1": "Jl. Thamrin No. 37 RT 09/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer619@example.com",
+    "items": [
+      {
+        "product_slug": "lace-dress-romantic-wanita",
+        "variant_name": "M Ivory",
+        "quantity": 2,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 619",
+      "phone": "083062526111",
+      "address_line1": "Jl. Gatot Subroto No. 140 RT 01/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer553@example.com",
+    "items": [
+      {
+        "product_slug": "lace-dress-romantic-wanita",
+        "variant_name": "M Blush Pink",
+        "quantity": 2,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 553",
+      "phone": "088767819029",
+      "address_line1": "Jl. Sudirman No. 65 RT 01/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1857@example.com",
+    "items": [
+      {
+        "product_slug": "sundress-cotton-summer-wanita",
+        "variant_name": "S Blue Floral",
+        "quantity": 1,
+        "price": 169000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1857",
+      "phone": "084458872935",
+      "address_line1": "Jl. Pahlawan No. 187 RT 05/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer190@example.com",
+    "items": [
+      {
+        "product_slug": "bohemian-maxi-dress-wanita",
+        "variant_name": "S Boho Print",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 190",
+      "phone": "082590619317",
+      "address_line1": "Jl. Mawar No. 119 RT 07/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer148@example.com",
+    "items": [
+      {
+        "product_slug": "bohemian-maxi-dress-wanita",
+        "variant_name": "S Terracotta",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 148",
+      "phone": "088559854272",
+      "address_line1": "Jl. Cendrawasih No. 85 RT 01/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2598@example.com",
+    "items": [
+      {
+        "product_slug": "bohemian-maxi-dress-wanita",
+        "variant_name": "XL Boho Print",
+        "quantity": 2,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2598",
+      "phone": "084444869642",
+      "address_line1": "Jl. Cendrawasih No. 58 RT 09/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1798@example.com",
+    "items": [
+      {
+        "product_slug": "kaftan-dress-loose-wanita",
+        "variant_name": "S Black Base",
+        "quantity": 1,
+        "price": 259000
+      },
+      {
+        "product_slug": "dress-pesta-brokat-wanita",
+        "variant_name": "XL Maroon",
+        "quantity": 1,
+        "price": 469000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1798",
+      "phone": "089131562759",
+      "address_line1": "Jl. Cendrawasih No. 197 RT 04/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer909@example.com",
+    "items": [
+      {
+        "product_slug": "kaftan-dress-loose-wanita",
+        "variant_name": "XL Black Base",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 909",
+      "phone": "084518959805",
+      "address_line1": "Jl. Mangga No. 24 RT 08/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer521@example.com",
+    "items": [
+      {
+        "product_slug": "sheath-dress-kerja-wanita",
+        "variant_name": "L Hitam",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 521",
+      "phone": "087478088471",
+      "address_line1": "Jl. Melati No. 100 RT 06/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1699@example.com",
+    "items": [
+      {
+        "product_slug": "sheath-dress-kerja-wanita",
+        "variant_name": "L Hitam",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1699",
+      "phone": "089195558114",
+      "address_line1": "Jl. Kenanga No. 74 RT 06/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2161@example.com",
+    "items": [
+      {
+        "product_slug": "blazer-dress-formal-wanita",
+        "variant_name": "M White",
+        "quantity": 2,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2161",
+      "phone": "081910314710",
+      "address_line1": "Jl. Pemuda No. 90 RT 02/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1847@example.com",
+    "items": [
+      {
+        "product_slug": "blazer-dress-formal-wanita",
+        "variant_name": "M Hitam",
+        "quantity": 1,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1847",
+      "phone": "083053995712",
+      "address_line1": "Jl. Rambutan No. 3 RT 05/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1050@example.com",
+    "items": [
+      {
+        "product_slug": "blazer-dress-formal-wanita",
+        "variant_name": "L White",
+        "quantity": 1,
+        "price": 359000
+      },
+      {
+        "product_slug": "pencil-dress-slim-wanita",
+        "variant_name": "L Hitam",
+        "quantity": 1,
+        "price": 269000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1050",
+      "phone": "082370243604",
+      "address_line1": "Jl. Thamrin No. 33 RT 04/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2299@example.com",
+    "items": [
+      {
+        "product_slug": "pencil-dress-slim-wanita",
+        "variant_name": "L Hitam",
+        "quantity": 1,
+        "price": 269000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2299",
+      "phone": "084265360263",
+      "address_line1": "Jl. Pahlawan No. 133 RT 06/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  }
+]

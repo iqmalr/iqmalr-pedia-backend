@@ -1,0 +1,4595 @@
+[
+  {
+    "customer_email": "customer1200@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-divine-femme-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1200",
+      "phone": "081238348044",
+      "address_line1": "Jl. Mawar No. 108 RT 06/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1180@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-divine-femme-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1180",
+      "phone": "089691825211",
+      "address_line1": "Jl. Melati No. 87 RT 07/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1301@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-divine-femme-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1301",
+      "phone": "085707343634",
+      "address_line1": "Jl. Sudirman No. 128 RT 09/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer124@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-noble-homme-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 343000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 124",
+      "phone": "084171096162",
+      "address_line1": "Jl. Thamrin No. 178 RT 02/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2092@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-noble-homme-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 265000
+      },
+      {
+        "product_slug": "scarlett-fragrance-mini-body-mist-set-3x40ml",
+        "variant_name": "Mix 3 Variants",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2092",
+      "phone": "087319302091",
+      "address_line1": "Jl. Merdeka No. 85 RT 07/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2449@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-noble-homme-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 343000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2449",
+      "phone": "085149260082",
+      "address_line1": "Jl. Veteran No. 149 RT 09/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer225@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-bloom-gardenia-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 225",
+      "phone": "086363848282",
+      "address_line1": "Jl. Pahlawan No. 161 RT 01/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2695@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-bloom-gardenia-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2695",
+      "phone": "082424701532",
+      "address_line1": "Jl. Rambutan No. 150 RT 01/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer363@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-bloom-gardenia-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 363",
+      "phone": "083226777034",
+      "address_line1": "Jl. Melati No. 13 RT 05/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1180@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-oud-majesty-edp-unisex",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1180",
+      "phone": "084853062632",
+      "address_line1": "Jl. Melati No. 62 RT 02/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2255@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-midnight-rose-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 263000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2255",
+      "phone": "089548597678",
+      "address_line1": "Jl. Pahlawan No. 99 RT 09/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1894@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-midnight-rose-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1894",
+      "phone": "084094354458",
+      "address_line1": "Jl. Kenanga No. 93 RT 07/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer379@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-midnight-rose-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 263000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 379",
+      "phone": "087023505485",
+      "address_line1": "Jl. Pemuda No. 37 RT 02/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer617@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-arabian-oudh-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 173000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 617",
+      "phone": "081144757677",
+      "address_line1": "Jl. Sudirman No. 104 RT 08/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1314@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-pretty-girl-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1314",
+      "phone": "087035147590",
+      "address_line1": "Jl. Rambutan No. 176 RT 06/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2564@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-eternal",
+        "variant_name": "25ml",
+        "quantity": 1,
+        "price": 89000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2564",
+      "phone": "084139187944",
+      "address_line1": "Jl. Merdeka No. 189 RT 08/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer942@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-eternal",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 121000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 942",
+      "phone": "086870852445",
+      "address_line1": "Jl. Veteran No. 7 RT 05/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1691@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-eternal",
+        "variant_name": "25ml",
+        "quantity": 1,
+        "price": 89000
+      },
+      {
+        "product_slug": "lexar-pepper-pop-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 313000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1691",
+      "phone": "084847014304",
+      "address_line1": "Jl. Diponegoro No. 121 RT 05/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2183@example.com",
+    "items": [
+      {
+        "product_slug": "emina-candy-shop-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 64000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2183",
+      "phone": "086769005088",
+      "address_line1": "Jl. Gatot Subroto No. 186 RT 07/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer112@example.com",
+    "items": [
+      {
+        "product_slug": "emina-candy-shop-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 42000
+      },
+      {
+        "product_slug": "nusantara-scents-laskar-pelangi-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 303000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 112",
+      "phone": "082265045691",
+      "address_line1": "Jl. Dahlia No. 103 RT 05/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2002@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-raja-nusantara-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2002",
+      "phone": "088394435653",
+      "address_line1": "Jl. Mangga No. 38 RT 06/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer796@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-jingga-senja-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 796",
+      "phone": "082444752652",
+      "address_line1": "Jl. Sudirman No. 3 RT 02/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2249@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-jingga-senja-edt",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 310000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2249",
+      "phone": "089936461007",
+      "address_line1": "Jl. Pahlawan No. 118 RT 10/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer524@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-jingga-senja-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 524",
+      "phone": "082317556008",
+      "address_line1": "Jl. Sudirman No. 152 RT 04/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer309@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-scent-me-up-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 309",
+      "phone": "082229123872",
+      "address_line1": "Jl. Pahlawan No. 188 RT 09/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1108@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-scent-me-up-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1108",
+      "phone": "087902498448",
+      "address_line1": "Jl. Rambutan No. 162 RT 09/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1121@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-calming-lavender-mist",
+        "variant_name": "200ml",
+        "quantity": 2,
+        "price": 98000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1121",
+      "phone": "086563148467",
+      "address_line1": "Jl. Thamrin No. 162 RT 06/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer955@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-calming-lavender-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 955",
+      "phone": "083190186083",
+      "address_line1": "Jl. Pahlawan No. 123 RT 06/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer365@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-calming-lavender-mist",
+        "variant_name": "200ml",
+        "quantity": 1,
+        "price": 98000
+      },
+      {
+        "product_slug": "ms-glow-fragrance-fresh-bouquet-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 365",
+      "phone": "082434849170",
+      "address_line1": "Jl. Anggrek No. 21 RT 10/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1714@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-sweet-dream-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 58000
+      },
+      {
+        "product_slug": "lexar-pepper-pop-edp",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 313000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1714",
+      "phone": "089476665715",
+      "address_line1": "Jl. Kartini No. 116 RT 05/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2363@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-velvet-skin-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 385000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2363",
+      "phone": "081718157304",
+      "address_line1": "Jl. Gatot Subroto No. 11 RT 01/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2249@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-velvet-skin-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 500000
+      },
+      {
+        "product_slug": "maison-indonesia-kopi-pagi-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2249",
+      "phone": "082857760497",
+      "address_line1": "Jl. Veteran No. 158 RT 10/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer144@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-velvet-skin-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 144",
+      "phone": "081015364610",
+      "address_line1": "Jl. Imam Bonjol No. 115 RT 09/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2473@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-ocean-breeze-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2473",
+      "phone": "082727369708",
+      "address_line1": "Jl. Veteran No. 93 RT 01/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1432@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-ocean-breeze-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1432",
+      "phone": "085668381233",
+      "address_line1": "Jl. Sudirman No. 37 RT 08/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer982@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-ocean-breeze-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 52000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 982",
+      "phone": "088354781701",
+      "address_line1": "Jl. Pemuda No. 106 RT 07/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer989@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-white-tea-serenity-edt",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 989",
+      "phone": "084952077169",
+      "address_line1": "Jl. Rambutan No. 131 RT 05/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer3@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-white-tea-serenity-edt",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 327000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 3",
+      "phone": "081148987054",
+      "address_line1": "Jl. Pemuda No. 138 RT 07/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2267@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-white-tea-serenity-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2267",
+      "phone": "084475701541",
+      "address_line1": "Jl. Melati No. 88 RT 01/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1694@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-leather-tobacco-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 297000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1694",
+      "phone": "082952631875",
+      "address_line1": "Jl. Cendrawasih No. 174 RT 10/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer956@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-musk-al-maliki-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 150000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 956",
+      "phone": "083742960783",
+      "address_line1": "Jl. Gatot Subroto No. 46 RT 07/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer877@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-musk-al-maliki-perfume-oil",
+        "variant_name": "6ml Roll-On",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 877",
+      "phone": "089555002018",
+      "address_line1": "Jl. Kartini No. 184 RT 04/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1620@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-body-mist-pouch-set",
+        "variant_name": "Forever + Pouch",
+        "quantity": 2,
+        "price": 95000
+      },
+      {
+        "product_slug": "kahfi-arabian-oudh-perfume-oil",
+        "variant_name": "6ml Roll-On",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1620",
+      "phone": "084195966507",
+      "address_line1": "Jl. Anggrek No. 32 RT 04/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2036@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-body-mist-pouch-set",
+        "variant_name": "Pretty Girl + Pouch",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2036",
+      "phone": "086268104267",
+      "address_line1": "Jl. Imam Bonjol No. 133 RT 02/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2698@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-body-mist-pouch-set",
+        "variant_name": "Forever + Pouch",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2698",
+      "phone": "088595188190",
+      "address_line1": "Jl. Pahlawan No. 82 RT 01/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer694@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-chic-free",
+        "variant_name": "25ml",
+        "quantity": 1,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 694",
+      "phone": "083503760995",
+      "address_line1": "Jl. Imam Bonjol No. 66 RT 06/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1418@example.com",
+    "items": [
+      {
+        "product_slug": "emina-juicy-peach-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1418",
+      "phone": "081720555739",
+      "address_line1": "Jl. Mangga No. 23 RT 09/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer520@example.com",
+    "items": [
+      {
+        "product_slug": "emina-juicy-peach-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 520",
+      "phone": "084396854022",
+      "address_line1": "Jl. Ahmad Yani No. 76 RT 10/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2337@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-putri-bali-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2337",
+      "phone": "081353985080",
+      "address_line1": "Jl. Diponegoro No. 44 RT 05/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1807@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-putri-bali-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1807",
+      "phone": "084072468553",
+      "address_line1": "Jl. Ahmad Yani No. 157 RT 06/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer975@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-kopi-pagi-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 220000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 975",
+      "phone": "081905174004",
+      "address_line1": "Jl. Pemuda No. 178 RT 04/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2522@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-kopi-pagi-edt",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 220000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2522",
+      "phone": "087600321258",
+      "address_line1": "Jl. Gatot Subroto No. 188 RT 06/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer762@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-kopi-pagi-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 220000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 762",
+      "phone": "085708740821",
+      "address_line1": "Jl. Kartini No. 186 RT 04/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer38@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-sunset-vibes-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 107000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 38",
+      "phone": "086704479390",
+      "address_line1": "Jl. Pemuda No. 73 RT 02/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2119@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-sunset-vibes-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 107000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2119",
+      "phone": "087809283198",
+      "address_line1": "Jl. Cendrawasih No. 60 RT 02/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1854@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-citrus-burst-mist",
+        "variant_name": "200ml",
+        "quantity": 1,
+        "price": 92000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1854",
+      "phone": "089075825282",
+      "address_line1": "Jl. Anggrek No. 75 RT 03/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2642@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-fresh-cotton-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 55000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2642",
+      "phone": "088615204242",
+      "address_line1": "Jl. Merdeka No. 95 RT 05/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer507@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-amber-intense-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 533000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 507",
+      "phone": "082631286684",
+      "address_line1": "Jl. Gatot Subroto No. 76 RT 08/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1574@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-floral-fantasy-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1574",
+      "phone": "089115094905",
+      "address_line1": "Jl. Thamrin No. 14 RT 05/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1629@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-floral-fantasy-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 86000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1629",
+      "phone": "084410903595",
+      "address_line1": "Jl. Gatot Subroto No. 80 RT 05/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer374@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-rose-taif-luxury-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 375000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 374",
+      "phone": "082095433966",
+      "address_line1": "Jl. Merdeka No. 192 RT 03/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2510@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-rose-taif-luxury-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 493000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2510",
+      "phone": "086672283234",
+      "address_line1": "Jl. Imam Bonjol No. 184 RT 06/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2107@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-sugar-rush-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2107",
+      "phone": "084884757173",
+      "address_line1": "Jl. Ahmad Yani No. 117 RT 07/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer205@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-sugar-rush-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 205",
+      "phone": "087359992772",
+      "address_line1": "Jl. Rambutan No. 2 RT 10/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1652@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-dua-rose-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 161000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1652",
+      "phone": "083442246529",
+      "address_line1": "Jl. Sudirman No. 80 RT 07/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer323@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-dua-rose-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 161000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 323",
+      "phone": "082427190676",
+      "address_line1": "Jl. Cendrawasih No. 144 RT 01/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2430@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-forever-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 65000
+      },
+      {
+        "product_slug": "maison-indonesia-pohon-pinus-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 172000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2430",
+      "phone": "089268795188",
+      "address_line1": "Jl. Rambutan No. 137 RT 08/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer255@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-forever-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 255",
+      "phone": "089069546687",
+      "address_line1": "Jl. Mawar No. 19 RT 04/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer488@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-forever-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 95000
+      },
+      {
+        "product_slug": "escentica-cool-water-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 77000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 488",
+      "phone": "085848267154",
+      "address_line1": "Jl. Merdeka No. 169 RT 01/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1120@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-confidence",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1120",
+      "phone": "082623622549",
+      "address_line1": "Jl. Dahlia No. 15 RT 07/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer344@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-confidence",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 344",
+      "phone": "081945650131",
+      "address_line1": "Jl. Gatot Subroto No. 110 RT 06/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2174@example.com",
+    "items": [
+      {
+        "product_slug": "emina-berry-blast-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 38000
+      },
+      {
+        "product_slug": "emina-tropical-paradise-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 60000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2174",
+      "phone": "089216343647",
+      "address_line1": "Jl. Gatot Subroto No. 190 RT 06/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1253@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-laskar-pelangi-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 303000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1253",
+      "phone": "087263026335",
+      "address_line1": "Jl. Gatot Subroto No. 186 RT 06/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1226@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-cendana-nusantara-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1226",
+      "phone": "084830516485",
+      "address_line1": "Jl. Melati No. 10 RT 02/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1668@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-cendana-nusantara-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 255000
+      },
+      {
+        "product_slug": "scarlett-fragrance-body-mist-bundle-2pcs",
+        "variant_name": "Pretty Girl + Forever",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1668",
+      "phone": "084837410341",
+      "address_line1": "Jl. Flamboyan No. 180 RT 05/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer139@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-beach-please-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 139",
+      "phone": "087560562804",
+      "address_line1": "Jl. Mangga No. 157 RT 02/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1324@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-vanilla-comfort-mist",
+        "variant_name": "200ml",
+        "quantity": 1,
+        "price": 97000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1324",
+      "phone": "082938523288",
+      "address_line1": "Jl. Imam Bonjol No. 71 RT 03/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer55@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-vanilla-comfort-mist",
+        "variant_name": "200ml",
+        "quantity": 1,
+        "price": 97000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 55",
+      "phone": "082511884606",
+      "address_line1": "Jl. Pahlawan No. 178 RT 08/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer242@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-vanilla-comfort-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 242",
+      "phone": "084492017324",
+      "address_line1": "Jl. Rambutan No. 139 RT 03/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2576@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-angel-kiss-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 58000
+      },
+      {
+        "product_slug": "somethinc-groove-vibes-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 111000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2576",
+      "phone": "086768595385",
+      "address_line1": "Jl. Pahlawan No. 69 RT 10/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer549@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-angel-kiss-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 549",
+      "phone": "084678639274",
+      "address_line1": "Jl. Mangga No. 68 RT 07/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1988@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-angel-kiss-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1988",
+      "phone": "085095670037",
+      "address_line1": "Jl. Ahmad Yani No. 106 RT 02/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer596@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-citrus-zest-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 293000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 596",
+      "phone": "087258769245",
+      "address_line1": "Jl. Sudirman No. 164 RT 07/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2661@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-cool-water-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 77000
+      },
+      {
+        "product_slug": "ms-glow-fragrance-angel-kiss-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2661",
+      "phone": "081341120120",
+      "address_line1": "Jl. Dahlia No. 130 RT 03/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1712@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-cool-water-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 52000
+      },
+      {
+        "product_slug": "scarlett-fragrance-mini-body-mist-set-3x40ml",
+        "variant_name": "Mix 3 Variants",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1712",
+      "phone": "085664346515",
+      "address_line1": "Jl. Pahlawan No. 101 RT 01/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1225@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-vetiver-essence-edt",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 215000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1225",
+      "phone": "084072485010",
+      "address_line1": "Jl. Sudirman No. 2 RT 07/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1048@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-vetiver-essence-edt",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 383000
+      },
+      {
+        "product_slug": "maison-indonesia-cendana-nusantara-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1048",
+      "phone": "081432761818",
+      "address_line1": "Jl. Mawar No. 118 RT 05/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2587@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-vetiver-essence-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 287000
+      },
+      {
+        "product_slug": "house-of-organix-amber-intense-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 413000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2587",
+      "phone": "082141625881",
+      "address_line1": "Jl. Sudirman No. 175 RT 05/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2611@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-sparkling-champagne-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 260000
+      },
+      {
+        "product_slug": "lexar-sugar-rush-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2611",
+      "phone": "086703037208",
+      "address_line1": "Jl. Melati No. 38 RT 07/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1290@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-sparkling-champagne-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 343000
+      },
+      {
+        "product_slug": "nusantara-scents-candi-borobudur-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 400000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1290",
+      "phone": "088835428162",
+      "address_line1": "Jl. Kartini No. 15 RT 04/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer885@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-sparkling-champagne-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 198000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 885",
+      "phone": "087230589115",
+      "address_line1": "Jl. Rambutan No. 176 RT 06/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer558@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-gum-arabic-perfume-oil",
+        "variant_name": "6ml Roll-On",
+        "quantity": 1,
+        "price": 115000
+      },
+      {
+        "product_slug": "somethinc-sunset-vibes-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 75000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 558",
+      "phone": "084491899575",
+      "address_line1": "Jl. Cendrawasih No. 162 RT 05/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2435@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-gum-arabic-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 137000
+      },
+      {
+        "product_slug": "lexar-midnight-rose-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 263000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2435",
+      "phone": "082266539147",
+      "address_line1": "Jl. Imam Bonjol No. 106 RT 02/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1061@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-gum-arabic-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 137000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1061",
+      "phone": "085111694176",
+      "address_line1": "Jl. Mangga No. 56 RT 10/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2198@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-body-mist-bundle-2pcs",
+        "variant_name": "Pretty Girl x2",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2198",
+      "phone": "088857321948",
+      "address_line1": "Jl. Diponegoro No. 35 RT 02/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2241@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-body-mist-bundle-2pcs",
+        "variant_name": "Pretty Girl + Forever",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2241",
+      "phone": "089594902200",
+      "address_line1": "Jl. Melati No. 38 RT 08/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2342@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-bloom",
+        "variant_name": "25ml",
+        "quantity": 1,
+        "price": 82000
+      },
+      {
+        "product_slug": "zatar-white-tea-serenity-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 247000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2342",
+      "phone": "084178764381",
+      "address_line1": "Jl. Cendrawasih No. 134 RT 03/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2676@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-bloom",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 110000
+      },
+      {
+        "product_slug": "escentica-ocean-breeze-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 52000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2676",
+      "phone": "083745861789",
+      "address_line1": "Jl. Mawar No. 56 RT 08/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1097@example.com",
+    "items": [
+      {
+        "product_slug": "emina-tropical-paradise-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 40000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1097",
+      "phone": "087680976806",
+      "address_line1": "Jl. Pemuda No. 133 RT 03/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2589@example.com",
+    "items": [
+      {
+        "product_slug": "emina-tropical-paradise-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 60000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2589",
+      "phone": "081025372949",
+      "address_line1": "Jl. Flamboyan No. 25 RT 02/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1336@example.com",
+    "items": [
+      {
+        "product_slug": "emina-tropical-paradise-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 40000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1336",
+      "phone": "085860716019",
+      "address_line1": "Jl. Anggrek No. 34 RT 08/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1816@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-dewi-sri-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1816",
+      "phone": "082210946299",
+      "address_line1": "Jl. Merdeka No. 23 RT 09/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2177@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-dewi-sri-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2177",
+      "phone": "087509461637",
+      "address_line1": "Jl. Sudirman No. 10 RT 10/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer825@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-hujan-desa-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 178000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 825",
+      "phone": "083047751410",
+      "address_line1": "Jl. Sudirman No. 97 RT 08/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1303@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-sunday-morning-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 106000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1303",
+      "phone": "085273780317",
+      "address_line1": "Jl. Mangga No. 88 RT 04/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1255@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-sunday-morning-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 75000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1255",
+      "phone": "086457481524",
+      "address_line1": "Jl. Dahlia No. 120 RT 07/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer735@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-green-tea-zen-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 70000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 735",
+      "phone": "081562643493",
+      "address_line1": "Jl. Mawar No. 76 RT 04/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer601@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-green-tea-zen-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 70000
+      },
+      {
+        "product_slug": "house-of-organix-velvet-skin-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 500000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 601",
+      "phone": "082121180490",
+      "address_line1": "Jl. Cendrawasih No. 6 RT 06/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1031@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-baby-powder-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 55000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1031",
+      "phone": "089471563590",
+      "address_line1": "Jl. Thamrin No. 55 RT 01/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1062@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-baby-powder-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 55000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1062",
+      "phone": "082384085355",
+      "address_line1": "Jl. Veteran No. 191 RT 01/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer804@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-dark-seduction-edp",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 535000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 804",
+      "phone": "087088558776",
+      "address_line1": "Jl. Cendrawasih No. 29 RT 01/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1205@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-dark-seduction-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 535000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1205",
+      "phone": "087475748424",
+      "address_line1": "Jl. Melati No. 160 RT 09/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2180@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-sweet-dreams-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 55000
+      },
+      {
+        "product_slug": "nusantara-scents-jayakarta-heritage-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 353000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2180",
+      "phone": "082910666757",
+      "address_line1": "Jl. Thamrin No. 150 RT 02/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2148@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-sweet-dreams-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 55000
+      },
+      {
+        "product_slug": "scarlett-fragrance-forever-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2148",
+      "phone": "081876181758",
+      "address_line1": "Jl. Kartini No. 19 RT 07/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer505@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-frankincense-sacred-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 323000
+      },
+      {
+        "product_slug": "avoskin-fragrance-calming-lavender-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 505",
+      "phone": "087146353369",
+      "address_line1": "Jl. Merdeka No. 78 RT 05/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer706@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-fresh-linen-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 226000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 706",
+      "phone": "081846198708",
+      "address_line1": "Jl. Gatot Subroto No. 22 RT 03/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1342@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-hajar-aswad-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 187000
+      },
+      {
+        "product_slug": "avoskin-fragrance-vanilla-comfort-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1342",
+      "phone": "089682916381",
+      "address_line1": "Jl. Diponegoro No. 30 RT 09/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2267@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-hajar-aswad-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 187000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2267",
+      "phone": "083299960984",
+      "address_line1": "Jl. Sudirman No. 36 RT 07/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1070@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-body-mist-250ml-big-size",
+        "variant_name": "Pretty Girl 250ml",
+        "quantity": 2,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1070",
+      "phone": "082612819868",
+      "address_line1": "Jl. Rambutan No. 51 RT 02/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2315@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-mystery",
+        "variant_name": "25ml",
+        "quantity": 2,
+        "price": 88000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2315",
+      "phone": "085743442615",
+      "address_line1": "Jl. Melati No. 84 RT 09/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1415@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-mystery",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 118000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1415",
+      "phone": "087624877929",
+      "address_line1": "Jl. Imam Bonjol No. 16 RT 10/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer612@example.com",
+    "items": [
+      {
+        "product_slug": "emina-bubble-gum-fun-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 36000
+      },
+      {
+        "product_slug": "house-of-organix-spice-market-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 367000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 612",
+      "phone": "082127363198",
+      "address_line1": "Jl. Kenanga No. 151 RT 04/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer313@example.com",
+    "items": [
+      {
+        "product_slug": "emina-bubble-gum-fun-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 36000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 313",
+      "phone": "084344601275",
+      "address_line1": "Jl. Merdeka No. 187 RT 09/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2291@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-jayakarta-heritage-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 353000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2291",
+      "phone": "083040586277",
+      "address_line1": "Jl. Imam Bonjol No. 100 RT 02/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1313@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-jayakarta-heritage-edp",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1313",
+      "phone": "084520062643",
+      "address_line1": "Jl. Ahmad Yani No. 36 RT 02/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1155@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-jayakarta-heritage-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 353000
+      },
+      {
+        "product_slug": "scarlett-fragrance-pretty-girl-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1155",
+      "phone": "087073848254",
+      "address_line1": "Jl. Mangga No. 147 RT 01/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1943@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-pohon-pinus-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 172000
+      },
+      {
+        "product_slug": "scarlett-fragrance-pretty-girl-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1943",
+      "phone": "081083837369",
+      "address_line1": "Jl. Dahlia No. 74 RT 03/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer964@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-groove-vibes-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 964",
+      "phone": "088914423274",
+      "address_line1": "Jl. Merdeka No. 29 RT 08/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2452@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-groove-vibes-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 111000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2452",
+      "phone": "087860130884",
+      "address_line1": "Jl. Mawar No. 60 RT 01/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1392@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-groove-vibes-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 78000
+      },
+      {
+        "product_slug": "kahfi-zamzam-pure-perfume-oil",
+        "variant_name": "6ml Roll-On",
+        "quantity": 1,
+        "price": 140000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1392",
+      "phone": "084291881112",
+      "address_line1": "Jl. Ahmad Yani No. 44 RT 06/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1224@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-rose-garden-mist",
+        "variant_name": "200ml",
+        "quantity": 2,
+        "price": 96000
+      },
+      {
+        "product_slug": "house-of-organix-dark-seduction-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 407000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1224",
+      "phone": "084188253936",
+      "address_line1": "Jl. Veteran No. 47 RT 07/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer720@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-rose-garden-mist",
+        "variant_name": "200ml",
+        "quantity": 1,
+        "price": 96000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 720",
+      "phone": "083671627782",
+      "address_line1": "Jl. Dahlia No. 12 RT 01/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1277@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-sexy-lady-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 88000
+      },
+      {
+        "product_slug": "ms-glow-fragrance-fresh-bouquet-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1277",
+      "phone": "085810028489",
+      "address_line1": "Jl. Cendrawasih No. 38 RT 03/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2625@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-sexy-lady-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 60000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2625",
+      "phone": "083138658708",
+      "address_line1": "Jl. Flamboyan No. 143 RT 08/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1998@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-sexy-lady-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 88000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1998",
+      "phone": "085623763607",
+      "address_line1": "Jl. Ahmad Yani No. 6 RT 02/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1376@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-pure-white-edt",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 407000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1376",
+      "phone": "087720407028",
+      "address_line1": "Jl. Pahlawan No. 126 RT 08/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1217@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-pure-white-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 310000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1217",
+      "phone": "082597354807",
+      "address_line1": "Jl. Mawar No. 112 RT 08/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1513@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-sport-active-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 50000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1513",
+      "phone": "089287871868",
+      "address_line1": "Jl. Pahlawan No. 199 RT 06/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1069@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-sport-active-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 50000
+      },
+      {
+        "product_slug": "ms-glow-fragrance-sweet-dream-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 86000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1069",
+      "phone": "081993313132",
+      "address_line1": "Jl. Cendrawasih No. 78 RT 01/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1134@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-sport-active-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 74000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1134",
+      "phone": "084755239897",
+      "address_line1": "Jl. Gatot Subroto No. 173 RT 08/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2202@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-gardenia-bali-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 317000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2202",
+      "phone": "086358786559",
+      "address_line1": "Jl. Pahlawan No. 70 RT 03/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1696@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-gardenia-bali-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1696",
+      "phone": "082836765175",
+      "address_line1": "Jl. Veteran No. 98 RT 10/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1129@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-gardenia-bali-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1129",
+      "phone": "086788330337",
+      "address_line1": "Jl. Ahmad Yani No. 127 RT 01/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1339@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-woody-vetiver-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 276000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1339",
+      "phone": "088088585838",
+      "address_line1": "Jl. Kenanga No. 110 RT 10/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer875@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-woody-vetiver-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 208000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 875",
+      "phone": "084946443592",
+      "address_line1": "Jl. Kenanga No. 174 RT 03/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1204@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-woody-vetiver-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 276000
+      },
+      {
+        "product_slug": "avoskin-fragrance-frangipani-bali-mist",
+        "variant_name": "200ml",
+        "quantity": 1,
+        "price": 96000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1204",
+      "phone": "088200634300",
+      "address_line1": "Jl. Merdeka No. 22 RT 03/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2690@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-zamzam-pure-perfume-oil",
+        "variant_name": "6ml Roll-On",
+        "quantity": 1,
+        "price": 140000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2690",
+      "phone": "083884585534",
+      "address_line1": "Jl. Sudirman No. 197 RT 07/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2461@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-zamzam-pure-perfume-oil",
+        "variant_name": "6ml Roll-On",
+        "quantity": 2,
+        "price": 140000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2461",
+      "phone": "081894173358",
+      "address_line1": "Jl. Pahlawan No. 151 RT 06/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer786@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-zamzam-pure-perfume-oil",
+        "variant_name": "6ml Roll-On",
+        "quantity": 1,
+        "price": 140000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 786",
+      "phone": "089750209788",
+      "address_line1": "Jl. Kenanga No. 1 RT 09/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer226@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-mini-body-mist-set-3x40ml",
+        "variant_name": "Mix 3 Variants",
+        "quantity": 1,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 226",
+      "phone": "082735765199",
+      "address_line1": "Jl. Kartini No. 120 RT 05/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2525@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-passion",
+        "variant_name": "25ml",
+        "quantity": 2,
+        "price": 85000
+      },
+      {
+        "product_slug": "house-of-organix-amber-intense-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 413000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2525",
+      "phone": "085635932343",
+      "address_line1": "Jl. Gatot Subroto No. 175 RT 09/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer781@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-passion",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 781",
+      "phone": "082004249573",
+      "address_line1": "Jl. Cendrawasih No. 4 RT 02/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2310@example.com",
+    "items": [
+      {
+        "product_slug": "emina-cola-bottles-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 53000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2310",
+      "phone": "086996367818",
+      "address_line1": "Jl. Rambutan No. 68 RT 05/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1317@example.com",
+    "items": [
+      {
+        "product_slug": "emina-cola-bottles-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 35000
+      },
+      {
+        "product_slug": "house-of-organix-pure-white-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1317",
+      "phone": "083191670926",
+      "address_line1": "Jl. Pahlawan No. 174 RT 01/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer472@example.com",
+    "items": [
+      {
+        "product_slug": "emina-cola-bottles-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 35000
+      },
+      {
+        "product_slug": "wardah-eau-de-toilette-passion",
+        "variant_name": "25ml",
+        "quantity": 2,
+        "price": 85000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 472",
+      "phone": "083856400500",
+      "address_line1": "Jl. Kenanga No. 123 RT 06/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1202@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-komodo-dragon-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1202",
+      "phone": "087285541730",
+      "address_line1": "Jl. Flamboyan No. 151 RT 07/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1855@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-komodo-dragon-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1855",
+      "phone": "083701540328",
+      "address_line1": "Jl. Mawar No. 66 RT 08/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1362@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-komodo-dragon-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1362",
+      "phone": "087789402256",
+      "address_line1": "Jl. Imam Bonjol No. 137 RT 03/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2611@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-anggrek-bulan-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 188000
+      },
+      {
+        "product_slug": "nusantara-scents-laskar-pelangi-edp",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2611",
+      "phone": "085167856954",
+      "address_line1": "Jl. Mangga No. 8 RT 03/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1290@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-anggrek-bulan-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 188000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1290",
+      "phone": "087766582260",
+      "address_line1": "Jl. Dahlia No. 46 RT 04/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1757@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-y2k-revival-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 110000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1757",
+      "phone": "082827621426",
+      "address_line1": "Jl. Merdeka No. 99 RT 07/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1801@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-y2k-revival-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 110000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1801",
+      "phone": "088289291936",
+      "address_line1": "Jl. Cendrawasih No. 123 RT 04/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2011@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-y2k-revival-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 110000
+      },
+      {
+        "product_slug": "house-of-organix-pure-white-edt",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 407000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2011",
+      "phone": "086370243497",
+      "address_line1": "Jl. Ahmad Yani No. 146 RT 01/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1049@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-jasmine-sunda-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1049",
+      "phone": "085726901679",
+      "address_line1": "Jl. Kartini No. 133 RT 08/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer820@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-jasmine-sunda-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 820",
+      "phone": "084535510849",
+      "address_line1": "Jl. Veteran No. 88 RT 07/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1883@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-fresh-bouquet-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 84000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1883",
+      "phone": "088510544558",
+      "address_line1": "Jl. Melati No. 38 RT 07/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1877@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-spice-market-edp",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 485000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1877",
+      "phone": "088812889135",
+      "address_line1": "Jl. Imam Bonjol No. 12 RT 03/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1982@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-spice-market-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 367000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1982",
+      "phone": "088992423134",
+      "address_line1": "Jl. Mawar No. 79 RT 01/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2562@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-spice-market-edp",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2562",
+      "phone": "086253465455",
+      "address_line1": "Jl. Mawar No. 85 RT 08/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2190@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-love-spell-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2190",
+      "phone": "089698669735",
+      "address_line1": "Jl. Mangga No. 101 RT 06/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer308@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-love-spell-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 86000
+      },
+      {
+        "product_slug": "somethinc-scent-me-up-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 110000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 308",
+      "phone": "082242114886",
+      "address_line1": "Jl. Anggrek No. 12 RT 01/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1920@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-patchouli-forest-edt",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 228000
+      },
+      {
+        "product_slug": "scarlett-fragrance-gift-box-complete",
+        "variant_name": "Complete Gift Box",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1920",
+      "phone": "081137492286",
+      "address_line1": "Jl. Sudirman No. 99 RT 03/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1399@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-pepper-pop-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 313000
+      },
+      {
+        "product_slug": "emina-bubble-gum-fun-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 36000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1399",
+      "phone": "083220907857",
+      "address_line1": "Jl. Imam Bonjol No. 106 RT 08/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1746@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-bukhoor-blend-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 2,
+        "price": 156000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1746",
+      "phone": "086971892996",
+      "address_line1": "Jl. Melati No. 138 RT 07/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2676@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-forever-eau-de-parfum",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 173000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2676",
+      "phone": "085057834671",
+      "address_line1": "Jl. Pemuda No. 87 RT 07/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer272@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-forever-eau-de-parfum",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 173000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 272",
+      "phone": "082857292436",
+      "address_line1": "Jl. Anggrek No. 96 RT 03/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2098@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-cologne-fresh",
+        "variant_name": "120ml",
+        "quantity": 2,
+        "price": 87000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2098",
+      "phone": "084249735441",
+      "address_line1": "Jl. Dahlia No. 128 RT 08/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1859@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-cologne-fresh",
+        "variant_name": "120ml",
+        "quantity": 2,
+        "price": 87000
+      },
+      {
+        "product_slug": "nusantara-scents-komodo-dragon-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1859",
+      "phone": "087271876738",
+      "address_line1": "Jl. Veteran No. 90 RT 09/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer552@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-cologne-fresh",
+        "variant_name": "60ml",
+        "quantity": 1,
+        "price": 65000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 552",
+      "phone": "085431654872",
+      "address_line1": "Jl. Flamboyan No. 16 RT 05/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer167@example.com",
+    "items": [
+      {
+        "product_slug": "emina-milk-honey-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 38000
+      },
+      {
+        "product_slug": "ms-glow-fragrance-sweet-dream-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 86000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 167",
+      "phone": "087953347284",
+      "address_line1": "Jl. Diponegoro No. 6 RT 05/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2325@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-candi-borobudur-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 400000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2325",
+      "phone": "086760536035",
+      "address_line1": "Jl. Anggrek No. 137 RT 08/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer663@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-candi-borobudur-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 400000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 663",
+      "phone": "086723534549",
+      "address_line1": "Jl. Kartini No. 44 RT 10/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1389@example.com",
+    "items": [
+      {
+        "product_slug": "nusantara-scents-candi-borobudur-edp",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 400000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1389",
+      "phone": "081930490498",
+      "address_line1": "Jl. Rambutan No. 89 RT 04/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1585@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-rempah-dapur-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 168000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1585",
+      "phone": "089809905793",
+      "address_line1": "Jl. Dahlia No. 16 RT 10/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1506@example.com",
+    "items": [
+      {
+        "product_slug": "maison-indonesia-rempah-dapur-edt",
+        "variant_name": "50ml",
+        "quantity": 1,
+        "price": 223000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1506",
+      "phone": "081595188760",
+      "address_line1": "Jl. Rambutan No. 133 RT 08/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2637@example.com",
+    "items": [
+      {
+        "product_slug": "somethinc-cloud-nine-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2637",
+      "phone": "085769947054",
+      "address_line1": "Jl. Pemuda No. 132 RT 02/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1027@example.com",
+    "items": [
+      {
+        "product_slug": "avoskin-fragrance-frangipani-bali-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1027",
+      "phone": "087448080080",
+      "address_line1": "Jl. Pahlawan No. 74 RT 05/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1938@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-paris-romance-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 87000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1938",
+      "phone": "082206985413",
+      "address_line1": "Jl. Melati No. 143 RT 08/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer360@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-paris-romance-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 60000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 360",
+      "phone": "084544008063",
+      "address_line1": "Jl. Cendrawasih No. 170 RT 08/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1563@example.com",
+    "items": [
+      {
+        "product_slug": "ms-glow-fragrance-paris-romance-body-mist",
+        "variant_name": "250ml",
+        "quantity": 2,
+        "price": 87000
+      },
+      {
+        "product_slug": "escentica-royal-jasmine-body-mist",
+        "variant_name": "250ml",
+        "quantity": 1,
+        "price": 86000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1563",
+      "phone": "086886377139",
+      "address_line1": "Jl. Thamrin No. 105 RT 02/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1197@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-fresh-cotton-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 317000
+      },
+      {
+        "product_slug": "house-of-organix-citrus-zest-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1197",
+      "phone": "086891715058",
+      "address_line1": "Jl. Pemuda No. 175 RT 06/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2060@example.com",
+    "items": [
+      {
+        "product_slug": "house-of-organix-fresh-cotton-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 410000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2060",
+      "phone": "081128997917",
+      "address_line1": "Jl. Sudirman No. 60 RT 03/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2171@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-royal-jasmine-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2171",
+      "phone": "081269456802",
+      "address_line1": "Jl. Imam Bonjol No. 93 RT 05/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2144@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-royal-jasmine-body-mist",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2144",
+      "phone": "085021471016",
+      "address_line1": "Jl. Veteran No. 130 RT 10/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1498@example.com",
+    "items": [
+      {
+        "product_slug": "escentica-royal-jasmine-body-mist",
+        "variant_name": "100ml",
+        "quantity": 2,
+        "price": 58000
+      },
+      {
+        "product_slug": "house-of-organix-pure-white-edt",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1498",
+      "phone": "088334600157",
+      "address_line1": "Jl. Ahmad Yani No. 38 RT 07/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2226@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-coffee-tonka-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 238000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2226",
+      "phone": "088106032121",
+      "address_line1": "Jl. Pahlawan No. 129 RT 10/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1603@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-coffee-tonka-edp",
+        "variant_name": "100ml",
+        "quantity": 1,
+        "price": 418000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1603",
+      "phone": "088615971749",
+      "address_line1": "Jl. Ahmad Yani No. 96 RT 10/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2301@example.com",
+    "items": [
+      {
+        "product_slug": "zatar-coffee-tonka-edp",
+        "variant_name": "30ml",
+        "quantity": 2,
+        "price": 238000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2301",
+      "phone": "089501346512",
+      "address_line1": "Jl. Ahmad Yani No. 60 RT 08/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer370@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-crystal-clear-edp",
+        "variant_name": "50ml",
+        "quantity": 2,
+        "price": 213000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 370",
+      "phone": "087770861933",
+      "address_line1": "Jl. Melati No. 5 RT 05/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer872@example.com",
+    "items": [
+      {
+        "product_slug": "lexar-crystal-clear-edp",
+        "variant_name": "30ml",
+        "quantity": 1,
+        "price": 158000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 872",
+      "phone": "086781197211",
+      "address_line1": "Jl. Anggrek No. 20 RT 10/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer754@example.com",
+    "items": [
+      {
+        "product_slug": "kahfi-wardah-cosmetic-perfume-oil",
+        "variant_name": "10ml Roll-On",
+        "quantity": 1,
+        "price": 142000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 754",
+      "phone": "082639892022",
+      "address_line1": "Jl. Ahmad Yani No. 70 RT 09/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1431@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-gift-box-complete",
+        "variant_name": "Complete Gift Box",
+        "quantity": 2,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1431",
+      "phone": "084471388280",
+      "address_line1": "Jl. Kenanga No. 129 RT 03/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer902@example.com",
+    "items": [
+      {
+        "product_slug": "scarlett-fragrance-gift-box-complete",
+        "variant_name": "Complete Gift Box",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 902",
+      "phone": "089038028418",
+      "address_line1": "Jl. Ahmad Yani No. 5 RT 03/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2500@example.com",
+    "items": [
+      {
+        "product_slug": "wardah-eau-de-toilette-gift-set",
+        "variant_name": "Gift Set 3x30ml",
+        "quantity": 1,
+        "price": 150000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2500",
+      "phone": "086785058585",
+      "address_line1": "Jl. Kenanga No. 82 RT 07/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1143@example.com",
+    "items": [
+      {
+        "product_slug": "emina-body-mist-party-pack-5x100ml",
+        "variant_name": "Party Pack 5 Variants",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1143",
+      "phone": "085687686674",
+      "address_line1": "Jl. Imam Bonjol No. 48 RT 10/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  }
+]

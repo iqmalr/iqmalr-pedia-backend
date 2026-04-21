@@ -1,0 +1,514 @@
+[
+  {
+    "product_slug": "philips-air-fryer-hd925290-digital",
+    "name": "Black Digital 4.1L",
+    "sku": "PHP-HD9252-001-BLK",
+    "options": {"color": "Black", "capacity": "4.1L"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "philips-blender-hr222101-avance-collection",
+    "name": "Silver Black 2.2L",
+    "sku": "PHP-HR2221-002-SBK",
+    "options": {"color": "Silver/Black", "capacity": "2.2L"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "philips-rice-cooker-hd312832-daily-collection",
+    "name": "White 2L",
+    "sku": "PHP-HD3128-003-WHT",
+    "options": {"color": "White", "capacity": "2L"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "philips-hand-mixer-hr374110-viva-collection",
+    "name": "White",
+    "sku": "PHP-HR3741-004-WHT",
+    "options": {"color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "philips-hand-mixer-hr374110-viva-collection",
+    "name": "Black",
+    "sku": "PHP-HR3741-004-BLK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "cosmos-crj-3221-rice-cooker-18l-magic-com",
+    "name": "Putih 1.8L",
+    "sku": "CSM-CRJ32-005-WHT",
+    "options": {"color": "Putih", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "cosmos-crj-3221-rice-cooker-18l-magic-com",
+    "name": "Merah 1.8L",
+    "sku": "CSM-CRJ32-005-MRH",
+    "options": {"color": "Merah", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "cosmos-cb-190p-blender-3-in-1-plastic",
+    "name": "Putih 1.5L",
+    "sku": "CSM-CB190-006-WHT",
+    "options": {"color": "Putih", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "cosmos-ct-127p-toaster-2-slice-automatic",
+    "name": "Putih 2 Slice",
+    "sku": "CSM-CT127-007-WHT",
+    "options": {"color": "Putih", "size": "2 Slice"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "cosmos-ct-127p-toaster-2-slice-automatic",
+    "name": "Hitam 2 Slice",
+    "sku": "CSM-CT127-007-HTM",
+    "options": {"color": "Hitam", "size": "2 Slice"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "maspion-mt-1206-magic-com-12l-mini",
+    "name": "Hijau 1.2L",
+    "sku": "MSP-MT120-008-HIJ",
+    "options": {"color": "Hijau", "capacity": "1.2L"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "maspion-mt-1206-magic-com-12l-mini",
+    "name": "Merah 1.2L",
+    "sku": "MSP-MT120-008-MRH",
+    "options": {"color": "Merah", "capacity": "1.2L"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "maspion-mt-1215-blender-plastik-15l",
+    "name": "Putih 1.5L",
+    "sku": "MSP-MT121-009-WHT",
+    "options": {"color": "Putih", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "maspion-ex-981-electric-kettle-18l",
+    "name": "Stainless 1.8L",
+    "sku": "MSP-EX981-010-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 70
+  },
+  {
+    "product_slug": "sanken-sj-135sp-rice-cooker-18l-premium",
+    "name": "Merah 1.8L",
+    "sku": "SNK-SJ135-011-MRH",
+    "options": {"color": "Merah", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sanken-sj-135sp-rice-cooker-18l-premium",
+    "name": "Putih 1.8L",
+    "sku": "SNK-SJ135-011-WHT",
+    "options": {"color": "Putih", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "sanken-bl-181ps-blender-kaca-15l",
+    "name": "Hitam Kaca 1.5L",
+    "sku": "SNK-BL181-012-BLK",
+    "options": {"color": "Hitam", "material": "Glass", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "sanken-hwe-68-electric-water-dispenser-hot-normal",
+    "name": "Putih Hot+Normal",
+    "sku": "SNK-HWE68-013-WHT",
+    "options": {"color": "Putih", "type": "Hot + Normal"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "miyako-mcm-606a-magic-com-18l-3d-heating",
+    "name": "Merah 1.8L",
+    "sku": "MYK-MCM60-014-MRH",
+    "options": {"color": "Merah", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "miyako-mcm-606a-magic-com-18l-3d-heating",
+    "name": "Hijau 1.8L",
+    "sku": "MYK-MCM60-014-HIJ",
+    "options": {"color": "Hijau", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "miyako-bl-152plf-blender-plastik-15l-ice-crusher",
+    "name": "Biru 1.5L",
+    "sku": "MYK-BL152-015-BLU",
+    "options": {"color": "Biru", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "miyako-adk-172-electric-kettle-17l-stainless",
+    "name": "Stainless 1.7L",
+    "sku": "MYK-ADK17-016-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.7L"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "sharp-ks-n18me-l-rice-cooker-18l-digital",
+    "name": "Putih Digital 1.8L",
+    "sku": "SHP-KSN18-017-WHT",
+    "options": {"color": "Putih", "type": "Digital", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "sharp-ks-n18me-l-rice-cooker-18l-digital",
+    "name": "Merah Digital 1.8L",
+    "sku": "SHP-KSN18-017-MRH",
+    "options": {"color": "Merah", "type": "Digital", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "sharp-em-125l-w-toaster-2-slice-white",
+    "name": "Putih 2 Slice",
+    "sku": "SHP-EM125-018-WHT",
+    "options": {"color": "Putih", "size": "2 Slice"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "oxone-ox-863-air-fryer-45l-digital",
+    "name": "Hitam Digital 4.5L",
+    "sku": "OXN-OX863-019-BLK",
+    "options": {"color": "Hitam", "type": "Digital", "capacity": "4.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "oxone-ox-211-express-kettle-electric-17l",
+    "name": "Stainless 1.7L",
+    "sku": "OXN-OX211-020-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.7L"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "oxone-ox-864n-stand-mixer-1000w-42l",
+    "name": "Silver 4.2L",
+    "sku": "OXN-OX864-021-SLV",
+    "options": {"color": "Silver", "capacity": "4.2L"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "kirin-krc-189-rice-cooker-18l-deluxe",
+    "name": "Merah 1.8L",
+    "sku": "KRN-KRC189-022-MRH",
+    "options": {"color": "Merah", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "kirin-krc-189-rice-cooker-18l-deluxe",
+    "name": "Putih 1.8L",
+    "sku": "KRN-KRC189-022-WHT",
+    "options": {"color": "Putih", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "kirin-kbb-230gl-blender-glass-15l",
+    "name": "Hitam Kaca 1.5L",
+    "sku": "KRN-KBB23-023-BLK",
+    "options": {"color": "Hitam", "material": "Glass", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kirin-ket-170-electric-kettle-17l-fast-boil",
+    "name": "Stainless 1.7L",
+    "sku": "KRN-KET17-024-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.7L"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "signora-scr-3602-rice-cooker-2l-digital",
+    "name": "Putih Digital 2L",
+    "sku": "SGN-SCR36-025-WHT",
+    "options": {"color": "Putih", "type": "Digital", "capacity": "2L"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "signora-scr-3602-rice-cooker-2l-digital",
+    "name": "Merah Digital 2L",
+    "sku": "SGN-SCR36-025-MRH",
+    "options": {"color": "Merah", "type": "Digital", "capacity": "2L"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "signora-sb-133-blender-kaca-15l-heavy-duty",
+    "name": "Hitam Kaca 1.5L",
+    "sku": "SGN-SB133-026-BLK",
+    "options": {"color": "Hitam", "material": "Glass", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "modena-af-2351-air-fryer-digital-55l",
+    "name": "Hitam Digital 5.5L",
+    "sku": "MDN-AF235-027-BLK",
+    "options": {"color": "Hitam", "type": "Digital", "capacity": "5.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "modena-bo-2601-electric-oven-25l-convection",
+    "name": "Silver 25L Convection",
+    "sku": "MDN-BO260-028-SLV",
+    "options": {"color": "Silver", "capacity": "25L", "type": "Convection"},
+    "price_adjustment": 0,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "modena-ez-3501-espresso-machine-20-bar",
+    "name": "Black Chrome 20 Bar",
+    "sku": "MDN-EZ350-029-BLK",
+    "options": {"color": "Black/Chrome", "pressure": "20 Bar"},
+    "price_adjustment": 0,
+    "stock_quantity": 8
+  },
+  {
+    "product_slug": "denpoo-drc-180-rice-cooker-18l-basic",
+    "name": "Putih 1.8L",
+    "sku": "DNP-DRC18-030-WHT",
+    "options": {"color": "Putih", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "denpoo-dbl-310-blender-3-in-1-multi-function",
+    "name": "Putih 1.5L",
+    "sku": "DNP-DBL31-031-WHT",
+    "options": {"color": "Putih", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "denpoo-dek-171-electric-kettle-17l-cordless",
+    "name": "Stainless 1.7L",
+    "sku": "DNP-DEK17-032-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.7L"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "sanex-sk-188-magic-com-18l-economic",
+    "name": "Putih 1.8L",
+    "sku": "SNX-SK188-033-WHT",
+    "options": {"color": "Putih", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 72
+  },
+  {
+    "product_slug": "sanex-sk-188-magic-com-18l-economic",
+    "name": "Merah 1.8L",
+    "sku": "SNX-SK188-033-MRH",
+    "options": {"color": "Merah", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 62
+  },
+  {
+    "product_slug": "sanex-sb-180-blender-plastik-15l-budget",
+    "name": "Putih 1.5L",
+    "sku": "SNX-SB180-034-WHT",
+    "options": {"color": "Putih", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 68
+  },
+  {
+    "product_slug": "seki-sr-2800-rice-cooker-28l-large-family",
+    "name": "Putih 2.8L",
+    "sku": "SKK-SR280-035-WHT",
+    "options": {"color": "Putih", "capacity": "2.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "seki-sb-190g-blender-glass-18l-extra-large",
+    "name": "Hitam Kaca 1.8L",
+    "sku": "SKK-SB19G-036-BLK",
+    "options": {"color": "Hitam", "material": "Glass", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "gea-rc-18ma-rice-cooker-18l-magic-com",
+    "name": "Merah 1.8L",
+    "sku": "GEA-RC18M-037-MRH",
+    "options": {"color": "Merah", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "gea-rc-18ma-rice-cooker-18l-magic-com",
+    "name": "Putih 1.8L",
+    "sku": "GEA-RC18M-037-WHT",
+    "options": {"color": "Putih", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "gea-bl-151ps-blender-plastik-15l-with-grinder",
+    "name": "Putih 1.5L",
+    "sku": "GEA-BL151-038-WHT",
+    "options": {"color": "Putih", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "gea-et-175-electric-kettle-17l-stainless-steel",
+    "name": "Stainless 1.7L",
+    "sku": "GEA-ET175-039-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.7L"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "aqua-arj-23-rice-cooker-23l-medium",
+    "name": "Putih 2.3L",
+    "sku": "AQ-AARJ23-040-WHT",
+    "options": {"color": "Putih", "capacity": "2.3L"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "aqua-arj-23-rice-cooker-23l-medium",
+    "name": "Merah 2.3L",
+    "sku": "AQ-AARJ23-040-MRH",
+    "options": {"color": "Merah", "capacity": "2.3L"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "aqua-ab-155g-blender-glass-15l-ice-crusher",
+    "name": "Hitam Kaca 1.5L",
+    "sku": "AQ-AB155G-041-BLK",
+    "options": {"color": "Hitam", "material": "Glass", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "aqua-aek-172-electric-kettle-17l-premium",
+    "name": "Stainless 1.7L",
+    "sku": "AQ-AEK17-042-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.7L"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "panasonic-sr-cx108ssr-rice-cooker-1l-mini",
+    "name": "Silver 1L Mini",
+    "sku": "PNX-SRCX1-043-SLV",
+    "options": {"color": "Silver", "capacity": "1L"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "panasonic-mx-ex1021-blender-glass-1l-compact",
+    "name": "White Glass 1L",
+    "sku": "PNX-MXE10-044-WHT",
+    "options": {"color": "White", "material": "Glass", "capacity": "1L"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "panasonic-nf-gw1-electric-kettle-16l-stylish",
+    "name": "Mirror Silver 1.6L",
+    "sku": "PNX-NFGW1-045-MSV",
+    "options": {"finish": "Mirror Silver", "capacity": "1.6L"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "toshita-trc-188-rice-cooker-18l-digital",
+    "name": "Putih Digital 1.8L",
+    "sku": "TST-TRC18-046-WHT",
+    "options": {"color": "Putih", "type": "Digital", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "toshita-trc-188-rice-cooker-18l-digital",
+    "name": "Merah Digital 1.8L",
+    "sku": "TST-TRC18-046-MRH",
+    "options": {"color": "Merah", "type": "Digital", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "toshita-tb-196g-blender-glass-15l-powerful",
+    "name": "Hitam Kaca 1.5L",
+    "sku": "TST-TB196-047-BLK",
+    "options": {"color": "Hitam", "material": "Glass", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "toshita-tk-168-electric-kettle-17l-fast-heat",
+    "name": "Stainless 1.7L",
+    "sku": "TST-TK168-048-SS",
+    "options": {"material": "Stainless Steel", "capacity": "1.7L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "changhong-cr-18d-rice-cooker-18l-deluxe",
+    "name": "Putih 1.8L",
+    "sku": "CHG-CR18D-049-WHT",
+    "options": {"color": "Putih", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "changhong-cr-18d-rice-cooker-18l-deluxe",
+    "name": "Merah 1.8L",
+    "sku": "CHG-CR18D-049-MRH",
+    "options": {"color": "Merah", "capacity": "1.8L"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "changhong-cb-175-blender-plastic-15l-standard",
+    "name": "Putih 1.5L",
+    "sku": "CHG-CB175-050-WHT",
+    "options": {"color": "Putih", "capacity": "1.5L"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  }
+]

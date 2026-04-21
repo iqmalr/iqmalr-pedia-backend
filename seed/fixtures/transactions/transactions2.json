@@ -1,0 +1,2033 @@
+[
+  {
+    "customer_email": "customer79@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-gayo-aceh-whole-bean-premium",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+        "variant_name": "Pack 50 Gram",
+        "quantity": 2,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 79",
+      "phone": "089716570874",
+      "address_line1": "Jl. Flamboyan No. 47 RT 06/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1295@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-gayo-aceh-whole-bean-premium",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 310000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1295",
+      "phone": "085228154133",
+      "address_line1": "Jl. Pahlawan No. 70 RT 03/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1234@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-robusta-lampung-dark-roast-bubuk",
+        "variant_name": "200 Gram",
+        "quantity": 2,
+        "price": 120000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1234",
+      "phone": "089895440146",
+      "address_line1": "Jl. Ahmad Yani No. 29 RT 04/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer93@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 93",
+      "phone": "083634695115",
+      "address_line1": "Jl. Diponegoro No. 60 RT 06/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1154@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-susu-gula-aren-instant-sachet",
+        "variant_name": "Pack 5 Sachet",
+        "quantity": 1,
+        "price": 35000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1154",
+      "phone": "081631003011",
+      "address_line1": "Jl. Melati No. 106 RT 02/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2408@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-susu-gula-aren-instant-sachet",
+        "variant_name": "Pack 20 Sachet",
+        "quantity": 1,
+        "price": 90000
+      },
+      {
+        "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+        "variant_name": "250 Gram",
+        "quantity": 1,
+        "price": 230000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2408",
+      "phone": "083693404951",
+      "address_line1": "Jl. Sudirman No. 152 RT 06/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1210@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-susu-gula-aren-instant-sachet",
+        "variant_name": "Pack 5 Sachet",
+        "quantity": 1,
+        "price": 35000
+      },
+      {
+        "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+        "variant_name": "Box 50 Capsules",
+        "quantity": 2,
+        "price": 280000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1210",
+      "phone": "086993814010",
+      "address_line1": "Jl. Sudirman No. 116 RT 05/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer952@example.com",
+    "items": [
+      {
+        "product_slug": "teh-hijau-green-tea-sencha-jepang",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 89000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 952",
+      "phone": "085978219753",
+      "address_line1": "Jl. Ahmad Yani No. 78 RT 07/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1378@example.com",
+    "items": [
+      {
+        "product_slug": "teh-hijau-green-tea-sencha-jepang",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 164000
+      },
+      {
+        "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+        "variant_name": "Pack 50 Gram",
+        "quantity": 1,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1378",
+      "phone": "087105304472",
+      "address_line1": "Jl. Rambutan No. 121 RT 06/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1786@example.com",
+    "items": [
+      {
+        "product_slug": "teh-hitam-black-tea-earl-grey-classic",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 75000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1786",
+      "phone": "081701410107",
+      "address_line1": "Jl. Ahmad Yani No. 108 RT 07/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1072@example.com",
+    "items": [
+      {
+        "product_slug": "teh-hitam-black-tea-earl-grey-classic",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 75000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1072",
+      "phone": "081443457122",
+      "address_line1": "Jl. Imam Bonjol No. 25 RT 08/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2307@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-tubruk-java-preanger-coarse-ground",
+        "variant_name": "200 Gram",
+        "quantity": 1,
+        "price": 103000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2307",
+      "phone": "083283366355",
+      "address_line1": "Jl. Rambutan No. 167 RT 06/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer244@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-tubruk-java-preanger-coarse-ground",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 190000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 244",
+      "phone": "087161196961",
+      "address_line1": "Jl. Thamrin No. 95 RT 01/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1786@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-tubruk-java-preanger-coarse-ground",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 190000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1786",
+      "phone": "083736152443",
+      "address_line1": "Jl. Dahlia No. 87 RT 04/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer720@example.com",
+    "items": [
+      {
+        "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+        "variant_name": "Pack 80 Gram",
+        "quantity": 1,
+        "price": 110000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 720",
+      "phone": "086506004698",
+      "address_line1": "Jl. Flamboyan No. 135 RT 08/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer659@example.com",
+    "items": [
+      {
+        "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+        "variant_name": "Pack 80 Gram",
+        "quantity": 1,
+        "price": 110000
+      },
+      {
+        "product_slug": "kopi-cold-brew-concentrate-bottle-ready-to-drink",
+        "variant_name": "Bottle 1 Liter",
+        "quantity": 1,
+        "price": 120000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 659",
+      "phone": "082135606467",
+      "address_line1": "Jl. Veteran No. 110 RT 08/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1406@example.com",
+    "items": [
+      {
+        "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+        "variant_name": "Pack 25 Gram",
+        "quantity": 1,
+        "price": 45000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1406",
+      "phone": "087019083562",
+      "address_line1": "Jl. Kenanga No. 48 RT 04/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1158@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-kintamani-bali-single-origin",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 380000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1158",
+      "phone": "082538130346",
+      "address_line1": "Jl. Flamboyan No. 121 RT 03/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1439@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-espresso-blend-italia-style-beans",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1439",
+      "phone": "088112217859",
+      "address_line1": "Jl. Kenanga No. 49 RT 05/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1919@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-espresso-blend-italia-style-beans",
+        "variant_name": "250 Gram",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1919",
+      "phone": "082827849719",
+      "address_line1": "Jl. Pahlawan No. 95 RT 09/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1022@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-espresso-blend-italia-style-beans",
+        "variant_name": "250 Gram",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1022",
+      "phone": "083619373327",
+      "address_line1": "Jl. Merdeka No. 14 RT 02/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer834@example.com",
+    "items": [
+      {
+        "product_slug": "teh-oolong-tie-guan-yin-iron-goddess",
+        "variant_name": "40 Gram Jar",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 834",
+      "phone": "083944410881",
+      "address_line1": "Jl. Merdeka No. 178 RT 09/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1648@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 1270000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1648",
+      "phone": "089722079979",
+      "address_line1": "Jl. Pahlawan No. 95 RT 10/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2689@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+        "variant_name": "50 Gram",
+        "quantity": 2,
+        "price": 1270000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2689",
+      "phone": "082241711673",
+      "address_line1": "Jl. Kartini No. 59 RT 05/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer863@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+        "variant_name": "50 Gram",
+        "quantity": 2,
+        "price": 1270000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 863",
+      "phone": "081788290008",
+      "address_line1": "Jl. Kartini No. 61 RT 08/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1506@example.com",
+    "items": [
+      {
+        "product_slug": "teh-puerh-aged-fermented-tea-cake",
+        "variant_name": "100 Gram Cake",
+        "quantity": 2,
+        "price": 295000
+      },
+      {
+        "product_slug": "teh-darjeeling-first-flush-black-tea",
+        "variant_name": "25 Gram",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1506",
+      "phone": "082955008453",
+      "address_line1": "Jl. Imam Bonjol No. 24 RT 09/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2360@example.com",
+    "items": [
+      {
+        "product_slug": "teh-puerh-aged-fermented-tea-cake",
+        "variant_name": "357 Gram Full Cake",
+        "quantity": 1,
+        "price": 1145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2360",
+      "phone": "083229624237",
+      "address_line1": "Jl. Ahmad Yani No. 80 RT 03/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2392@example.com",
+    "items": [
+      {
+        "product_slug": "teh-puerh-aged-fermented-tea-cake",
+        "variant_name": "357 Gram Full Cake",
+        "quantity": 1,
+        "price": 1145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2392",
+      "phone": "089351611940",
+      "address_line1": "Jl. Dahlia No. 22 RT 07/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer5@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+        "variant_name": "500 Gram",
+        "quantity": 2,
+        "price": 360000
+      },
+      {
+        "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 126000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 5",
+      "phone": "083963290467",
+      "address_line1": "Jl. Ahmad Yani No. 48 RT 02/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer122@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 360000
+      },
+      {
+        "product_slug": "kopi-susu-gula-aren-instant-sachet",
+        "variant_name": "Pack 20 Sachet",
+        "quantity": 1,
+        "price": 90000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 122",
+      "phone": "084898255240",
+      "address_line1": "Jl. Diponegoro No. 178 RT 02/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1249@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-cold-brew-concentrate-bottle-ready-to-drink",
+        "variant_name": "Bottle 1 Liter",
+        "quantity": 1,
+        "price": 120000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1249",
+      "phone": "089601438094",
+      "address_line1": "Jl. Ahmad Yani No. 136 RT 06/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2150@example.com",
+    "items": [
+      {
+        "product_slug": "teh-celup-herbal-peppermint-refreshing",
+        "variant_name": "Pack 30 Tea Bags",
+        "quantity": 1,
+        "price": 74000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2150",
+      "phone": "088199894394",
+      "address_line1": "Jl. Gatot Subroto No. 137 RT 10/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer841@example.com",
+    "items": [
+      {
+        "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+        "variant_name": "30 Gram Tin",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 841",
+      "phone": "083888319498",
+      "address_line1": "Jl. Kenanga No. 18 RT 07/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer899@example.com",
+    "items": [
+      {
+        "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+        "variant_name": "50 Gram Tin",
+        "quantity": 1,
+        "price": 360000
+      },
+      {
+        "product_slug": "teh-celup-ekonomis-family-pack-value",
+        "variant_name": "Pack 100 Tea Bags",
+        "quantity": 2,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 899",
+      "phone": "089893816141",
+      "address_line1": "Jl. Mangga No. 188 RT 02/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer636@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-sachet-exresso-3-in-1-original",
+        "variant_name": "Pack 12 Sachet",
+        "quantity": 1,
+        "price": 52000
+      },
+      {
+        "product_slug": "kopi-arabica-papua-wamena-organic-certified",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 420000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 636",
+      "phone": "084150989063",
+      "address_line1": "Jl. Cendrawasih No. 122 RT 01/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1347@example.com",
+    "items": [
+      {
+        "product_slug": "teh-tarik-malaysian-style-powder-mix",
+        "variant_name": "Pack 140 Gram (10 Servings)",
+        "quantity": 1,
+        "price": 38000
+      },
+      {
+        "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+        "variant_name": "200 Gram",
+        "quantity": 1,
+        "price": 127000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1347",
+      "phone": "087516536063",
+      "address_line1": "Jl. Pahlawan No. 28 RT 06/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1540@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-papua-wamena-organic-certified",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1540",
+      "phone": "081346192608",
+      "address_line1": "Jl. Gatot Subroto No. 177 RT 01/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer689@example.com",
+    "items": [
+      {
+        "product_slug": "teh-putih-white-tea-silver-needle-premium",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 689",
+      "phone": "085478608094",
+      "address_line1": "Jl. Mawar No. 66 RT 09/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer731@example.com",
+    "items": [
+      {
+        "product_slug": "teh-putih-white-tea-silver-needle-premium",
+        "variant_name": "50 Gram",
+        "quantity": 2,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 731",
+      "phone": "089958944948",
+      "address_line1": "Jl. Pahlawan No. 142 RT 01/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer863@example.com",
+    "items": [
+      {
+        "product_slug": "teh-putih-white-tea-silver-needle-premium",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 863",
+      "phone": "084775313190",
+      "address_line1": "Jl. Mangga No. 136 RT 04/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1300@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+        "variant_name": "Box 20 Capsules",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1300",
+      "phone": "088167994360",
+      "address_line1": "Jl. Mangga No. 139 RT 06/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2482@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+        "variant_name": "Box 50 Capsules",
+        "quantity": 2,
+        "price": 280000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2482",
+      "phone": "081168292432",
+      "address_line1": "Jl. Kenanga No. 194 RT 01/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer577@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-capsule-nespresso-compatible-intenso",
+        "variant_name": "Box 10 Capsules",
+        "quantity": 1,
+        "price": 95000
+      },
+      {
+        "product_slug": "kopi-arabica-kintamani-bali-single-origin",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 577",
+      "phone": "082500718849",
+      "address_line1": "Jl. Ahmad Yani No. 81 RT 07/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer55@example.com",
+    "items": [
+      {
+        "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 126000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 55",
+      "phone": "088848815553",
+      "address_line1": "Jl. Sudirman No. 29 RT 08/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1871@example.com",
+    "items": [
+      {
+        "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+        "variant_name": "100 Gram",
+        "quantity": 2,
+        "price": 126000
+      },
+      {
+        "product_slug": "teh-english-breakfast-full-bodied-strong",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 114000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1871",
+      "phone": "086365664766",
+      "address_line1": "Jl. Ahmad Yani No. 20 RT 10/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1499@example.com",
+    "items": [
+      {
+        "product_slug": "teh-rooibos-red-bush-south-african-caffeine-free",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 68000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1499",
+      "phone": "089693629080",
+      "address_line1": "Jl. Pemuda No. 75 RT 07/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer359@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+        "variant_name": "500 Gram",
+        "quantity": 2,
+        "price": 320000
+      },
+      {
+        "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+        "variant_name": "250 Gram",
+        "quantity": 2,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 359",
+      "phone": "085447651443",
+      "address_line1": "Jl. Gatot Subroto No. 71 RT 10/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer838@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+        "variant_name": "250 Gram",
+        "quantity": 2,
+        "price": 215000
+      },
+      {
+        "product_slug": "kopi-luwak-wild-civet-coffee-limited-edition",
+        "variant_name": "25 Gram",
+        "quantity": 2,
+        "price": 850000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 838",
+      "phone": "087463866356",
+      "address_line1": "Jl. Mangga No. 90 RT 04/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer503@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 320000
+      },
+      {
+        "product_slug": "teh-melati-jasmine-tea-wangi-harum",
+        "variant_name": "Pack 25 Gram",
+        "quantity": 1,
+        "price": 45000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 503",
+      "phone": "083274226525",
+      "address_line1": "Jl. Dahlia No. 160 RT 02/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer237@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-decaf-swiss-water-process-ground",
+        "variant_name": "100 Gram",
+        "quantity": 2,
+        "price": 115000
+      },
+      {
+        "product_slug": "teh-darjeeling-first-flush-black-tea",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 410000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 237",
+      "phone": "086274736441",
+      "address_line1": "Jl. Gatot Subroto No. 44 RT 04/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1632@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-decaf-swiss-water-process-ground",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 115000
+      },
+      {
+        "product_slug": "kopi-espresso-blend-italia-style-beans",
+        "variant_name": "1 Kg",
+        "quantity": 2,
+        "price": 410000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1632",
+      "phone": "085936285729",
+      "address_line1": "Jl. Imam Bonjol No. 180 RT 09/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer949@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-decaf-swiss-water-process-ground",
+        "variant_name": "200 Gram",
+        "quantity": 1,
+        "price": 175000
+      },
+      {
+        "product_slug": "matcha-powder-ceremonial-grade-kyoto",
+        "variant_name": "50 Gram Tin",
+        "quantity": 1,
+        "price": 360000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 949",
+      "phone": "084002420693",
+      "address_line1": "Jl. Diponegoro No. 111 RT 08/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer645@example.com",
+    "items": [
+      {
+        "product_slug": "teh-chamomile-calming-sleep-aid-herbal",
+        "variant_name": "Pack 30 Tea Bags",
+        "quantity": 2,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 645",
+      "phone": "083936737503",
+      "address_line1": "Jl. Merdeka No. 19 RT 04/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer212@example.com",
+    "items": [
+      {
+        "product_slug": "teh-chamomile-calming-sleep-aid-herbal",
+        "variant_name": "Pack 30 Tea Bags",
+        "quantity": 1,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 212",
+      "phone": "083348165872",
+      "address_line1": "Jl. Thamrin No. 152 RT 01/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2430@example.com",
+    "items": [
+      {
+        "product_slug": "teh-chamomile-calming-sleep-aid-herbal",
+        "variant_name": "Pack 30 Tea Bags",
+        "quantity": 1,
+        "price": 83000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2430",
+      "phone": "086534124345",
+      "address_line1": "Jl. Cendrawasih No. 105 RT 10/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer274@example.com",
+    "items": [
+      {
+        "product_slug": "thai-milk-tea-powder-cha-yen-authentic",
+        "variant_name": "Pack 160 Gram (10 Servings)",
+        "quantity": 1,
+        "price": 52000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 274",
+      "phone": "084375011906",
+      "address_line1": "Jl. Pemuda No. 114 RT 09/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2312@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2312",
+      "phone": "089266723856",
+      "address_line1": "Jl. Dahlia No. 55 RT 06/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer479@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 72000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 479",
+      "phone": "089566975654",
+      "address_line1": "Jl. Diponegoro No. 169 RT 02/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer285@example.com",
+    "items": [
+      {
+        "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+        "variant_name": "Pack 10 Tea Bags",
+        "quantity": 2,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 285",
+      "phone": "087024052509",
+      "address_line1": "Jl. Cendrawasih No. 2 RT 09/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1858@example.com",
+    "items": [
+      {
+        "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+        "variant_name": "Pack 10 Tea Bags",
+        "quantity": 1,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1858",
+      "phone": "088631884729",
+      "address_line1": "Jl. Kenanga No. 33 RT 09/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2219@example.com",
+    "items": [
+      {
+        "product_slug": "teh-lemon-slices-citrus-refreshing-iced-tea",
+        "variant_name": "Pack 10 Tea Bags",
+        "quantity": 1,
+        "price": 32000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2219",
+      "phone": "086233671351",
+      "address_line1": "Jl. Kartini No. 58 RT 09/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer732@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-ethiopia-yirgacheffe-light-roast",
+        "variant_name": "200 Gram",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 732",
+      "phone": "084143979817",
+      "address_line1": "Jl. Ahmad Yani No. 198 RT 02/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2144@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-ethiopia-yirgacheffe-light-roast",
+        "variant_name": "200 Gram",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2144",
+      "phone": "081457218118",
+      "address_line1": "Jl. Melati No. 92 RT 03/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer716@example.com",
+    "items": [
+      {
+        "product_slug": "teh-darjeeling-first-flush-black-tea",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 410000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 716",
+      "phone": "087393547569",
+      "address_line1": "Jl. Diponegoro No. 55 RT 04/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1419@example.com",
+    "items": [
+      {
+        "product_slug": "teh-darjeeling-first-flush-black-tea",
+        "variant_name": "25 Gram",
+        "quantity": 2,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1419",
+      "phone": "087344648137",
+      "address_line1": "Jl. Rambutan No. 37 RT 02/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2432@example.com",
+    "items": [
+      {
+        "product_slug": "teh-darjeeling-first-flush-black-tea",
+        "variant_name": "25 Gram",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2432",
+      "phone": "086906956891",
+      "address_line1": "Jl. Gatot Subroto No. 161 RT 07/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2294@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-v60-drip-bag-single-serve-filter",
+        "variant_name": "Box 10 Drip Bags",
+        "quantity": 1,
+        "price": 34000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2294",
+      "phone": "083290212548",
+      "address_line1": "Jl. Kartini No. 18 RT 04/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2248@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-v60-drip-bag-single-serve-filter",
+        "variant_name": "Box 20 Drip Bags",
+        "quantity": 1,
+        "price": 48000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2248",
+      "phone": "083303248400",
+      "address_line1": "Jl. Anggrek No. 155 RT 02/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1863@example.com",
+    "items": [
+      {
+        "product_slug": "teh-chai-masala-indian-spiced-milk-tea",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 110000
+      },
+      {
+        "product_slug": "kopi-bubuk-house-blend-cafe-quality",
+        "variant_name": "500 Gram",
+        "quantity": 2,
+        "price": 220000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1863",
+      "phone": "087457748798",
+      "address_line1": "Jl. Melati No. 108 RT 08/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1841@example.com",
+    "items": [
+      {
+        "product_slug": "teh-chai-masala-indian-spiced-milk-tea",
+        "variant_name": "50 Gram",
+        "quantity": 2,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1841",
+      "phone": "084437690001",
+      "address_line1": "Jl. Flamboyan No. 3 RT 08/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2472@example.com",
+    "items": [
+      {
+        "product_slug": "teh-chai-masala-indian-spiced-milk-tea",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 110000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2472",
+      "phone": "086392949045",
+      "address_line1": "Jl. Veteran No. 21 RT 04/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1892@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 148000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1892",
+      "phone": "088928082439",
+      "address_line1": "Jl. Anggrek No. 145 RT 06/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2402@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 148000
+      },
+      {
+        "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 340000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2402",
+      "phone": "087812199162",
+      "address_line1": "Jl. Merdeka No. 99 RT 03/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer10@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-kerinci-jambi-natural-process",
+        "variant_name": "500 Gram",
+        "quantity": 2,
+        "price": 348000
+      },
+      {
+        "product_slug": "teh-oolong-tie-guan-yin-iron-goddess",
+        "variant_name": "40 Gram Jar",
+        "quantity": 2,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 10",
+      "phone": "083397366578",
+      "address_line1": "Jl. Thamrin No. 142 RT 03/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1054@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-latte-art-kit-barista-home-starter",
+        "variant_name": "Starter Kit Complete",
+        "quantity": 1,
+        "price": 285000
+      },
+      {
+        "product_slug": "teh-darjeeling-first-flush-black-tea",
+        "variant_name": "25 Gram",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1054",
+      "phone": "082336123779",
+      "address_line1": "Jl. Imam Bonjol No. 1 RT 07/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1443@example.com",
+    "items": [
+      {
+        "product_slug": "teh-green-tea-matcha-latte-powder-blend",
+        "variant_name": "Pack 240 Gram (20 Cups)",
+        "quantity": 1,
+        "price": 116000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1443",
+      "phone": "083828180852",
+      "address_line1": "Jl. Pahlawan No. 27 RT 04/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2312@example.com",
+    "items": [
+      {
+        "product_slug": "teh-green-tea-matcha-latte-powder-blend",
+        "variant_name": "Pack 240 Gram (20 Cups)",
+        "quantity": 1,
+        "price": 116000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2312",
+      "phone": "084959372667",
+      "address_line1": "Jl. Diponegoro No. 113 RT 05/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer821@example.com",
+    "items": [
+      {
+        "product_slug": "teh-green-tea-matcha-latte-powder-blend",
+        "variant_name": "Pack 240 Gram (20 Cups)",
+        "quantity": 1,
+        "price": 116000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 821",
+      "phone": "088780686363",
+      "address_line1": "Jl. Diponegoro No. 7 RT 08/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2224@example.com",
+    "items": [
+      {
+        "product_slug": "teh-fruit-infusion-mixed-berries-vitamin",
+        "variant_name": "Pack 30 Tea Bags",
+        "quantity": 1,
+        "price": 78000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2224",
+      "phone": "089071183038",
+      "address_line1": "Jl. Dahlia No. 99 RT 01/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer841@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-bubuk-instan-tanpa-gula-sugar-free",
+        "variant_name": "Jar 100 Gram",
+        "quantity": 1,
+        "price": 73000
+      },
+      {
+        "product_slug": "teh-hitam-black-tea-earl-grey-classic",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 140000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 841",
+      "phone": "087101905456",
+      "address_line1": "Jl. Kartini No. 196 RT 03/RW 04",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1489@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-bubuk-instan-tanpa-gula-sugar-free",
+        "variant_name": "Jar 100 Gram",
+        "quantity": 1,
+        "price": 73000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1489",
+      "phone": "088830072523",
+      "address_line1": "Jl. Ahmad Yani No. 168 RT 07/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1679@example.com",
+    "items": [
+      {
+        "product_slug": "teh-celup-ekonomis-family-pack-value",
+        "variant_name": "Pack 25 Tea Bags",
+        "quantity": 1,
+        "price": 25000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1679",
+      "phone": "081231667296",
+      "address_line1": "Jl. Veteran No. 33 RT 04/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer185@example.com",
+    "items": [
+      {
+        "product_slug": "teh-celup-ekonomis-family-pack-value",
+        "variant_name": "Pack 100 Tea Bags",
+        "quantity": 1,
+        "price": 58000
+      },
+      {
+        "product_slug": "kopi-arabica-flores-bajawa-honey-process",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 155000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 185",
+      "phone": "084026046501",
+      "address_line1": "Jl. Melati No. 39 RT 03/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1176@example.com",
+    "items": [
+      {
+        "product_slug": "teh-celup-ekonomis-family-pack-value",
+        "variant_name": "Pack 100 Tea Bags",
+        "quantity": 1,
+        "price": 58000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1176",
+      "phone": "088561877634",
+      "address_line1": "Jl. Kartini No. 148 RT 08/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2668@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-arabica-colombia-supremo-reserve",
+        "variant_name": "1 Kg",
+        "quantity": 1,
+        "price": 440000
+      },
+      {
+        "product_slug": "kopi-arabica-sidikalang-sumatra-utara",
+        "variant_name": "500 Gram",
+        "quantity": 1,
+        "price": 320000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2668",
+      "phone": "082688280349",
+      "address_line1": "Jl. Anggrek No. 123 RT 07/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer23@example.com",
+    "items": [
+      {
+        "product_slug": "teh-english-breakfast-full-bodied-strong",
+        "variant_name": "50 Gram",
+        "quantity": 1,
+        "price": 62000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 23",
+      "phone": "085009360148",
+      "address_line1": "Jl. Kartini No. 142 RT 07/RW 02",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1029@example.com",
+    "items": [
+      {
+        "product_slug": "kopi-sachet-kopi-hitam-strong-extra-bold",
+        "variant_name": "Pack 20 Sachet",
+        "quantity": 1,
+        "price": 56000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1029",
+      "phone": "086327675586",
+      "address_line1": "Jl. Mangga No. 113 RT 05/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1043@example.com",
+    "items": [
+      {
+        "product_slug": "teh-ginseng-panax-energy-boosting-herbal",
+        "variant_name": "Pack 40 Gram",
+        "quantity": 1,
+        "price": 88000
+      },
+      {
+        "product_slug": "kopi-arabica-toraja-sapan-medium-roast",
+        "variant_name": "100 Gram",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1043",
+      "phone": "089437164289",
+      "address_line1": "Jl. Sudirman No. 199 RT 01/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer543@example.com",
+    "items": [
+      {
+        "product_slug": "teh-ginseng-panax-energy-boosting-herbal",
+        "variant_name": "Pack 40 Gram",
+        "quantity": 1,
+        "price": 88000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 543",
+      "phone": "084360761383",
+      "address_line1": "Jl. Mawar No. 58 RT 09/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  }
+]

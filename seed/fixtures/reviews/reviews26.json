@@ -1,0 +1,555 @@
+[
+  {
+    "product_slug": "blackmores-multivitamin-harian-lengkap",
+    "reviewer_email": "customer115@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "blackmores-omega-3-fish-oil-1000mg",
+    "reviewer_email": "customer2218@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "blackmores-vitamin-c-500mg-bioflavonoid",
+    "reviewer_email": "customer2534@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "blackmores-vitamin-d3-1000iu-kalsium",
+    "reviewer_email": "customer854@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "blackmores-vitamin-d3-1000iu-kalsium",
+    "reviewer_email": "customer1677@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "blackmores-calcium-magnesium-zinc-d3",
+    "reviewer_email": "customer2038@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "blackmores-calcium-magnesium-zinc-d3",
+    "reviewer_email": "customer1039@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "blackmores-vitamin-e-500iu-natural",
+    "reviewer_email": "customer99@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "hemofarm-joint-care-glucosamine-chondroitin",
+    "reviewer_email": "customer2475@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "hemofarm-joint-care-glucosamine-chondroitin",
+    "reviewer_email": "customer2130@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "hemofarm-joint-care-glucosamine-chondroitin",
+    "reviewer_email": "customer1279@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "hemofarm-c1000-vitamin-c-slow-release",
+    "reviewer_email": "customer1137@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "hemofarm-energy-boost-b-complex-ginseng",
+    "reviewer_email": "customer415@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "hemofarm-perfect-skin-collagen-vit-c",
+    "reviewer_email": "customer488@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "hemofarm-perfect-skin-collagen-vit-c",
+    "reviewer_email": "customer1422@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "hemofarm-sleep-well-melatonin-valerian",
+    "reviewer_email": "customer2630@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "hemofarm-sleep-well-melatonin-valerian",
+    "reviewer_email": "customer2554@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "hemofarm-sleep-well-melatonin-valerian",
+    "reviewer_email": "customer947@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "hemofarm-liver-detox-milk-thistle-artichoke",
+    "reviewer_email": "customer973@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "whey-protein-isolate-90-pure-chocolate",
+    "reviewer_email": "customer1168@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "whey-protein-isolate-90-pure-chocolate",
+    "reviewer_email": "customer378@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "whey-protein-concentrate-80-vanilla-cream",
+    "reviewer_email": "customer99@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "whey-protein-concentrate-80-vanilla-cream",
+    "reviewer_email": "customer804@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "whey-protein-concentrate-80-vanilla-cream",
+    "reviewer_email": "customer2441@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "mass-gainer-high-calorie-1200kcal-banana",
+    "reviewer_email": "customer92@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "mass-gainer-high-calorie-1200kcal-banana",
+    "reviewer_email": "customer2414@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "bcaa-2-1-1-instantized-watermelon",
+    "reviewer_email": "customer1846@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "bcaa-2-1-1-instantized-watermelon",
+    "reviewer_email": "customer119@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "creatine-monohydrate-micronized-3000mg",
+    "reviewer_email": "customer2422@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "creatine-monohydrate-micronized-3000mg",
+    "reviewer_email": "customer1820@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "l-carnitine-liquid-3000mg-fat-burner-lemon",
+    "reviewer_email": "customer612@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "pre-workout-explosive-energy-blue-raspberry",
+    "reviewer_email": "customer2573@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "glutamine-powder-recovery-5000mg-unflavored",
+    "reviewer_email": "customer1515@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "glutamine-powder-recovery-5000mg-unflavored",
+    "reviewer_email": "customer1815@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "zma-zinc-magnesium-aspartate-sleep-recovery",
+    "reviewer_email": "customer521@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "zma-zinc-magnesium-aspartate-sleep-recovery",
+    "reviewer_email": "customer2543@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "natures-health-spirulina-500mg-superfood",
+    "reviewer_email": "customer515@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "natures-health-spirulina-500mg-superfood",
+    "reviewer_email": "customer2558@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "natures-health-chlorella-broken-cell-wall",
+    "reviewer_email": "customer2185@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "natures-health-chlorella-broken-cell-wall",
+    "reviewer_email": "customer2114@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "natures-health-chlorella-broken-cell-wall",
+    "reviewer_email": "customer1771@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "natures-health-garlic-extract-odorless-1000mg",
+    "reviewer_email": "customer883@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "natures-health-garlic-extract-odorless-1000mg",
+    "reviewer_email": "customer1640@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "natures-health-garlic-extract-odorless-1000mg",
+    "reviewer_email": "customer2534@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "natures-health-grape-seed-extract-opc-95",
+    "reviewer_email": "customer2246@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "natures-health-bilberry-extract-vision-support",
+    "reviewer_email": "customer204@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "natures-health-turmeric-curcumin-95-piperine",
+    "reviewer_email": "customer171@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "natures-health-turmeric-curcumin-95-piperine",
+    "reviewer_email": "customer1052@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "natures-health-green-tea-extract-egcg-fat-metabolism",
+    "reviewer_email": "customer2630@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "natures-health-probiotic-50-billion-cfu-10-strains",
+    "reviewer_email": "customer1901@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "natures-health-probiotic-50-billion-cfu-10-strains",
+    "reviewer_email": "customer2419@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "natures-health-probiotic-50-billion-cfu-10-strains",
+    "reviewer_email": "customer396@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "natures-health-apple-cider-vinegar-capsules-mother",
+    "reviewer_email": "customer15@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "natures-health-apple-cider-vinegar-capsules-mother",
+    "reviewer_email": "customer378@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "natures-health-apple-cider-vinegar-capsules-mother",
+    "reviewer_email": "customer2209@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "wellness-lab-mens-multivitamin-daily-complete",
+    "reviewer_email": "customer1069@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "wellness-lab-womens-multivitamin-iron-folic-acid",
+    "reviewer_email": "customer1677@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "wellness-lab-womens-multivitamin-iron-folic-acid",
+    "reviewer_email": "customer2515@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "wellness-lab-kids-multivitamin-gummy-bear",
+    "reviewer_email": "customer653@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "wellness-lab-prenatal-dha-folic-acid-iron-plus",
+    "reviewer_email": "customer400@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "wellness-lab-prenatal-dha-folic-acid-iron-plus",
+    "reviewer_email": "customer507@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "wellness-lab-prenatal-dha-folic-acid-iron-plus",
+    "reviewer_email": "customer916@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "wellness-lab-senior-50-one-daily-multivitamin",
+    "reviewer_email": "customer2617@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "wellness-lab-senior-50-one-daily-multivitamin",
+    "reviewer_email": "customer390@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "wellness-lab-hair-skin-nails-biotin-collagen",
+    "reviewer_email": "customer576@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "wellness-lab-hair-skin-nails-biotin-collagen",
+    "reviewer_email": "customer1726@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "wellness-lab-immune-defense-vitamin-c-d-zinc",
+    "reviewer_email": "customer95@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "wellness-lab-immune-defense-vitamin-c-d-zinc",
+    "reviewer_email": "customer2218@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "wellness-lab-brain-focus-omega-3-dha-ginkgo",
+    "reviewer_email": "customer1019@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "wellness-lab-bone-strength-calcium-d3-k2-magnesium",
+    "reviewer_email": "customer1640@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "wellness-lab-bone-strength-calcium-d3-k2-magnesium",
+    "reviewer_email": "customer954@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "wellness-lab-energy-complex-coq10-b12-iron",
+    "reviewer_email": "customer2209@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "blackmores-superkids-brain-omega-chewable",
+    "reviewer_email": "customer2292@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "hemofarm-beauty-glow-hyaluronic-acid-astaxanthin",
+    "reviewer_email": "customer2554@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "casein-protein-micellar-night-time-chocolate",
+    "reviewer_email": "customer737@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "isolate-whey-hydrolyzed-zero-carb-strawberry",
+    "reviewer_email": "customer1279@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "natures-health-ashwagandha-ksm-66-stress-relief",
+    "reviewer_email": "customer662@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "natures-health-maca-root-black-peruvian-energy-libido",
+    "reviewer_email": "customer2455@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "natures-health-maca-root-black-peruvian-energy-libido",
+    "reviewer_email": "customer979@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  }
+]

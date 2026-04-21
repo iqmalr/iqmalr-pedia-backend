@@ -1,0 +1,576 @@
+[
+  {
+    "product_slug": "blackmores-vitamin-c-500mg",
+    "reviewer_email": "customer1282@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "blackmores-vitamin-c-500mg",
+    "reviewer_email": "customer1169@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "blackmores-vitamin-c-500mg",
+    "reviewer_email": "customer1251@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "tiens-zinc-capsules",
+    "reviewer_email": "customer882@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "kalbe-wellness-c-1000mg-effervescent",
+    "reviewer_email": "customer2225@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "himalaya-ashwagandha-60-capsules",
+    "reviewer_email": "customer23@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "natures-bounty-fish-oil-1000mg",
+    "reviewer_email": "customer223@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "natures-bounty-fish-oil-1000mg",
+    "reviewer_email": "customer1325@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "natures-bounty-fish-oil-1000mg",
+    "reviewer_email": "customer438@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "emture-collagen-drink-powder",
+    "reviewer_email": "customer1178@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "blackmores-multivitamin-daily",
+    "reviewer_email": "customer72@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "blackmores-multivitamin-daily",
+    "reviewer_email": "customer1454@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "tiens-nutrient-calcium-powder",
+    "reviewer_email": "customer2619@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kalbe-fitkom-b-complex",
+    "reviewer_email": "customer2383@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "himalaya-brahmi-60-capsules",
+    "reviewer_email": "customer1426@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "himalaya-brahmi-60-capsules",
+    "reviewer_email": "customer227@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "natures-bounty-vitamin-d3-1000-iu",
+    "reviewer_email": "customer2344@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "emture-whey-protein-isolate-500g",
+    "reviewer_email": "customer1129@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "emture-whey-protein-isolate-500g",
+    "reviewer_email": "customer375@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "blackmores-evening-primrose-oil-1000mg",
+    "reviewer_email": "customer408@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "blackmores-evening-primrose-oil-1000mg",
+    "reviewer_email": "customer1013@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "tiens-spirulina-capsules",
+    "reviewer_email": "customer2439@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "tiens-spirulina-capsules",
+    "reviewer_email": "customer668@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "tiens-spirulina-capsules",
+    "reviewer_email": "customer2414@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kalbe-joss-c-1000mg-tablet-kunyah",
+    "reviewer_email": "customer1871@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kalbe-joss-c-1000mg-tablet-kunyah",
+    "reviewer_email": "customer222@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "himalaya-tulsi-holy-basil-60-capsules",
+    "reviewer_email": "customer1838@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "natures-bounty-vitamin-e-400-iu",
+    "reviewer_email": "customer85@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "natures-bounty-vitamin-e-400-iu",
+    "reviewer_email": "customer438@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "emture-glutathione-capsule",
+    "reviewer_email": "customer2508@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "emture-glutathione-capsule",
+    "reviewer_email": "customer968@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "emture-glutathione-capsule",
+    "reviewer_email": "customer2612@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "blackmores-odourless-garlic-oil",
+    "reviewer_email": "customer2135@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "tiens-double-cellulose-tablets",
+    "reviewer_email": "customer743@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "tiens-double-cellulose-tablets",
+    "reviewer_email": "customer2189@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kalbe-promuno-immune-booster",
+    "reviewer_email": "customer773@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "kalbe-promuno-immune-booster",
+    "reviewer_email": "customer2028@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "himalaya-liv-52-ds-100-tablets",
+    "reviewer_email": "customer1424@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "himalaya-liv-52-ds-100-tablets",
+    "reviewer_email": "customer208@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "natures-bounty-calcium-600mg-plus-d3",
+    "reviewer_email": "customer1491@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "emture-magnesium-glycinate",
+    "reviewer_email": "customer2164@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "emture-magnesium-glycinate",
+    "reviewer_email": "customer807@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "emture-magnesium-glycinate",
+    "reviewer_email": "customer2225@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "blackmores-bio-c-1000mg",
+    "reviewer_email": "customer1579@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "blackmores-bio-c-1000mg",
+    "reviewer_email": "customer2688@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "blackmores-bio-c-1000mg",
+    "reviewer_email": "customer2572@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "tiens-grape-seed-extract",
+    "reviewer_email": "customer2576@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kalbe-enervon-c-multivitamin",
+    "reviewer_email": "customer408@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kalbe-enervon-c-multivitamin",
+    "reviewer_email": "customer2154@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "himalaya-gokshura-60-capsules",
+    "reviewer_email": "customer2688@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "himalaya-gokshura-60-capsules",
+    "reviewer_email": "customer2354@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "natures-bounty-iron-65mg-b-complex",
+    "reviewer_email": "customer2281@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "natures-bounty-iron-65mg-b-complex",
+    "reviewer_email": "customer953@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "emture-biotin-5000mcg-hair-skin-nails",
+    "reviewer_email": "customer1764@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "blackmores-pregnancy-breastfeeding-gold",
+    "reviewer_email": "customer1113@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "tiens-tianshi-slimming-capsules",
+    "reviewer_email": "customer2028@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kalbe-cerebrofort-multivitamin-otak",
+    "reviewer_email": "customer1282@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "himalaya-mens-wellness-60-tablets",
+    "reviewer_email": "customer1031@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "natures-bounty-coq10-100mg",
+    "reviewer_email": "customer613@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "emture-apple-cider-vinegar-capsules",
+    "reviewer_email": "customer244@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "emture-apple-cider-vinegar-capsules",
+    "reviewer_email": "customer613@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "blackmores-joint-health-glucosamine",
+    "reviewer_email": "customer1046@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "blackmores-joint-health-glucosamine",
+    "reviewer_email": "customer23@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "tiens-cordyceps-capsules",
+    "reviewer_email": "customer126@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "kalbe-diabetasol-for-diabetic",
+    "reviewer_email": "customer1491@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "himalaya-womens-wellness-60-tablets",
+    "reviewer_email": "customer1002@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "natures-bounty-melatonin-3mg",
+    "reviewer_email": "customer397@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "emture-turmeric-curcumin-extract",
+    "reviewer_email": "customer2594@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "blackmores-super-strength-horsetail-silica",
+    "reviewer_email": "customer2018@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "tiens-vitaline-softgel",
+    "reviewer_email": "customer1046@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "tiens-vitaline-softgel",
+    "reviewer_email": "customer1885@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "tiens-vitaline-softgel",
+    "reviewer_email": "customer149@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kalbe-fitkom-zinc-tablet",
+    "reviewer_email": "customer983@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "himalaya-confido-60-tablets",
+    "reviewer_email": "customer763@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "natures-bounty-probiotic-10-strains",
+    "reviewer_email": "customer682@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "natures-bounty-probiotic-10-strains",
+    "reviewer_email": "customer268@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "emture-green-superfood-powder",
+    "reviewer_email": "customer608@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "emture-green-superfood-powder",
+    "reviewer_email": "customer2449@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "emture-green-superfood-powder",
+    "reviewer_email": "customer238@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "blackmores-vision-support-lutein",
+    "reviewer_email": "customer764@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "blackmores-vision-support-lutein",
+    "reviewer_email": "customer229@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "tiens-hypoglicemic-capsules",
+    "reviewer_email": "customer953@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  }
+]

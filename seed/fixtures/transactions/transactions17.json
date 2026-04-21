@@ -1,0 +1,2276 @@
+[
+  {
+    "customer_email": "customer1914@example.com",
+    "items": [
+      {
+        "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+        "variant_name": "Coklat Muda",
+        "quantity": 1,
+        "price": 189000
+      },
+      {
+        "product_slug": "boxliving-organic-cotton-sheet-set-full",
+        "variant_name": "Organic Cream Full Set",
+        "quantity": 2,
+        "price": 1899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1914",
+      "phone": "081696575844",
+      "address_line1": "Jl. Melati No. 98 RT 05/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2443@example.com",
+    "items": [
+      {
+        "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+        "variant_name": "Abu-abu Tua",
+        "quantity": 1,
+        "price": 189000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2443",
+      "phone": "087720129232",
+      "address_line1": "Jl. Dahlia No. 179 RT 05/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer654@example.com",
+    "items": [
+      {
+        "product_slug": "mylove-sprei-motif-bunga-katun-cvc-180x200cm",
+        "variant_name": "Floral Dusty Pink",
+        "quantity": 1,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 654",
+      "phone": "086783960854",
+      "address_line1": "Jl. Kenanga No. 139 RT 06/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2382@example.com",
+    "items": [
+      {
+        "product_slug": "mylove-sprei-motif-bunga-katun-cvc-180x200cm",
+        "variant_name": "Floral Dusty Pink",
+        "quantity": 1,
+        "price": 249000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2382",
+      "phone": "088702918130",
+      "address_line1": "Jl. Gatot Subroto No. 82 RT 04/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1027@example.com",
+    "items": [
+      {
+        "product_slug": "mylove-set-sprei-sarung-bantal-guling-3in1",
+        "variant_name": "Motif Scandi Grey",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+        "variant_name": "Heather Grey Jersey",
+        "quantity": 2,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1027",
+      "phone": "087007518202",
+      "address_line1": "Jl. Kartini No. 179 RT 08/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1963@example.com",
+    "items": [
+      {
+        "product_slug": "kendra-sprei-katun-jepang-100-cotton-160x200",
+        "variant_name": "Ivory Solid",
+        "quantity": 1,
+        "price": 429000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1963",
+      "phone": "089114825324",
+      "address_line1": "Jl. Cendrawasih No. 195 RT 01/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer51@example.com",
+    "items": [
+      {
+        "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+        "variant_name": "White 1200g",
+        "quantity": 2,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 51",
+      "phone": "085202225566",
+      "address_line1": "Jl. Kartini No. 103 RT 01/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer365@example.com",
+    "items": [
+      {
+        "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+        "variant_name": "White 1200g",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 365",
+      "phone": "089856378154",
+      "address_line1": "Jl. Rambutan No. 101 RT 05/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer672@example.com",
+    "items": [
+      {
+        "product_slug": "kendra-selimut-bulu-angsa-premium-queen-size",
+        "variant_name": "White 1200g",
+        "quantity": 2,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 672",
+      "phone": "084308302186",
+      "address_line1": "Jl. Dahlia No. 123 RT 03/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer845@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-sprei-microfiber-emboss-3d-160x200cm",
+        "variant_name": "Grey Emboss",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 845",
+      "phone": "085464430556",
+      "address_line1": "Jl. Rambutan No. 43 RT 03/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1365@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-sprei-microfiber-emboss-3d-160x200cm",
+        "variant_name": "Beige Emboss",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1365",
+      "phone": "087349054466",
+      "address_line1": "Jl. Merdeka No. 196 RT 07/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1928@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-sprei-microfiber-emboss-3d-160x200cm",
+        "variant_name": "Grey Emboss",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1928",
+      "phone": "086456196505",
+      "address_line1": "Jl. Imam Bonjol No. 193 RT 06/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1013@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+        "variant_name": "Minimal Beige Set",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1013",
+      "phone": "089622505401",
+      "address_line1": "Jl. Pemuda No. 5 RT 06/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1485@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+        "variant_name": "Minimal Beige Set",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1485",
+      "phone": "081926284589",
+      "address_line1": "Jl. Ahmad Yani No. 98 RT 08/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer54@example.com",
+    "items": [
+      {
+        "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+        "variant_name": "Scandinavian Grey Set",
+        "quantity": 2,
+        "price": 449000
+      },
+      {
+        "product_slug": "deko-prima-selimut-panel-bulu-halus-150x200",
+        "variant_name": "Reversible Grey/Cream",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 54",
+      "phone": "087714984673",
+      "address_line1": "Jl. Merdeka No. 183 RT 08/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer811@example.com",
+    "items": [
+      {
+        "product_slug": "ladyrose-sprei-katun-bamboo-180x200-king-size",
+        "variant_name": "Natural White",
+        "quantity": 1,
+        "price": 549000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 811",
+      "phone": "082772131796",
+      "address_line1": "Jl. Cendrawasih No. 109 RT 02/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1874@example.com",
+    "items": [
+      {
+        "product_slug": "ladyrose-quilted-comforter-set-5in1-queen",
+        "variant_name": "Diamond Quilt Grey",
+        "quantity": 1,
+        "price": 799000
+      },
+      {
+        "product_slug": "urban-icon-keset-rubber-anti-slip-60x40cm-door-mat",
+        "variant_name": "Brown Rubber",
+        "quantity": 1,
+        "price": 89000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1874",
+      "phone": "089053374436",
+      "address_line1": "Jl. Kenanga No. 4 RT 07/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer668@example.com",
+    "items": [
+      {
+        "product_slug": "ladyrose-quilted-comforter-set-5in1-queen",
+        "variant_name": "Diamond Quilt Blush",
+        "quantity": 2,
+        "price": 799000
+      },
+      {
+        "product_slug": "mylove-set-sprei-sarung-bantal-guling-3in1",
+        "variant_name": "Motif Sage Green",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 668",
+      "phone": "088031144429",
+      "address_line1": "Jl. Dahlia No. 123 RT 09/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2606@example.com",
+    "items": [
+      {
+        "product_slug": "fata-sprei-waterproof-pelindung-kasur-160x200",
+        "variant_name": "Waterproof White",
+        "quantity": 2,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2606",
+      "phone": "085109953126",
+      "address_line1": "Jl. Thamrin No. 13 RT 07/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2531@example.com",
+    "items": [
+      {
+        "product_slug": "fata-selimut-microfiber-tebal-winter-200x220",
+        "variant_name": "Navy Blue Thick",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2531",
+      "phone": "088714845125",
+      "address_line1": "Jl. Kenanga No. 194 RT 10/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1509@example.com",
+    "items": [
+      {
+        "product_slug": "fata-selimut-microfiber-tebal-winter-200x220",
+        "variant_name": "Navy Blue Thick",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1509",
+      "phone": "081250135238",
+      "address_line1": "Jl. Kartini No. 54 RT 09/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1451@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-mandi-premium-70x140cm",
+        "variant_name": "Charcoal Grey",
+        "quantity": 1,
+        "price": 289000
+      },
+      {
+        "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+        "variant_name": "Champagne Gold Silk",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1451",
+      "phone": "089844074734",
+      "address_line1": "Jl. Rambutan No. 90 RT 05/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1701@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-mandi-premium-70x140cm",
+        "variant_name": "White Classic",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1701",
+      "phone": "083567095706",
+      "address_line1": "Jl. Melati No. 68 RT 06/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer635@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-mandi-premium-70x140cm",
+        "variant_name": "Charcoal Grey",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 635",
+      "phone": "082695785503",
+      "address_line1": "Jl. Imam Bonjol No. 133 RT 08/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2434@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-muka-set-isi-3-34x75cm",
+        "variant_name": "Set Monochrome Grey",
+        "quantity": 1,
+        "price": 199000
+      },
+      {
+        "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+        "variant_name": "Medium Firm Standard",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2434",
+      "phone": "084848664630",
+      "address_line1": "Jl. Merdeka No. 30 RT 08/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer923@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-muka-set-isi-3-34x75cm",
+        "variant_name": "Set Tri-Color Pastel",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 923",
+      "phone": "089190973680",
+      "address_line1": "Jl. Veteran No. 146 RT 09/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer50@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-sport-quick-dry-35x75cm",
+        "variant_name": "Navy Blue Sport",
+        "quantity": 2,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 50",
+      "phone": "085065777905",
+      "address_line1": "Jl. Cendrawasih No. 89 RT 05/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer394@example.com",
+    "items": [
+      {
+        "product_slug": "terry-palmer-handuk-sport-quick-dry-35x75cm",
+        "variant_name": "Black Sport",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 394",
+      "phone": "087795640026",
+      "address_line1": "Jl. Imam Bonjol No. 157 RT 10/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer213@example.com",
+    "items": [
+      {
+        "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+        "variant_name": "Grey Velvet",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 213",
+      "phone": "085585598029",
+      "address_line1": "Jl. Gatot Subroto No. 56 RT 06/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2172@example.com",
+    "items": [
+      {
+        "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+        "variant_name": "Grey Velvet",
+        "quantity": 1,
+        "price": 199000
+      },
+      {
+        "product_slug": "bonita-set-bed-cover-complete-isi-6pcs-king",
+        "variant_name": "Scandinavian Grey Set",
+        "quantity": 2,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2172",
+      "phone": "087125817838",
+      "address_line1": "Jl. Rambutan No. 72 RT 02/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer355@example.com",
+    "items": [
+      {
+        "product_slug": "essenza-keset-kamar-mandi-memory-foam-50x80cm",
+        "variant_name": "Beige Velvet",
+        "quantity": 2,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 355",
+      "phone": "082716955387",
+      "address_line1": "Jl. Melati No. 3 RT 04/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2145@example.com",
+    "items": [
+      {
+        "product_slug": "essenza-tirai-shower-polyester-waterproof-180x200cm",
+        "variant_name": "Grey Minimalist",
+        "quantity": 1,
+        "price": 179000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2145",
+      "phone": "083744058626",
+      "address_line1": "Jl. Anggrek No. 37 RT 02/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer365@example.com",
+    "items": [
+      {
+        "product_slug": "essenza-tirai-shower-polyester-waterproof-180x200cm",
+        "variant_name": "Grey Minimalist",
+        "quantity": 1,
+        "price": 179000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 365",
+      "phone": "087212345172",
+      "address_line1": "Jl. Kartini No. 110 RT 04/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1282@example.com",
+    "items": [
+      {
+        "product_slug": "essenza-jubah-mandi-kimono-cotton-xl",
+        "variant_name": "White Kimono",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+        "variant_name": "Soft Standard",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1282",
+      "phone": "082754828072",
+      "address_line1": "Jl. Veteran No. 113 RT 05/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer892@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-dvala-flat-sheet-150x250cm-white",
+        "variant_name": "White Flat",
+        "quantity": 1,
+        "price": 299000
+      },
+      {
+        "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+        "variant_name": "Emerald Velvet",
+        "quantity": 2,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 892",
+      "phone": "083068171087",
+      "address_line1": "Jl. Mangga No. 151 RT 02/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1504@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-dvala-flat-sheet-150x250cm-white",
+        "variant_name": "White Flat",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1504",
+      "phone": "081033185042",
+      "address_line1": "Jl. Mawar No. 79 RT 06/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1828@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-dvala-flat-sheet-150x250cm-white",
+        "variant_name": "White Flat",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1828",
+      "phone": "087958914319",
+      "address_line1": "Jl. Thamrin No. 193 RT 10/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1026@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+        "variant_name": "Light Grey Tone",
+        "quantity": 1,
+        "price": 499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1026",
+      "phone": "083128321952",
+      "address_line1": "Jl. Kartini No. 34 RT 05/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer266@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-salviken-bath-sheet-100x150cm",
+        "variant_name": "White Bath Sheet",
+        "quantity": 2,
+        "price": 149000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 266",
+      "phone": "082318962351",
+      "address_line1": "Jl. Gatot Subroto No. 48 RT 04/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer950@example.com",
+    "items": [
+      {
+        "product_slug": "ikea-toftbo-bath-mat-50x80cm-grey",
+        "variant_name": "Grey Bath Mat",
+        "quantity": 1,
+        "price": 129000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 950",
+      "phone": "086440829602",
+      "address_line1": "Jl. Gatot Subroto No. 168 RT 02/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer793@example.com",
+    "items": [
+      {
+        "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+        "variant_name": "Sand Tencel",
+        "quantity": 2,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 793",
+      "phone": "089961789192",
+      "address_line1": "Jl. Ahmad Yani No. 93 RT 06/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1375@example.com",
+    "items": [
+      {
+        "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+        "variant_name": "Sand Tencel",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1375",
+      "phone": "089003926839",
+      "address_line1": "Jl. Veteran No. 108 RT 10/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer706@example.com",
+    "items": [
+      {
+        "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+        "variant_name": "White Tencel",
+        "quantity": 2,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 706",
+      "phone": "087796894380",
+      "address_line1": "Jl. Veteran No. 130 RT 10/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1621@example.com",
+    "items": [
+      {
+        "product_slug": "informa-set-handuk-egyptian-cotton-500gsm-4pcs",
+        "variant_name": "White 4pcs Set",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1621",
+      "phone": "085092233323",
+      "address_line1": "Jl. Sudirman No. 49 RT 08/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer494@example.com",
+    "items": [
+      {
+        "product_slug": "informa-set-handuk-egyptian-cotton-500gsm-4pcs",
+        "variant_name": "White 4pcs Set",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 494",
+      "phone": "082344640396",
+      "address_line1": "Jl. Cendrawasih No. 50 RT 01/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1868@example.com",
+    "items": [
+      {
+        "product_slug": "informa-set-handuk-egyptian-cotton-500gsm-4pcs",
+        "variant_name": "Charcoal 4pcs Set",
+        "quantity": 1,
+        "price": 799000
+      },
+      {
+        "product_slug": "mylove-sprei-polos-katun-panca-cvc-160x200cm",
+        "variant_name": "Abu-abu Tua",
+        "quantity": 2,
+        "price": 189000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1868",
+      "phone": "089421501728",
+      "address_line1": "Jl. Dahlia No. 15 RT 02/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer71@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-sprei-polkadot-katun-cvc-120x200-single",
+        "variant_name": "Polka Navy",
+        "quantity": 1,
+        "price": 149000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 71",
+      "phone": "082294271739",
+      "address_line1": "Jl. Imam Bonjol No. 58 RT 07/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer271@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-sprei-polkadot-katun-cvc-120x200-single",
+        "variant_name": "Polka Navy",
+        "quantity": 2,
+        "price": 149000
+      },
+      {
+        "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+        "variant_name": "Blush Pink Jersey",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 271",
+      "phone": "081402794872",
+      "address_line1": "Jl. Dahlia No. 192 RT 04/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1418@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-sprei-polkadot-katun-cvc-120x200-single",
+        "variant_name": "Polka Pink",
+        "quantity": 2,
+        "price": 149000
+      },
+      {
+        "product_slug": "nitori-sprei-double-gauze-cotton-160x200-japanese",
+        "variant_name": "Natural Crinkle",
+        "quantity": 1,
+        "price": 479000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1418",
+      "phone": "088580909327",
+      "address_line1": "Jl. Mawar No. 63 RT 03/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer760@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+        "variant_name": "Cream Large",
+        "quantity": 1,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 760",
+      "phone": "086343906064",
+      "address_line1": "Jl. Mawar No. 159 RT 06/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer694@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+        "variant_name": "Dark Grey Large",
+        "quantity": 1,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 694",
+      "phone": "084777667254",
+      "address_line1": "Jl. Flamboyan No. 43 RT 02/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1649@example.com",
+    "items": [
+      {
+        "product_slug": "olivia-keset-microfiber-anti-slip-60x90cm-large",
+        "variant_name": "Cream Large",
+        "quantity": 1,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1649",
+      "phone": "083802140687",
+      "address_line1": "Jl. Rambutan No. 165 RT 09/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer443@example.com",
+    "items": [
+      {
+        "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+        "variant_name": "Soft Standard",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 443",
+      "phone": "089530965836",
+      "address_line1": "Jl. Anggrek No. 25 RT 04/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1147@example.com",
+    "items": [
+      {
+        "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+        "variant_name": "Medium Firm Standard",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1147",
+      "phone": "081198881896",
+      "address_line1": "Jl. Imam Bonjol No. 31 RT 06/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer243@example.com",
+    "items": [
+      {
+        "product_slug": "homyped-bantal-tidur-latex-original-50x70cm",
+        "variant_name": "Soft Standard",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 243",
+      "phone": "088477294328",
+      "address_line1": "Jl. Merdeka No. 34 RT 10/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2045@example.com",
+    "items": [
+      {
+        "product_slug": "homyped-guling-latex-full-35x100cm",
+        "variant_name": "Firm Full Length",
+        "quantity": 2,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2045",
+      "phone": "082811564202",
+      "address_line1": "Jl. Mangga No. 77 RT 09/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer864@example.com",
+    "items": [
+      {
+        "product_slug": "homyped-guling-latex-full-35x100cm",
+        "variant_name": "Firm Full Length",
+        "quantity": 1,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 864",
+      "phone": "083072036047",
+      "address_line1": "Jl. Merdeka No. 93 RT 06/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2558@example.com",
+    "items": [
+      {
+        "product_slug": "homyped-guling-latex-full-35x100cm",
+        "variant_name": "Firm Full Length",
+        "quantity": 1,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2558",
+      "phone": "089637802133",
+      "address_line1": "Jl. Flamboyan No. 105 RT 07/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1815@example.com",
+    "items": [
+      {
+        "product_slug": "homyped-protector-kasur-waterproof-encasement",
+        "variant_name": "Queen 160x200 Waterproof",
+        "quantity": 2,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1815",
+      "phone": "085218307334",
+      "address_line1": "Jl. Anggrek No. 50 RT 08/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer762@example.com",
+    "items": [
+      {
+        "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+        "variant_name": "Ivory White Silk",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 762",
+      "phone": "088153745796",
+      "address_line1": "Jl. Gatot Subroto No. 21 RT 04/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1021@example.com",
+    "items": [
+      {
+        "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+        "variant_name": "Ivory White Silk",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1021",
+      "phone": "085372485258",
+      "address_line1": "Jl. Cendrawasih No. 134 RT 06/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer186@example.com",
+    "items": [
+      {
+        "product_slug": "aero-sprei-silk-blend-satin-180x200-luxury",
+        "variant_name": "Ivory White Silk",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 186",
+      "phone": "089626506003",
+      "address_line1": "Jl. Imam Bonjol No. 34 RT 08/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer190@example.com",
+    "items": [
+      {
+        "product_slug": "aero-weighted-blanket-7kg-150x200cm",
+        "variant_name": "Navy 7kg",
+        "quantity": 2,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 190",
+      "phone": "086933545429",
+      "address_line1": "Jl. Ahmad Yani No. 81 RT 08/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer151@example.com",
+    "items": [
+      {
+        "product_slug": "aero-weighted-blanket-7kg-150x200cm",
+        "variant_name": "Grey 7kg",
+        "quantity": 2,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 151",
+      "phone": "087567747856",
+      "address_line1": "Jl. Merdeka No. 144 RT 02/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1996@example.com",
+    "items": [
+      {
+        "product_slug": "graver-set-handuk-bamboo-fiber-3pcs-premium",
+        "variant_name": "White Bamboo 3pcs",
+        "quantity": 1,
+        "price": 549000
+      },
+      {
+        "product_slug": "informa-set-handuk-egyptian-cotton-500gsm-4pcs",
+        "variant_name": "White 4pcs Set",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1996",
+      "phone": "085106883742",
+      "address_line1": "Jl. Anggrek No. 86 RT 02/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1158@example.com",
+    "items": [
+      {
+        "product_slug": "graver-set-handuk-bamboo-fiber-3pcs-premium",
+        "variant_name": "White Bamboo 3pcs",
+        "quantity": 1,
+        "price": 549000
+      },
+      {
+        "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+        "variant_name": "Happy Family Multi",
+        "quantity": 1,
+        "price": 549000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1158",
+      "phone": "085823617667",
+      "address_line1": "Jl. Pahlawan No. 118 RT 02/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2022@example.com",
+    "items": [
+      {
+        "product_slug": "graver-shower-curtain-peva-eco-friendly-180x180cm",
+        "variant_name": "Clear Frosted PEVA",
+        "quantity": 1,
+        "price": 139000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2022",
+      "phone": "084837792898",
+      "address_line1": "Jl. Ahmad Yani No. 55 RT 08/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer821@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-sprei-motif-kartun-anak-100x200x20",
+        "variant_name": "Dino Blue",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "courts-handuk-set-keluarga-8pcs-mixed-sizes",
+        "variant_name": "Assorted Colors 8pcs",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 821",
+      "phone": "087335507755",
+      "address_line1": "Jl. Dahlia No. 143 RT 07/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2681@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-sprei-motif-kartun-anak-100x200x20",
+        "variant_name": "Dino Blue",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+        "variant_name": "Beige Tone",
+        "quantity": 1,
+        "price": 499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2681",
+      "phone": "088734779145",
+      "address_line1": "Jl. Flamboyan No. 4 RT 09/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1724@example.com",
+    "items": [
+      {
+        "product_slug": "deko-prima-selimut-panel-bulu-halus-150x200",
+        "variant_name": "Reversible Grey/Cream",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1724",
+      "phone": "084585434815",
+      "address_line1": "Jl. Thamrin No. 81 RT 03/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1873@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-sprei-percale-hotel-style-200x200-super-king",
+        "variant_name": "White Stripe Header",
+        "quantity": 2,
+        "price": 579000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1873",
+      "phone": "083764339590",
+      "address_line1": "Jl. Kartini No. 23 RT 09/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer882@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-sprei-percale-hotel-style-200x200-super-king",
+        "variant_name": "White Stripe Header",
+        "quantity": 1,
+        "price": 579000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 882",
+      "phone": "087296369319",
+      "address_line1": "Jl. Pemuda No. 171 RT 08/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2588@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-sprei-percale-hotel-style-200x200-super-king",
+        "variant_name": "White Stripe Header",
+        "quantity": 2,
+        "price": 579000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2588",
+      "phone": "082982027020",
+      "address_line1": "Jl. Veteran No. 32 RT 07/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1605@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-bath-towel-set-egyptian-cotton-600gsm-3pcs",
+        "variant_name": "Ivory 3pcs Set",
+        "quantity": 1,
+        "price": 679000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1605",
+      "phone": "082017093641",
+      "address_line1": "Jl. Kartini No. 50 RT 05/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1787@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-bath-towel-set-egyptian-cotton-600gsm-3pcs",
+        "variant_name": "Ivory 3pcs Set",
+        "quantity": 1,
+        "price": 679000
+      },
+      {
+        "product_slug": "ikea-vagsjon-quilt-cover-plus-2-pillowcases-set",
+        "variant_name": "Beige Tone",
+        "quantity": 2,
+        "price": 499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1787",
+      "phone": "082567128764",
+      "address_line1": "Jl. Pemuda No. 108 RT 10/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1273@example.com",
+    "items": [
+      {
+        "product_slug": "prodesign-bath-towel-set-egyptian-cotton-600gsm-3pcs",
+        "variant_name": "Ivory 3pcs Set",
+        "quantity": 1,
+        "price": 679000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1273",
+      "phone": "082843639421",
+      "address_line1": "Jl. Mawar No. 157 RT 09/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2380@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+        "variant_name": "Heather Grey Jersey",
+        "quantity": 1,
+        "price": 259000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2380",
+      "phone": "083080569981",
+      "address_line1": "Jl. Mawar No. 20 RT 03/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer431@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-sprei-jersey-stretch-160x200-soft",
+        "variant_name": "Blush Pink Jersey",
+        "quantity": 1,
+        "price": 259000
+      },
+      {
+        "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+        "variant_name": "Emerald Velvet",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 431",
+      "phone": "082956706715",
+      "address_line1": "Jl. Kenanga No. 24 RT 07/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer713@example.com",
+    "items": [
+      {
+        "product_slug": "urban-icon-keset-rubber-anti-slip-60x40cm-door-mat",
+        "variant_name": "Grey Rubber",
+        "quantity": 1,
+        "price": 89000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 713",
+      "phone": "086723509216",
+      "address_line1": "Jl. Flamboyan No. 180 RT 07/RW 02",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1521@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-belgian-flax-linen-sheet-set-queen",
+        "variant_name": "Natural Linen",
+        "quantity": 1,
+        "price": 3499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1521",
+      "phone": "087809903782",
+      "address_line1": "Jl. Mangga No. 107 RT 04/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer105@example.com",
+    "items": [
+      {
+        "product_slug": "west-elm-sculpted-cable-knit-throw-blanket",
+        "variant_name": "Oatmeal Cable Knit",
+        "quantity": 1,
+        "price": 2499000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 105",
+      "phone": "089595629143",
+      "address_line1": "Jl. Pemuda No. 32 RT 07/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1414@example.com",
+    "items": [
+      {
+        "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+        "variant_name": "Happy Family Multi",
+        "quantity": 1,
+        "price": 549000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1414",
+      "phone": "088073073316",
+      "address_line1": "Jl. Gatot Subroto No. 27 RT 10/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2427@example.com",
+    "items": [
+      {
+        "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+        "variant_name": "Happy Family Multi",
+        "quantity": 1,
+        "price": 549000
+      },
+      {
+        "product_slug": "willow-waffle-weave-bath-towel-set-4pcs",
+        "variant_name": "White Waffle 4pcs",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2427",
+      "phone": "084705598600",
+      "address_line1": "Jl. Cendrawasih No. 34 RT 02/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer780@example.com",
+    "items": [
+      {
+        "product_slug": "courts-sprei-microfiber-set-6in1-family-pack-king",
+        "variant_name": "Happy Family Multi",
+        "quantity": 1,
+        "price": 549000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 780",
+      "phone": "081171526215",
+      "address_line1": "Jl. Diponegoro No. 130 RT 02/RW 01",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1860@example.com",
+    "items": [
+      {
+        "product_slug": "courts-handuk-set-keluarga-8pcs-mixed-sizes",
+        "variant_name": "Assorted Colors 8pcs",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1860",
+      "phone": "081326958608",
+      "address_line1": "Jl. Flamboyan No. 174 RT 08/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer393@example.com",
+    "items": [
+      {
+        "product_slug": "expo-sprei-katun-egypt-400tc-180x200-king",
+        "variant_name": "Ivory 400TC",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 393",
+      "phone": "083017016780",
+      "address_line1": "Jl. Ahmad Yani No. 28 RT 04/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1156@example.com",
+    "items": [
+      {
+        "product_slug": "expo-sprei-katun-egypt-400tc-180x200-king",
+        "variant_name": "Ivory 400TC",
+        "quantity": 1,
+        "price": 899000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1156",
+      "phone": "088381025268",
+      "address_line1": "Jl. Gatot Subroto No. 92 RT 03/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1704@example.com",
+    "items": [
+      {
+        "product_slug": "expo-selimut-down-alternative-220gsm-super-light",
+        "variant_name": "White Lightweight",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1704",
+      "phone": "087885038443",
+      "address_line1": "Jl. Sudirman No. 112 RT 05/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1257@example.com",
+    "items": [
+      {
+        "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+        "variant_name": "Dusty Rose Velvet",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1257",
+      "phone": "086083494826",
+      "address_line1": "Jl. Kenanga No. 53 RT 02/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1354@example.com",
+    "items": [
+      {
+        "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+        "variant_name": "Emerald Velvet",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1354",
+      "phone": "082591762767",
+      "address_line1": "Jl. Melati No. 52 RT 06/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer400@example.com",
+    "items": [
+      {
+        "product_slug": "willow-velvet-quilt-cover-set-3in1-queen",
+        "variant_name": "Dusty Rose Velvet",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 400",
+      "phone": "088895913736",
+      "address_line1": "Jl. Dahlia No. 94 RT 04/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1214@example.com",
+    "items": [
+      {
+        "product_slug": "willow-waffle-weave-bath-towel-set-4pcs",
+        "variant_name": "White Waffle 4pcs",
+        "quantity": 2,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1214",
+      "phone": "082594444901",
+      "address_line1": "Jl. Thamrin No. 97 RT 05/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer625@example.com",
+    "items": [
+      {
+        "product_slug": "willow-waffle-weave-bath-towel-set-4pcs",
+        "variant_name": "White Waffle 4pcs",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 625",
+      "phone": "087407284638",
+      "address_line1": "Jl. Pahlawan No. 34 RT 08/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2180@example.com",
+    "items": [
+      {
+        "product_slug": "willow-waffle-weave-bath-towel-set-4pcs",
+        "variant_name": "White Waffle 4pcs",
+        "quantity": 2,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2180",
+      "phone": "083017424832",
+      "address_line1": "Jl. Cendrawasih No. 148 RT 09/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer113@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-sprei-double-gauze-cotton-160x200-japanese",
+        "variant_name": "Natural Crinkle",
+        "quantity": 1,
+        "price": 479000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 113",
+      "phone": "089191315441",
+      "address_line1": "Jl. Kenanga No. 19 RT 03/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer705@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-imabari-towel-gold-label-bath-63x120cm",
+        "variant_name": "Gold Label White",
+        "quantity": 1,
+        "price": 449000
+      },
+      {
+        "product_slug": "informa-sprei-tencel-lyocell-180x200-premium",
+        "variant_name": "Sand Tencel",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 705",
+      "phone": "087654692537",
+      "address_line1": "Jl. Merdeka No. 145 RT 07/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2434@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-imabari-towel-gold-label-bath-63x120cm",
+        "variant_name": "Gold Label White",
+        "quantity": 2,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2434",
+      "phone": "087124879337",
+      "address_line1": "Jl. Merdeka No. 95 RT 02/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer823@example.com",
+    "items": [
+      {
+        "product_slug": "nitori-imabari-towel-gold-label-bath-63x120cm",
+        "variant_name": "Gold Label White",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 823",
+      "phone": "085624773048",
+      "address_line1": "Jl. Ahmad Yani No. 185 RT 09/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer223@example.com",
+    "items": [
+      {
+        "product_slug": "boxliving-organic-cotton-sheet-set-full",
+        "variant_name": "Organic Cream Full Set",
+        "quantity": 1,
+        "price": 1899000
+      },
+      {
+        "product_slug": "terry-palmer-handuk-mandi-premium-70x140cm",
+        "variant_name": "Charcoal Grey",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 223",
+      "phone": "086824421296",
+      "address_line1": "Jl. Veteran No. 35 RT 02/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2511@example.com",
+    "items": [
+      {
+        "product_slug": "boxliving-linen-waffle-bath-mat-50x80cm-set-2",
+        "variant_name": "Natural Linen 2pcs",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2511",
+      "phone": "086397376642",
+      "address_line1": "Jl. Pahlawan No. 21 RT 02/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2186@example.com",
+    "items": [
+      {
+        "product_slug": "boxliving-linen-waffle-bath-mat-50x80cm-set-2",
+        "variant_name": "Natural Linen 2pcs",
+        "quantity": 2,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2186",
+      "phone": "085701497303",
+      "address_line1": "Jl. Pahlawan No. 151 RT 09/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2096@example.com",
+    "items": [
+      {
+        "product_slug": "boxliving-linen-waffle-bath-mat-50x80cm-set-2",
+        "variant_name": "Natural Linen 2pcs",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2096",
+      "phone": "083763129477",
+      "address_line1": "Jl. Anggrek No. 161 RT 04/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  }
+]

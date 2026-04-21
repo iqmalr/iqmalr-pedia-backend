@@ -1,0 +1,275 @@
+[
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "reviewer_email": "customer589@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "mini-dress-casual-floral-wanita",
+    "reviewer_email": "customer303@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "reviewer_email": "customer1899@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "reviewer_email": "customer1253@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "midi-dress-elegant-polos-wanita",
+    "reviewer_email": "customer1493@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "maxi-dress-longgar-batik-wanita",
+    "reviewer_email": "customer1469@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "reviewer_email": "customer581@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "bodycon-dress-party-wanita",
+    "reviewer_email": "customer1832@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "reviewer_email": "customer2108@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "reviewer_email": "customer2534@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "shirt-dress-kemeja-wanita",
+    "reviewer_email": "customer1017@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "reviewer_email": "customer811@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "wrap-dress-wanita",
+    "reviewer_email": "customer2466@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "tunik-dress-muslimah-panjang",
+    "reviewer_email": "customer1469@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "reviewer_email": "customer2534@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "gamis-polos-simple-wanita",
+    "reviewer_email": "customer470@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "reviewer_email": "customer965@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "dress-pesta-brokat-wanita",
+    "reviewer_email": "customer1798@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "slip-dress-satin-minimalis",
+    "reviewer_email": "customer652@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "reviewer_email": "customer661@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "smock-dress-babydoll-wanita",
+    "reviewer_email": "customer775@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "off-shoulder-dress-wanita",
+    "reviewer_email": "customer2492@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "reviewer_email": "customer539@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "reviewer_email": "customer589@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "cocktail-dress-midi-wanita",
+    "reviewer_email": "customer1155@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "lace-dress-romantic-wanita",
+    "reviewer_email": "customer2087@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "sundress-cotton-summer-wanita",
+    "reviewer_email": "customer1857@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "reviewer_email": "customer190@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "reviewer_email": "customer148@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "bohemian-maxi-dress-wanita",
+    "reviewer_email": "customer2598@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "reviewer_email": "customer909@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "reviewer_email": "customer581@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kaftan-dress-loose-wanita",
+    "reviewer_email": "customer1798@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "reviewer_email": "customer521@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "sheath-dress-kerja-wanita",
+    "reviewer_email": "customer1699@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "reviewer_email": "customer1050@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "blazer-dress-formal-wanita",
+    "reviewer_email": "customer1847@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "reviewer_email": "customer2299@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "pencil-dress-slim-wanita",
+    "reviewer_email": "customer1050@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  }
+]

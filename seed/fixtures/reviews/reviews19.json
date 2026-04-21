@@ -1,0 +1,2333 @@
+[
+  {
+    "product_slug": "beras-premium-ir64-5kg",
+    "reviewer_email": "customer2452@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "beras-premium-ir64-5kg",
+    "reviewer_email": "customer2212@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "beras-premium-ir64-5kg",
+    "reviewer_email": "customer1499@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "beras-organik-pandan-wangi-5kg",
+    "reviewer_email": "customer791@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "beras-merah-organik-5kg",
+    "reviewer_email": "customer945@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "beras-hitam-superfood-3kg",
+    "reviewer_email": "customer317@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "beras-basmati-import-2kg",
+    "reviewer_email": "customer775@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "beras-basmati-import-2kg",
+    "reviewer_email": "customer1827@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "beras-basmati-import-2kg",
+    "reviewer_email": "customer63@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "beras-japonica-sushi-grade-2kg",
+    "reviewer_email": "customer825@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "beras-ketan-putih-2kg",
+    "reviewer_email": "customer213@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "beras-ketan-hitam-2kg",
+    "reviewer_email": "customer224@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "beras-pera-cianjur-5kg",
+    "reviewer_email": "customer1874@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "beras-pera-cianjur-5kg",
+    "reviewer_email": "customer610@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "beras-pera-cianjur-5kg",
+    "reviewer_email": "customer11@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "beras-campur-multigrain-3kg",
+    "reviewer_email": "customer669@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "minyak-goreng-kelapa-sawit-2l",
+    "reviewer_email": "customer2102@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "minyak-goreng-kelapa-sawit-5l",
+    "reviewer_email": "customer1771@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "minyak-goreng-palm-olein-2l",
+    "reviewer_email": "customer441@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "minyak-goreng-palm-olein-2l",
+    "reviewer_email": "customer2518@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "minyak-goreng-palm-olein-2l",
+    "reviewer_email": "customer951@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "minyak-kelapa-murni-vco-500ml",
+    "reviewer_email": "customer2513@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "minyak-kelapa-murni-vco-500ml",
+    "reviewer_email": "customer1463@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "minyak-zaitun-extra-virgin-500ml",
+    "reviewer_email": "customer1647@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "minyak-zaitun-extra-virgin-500ml",
+    "reviewer_email": "customer2546@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "minyak-zaitun-extra-virgin-500ml",
+    "reviewer_email": "customer1521@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "minyak-zaitun-pure-olive-oil-1l",
+    "reviewer_email": "customer100@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "minyak-zaitun-pure-olive-oil-1l",
+    "reviewer_email": "customer334@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "minyak-canola-1l",
+    "reviewer_email": "customer126@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "minyak-canola-1l",
+    "reviewer_email": "customer65@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "minyak-wijen-300ml",
+    "reviewer_email": "customer2126@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "minyak-biji-matahari-1l",
+    "reviewer_email": "customer901@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "shortening-nabati-500g",
+    "reviewer_email": "customer1861@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "shortening-nabati-500g",
+    "reviewer_email": "customer1187@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "tepung-terigu-serbaguna-1kg",
+    "reviewer_email": "customer80@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "tepung-terigu-protein-tinggi-cakra-kembar-1kg",
+    "reviewer_email": "customer1619@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "tepung-terigu-protein-rendah-segitiga-biru-1kg",
+    "reviewer_email": "customer1143@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "tepung-beras-500g",
+    "reviewer_email": "customer2670@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "tepung-beras-500g",
+    "reviewer_email": "customer2341@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "tepung-tapioka-singkong-500g",
+    "reviewer_email": "customer2211@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "tepung-tapioka-singkong-500g",
+    "reviewer_email": "customer715@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "tepung-maizena-jagung-400g",
+    "reviewer_email": "customer1341@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "tepung-ketan-putih-500g",
+    "reviewer_email": "customer2643@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "tepung-gandum-utuh-whole-wheat-500g",
+    "reviewer_email": "customer2075@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "tepung-gandum-utuh-whole-wheat-500g",
+    "reviewer_email": "customer1057@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "tepung-gandum-utuh-whole-wheat-500g",
+    "reviewer_email": "customer1379@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "tepung-almond-ground-200g",
+    "reviewer_email": "customer96@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "tepung-oats-300g",
+    "reviewer_email": "customer940@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "tepung-oats-300g",
+    "reviewer_email": "customer557@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "gula-pasir-putih-1kg",
+    "reviewer_email": "customer2524@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "gula-pasir-putih-5kg",
+    "reviewer_email": "customer153@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "gula-pasir-putih-5kg",
+    "reviewer_email": "customer2404@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "gula-aren-cair-500ml",
+    "reviewer_email": "customer1971@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "gula-aren-cair-500ml",
+    "reviewer_email": "customer480@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "gula-aren-cair-500ml",
+    "reviewer_email": "customer798@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "gula-semut-aren-500g",
+    "reviewer_email": "customer2255@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "gula-semut-aren-500g",
+    "reviewer_email": "customer2162@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "gula-jawa-cincang-500g",
+    "reviewer_email": "customer2300@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "gula-jawa-cincang-500g",
+    "reviewer_email": "customer927@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "gula-jawa-cincang-500g",
+    "reviewer_email": "customer1220@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "gula-merah-tebu-500g",
+    "reviewer_email": "customer1734@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "gula-merah-tebu-500g",
+    "reviewer_email": "customer1661@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "gula-stevia-bubuk-100g",
+    "reviewer_email": "customer1371@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "gula-stevia-bubuk-100g",
+    "reviewer_email": "customer788@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "gula-halus-icing-sugar-500g",
+    "reviewer_email": "customer813@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "brown-sugar-molasses-500g",
+    "reviewer_email": "customer927@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "kecap-manis-bango-275ml",
+    "reviewer_email": "customer2235@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "kecap-manis-bango-275ml",
+    "reviewer_email": "customer973@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "kecap-manis-bango-600ml",
+    "reviewer_email": "customer1695@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kecap-manis-bango-600ml",
+    "reviewer_email": "customer2675@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kecap-asin-200ml",
+    "reviewer_email": "customer1201@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "kecap-asin-200ml",
+    "reviewer_email": "customer2301@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "kecap-asin-200ml",
+    "reviewer_email": "customer483@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "saus-tiram-330ml",
+    "reviewer_email": "customer2651@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "saus-sambal-535ml",
+    "reviewer_email": "customer973@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "saus-sambal-535ml",
+    "reviewer_email": "customer1566@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "saus-inggris-worcestershire-150ml",
+    "reviewer_email": "customer1328@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "saus-inggris-worcestershire-150ml",
+    "reviewer_email": "customer2558@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "saus-barbeque-bbq-340g",
+    "reviewer_email": "customer424@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "saus-mayones-270ml",
+    "reviewer_email": "customer2346@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "saus-tomat-340g",
+    "reviewer_email": "customer1917@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "saus-tomat-340g",
+    "reviewer_email": "customer2501@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "saus-lada-hitam-310ml",
+    "reviewer_email": "customer699@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "kaldu-ayam-royco-200g",
+    "reviewer_email": "customer772@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kaldu-ayam-royco-200g",
+    "reviewer_email": "customer1917@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kaldu-ayam-royco-200g",
+    "reviewer_email": "customer2032@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kaldu-sapi-royco-200g",
+    "reviewer_email": "customer2430@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "kaldu-sapi-royco-200g",
+    "reviewer_email": "customer1299@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kaldu-sapi-royco-200g",
+    "reviewer_email": "customer490@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kaldu-seafood-royco-170g",
+    "reviewer_email": "customer25@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kaldu-seafood-royco-170g",
+    "reviewer_email": "customer713@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "kaldu-seafood-royco-170g",
+    "reviewer_email": "customer2610@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kaldu-jamur-royco-150g",
+    "reviewer_email": "customer1516@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "bumbu-instan-rendang-50g",
+    "reviewer_email": "customer413@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "bumbu-instan-rendang-50g",
+    "reviewer_email": "customer485@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "bumbu-instan-rendang-50g",
+    "reviewer_email": "customer1420@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "bumbu-instan-opor-ayam-45g",
+    "reviewer_email": "customer1896@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "bumbu-instan-gulai-45g",
+    "reviewer_email": "customer44@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "bumbu-instan-gulai-45g",
+    "reviewer_email": "customer620@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "bumbu-instan-soto-40g",
+    "reviewer_email": "customer339@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "bumbu-instan-soto-40g",
+    "reviewer_email": "customer87@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "bumbu-instan-soto-40g",
+    "reviewer_email": "customer2210@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "mi-telur-indomie-plain-72gx5",
+    "reviewer_email": "customer2369@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "mi-telur-indomie-plain-72gx5",
+    "reviewer_email": "customer649@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "mi-bihun-80gx5",
+    "reviewer_email": "customer1741@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "mi-bihun-80gx5",
+    "reviewer_email": "customer1577@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "makaroni-elbow-500g",
+    "reviewer_email": "customer2132@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "spaghetti-pasta-500g",
+    "reviewer_email": "customer39@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "spaghetti-pasta-500g",
+    "reviewer_email": "customer1998@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "penne-rigate-pasta-500g",
+    "reviewer_email": "customer1121@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "fettuccine-pasta-500g",
+    "reviewer_email": "customer1476@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "fettuccine-pasta-500g",
+    "reviewer_email": "customer1653@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "fettuccine-pasta-500g",
+    "reviewer_email": "customer2023@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "vermicelli-mi-halus-400g",
+    "reviewer_email": "customer1153@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "vermicelli-mi-halus-400g",
+    "reviewer_email": "customer2285@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "lasagna-sheet-500g",
+    "reviewer_email": "customer548@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "susu-uht-full-cream-1l",
+    "reviewer_email": "customer1853@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "susu-uht-full-cream-1l",
+    "reviewer_email": "customer1424@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "susu-uht-low-fat-1l",
+    "reviewer_email": "customer356@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "susu-uht-coklat-1l",
+    "reviewer_email": "customer138@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "susu-uht-coklat-1l",
+    "reviewer_email": "customer1430@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "susu-uht-coklat-1l",
+    "reviewer_email": "customer1231@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "susu-bubuk-full-cream-800g",
+    "reviewer_email": "customer2034@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "susu-bubuk-full-cream-800g",
+    "reviewer_email": "customer765@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "susu-evaporasi-370ml",
+    "reviewer_email": "customer1866@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "susu-kental-manis-370ml",
+    "reviewer_email": "customer872@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "susu-kental-manis-370ml",
+    "reviewer_email": "customer649@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "susu-kental-manis-370ml",
+    "reviewer_email": "customer1758@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "susu-kefir-plain-500ml",
+    "reviewer_email": "customer1471@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "susu-kefir-plain-500ml",
+    "reviewer_email": "customer2377@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "yoghurt-drink-plain-500ml",
+    "reviewer_email": "customer45@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "yoghurt-drink-plain-500ml",
+    "reviewer_email": "customer1562@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "lada-hitam-bubuk-50g",
+    "reviewer_email": "customer1231@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "lada-hitam-bubuk-50g",
+    "reviewer_email": "customer460@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "lada-hitam-bubuk-50g",
+    "reviewer_email": "customer306@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "lada-putih-bubuk-50g",
+    "reviewer_email": "customer75@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "lada-bubuk-campur-100g",
+    "reviewer_email": "customer2553@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "lada-bubuk-campur-100g",
+    "reviewer_email": "customer2099@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "ketumbar-bubuk-60g",
+    "reviewer_email": "customer1706@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "ketumbar-bubuk-60g",
+    "reviewer_email": "customer656@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "jintan-bubuk-50g",
+    "reviewer_email": "customer814@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "kayu-manis-bubuk-40g",
+    "reviewer_email": "customer1682@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "kayu-manis-bubuk-40g",
+    "reviewer_email": "customer117@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "pala-bubuk-30g",
+    "reviewer_email": "customer2046@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "pala-bubuk-30g",
+    "reviewer_email": "customer761@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "pala-bubuk-30g",
+    "reviewer_email": "customer2579@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "cengkeh-bubuk-25g",
+    "reviewer_email": "customer932@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "kunyit-bubuk-100g",
+    "reviewer_email": "customer619@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "jahe-bubuk-60g",
+    "reviewer_email": "customer413@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "bawang-putih-bubuk-80g",
+    "reviewer_email": "customer1460@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "bawang-merah-bubuk-60g",
+    "reviewer_email": "customer1647@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "cabai-bubuk-50g",
+    "reviewer_email": "customer2056@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "cabai-bubuk-50g",
+    "reviewer_email": "customer262@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "paprika-bubuk-40g",
+    "reviewer_email": "customer545@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "oregano-kering-25g",
+    "reviewer_email": "customer1086@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "basil-kering-20g",
+    "reviewer_email": "customer964@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "basil-kering-20g",
+    "reviewer_email": "customer1347@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "thyme-kering-20g",
+    "reviewer_email": "customer2210@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "thyme-kering-20g",
+    "reviewer_email": "customer2162@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "rosemary-kering-15g",
+    "reviewer_email": "customer845@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "daun-salam-kering-20g",
+    "reviewer_email": "customer620@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "daun-salam-kering-20g",
+    "reviewer_email": "customer1774@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "daun-jeruk-kering-25g",
+    "reviewer_email": "customer2056@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "serai-bubuk-40g",
+    "reviewer_email": "customer288@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "serai-bubuk-40g",
+    "reviewer_email": "customer1037@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "jinten-arab-bubuk-50g",
+    "reviewer_email": "customer1692@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "jinten-arab-bubuk-50g",
+    "reviewer_email": "customer1483@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "jinten-arab-bubuk-50g",
+    "reviewer_email": "customer860@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "adas-manis-bubuk-40g",
+    "reviewer_email": "customer1143@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "kopi-bubuk-200g",
+    "reviewer_email": "customer421@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "teh-hijau-bubuk-100g",
+    "reviewer_email": "customer1301@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "garam-dapur-halus-500g",
+    "reviewer_email": "customer2229@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "garam-kasar-500g",
+    "reviewer_email": "customer1505@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "garam-himalaya-pink-250g",
+    "reviewer_email": "customer1278@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "cuka-apel-500ml",
+    "reviewer_email": "customer383@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "cuka-putih-350ml",
+    "reviewer_email": "customer552@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "cuka-putih-350ml",
+    "reviewer_email": "customer735@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "baking-soda-200g",
+    "reviewer_email": "customer1274@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "baking-soda-200g",
+    "reviewer_email": "customer2197@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "baking-powder-double-action-150g",
+    "reviewer_email": "customer1827@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "baking-powder-double-action-150g",
+    "reviewer_email": "customer1473@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "pengembang-cake-emulsifier-sp-200g",
+    "reviewer_email": "customer2213@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "pengembang-cake-emulsifier-sp-200g",
+    "reviewer_email": "customer772@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "pengental-santan-100g",
+    "reviewer_email": "customer382@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "pengental-santan-100g",
+    "reviewer_email": "customer1057@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "pewarna-makanan-merah-20ml",
+    "reviewer_email": "customer943@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "pewarna-makanan-merah-20ml",
+    "reviewer_email": "customer2032@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "essence-vanila-20ml",
+    "reviewer_email": "customer242@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "essence-pandan-20ml",
+    "reviewer_email": "customer1057@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "essence-pandan-20ml",
+    "reviewer_email": "customer1839@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "essence-pandan-20ml",
+    "reviewer_email": "customer2125@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "pengawet-natrium-benzoat-100g",
+    "reviewer_email": "customer686@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "pengawet-natrium-benzoat-100g",
+    "reviewer_email": "customer2364@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "tepung-pelapis-tepung-tempura-200g",
+    "reviewer_email": "customer1920@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "tepung-pelapis-tepung-tempura-200g",
+    "reviewer_email": "customer1309@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "tepung-panir-breadcrumbs-200g",
+    "reviewer_email": "customer423@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "cornflake-remuk-150g",
+    "reviewer_email": "customer441@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "cornflake-remuk-150g",
+    "reviewer_email": "customer2083@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "cornflake-remuk-150g",
+    "reviewer_email": "customer1433@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "agar-agar-bubuk-50g",
+    "reviewer_email": "customer2465@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "agar-agar-bubuk-50g",
+    "reviewer_email": "customer1379@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "agar-agar-bubuk-50g",
+    "reviewer_email": "customer1463@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "gelatin-bubuk-100g",
+    "reviewer_email": "customer2558@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "coklat-bubuk-cocoa-powder-200g",
+    "reviewer_email": "customer761@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "coklat-compound-dark-500g",
+    "reviewer_email": "customer1883@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "coklat-compound-dark-500g",
+    "reviewer_email": "customer1594@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "coklat-compound-milk-500g",
+    "reviewer_email": "customer418@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "selai-kacang-creamy-340g",
+    "reviewer_email": "customer2001@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "selai-strawberry-340g",
+    "reviewer_email": "customer894@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "selai-strawberry-340g",
+    "reviewer_email": "customer1242@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "selai-strawberry-340g",
+    "reviewer_email": "customer2454@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "selai-coklat-hazelnut-350g",
+    "reviewer_email": "customer2429@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "madu-murni-500g",
+    "reviewer_email": "customer58@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "madu-murni-500g",
+    "reviewer_email": "customer262@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "madu-klengkeng-340g",
+    "reviewer_email": "customer374@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "syrup-maple-grade-a-250ml",
+    "reviewer_email": "customer929@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "syrup-maple-grade-a-250ml",
+    "reviewer_email": "customer1526@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "syrup-toffee-caramel-350g",
+    "reviewer_email": "customer867@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "susu-kedelai-bubuk-400g",
+    "reviewer_email": "customer2679@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "susu-kedelai-bubuk-400g",
+    "reviewer_email": "customer1926@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "susu-almond-bubuk-300g",
+    "reviewer_email": "customer39@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "susu-almond-bubuk-300g",
+    "reviewer_email": "customer1316@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "susu-almond-bubuk-300g",
+    "reviewer_email": "customer746@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "susu-oat-bubuk-350g",
+    "reviewer_email": "customer2059@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "cream-cheese-200g",
+    "reviewer_email": "customer486@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "margarin-200g",
+    "reviewer_email": "customer356@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "butter-unsalted-200g",
+    "reviewer_email": "customer1419@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "butter-salted-200g",
+    "reviewer_email": "customer756@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "butter-salted-200g",
+    "reviewer_email": "customer142@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "whipping-cream-liquid-250ml",
+    "reviewer_email": "customer318@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "whipping-cream-liquid-250ml",
+    "reviewer_email": "customer1584@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "whipping-cream-liquid-250ml",
+    "reviewer_email": "customer2061@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "sour-cream-200g",
+    "reviewer_email": "customer1860@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "sour-cream-200g",
+    "reviewer_email": "customer1742@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "yoghurt-plain-greek-style-500g",
+    "reviewer_email": "customer452@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "keju-cheddar-shredded-200g",
+    "reviewer_email": "customer1310@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "keju-cheddar-shredded-200g",
+    "reviewer_email": "customer976@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "keju-cheddar-shredded-200g",
+    "reviewer_email": "customer814@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "keju-mozzarella-shredded-200g",
+    "reviewer_email": "customer1251@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "keju-mozzarella-shredded-200g",
+    "reviewer_email": "customer933@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "keju-parmesan-parut-100g",
+    "reviewer_email": "customer2546@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "tahu-silken-300g",
+    "reviewer_email": "customer1455@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "tahu-kuning-firm-400g",
+    "reviewer_email": "customer2371@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "tahu-kuning-firm-400g",
+    "reviewer_email": "customer1956@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "tempe-segar-500g",
+    "reviewer_email": "customer1213@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "telur-ayam-negeri-10-pcs",
+    "reviewer_email": "customer277@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "telur-ayam-negeri-10-pcs",
+    "reviewer_email": "customer2631@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "telur-ayam-negeri-10-pcs",
+    "reviewer_email": "customer138@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "telur-ayam-kampung-10-pcs",
+    "reviewer_email": "customer405@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "abon-sapi-100g",
+    "reviewer_email": "customer2465@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "abon-sapi-100g",
+    "reviewer_email": "customer1561@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "abon-ayam-100g",
+    "reviewer_email": "customer2016@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "teri-medan-kering-200g",
+    "reviewer_email": "customer502@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "ebi-udang-kering-100g",
+    "reviewer_email": "customer1363@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "cumi-kering-150g",
+    "reviewer_email": "customer1214@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "cumi-kering-150g",
+    "reviewer_email": "customer1010@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "cumi-kering-150g",
+    "reviewer_email": "customer909@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "rumput-laut-kering-100g",
+    "reviewer_email": "customer2675@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "jamur-shiitake-kering-80g",
+    "reviewer_email": "customer2197@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "jamur-kancing-kalengan-200g",
+    "reviewer_email": "customer964@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "jagung-manis-kalengan-200g",
+    "reviewer_email": "customer1025@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "jagung-manis-kalengan-200g",
+    "reviewer_email": "customer433@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kacang-polong-kalengan-200g",
+    "reviewer_email": "customer1972@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "sarden-kalengan-155g",
+    "reviewer_email": "customer2053@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "mackerel-kalengan-saus-cabai-155g",
+    "reviewer_email": "customer1669@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "tuna-kalengan-air-170g",
+    "reviewer_email": "customer237@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "tuna-kalengan-minyak-170g",
+    "reviewer_email": "customer1736@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "suwir-ayam-kalengan-170g",
+    "reviewer_email": "customer1703@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "daging-kornet-kalengan-340g",
+    "reviewer_email": "customer2255@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kecap-ikan-200ml",
+    "reviewer_email": "customer2608@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "taucu-200g",
+    "reviewer_email": "customer1755@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "petis-udang-200g",
+    "reviewer_email": "customer623@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "petis-udang-200g",
+    "reviewer_email": "customer802@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "sambal-terasi-200g",
+    "reviewer_email": "customer2201@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "sambal-geprek-180g",
+    "reviewer_email": "customer1324@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "saus-sambal-ekstra-pedas-200g",
+    "reviewer_email": "customer1570@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "saus-sambal-ekstra-pedas-200g",
+    "reviewer_email": "customer1936@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "abon-cabe-100g",
+    "reviewer_email": "customer1293@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "abon-cabe-100g",
+    "reviewer_email": "customer2072@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "bumbu-iris-bawang-merah-100g",
+    "reviewer_email": "customer2293@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "bumbu-iris-bawang-merah-100g",
+    "reviewer_email": "customer1673@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "bawang-goreng-crispy-100g",
+    "reviewer_email": "customer2125@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "seledri-kering-30g",
+    "reviewer_email": "customer1985@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "daun-bawang-kering-25g",
+    "reviewer_email": "customer1562@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "daun-bawang-kering-25g",
+    "reviewer_email": "customer269@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "daun-bawang-kering-25g",
+    "reviewer_email": "customer1888@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "wortel-slice-kering-80g",
+    "reviewer_email": "customer760@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "wortel-slice-kering-80g",
+    "reviewer_email": "customer631@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "wortel-slice-kering-80g",
+    "reviewer_email": "customer2525@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "tomat-bubble-kering-50g",
+    "reviewer_email": "customer246@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "tomat-bubble-kering-50g",
+    "reviewer_email": "customer802@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "tomat-bubble-kering-50g",
+    "reviewer_email": "customer754@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "bawang-bombay-bubuk-80g",
+    "reviewer_email": "customer1725@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "bawang-bombay-bubuk-80g",
+    "reviewer_email": "customer1501@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "bawang-bombay-bubuk-80g",
+    "reviewer_email": "customer1586@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "bawang-putih-granule-70g",
+    "reviewer_email": "customer2046@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "bawang-putih-granule-70g",
+    "reviewer_email": "customer2485@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "jahe-slice-kering-50g",
+    "reviewer_email": "customer2318@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "kunyit-slice-kering-50g",
+    "reviewer_email": "customer867@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kunyit-slice-kering-50g",
+    "reviewer_email": "customer2229@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "serai-slice-kering-30g",
+    "reviewer_email": "customer105@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "serai-slice-kering-30g",
+    "reviewer_email": "customer2504@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "lengkuas-slice-kering-40g",
+    "reviewer_email": "customer1987@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "kencur-bubuk-40g",
+    "reviewer_email": "customer2072@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "kencur-bubuk-40g",
+    "reviewer_email": "customer1661@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kencur-bubuk-40g",
+    "reviewer_email": "customer2009@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "laos-bubuk-40g",
+    "reviewer_email": "customer631@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "laos-bubuk-40g",
+    "reviewer_email": "customer579@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "jinten-bubuk-40g",
+    "reviewer_email": "customer237@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "jinten-bubuk-40g",
+    "reviewer_email": "customer417@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "merica-bubuk-50g",
+    "reviewer_email": "customer1653@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "kayu-manis-bubuk-35g",
+    "reviewer_email": "customer1807@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "kayu-manis-bubuk-35g",
+    "reviewer_email": "customer120@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kapulaga-bubuk-20g",
+    "reviewer_email": "customer1066@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "adas-manis-bubuk-35g",
+    "reviewer_email": "customer1347@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "jintan-bubuk-45g",
+    "reviewer_email": "customer2149@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "cabai-bubuk-extra-hot-60g",
+    "reviewer_email": "customer242@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "paprika-smoked-bubuk-40g",
+    "reviewer_email": "customer2053@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "oregano-bubuk-22g",
+    "reviewer_email": "customer2013@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "thyme-bubuk-18g",
+    "reviewer_email": "customer1546@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "rosemary-bubuk-15g",
+    "reviewer_email": "customer974@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "basil-bubuk-18g",
+    "reviewer_email": "customer591@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "lada-hitam-kasar-80g",
+    "reviewer_email": "customer899@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "lada-hitam-kasar-80g",
+    "reviewer_email": "customer2679@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "garam-bawang-100g",
+    "reviewer_email": "customer307@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "garam-bawang-100g",
+    "reviewer_email": "customer1328@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "garam-bawang-putih-100g",
+    "reviewer_email": "customer1363@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "garam-bawang-putih-100g",
+    "reviewer_email": "customer2066@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "garam-bawang-putih-100g",
+    "reviewer_email": "customer1214@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "seasoning-bbq-rub-120g",
+    "reviewer_email": "customer1414@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "seasoning-bbq-rub-120g",
+    "reviewer_email": "customer625@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "seasoning-bbq-rub-120g",
+    "reviewer_email": "customer2120@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "seasoning-italian-herbs-80g",
+    "reviewer_email": "customer239@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  }
+]

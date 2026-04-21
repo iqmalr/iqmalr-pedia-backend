@@ -1,0 +1,758 @@
+[
+  {
+    "product_slug": "indomie-mi-goreng-special-original",
+    "reviewer_email": "customer463@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "indomie-mi-goreng-rendang",
+    "reviewer_email": "customer291@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "indomie-mi-goreng-rendang",
+    "reviewer_email": "customer2510@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "indomie-mi-goreng-rendang",
+    "reviewer_email": "customer684@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "indomie-mi-goreng-aceh",
+    "reviewer_email": "customer152@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "indomie-mi-goreng-aceh",
+    "reviewer_email": "customer2285@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "indomie-rebus-kaldu-ayam",
+    "reviewer_email": "customer490@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "chitato-sapi-pedas",
+    "reviewer_email": "customer38@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "chitato-sapi-pedas",
+    "reviewer_email": "customer1489@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "chitato-bbq",
+    "reviewer_email": "customer502@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "chitato-keju",
+    "reviewer_email": "customer138@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "chitato-keju",
+    "reviewer_email": "customer1676@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "nabi-salted-egg",
+    "reviewer_email": "customer522@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "nabati-cheese-wafer",
+    "reviewer_email": "customer27@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "nabati-chocolate-coated-wafer",
+    "reviewer_email": "customer2486@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "tango-wafer-coklat",
+    "reviewer_email": "customer1506@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "tango-wafer-vanila",
+    "reviewer_email": "customer1388@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "tango-wafer-vanila",
+    "reviewer_email": "customer133@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "tango-wafer-strawberry",
+    "reviewer_email": "customer1044@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "orex-roa-asin",
+    "reviewer_email": "customer2649@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "orex-roa-balado",
+    "reviewer_email": "customer2481@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "orex-roa-balado",
+    "reviewer_email": "customer1373@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "orex-roa-keju",
+    "reviewer_email": "customer519@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "orex-roa-keju",
+    "reviewer_email": "customer920@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "malkist-abadi-cokelat-klasik",
+    "reviewer_email": "customer1960@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "malkist-abadi-dark-chocolate-almond",
+    "reviewer_email": "customer1821@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "silverqueen-cashew-milk-chocolate-bar",
+    "reviewer_email": "customer988@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "silverqueen-cashew-milk-chocolate-bar",
+    "reviewer_email": "customer2470@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "silverqueen-bitter-almond-chocolate",
+    "reviewer_email": "customer532@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "silverqueen-chunky-nut-bar-jumbo",
+    "reviewer_email": "customer1633@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "silverqueen-chunky-nut-bar-jumbo",
+    "reviewer_email": "customer2191@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "del-monte-fruit-cocktail-can-243g",
+    "reviewer_email": "customer2284@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "del-monte-fruit-cocktail-can-243g",
+    "reviewer_email": "customer672@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "del-monte-fruit-cocktail-can-243g",
+    "reviewer_email": "customer1776@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "del-monte-peach-slices-light-syrup-can-822g",
+    "reviewer_email": "customer1393@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "del-monte-peach-slices-light-syrup-can-822g",
+    "reviewer_email": "customer1604@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "dua-kelinci-shrimp-flavor-crackers",
+    "reviewer_email": "customer1926@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "dua-kelinci-shrimp-flavor-crackers",
+    "reviewer_email": "customer586@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "dua-kelinci-shrimp-flavor-crackers",
+    "reviewer_email": "customer285@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "dua-kelinci-cheese-crackers",
+    "reviewer_email": "customer763@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "dua-kelinci-chocolate-coated-crackers",
+    "reviewer_email": "customer2216@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "ultra-milk-uht-full-cream-250ml",
+    "reviewer_email": "customer2154@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+    "reviewer_email": "customer1670@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+    "reviewer_email": "customer672@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "ultra-milk-uht-chocolate-malt-180ml",
+    "reviewer_email": "customer1126@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "ultra-milk-yoghurt-drink-blueberry-200ml",
+    "reviewer_email": "customer2216@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "ultra-milk-yoghurt-drink-blueberry-200ml",
+    "reviewer_email": "customer500@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "abc-heinz-sambal-135ml-bottle",
+    "reviewer_email": "customer1396@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "abc-heinz-sambal-135ml-bottle",
+    "reviewer_email": "customer339@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "abc-heinz-sambal-135ml-bottle",
+    "reviewer_email": "customer2438@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "abc-heinz-kecap-manis-275ml-bottle",
+    "reviewer_email": "customer999@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "abc-heinz-saos-tiram-135ml",
+    "reviewer_email": "customer184@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "goya-biskuit-marie-gold-200g",
+    "reviewer_email": "customer96@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "goya-butter-cookies-150g",
+    "reviewer_email": "customer1852@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "goya-butter-cookies-150g",
+    "reviewer_email": "customer1938@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "goya-chocolate-chip-cookies-170g",
+    "reviewer_email": "customer897@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "goya-chocolate-chip-cookies-170g",
+    "reviewer_email": "customer789@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "khong-guan-cracker-225g",
+    "reviewer_email": "customer2672@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "khong-guan-chocolate-coated-biscuit-200g",
+    "reviewer_email": "customer1894@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "khong-guan-chocolate-coated-biscuit-200g",
+    "reviewer_email": "customer722@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "khong-guan-peanut-candy-180g",
+    "reviewer_email": "customer2335@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "oreo-original-66g-pack",
+    "reviewer_email": "customer1228@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "oreo-strawberry-cheesecake-53g",
+    "reviewer_email": "customer1401@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "oreo-strawberry-cheesecake-53g",
+    "reviewer_email": "customer1234@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "oreo-strawberry-cheesecake-53g",
+    "reviewer_email": "customer684@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "oreo-thin-dark-cocoa-95g",
+    "reviewer_email": "customer1196@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "kitkat-classic-4-finger-42g",
+    "reviewer_email": "customer2563@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "kitkat-classic-4-finger-42g",
+    "reviewer_email": "customer2634@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "kitkat-matcha-green-tea-41g",
+    "reviewer_email": "customer2461@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "kitkat-matcha-green-tea-41g",
+    "reviewer_email": "customer206@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "kitkat-mini-10pcs-pack-100g",
+    "reviewer_email": "customer1308@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "mayora-kopiko-coffee-candy-roll-200g",
+    "reviewer_email": "customer2615@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "mayora-kopiko-chocolate-roll-200g",
+    "reviewer_email": "customer1956@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "mayora-astor-prott-peanut-160g",
+    "reviewer_email": "customer1956@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "astor-prott-chocolate-wafer-sticks-160g",
+    "reviewer_email": "customer1711@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "astor-prott-chocolate-wafer-sticks-160g",
+    "reviewer_email": "customer1556@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "astor-prott-chocolate-wafer-sticks-160g",
+    "reviewer_email": "customer2573@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "max-tea-teh-tarikk-celup-sachet-25gx20",
+    "reviewer_email": "customer945@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "max-tea-jasmine-green-tea-sachet-2gx25",
+    "reviewer_email": "customer1542@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "kapal-api-kopi-kapal-api-sachet-20x17g",
+    "reviewer_email": "customer2452@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "kapal-api-kopi-kapal-api-sachet-20x17g",
+    "reviewer_email": "customer1396@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kapalapi-kopi-susu-sachet-20x20g",
+    "reviewer_email": "customer659@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kapalapi-kopi-susu-sachet-20x20g",
+    "reviewer_email": "customer387@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "kapalapi-kopi-susu-sachet-20x20g",
+    "reviewer_email": "customer1960@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "torabika-classic-sachet-20x17g",
+    "reviewer_email": "customer1519@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "torabika-classic-sachet-20x17g",
+    "reviewer_email": "customer21@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "torabika-classic-sachet-20x17g",
+    "reviewer_email": "customer1590@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "torabika-susu-gula-aren-sachet-20x20g",
+    "reviewer_email": "customer2017@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "good-day-classic-box-10x32g",
+    "reviewer_email": "customer651@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "good-day-classic-box-10x32g",
+    "reviewer_email": "customer1477@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "good-day-classic-box-10x32g",
+    "reviewer_email": "customer593@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "good-day-strawberry-box-10x30g",
+    "reviewer_email": "customer2536@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "good-day-cheese-box-10x34g",
+    "reviewer_email": "customer1388@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "good-day-cheese-box-10x34g",
+    "reviewer_email": "customer2263@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "nissin-wafer-classic-56g",
+    "reviewer_email": "customer1461@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "nissin-wafer-classic-56g",
+    "reviewer_email": "customer182@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "nissin-wafer-chocolate-56g",
+    "reviewer_email": "customer2689@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "nissin-wafer-chocolate-56g",
+    "reviewer_email": "customer2206@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "nissin-wafer-strawberry-56g",
+    "reviewer_email": "customer1262@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "nissin-wafer-strawberry-56g",
+    "reviewer_email": "customer2698@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "ritz-original-crackers-135g",
+    "reviewer_email": "customer54@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "ritz-original-crackers-135g",
+    "reviewer_email": "customer38@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "ritz-cheese-sandwich-crackers-143g",
+    "reviewer_email": "customer138@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "ritz-minis-original-200g",
+    "reviewer_email": "customer908@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "skippy-peanut-butter-smooth-175g-jar",
+    "reviewer_email": "customer1905@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "skippy-peanut-butter-smooth-175g-jar",
+    "reviewer_email": "customer2078@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "skippy-peanut-butter-crunchy-175g-jar",
+    "reviewer_email": "customer1480@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "nutella-hazelnut-spread-350g-jar",
+    "reviewer_email": "customer929@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  }
+]

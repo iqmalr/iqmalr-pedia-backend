@@ -1,0 +1,653 @@
+[
+  {
+    "product_slug": "logitech-mx-master-3s-wireless-mouse",
+    "reviewer_email": "customer1316@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "logitech-mx-master-3s-wireless-mouse",
+    "reviewer_email": "customer2638@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "logitech-g502-x-lightspeed-gaming-mouse",
+    "reviewer_email": "customer1430@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "logitech-g502-x-lightspeed-gaming-mouse",
+    "reviewer_email": "customer1216@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "logitech-g502-x-lightspeed-gaming-mouse",
+    "reviewer_email": "customer2273@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "razer-deathadder-v3-pro-wireless",
+    "reviewer_email": "customer1658@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "razer-deathadder-v3-pro-wireless",
+    "reviewer_email": "customer1078@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "razer-deathadder-v3-pro-wireless",
+    "reviewer_email": "customer1859@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "razer-blackwidow-v4-pro-mechanical-keyboard",
+    "reviewer_email": "customer2159@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "steelseries-apex-pro-tkl-mechanical-keyboard",
+    "reviewer_email": "customer79@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "baseus-laptop-cooling-pad-stand",
+    "reviewer_email": "customer15@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "baseus-laptop-cooling-pad-stand",
+    "reviewer_email": "customer2007@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "baseus-usb-c-multiport-hub-7in1",
+    "reviewer_email": "customer2048@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "baseus-usb-c-multiport-hub-7in1",
+    "reviewer_email": "customer1725@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "anker-powerexpand-8in1-usb-c-hub",
+    "reviewer_email": "customer1088@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "anker-powerexpand-8in1-usb-c-hub",
+    "reviewer_email": "customer1742@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "anker-powerexpand-8in1-usb-c-hub",
+    "reviewer_email": "customer1325@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "samsung-t7-shield-portable-ssd-1tb",
+    "reviewer_email": "customer2074@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "samsung-t9-portable-ssd-2tb",
+    "reviewer_email": "customer1921@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "corsair-k95-rgb-platinum-xt-keyboard",
+    "reviewer_email": "customer1164@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "corsair-k95-rgb-platinum-xt-keyboard",
+    "reviewer_email": "customer76@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "corsair-m65-rgb-ultra-wireless-mouse",
+    "reviewer_email": "customer49@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "corsair-m65-rgb-ultra-wireless-mouse",
+    "reviewer_email": "customer1709@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "hyperx-cloud-iii-wireless-gaming-headset",
+    "reviewer_email": "customer2555@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "hyperx-cloud-iii-wireless-gaming-headset",
+    "reviewer_email": "customer218@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "hyperx-alloy-origins-core-tkl-keyboard",
+    "reviewer_email": "customer1507@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "hyperx-alloy-origins-core-tkl-keyboard",
+    "reviewer_email": "customer2305@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "hyperx-alloy-origins-core-tkl-keyboard",
+    "reviewer_email": "customer1189@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "logitech-c920e-hd-business-webcam",
+    "reviewer_email": "customer1598@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "logitech-mx-keys-mini-minimalist-keyboard",
+    "reviewer_email": "customer138@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "razer-basilisk-v3-customizable-mouse",
+    "reviewer_email": "customer2205@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "razer-basilisk-v3-customizable-mouse",
+    "reviewer_email": "customer2555@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "razer-basilisk-v3-customizable-mouse",
+    "reviewer_email": "customer2305@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "razer-huntsman-v3-pro-tkl-optical-keyboard",
+    "reviewer_email": "customer1658@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "razer-huntsman-v3-pro-tkl-optical-keyboard",
+    "reviewer_email": "customer289@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "razer-huntsman-v3-pro-tkl-optical-keyboard",
+    "reviewer_email": "customer1122@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "steelseries-rival-600-gaming-mouse",
+    "reviewer_email": "customer1199@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "steelseries-rival-600-gaming-mouse",
+    "reviewer_email": "customer1108@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "steelseries-rival-600-gaming-mouse",
+    "reviewer_email": "customer2608@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "steelseries-arctis-nova-pro-headset",
+    "reviewer_email": "customer1658@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "baseus-100w-gan-charger-4port",
+    "reviewer_email": "customer520@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "baseus-100w-gan-charger-4port",
+    "reviewer_email": "customer2263@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "baseus-laptop-sleeve-156-waterproof",
+    "reviewer_email": "customer2482@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "baseus-laptop-sleeve-156-waterproof",
+    "reviewer_email": "customer1122@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "baseus-laptop-sleeve-156-waterproof",
+    "reviewer_email": "customer704@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "anker-737-powerbank-24k-140w",
+    "reviewer_email": "customer1921@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "anker-568-usb-c-ethernet-adapter",
+    "reviewer_email": "customer289@example.com",
+    "rating": 1,
+    "title": "Kecewa berat",
+    "comment": "Sangat mengecewakan, barang rusak dan seller slow response."
+  },
+  {
+    "product_slug": "anker-568-usb-c-ethernet-adapter",
+    "reviewer_email": "customer1488@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "samsung-870-evo-sata-ssd-500gb",
+    "reviewer_email": "customer865@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "samsung-870-evo-sata-ssd-500gb",
+    "reviewer_email": "customer1873@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "samsung-870-evo-sata-ssd-500gb",
+    "reviewer_email": "customer1254@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "samsung-980-pro-nvme-m2-ssd-1tb",
+    "reviewer_email": "customer1314@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "corsair-mm700-rgb-mousepad-xxl",
+    "reviewer_email": "customer1692@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "corsair-mm700-rgb-mousepad-xxl",
+    "reviewer_email": "customer1088@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "corsair-mm700-rgb-mousepad-xxl",
+    "reviewer_email": "customer2409@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "corsair-hs80-rgb-wireless-headset",
+    "reviewer_email": "customer2641@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "logitech-g-pro-x-superlight-2-mouse",
+    "reviewer_email": "customer1848@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "logitech-g915-tkl-lightspeed-keyboard",
+    "reviewer_email": "customer1116@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "logitech-g915-tkl-lightspeed-keyboard",
+    "reviewer_email": "customer1069@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "logitech-g915-tkl-lightspeed-keyboard",
+    "reviewer_email": "customer1882@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "razer-iskur-x-ergonomic-gaming-chair",
+    "reviewer_email": "customer2501@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "razer-iskur-x-ergonomic-gaming-chair",
+    "reviewer_email": "customer1544@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "razer-strider-hybrid-carrying-case",
+    "reviewer_email": "customer1328@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "steelseries-qck-prism-cloth-mousepad-large",
+    "reviewer_email": "customer2492@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "steelseries-aerox-5-wireless-mouse",
+    "reviewer_email": "customer1314@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "steelseries-aerox-5-wireless-mouse",
+    "reviewer_email": "customer520@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "baseus-adjustable-laptop-stand-aluminum",
+    "reviewer_email": "customer1043@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "baseus-adjustable-laptop-stand-aluminum",
+    "reviewer_email": "customer997@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "baseus-cat-claw-webcam-cover-privacy-set",
+    "reviewer_email": "customer2266@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "baseus-cat-claw-webcam-cover-privacy-set",
+    "reviewer_email": "customer71@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "anker-powerconf-c302-webcam-1080p",
+    "reviewer_email": "customer642@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "anker-535-usb-c-charging-cable-2m-braided",
+    "reviewer_email": "customer399@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "anker-535-usb-c-charging-cable-2m-braided",
+    "reviewer_email": "customer803@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "anker-535-usb-c-charging-cable-2m-braided",
+    "reviewer_email": "customer2273@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "samsung-t7-touch-portable-ssd-fingerprint",
+    "reviewer_email": "customer1127@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "samsung-ddr5-ram-16gb-4800mhz-sodimm",
+    "reviewer_email": "customer1542@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "corsair-katar-elite-wireless-mouse",
+    "reviewer_email": "customer204@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "corsair-katar-elite-wireless-mouse",
+    "reviewer_email": "customer1249@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "corsair-k65-plus-wireless-75-keyboard",
+    "reviewer_email": "customer11@example.com",
+    "rating": 1,
+    "title": "Tidak recommended",
+    "comment": "Produk tidak sesuai sama sekali. Minta refund tapi ribet."
+  },
+  {
+    "product_slug": "corsair-k65-plus-wireless-75-keyboard",
+    "reviewer_email": "customer2476@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "hyperx-pulsefire-haste-2-wireless-mouse",
+    "reviewer_email": "customer2509@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "hyperx-pulsefire-haste-2-wireless-mouse",
+    "reviewer_email": "customer834@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "hyperx-pulsefire-haste-2-wireless-mouse",
+    "reviewer_email": "customer1507@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "hyperx-cloud-stinger-2-core-headset",
+    "reviewer_email": "customer2@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "hyperx-cloud-stinger-2-core-headset",
+    "reviewer_email": "customer140@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "logitech-zone-wired-earbuds-uc",
+    "reviewer_email": "customer1245@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "razer-hammerhead-true-wireless-earbuds",
+    "reviewer_email": "customer1407@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "razer-hammerhead-true-wireless-earbuds",
+    "reviewer_email": "customer1616@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "steelseries-tusq-in-ear-wired-earphones",
+    "reviewer_email": "customer1959@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "baseus-lcd-display-powerbank-20000mah",
+    "reviewer_email": "customer1325@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "anker-655-usb-c-to-usb-c-cable-18m",
+    "reviewer_email": "customer2266@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "samsung-type-c-flash-drive-128gb",
+    "reviewer_email": "customer2007@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "samsung-type-c-flash-drive-128gb",
+    "reviewer_email": "customer1117@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  }
+]

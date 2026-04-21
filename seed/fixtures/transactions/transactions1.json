@@ -1,0 +1,1829 @@
+[
+  {
+    "customer_email": "customer554@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-classic-navy-blue-premium",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 289000
+      },
+      {
+        "product_slug": "polo-shirt-hijau-mint-pastel-soft",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 305000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 554",
+      "phone": "088808754551",
+      "address_line1": "Jl. Rambutan No. 29 RT 01/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer363@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-classic-navy-blue-premium",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 329000
+      },
+      {
+        "product_slug": "polo-shirt-retro-vintage-wash-indigo",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 375000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 363",
+      "phone": "084656834113",
+      "address_line1": "Jl. Mangga No. 8 RT 03/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1825@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-putih-bersih-essential",
+        "variant_name": "Size XL",
+        "quantity": 2,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1825",
+      "phone": "084529753031",
+      "address_line1": "Jl. Melati No. 109 RT 07/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1987@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-putih-bersih-essential",
+        "variant_name": "Size M",
+        "quantity": 2,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1987",
+      "phone": "082151080877",
+      "address_line1": "Jl. Pemuda No. 143 RT 05/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2386@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-hitam-slim-fit-elegan",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2386",
+      "phone": "081628193776",
+      "address_line1": "Jl. Kenanga No. 16 RT 09/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer853@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-hitam-slim-fit-elegan",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 853",
+      "phone": "086738820035",
+      "address_line1": "Jl. Kenanga No. 181 RT 06/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1555@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-merah-maroon-bold",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1555",
+      "phone": "082682811428",
+      "address_line1": "Jl. Kenanga No. 176 RT 02/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1697@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-merah-maroon-bold",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 315000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1697",
+      "phone": "085740432011",
+      "address_line1": "Jl. Mangga No. 19 RT 06/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer706@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-abu-abu-muda-casual",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 305000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 706",
+      "phone": "081600556728",
+      "address_line1": "Jl. Kartini No. 159 RT 09/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1571@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-abu-abu-muda-casual",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1571",
+      "phone": "089344965305",
+      "address_line1": "Jl. Anggrek No. 185 RT 10/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1210@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-abu-abu-muda-casual",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1210",
+      "phone": "082576383245",
+      "address_line1": "Jl. Gatot Subroto No. 118 RT 09/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1345@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1345",
+      "phone": "086110970768",
+      "address_line1": "Jl. Diponegoro No. 192 RT 09/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2589@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2589",
+      "phone": "081122173620",
+      "address_line1": "Jl. Kartini No. 37 RT 01/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer294@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 279000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 294",
+      "phone": "083928558845",
+      "address_line1": "Jl. Dahlia No. 103 RT 08/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer890@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-hijau-army-tactical-style",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 325000
+      },
+      {
+        "product_slug": "polo-shirt-mercerized-cotton-luxury-burgundy",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 890",
+      "phone": "082063313423",
+      "address_line1": "Jl. Anggrek No. 37 RT 08/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1045@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-hijau-army-tactical-style",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1045",
+      "phone": "085767956419",
+      "address_line1": "Jl. Diponegoro No. 56 RT 08/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1208@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-hijau-army-tactical-style",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 325000
+      },
+      {
+        "product_slug": "polo-shirt-ungu-royal-luxury",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1208",
+      "phone": "081715684067",
+      "address_line1": "Jl. Merdeka No. 84 RT 10/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer919@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-coklat-khaki-earth-tone",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 919",
+      "phone": "084756708096",
+      "address_line1": "Jl. Anggrek No. 97 RT 06/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer46@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-dongker-professional",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 350000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 46",
+      "phone": "081151482151",
+      "address_line1": "Jl. Pemuda No. 146 RT 03/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2264@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-dongker-professional",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 310000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2264",
+      "phone": "086164919998",
+      "address_line1": "Jl. Kartini No. 197 RT 04/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2377@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-orange-coral-vibrant",
+        "variant_name": "Size M",
+        "quantity": 2,
+        "price": 305000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2377",
+      "phone": "088545955186",
+      "address_line1": "Jl. Mawar No. 88 RT 04/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1396@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-orange-coral-vibrant",
+        "variant_name": "Size M",
+        "quantity": 2,
+        "price": 305000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1396",
+      "phone": "089453347243",
+      "address_line1": "Jl. Flamboyan No. 175 RT 09/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1544@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-ungu-royal-luxury",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1544",
+      "phone": "085057118942",
+      "address_line1": "Jl. Merdeka No. 62 RT 07/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1897@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-pink-dusty-soft-aesthetic",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 289000
+      },
+      {
+        "product_slug": "polo-shirt-double-stripe-preppy-navy",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1897",
+      "phone": "087144817711",
+      "address_line1": "Jl. Mawar No. 164 RT 10/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2165@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-pink-dusty-soft-aesthetic",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 309000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2165",
+      "phone": "086673382523",
+      "address_line1": "Jl. Mawar No. 131 RT 01/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1626@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-pink-dusty-soft-aesthetic",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1626",
+      "phone": "082895790257",
+      "address_line1": "Jl. Pemuda No. 78 RT 06/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1365@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-tosca-teal-refreshing",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1365",
+      "phone": "084923191970",
+      "address_line1": "Jl. Mawar No. 120 RT 03/RW 01",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1486@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-tosca-teal-refreshing",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 295000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1486",
+      "phone": "085103884979",
+      "address_line1": "Jl. Mangga No. 114 RT 02/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1220@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-cream-offwhite-minimalis",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 275000
+      },
+      {
+        "product_slug": "polo-shirt-check-pattern-earth-brown",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1220",
+      "phone": "087771992688",
+      "address_line1": "Jl. Mangga No. 65 RT 08/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer369@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-cream-offwhite-minimalis",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 369",
+      "phone": "088521292515",
+      "address_line1": "Jl. Diponegoro No. 9 RT 05/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer573@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-cream-offwhite-minimalis",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 573",
+      "phone": "089258757901",
+      "address_line1": "Jl. Cendrawasih No. 105 RT 06/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1381@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-denim-classic-rugged",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1381",
+      "phone": "086546967933",
+      "address_line1": "Jl. Flamboyan No. 190 RT 06/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer508@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-hijau-mint-pastel-soft",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 508",
+      "phone": "087750454142",
+      "address_line1": "Jl. Pahlawan No. 36 RT 09/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1202@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-hijau-mint-pastel-soft",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1202",
+      "phone": "088477239886",
+      "address_line1": "Jl. Diponegoro No. 187 RT 02/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer90@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-charcoal-grey-sophisticated",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 90",
+      "phone": "081557171140",
+      "address_line1": "Jl. Anggrek No. 157 RT 07/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1237@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-burgundy-wine-rich",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1237",
+      "phone": "082011042578",
+      "address_line1": "Jl. Flamboyan No. 11 RT 02/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2524@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-burgundy-wine-rich",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 335000
+      },
+      {
+        "product_slug": "polo-shirt-oxford-texture-solid-white",
+        "variant_name": "Size M",
+        "quantity": 2,
+        "price": 309000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2524",
+      "phone": "082188441946",
+      "address_line1": "Jl. Flamboyan No. 183 RT 01/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2491@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-electric-bold-statement",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2491",
+      "phone": "089188970842",
+      "address_line1": "Jl. Gatot Subroto No. 132 RT 03/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1612@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-biru-electric-bold-statement",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1612",
+      "phone": "083912418666",
+      "address_line1": "Jl. Pemuda No. 152 RT 08/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer275@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-olive-green-nature-inspired",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 315000
+      },
+      {
+        "product_slug": "polo-shirt-double-stripe-preppy-navy",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 275",
+      "phone": "082917958325",
+      "address_line1": "Jl. Cendrawasih No. 117 RT 02/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1554@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-striped-navy-white-classic",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1554",
+      "phone": "085615927234",
+      "address_line1": "Jl. Pemuda No. 134 RT 06/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2159@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-striped-navy-white-classic",
+        "variant_name": "Size S",
+        "quantity": 2,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2159",
+      "phone": "084472453165",
+      "address_line1": "Jl. Kenanga No. 24 RT 08/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1820@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-striped-navy-white-classic",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1820",
+      "phone": "084063801702",
+      "address_line1": "Jl. Imam Bonjol No. 102 RT 04/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1775@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-embroidered-logo-premium-black",
+        "variant_name": "Size XL",
+        "quantity": 2,
+        "price": 369000
+      },
+      {
+        "product_slug": "polo-shirt-tonal-camo-sage-green",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 339000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1775",
+      "phone": "089998675557",
+      "address_line1": "Jl. Flamboyan No. 55 RT 04/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1387@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-embroidered-logo-premium-black",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1387",
+      "phone": "085818247710",
+      "address_line1": "Jl. Veteran No. 136 RT 09/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1277@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-embroidered-logo-premium-black",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1277",
+      "phone": "087723250940",
+      "address_line1": "Jl. Merdeka No. 123 RT 07/RW 05",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer105@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-pocket-detail-casual-grey",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 105",
+      "phone": "083857474714",
+      "address_line1": "Jl. Imam Bonjol No. 82 RT 08/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1261@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-pocket-detail-casual-grey",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1261",
+      "phone": "081067335377",
+      "address_line1": "Jl. Ahmad Yani No. 163 RT 06/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer76@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-contrast-collar-bold-red",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 369000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 76",
+      "phone": "084228592616",
+      "address_line1": "Jl. Sudirman No. 15 RT 08/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1746@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-long-sleeve-classic-navy",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 359000
+      },
+      {
+        "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1746",
+      "phone": "087017131419",
+      "address_line1": "Jl. Mawar No. 53 RT 08/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer116@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-long-sleeve-classic-navy",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 359000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 116",
+      "phone": "083623267637",
+      "address_line1": "Jl. Mangga No. 50 RT 04/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer72@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-dry-fit-sport-active-blue",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 379000
+      },
+      {
+        "product_slug": "polo-shirt-contrast-collar-bold-red",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 72",
+      "phone": "084912152699",
+      "address_line1": "Jl. Mangga No. 129 RT 06/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1776@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-check-pattern-earth-brown",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1776",
+      "phone": "083286254981",
+      "address_line1": "Jl. Anggrek No. 78 RT 05/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1446@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-check-pattern-earth-brown",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 365000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1446",
+      "phone": "088497384609",
+      "address_line1": "Jl. Dahlia No. 78 RT 06/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2184@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-zipper-placket-modern-black",
+        "variant_name": "Size S",
+        "quantity": 2,
+        "price": 379000
+      },
+      {
+        "product_slug": "polo-shirt-biru-denim-classic-rugged",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2184",
+      "phone": "087263586151",
+      "address_line1": "Jl. Mawar No. 138 RT 04/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer2640@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-zipper-placket-modern-black",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 399000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2640",
+      "phone": "081577821692",
+      "address_line1": "Jl. Diponegoro No. 85 RT 03/RW 05",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1699@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-henley-style-casual-white",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1699",
+      "phone": "083006594415",
+      "address_line1": "Jl. Sudirman No. 15 RT 07/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer276@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-henley-style-casual-white",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 276",
+      "phone": "085174054540",
+      "address_line1": "Jl. Gatot Subroto No. 170 RT 06/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2582@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-color-block-teal-orange",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 395000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2582",
+      "phone": "083903672333",
+      "address_line1": "Jl. Veteran No. 24 RT 09/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2450@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-color-block-teal-orange",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 375000
+      },
+      {
+        "product_slug": "polo-shirt-burgundy-wine-rich",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 335000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2450",
+      "phone": "084524309550",
+      "address_line1": "Jl. Imam Bonjol No. 83 RT 07/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1447@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-mercerized-cotton-luxury-burgundy",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1447",
+      "phone": "087854109439",
+      "address_line1": "Jl. Melati No. 50 RT 03/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer142@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-mercerized-cotton-luxury-burgundy",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 445000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 142",
+      "phone": "082729583669",
+      "address_line1": "Jl. Thamrin No. 1 RT 05/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2612@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-linen-blend-summer-beige",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 385000
+      },
+      {
+        "product_slug": "polo-shirt-hijau-army-tactical-style",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2612",
+      "phone": "083166913194",
+      "address_line1": "Jl. Kartini No. 182 RT 02/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer889@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-linen-blend-summer-beige",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 405000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 889",
+      "phone": "086496749523",
+      "address_line1": "Jl. Cendrawasih No. 103 RT 09/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1471@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-linen-blend-summer-beige",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 405000
+      },
+      {
+        "product_slug": "polo-shirt-hijau-mint-pastel-soft",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1471",
+      "phone": "088544381377",
+      "address_line1": "Jl. Anggrek No. 160 RT 01/RW 03",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-golf-performance-forest-green",
+        "variant_name": "Size S",
+        "quantity": 2,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2",
+      "phone": "082948703664",
+      "address_line1": "Jl. Kenanga No. 34 RT 07/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer558@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-retro-vintage-wash-indigo",
+        "variant_name": "Size XL",
+        "quantity": 2,
+        "price": 355000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 558",
+      "phone": "089525998864",
+      "address_line1": "Jl. Veteran No. 83 RT 01/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1257@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-retro-vintage-wash-indigo",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 355000
+      },
+      {
+        "product_slug": "polo-shirt-hitam-slim-fit-elegan",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1257",
+      "phone": "082970965525",
+      "address_line1": "Jl. Merdeka No. 168 RT 04/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1697@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-retro-vintage-wash-indigo",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 355000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1697",
+      "phone": "085818615046",
+      "address_line1": "Jl. Cendrawasih No. 135 RT 06/RW 02",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1487@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-double-stripe-preppy-navy",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 329000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1487",
+      "phone": "085800041070",
+      "address_line1": "Jl. Cendrawasih No. 187 RT 06/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer236@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-mesh-panel-athletic-charcoal",
+        "variant_name": "Size M",
+        "quantity": 2,
+        "price": 315000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 236",
+      "phone": "082201531249",
+      "address_line1": "Jl. Imam Bonjol No. 56 RT 05/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1764@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-mesh-panel-athletic-charcoal",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 315000
+      },
+      {
+        "product_slug": "polo-shirt-hijau-mint-pastel-soft",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1764",
+      "phone": "084778145230",
+      "address_line1": "Jl. Dahlia No. 176 RT 04/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2565@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-oxford-texture-solid-white",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 349000
+      },
+      {
+        "product_slug": "polo-shirt-mercerized-cotton-luxury-burgundy",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 425000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2565",
+      "phone": "088761586960",
+      "address_line1": "Jl. Thamrin No. 106 RT 03/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1543@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-oxford-texture-solid-white",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 309000
+      },
+      {
+        "product_slug": "polo-shirt-check-pattern-earth-brown",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 345000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1543",
+      "phone": "089560689525",
+      "address_line1": "Jl. Dahlia No. 13 RT 07/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer185@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-oxford-texture-solid-white",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 309000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 185",
+      "phone": "089620995624",
+      "address_line1": "Jl. Imam Bonjol No. 16 RT 09/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer912@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-tropical-print-hawaiian-blue",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 369000
+      },
+      {
+        "product_slug": "polo-shirt-hitam-slim-fit-elegan",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 912",
+      "phone": "087881815423",
+      "address_line1": "Jl. Ahmad Yani No. 19 RT 02/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1849@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-tropical-print-hawaiian-blue",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 389000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1849",
+      "phone": "081469653959",
+      "address_line1": "Jl. Thamrin No. 80 RT 10/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer846@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-tropical-print-hawaiian-blue",
+        "variant_name": "Size S",
+        "quantity": 2,
+        "price": 349000
+      },
+      {
+        "product_slug": "polo-shirt-biru-muda-sky-blue-fresh",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 319000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 846",
+      "phone": "086091315088",
+      "address_line1": "Jl. Merdeka No. 40 RT 09/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer635@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-heavyweight-rugby-style-maroon",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 375000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 635",
+      "phone": "081263397824",
+      "address_line1": "Jl. Kenanga No. 193 RT 10/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer824@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-tonal-camo-sage-green",
+        "variant_name": "Size S",
+        "quantity": 2,
+        "price": 339000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 824",
+      "phone": "083106780746",
+      "address_line1": "Jl. Pemuda No. 82 RT 01/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1674@example.com",
+    "items": [
+      {
+        "product_slug": "polo-shirt-tonal-camo-sage-green",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 379000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1674",
+      "phone": "088658774020",
+      "address_line1": "Jl. Mangga No. 114 RT 08/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  }
+]

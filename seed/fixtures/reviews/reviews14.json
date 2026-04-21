@@ -1,0 +1,590 @@
+[
+  {
+    "product_slug": "tefal-unlimited-black-ih-frypan-24cm",
+    "reviewer_email": "customer849@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "tefal-unlimited-black-ih-frypan-28cm",
+    "reviewer_email": "customer2559@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "tefal-ingenio-expertise-non-stick-set-5pcs",
+    "reviewer_email": "customer2523@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "tefal-so-chef-wok-30cm-anti-lengket",
+    "reviewer_email": "customer1630@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "oxone-ox-28-frypan-marble-coating-24cm",
+    "reviewer_email": "customer768@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "oxone-ox-28-frypan-marble-coating-24cm",
+    "reviewer_email": "customer2559@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "oxone-ox-28-frypan-marble-coating-28cm",
+    "reviewer_email": "customer2682@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "oxone-ox-73-cookware-set-12pcs-granite",
+    "reviewer_email": "customer2455@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "maxim-valentino-frypan-granite-20cm",
+    "reviewer_email": "customer1502@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "maxim-valentino-frypan-granite-24cm",
+    "reviewer_email": "customer473@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "maxim-valentino-wajan-teflon-32cm-jumbo",
+    "reviewer_email": "customer2636@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "maxim-valentino-wajan-teflon-32cm-jumbo",
+    "reviewer_email": "customer2140@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "vicenza-vcp-20-ceramic-pan-20cm",
+    "reviewer_email": "customer2167@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "vicenza-vcp-24-ceramic-pan-24cm",
+    "reviewer_email": "customer2519@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "vicenza-vcp-24-ceramic-pan-24cm",
+    "reviewer_email": "customer1276@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "vicenza-stock-pot-aluminium-24cm-7l",
+    "reviewer_email": "customer165@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "vicenza-stock-pot-aluminium-24cm-7l",
+    "reviewer_email": "customer2455@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "kirin-kfp-200s-stainless-steel-frypan-20cm",
+    "reviewer_email": "customer8@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "kirin-kfp-200s-stainless-steel-frypan-20cm",
+    "reviewer_email": "customer1958@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "kirin-ksp-240s-saucepan-stainless-18cm-35l",
+    "reviewer_email": "customer1372@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "philips-premium-hd-frying-pan-24cm",
+    "reviewer_email": "customer1733@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "philips-premium-hd-frying-pan-24cm",
+    "reviewer_email": "customer2419@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "philips-avance-collection-wok-30cm",
+    "reviewer_email": "customer1372@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "philips-avance-collection-wok-30cm",
+    "reviewer_email": "customer2614@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "cosmos-cwp-24-wajan-anti-lengket-24cm",
+    "reviewer_email": "customer2419@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "cosmos-cwp-24-wajan-anti-lengket-24cm",
+    "reviewer_email": "customer473@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "cosmos-csp-20-panci-teflon-20cm-dengan-tutup",
+    "reviewer_email": "customer2360@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "cosmos-csp-20-panci-teflon-20cm-dengan-tutup",
+    "reviewer_email": "customer1733@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "maspion-exona-frypan-24cm-anti-lengket",
+    "reviewer_email": "customer1387@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "maspion-exona-frypan-24cm-anti-lengket",
+    "reviewer_email": "customer1223@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "maspion-exona-frypan-28cm-anti-lengket",
+    "reviewer_email": "customer1822@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "maspion-panggangan-grill-pan-26x26cm",
+    "reviewer_email": "customer573@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "maspion-panggangan-grill-pan-26x26cm",
+    "reviewer_email": "customer1985@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "maspion-panggangan-grill-pan-26x26cm",
+    "reviewer_email": "customer1348@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "supra-gold-frypan-splatter-guard-24cm",
+    "reviewer_email": "customer1421@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "supra-gold-frypan-splatter-guard-24cm",
+    "reviewer_email": "customer1223@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "supra-gold-saucepan-18cm-dengan-tutup-kaca",
+    "reviewer_email": "customer1027@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "supra-gold-saucepan-18cm-dengan-tutup-kaca",
+    "reviewer_email": "customer2356@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "yoshikawa-grill-pan-square-24cm-marble",
+    "reviewer_email": "customer647@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "yoshikawa-grill-pan-square-24cm-marble",
+    "reviewer_email": "customer1615@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "yoshikawa-grill-pan-square-24cm-marble",
+    "reviewer_email": "customer680@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "yoshikawa-wok-marble-30cm-dengan-tutup",
+    "reviewer_email": "customer1358@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "yoshikawa-wok-marble-30cm-dengan-tutup",
+    "reviewer_email": "customer1484@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "ikea-hemlagad-frying-pan-28cm",
+    "reviewer_email": "customer2485@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "ikea-hemlagad-frying-pan-28cm",
+    "reviewer_email": "customer1075@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "ikea-vardagen-saucepan-with-lid-3l",
+    "reviewer_email": "customer1851@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "ikea-vardagen-saucepan-with-lid-3l",
+    "reviewer_email": "customer354@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "ikea-senfskal-baking-sheet-large",
+    "reviewer_email": "customer2008@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "locknlock-ceramic-frypan-24cm",
+    "reviewer_email": "customer1803@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "locknlock-ceramic-frypan-24cm",
+    "reviewer_email": "customer1698@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "locknlock-ceramic-frypan-24cm",
+    "reviewer_email": "customer157@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "locknlock-hard-anodized-wok-30cm",
+    "reviewer_email": "customer1314@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "oxo-good-grips-non-stick-pro-frypan-24cm",
+    "reviewer_email": "customer422@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "oxo-good-grips-non-stick-pro-frypan-24cm",
+    "reviewer_email": "customer2648@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "oxo-good-grips-non-stick-pro-frypan-24cm",
+    "reviewer_email": "customer435@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "oxo-good-grips-stock-pot-6qt-with-lid",
+    "reviewer_email": "customer2448@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "scanpan-professional-frypan-24cm",
+    "reviewer_email": "customer1348@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Kualitas sangat buruk, tidak layak dijual dengan harga segini."
+  },
+  {
+    "product_slug": "scanpan-professional-frypan-24cm",
+    "reviewer_email": "customer577@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "scanpan-professional-frypan-24cm",
+    "reviewer_email": "customer2393@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "scanpan-techniq-wok-32cm",
+    "reviewer_email": "customer1810@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "tefal-resource-saucepan-set-3pcs-with-lids",
+    "reviewer_email": "customer1414@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "oxone-ox-96-frypan-granite-22cm",
+    "reviewer_email": "customer1642@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "maxim-valentino-saucepan-granite-18cm-with-lid",
+    "reviewer_email": "customer351@example.com",
+    "rating": 2,
+    "title": "Di bawah ekspektasi",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "vicenza-wok-granite-30cm-with-glass-lid",
+    "reviewer_email": "customer1024@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "kirin-kdp-300s-deep-pot-stainless-24cm-8l",
+    "reviewer_email": "customer2144@example.com",
+    "rating": 5,
+    "title": "Sesuai ekspektasi!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "philips-daily-collection-saucepan-16cm",
+    "reviewer_email": "customer1450@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "philips-daily-collection-saucepan-16cm",
+    "reviewer_email": "customer276@example.com",
+    "rating": 3,
+    "title": "So-so",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "cosmos-cwg-28-wajan-goreng-besar-28cm",
+    "reviewer_email": "customer103@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "cosmos-cwg-28-wajan-goreng-besar-28cm",
+    "reviewer_email": "customer917@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "maspion-grid-iron-grill-pan-26cm",
+    "reviewer_email": "customer1608@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "supra-gold-stockpot-22cm-5l-with-lid",
+    "reviewer_email": "customer1896@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "supra-gold-stockpot-22cm-5l-with-lid",
+    "reviewer_email": "customer2485@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "yoshikawa-saucepan-marble-16cm-with-lid",
+    "reviewer_email": "customer1896@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "yoshikawa-saucepan-marble-16cm-with-lid",
+    "reviewer_email": "customer1640@example.com",
+    "rating": 4,
+    "title": "Tidak mengecewakan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "yoshikawa-saucepan-marble-16cm-with-lid",
+    "reviewer_email": "customer1588@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "locknlock-ceramic-grill-pan-26cm",
+    "reviewer_email": "customer1920@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "locknlock-ceramic-grill-pan-26cm",
+    "reviewer_email": "customer422@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "tefal-extra-crispy-electric-frypan-25cm",
+    "reviewer_email": "customer369@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "oxone-ox-90-frypan-copper-24cm",
+    "reviewer_email": "customer2365@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "oxone-ox-90-frypan-copper-24cm",
+    "reviewer_email": "customer1615@example.com",
+    "rating": 2,
+    "title": "Kurang oke",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "maxim-valentino-grill-pan-marble-24cm",
+    "reviewer_email": "customer2019@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "maxim-valentino-grill-pan-marble-24cm",
+    "reviewer_email": "customer1977@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "maxim-valentino-grill-pan-marble-24cm",
+    "reviewer_email": "customer351@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "vicenza-frypan-ceramic-28cm-jumbo",
+    "reviewer_email": "customer11@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  }
+]

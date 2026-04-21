@@ -1,0 +1,658 @@
+[
+  {
+    "product_slug": "dumbbell-set-neoprene-1-10kg",
+    "name": "1kg",
+    "sku": "FIT-DB-NP01-1KG",
+    "options": {"weight": "1kg"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "dumbbell-set-neoprene-1-10kg",
+    "name": "2kg",
+    "sku": "FIT-DB-NP01-2KG",
+    "options": {"weight": "2kg"},
+    "price_adjustment": 25000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "dumbbell-set-neoprene-1-10kg",
+    "name": "3kg",
+    "sku": "FIT-DB-NP01-3KG",
+    "options": {"weight": "3kg"},
+    "price_adjustment": 50000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "dumbbell-set-neoprene-1-10kg",
+    "name": "4kg",
+    "sku": "FIT-DB-NP01-4KG",
+    "options": {"weight": "4kg"},
+    "price_adjustment": 75000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "dumbbell-set-neoprene-1-10kg",
+    "name": "5kg",
+    "sku": "FIT-DB-NP01-5KG",
+    "options": {"weight": "5kg"},
+    "price_adjustment": 100000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+    "name": "Purple",
+    "sku": "FIT-YM-TPE01-PP",
+    "options": {"color": "Purple"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+    "name": "Navy Blue",
+    "sku": "FIT-YM-TPE01-NB",
+    "options": {"color": "Navy Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+    "name": "Teal Green",
+    "sku": "FIT-YM-TPE01-TG",
+    "options": {"color": "Teal Green"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+    "name": "Rose Pink",
+    "sku": "FIT-YM-TPE01-RP",
+    "options": {"color": "Rose Pink"},
+    "price_adjustment": 30000,
+    "stock_quantity": 41
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "name": "Extra Light",
+    "sku": "SGP-RB-LT05-XL",
+    "options": {"level": "Extra Light"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "name": "Light",
+    "sku": "SGP-RB-LT05-LT",
+    "options": {"level": "Light"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "name": "Medium",
+    "sku": "SGP-RB-LT05-MD",
+    "options": {"level": "Medium"},
+    "price_adjustment": 20000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "name": "Heavy",
+    "sku": "SGP-RB-LT05-HV",
+    "options": {"level": "Heavy"},
+    "price_adjustment": 35000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "name": "Extra Heavy",
+    "sku": "SGP-RB-LT05-XH",
+    "options": {"level": "Extra Heavy"},
+    "price_adjustment": 50000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "name": "4kg",
+    "sku": "SGP-KB-CI08-04",
+    "options": {"weight": "4kg"},
+    "price_adjustment": -75000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "name": "6kg",
+    "sku": "SGP-KB-CI08-06",
+    "options": {"weight": "6kg"},
+    "price_adjustment": -40000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "name": "8kg",
+    "sku": "SGP-KB-CI08-08",
+    "options": {"weight": "8kg"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "name": "10kg",
+    "sku": "SGP-KB-CI08-10",
+    "options": {"weight": "10kg"},
+    "price_adjustment": 65000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "name": "12kg",
+    "sku": "SGP-KB-CI08-12",
+    "options": {"weight": "12kg"},
+    "price_adjustment": 110000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "jump-rope-speed-bearing-steel",
+    "name": "Black",
+    "sku": "OLY-JR-BS01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "jump-rope-speed-bearing-steel",
+    "name": "Red",
+    "sku": "OLY-JR-BS01-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "jump-rope-speed-bearing-steel",
+    "name": "Blue",
+    "sku": "OLY-JR-BS01-BL",
+    "options": {"color": "Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 39
+  },
+  {
+    "product_slug": "pull-up-bar-doorway-heavy-duty",
+    "name": "Standard 70-85cm",
+    "sku": "OLY-PB-HD01-ST",
+    "options": {"size": "Standard 70-85cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "pull-up-bar-doorway-heavy-duty",
+    "name": "Extended 85-100cm",
+    "sku": "OLY-PB-HD01-EX",
+    "options": {"size": "Extended 85-100cm"},
+    "price_adjustment": 45000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "exercise-ball-anti-burst-65cm",
+    "name": "55cm",
+    "sku": "FIT-EB-AB65-55",
+    "options": {"size": "55cm"},
+    "price_adjustment": -25000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "exercise-ball-anti-burst-65cm",
+    "name": "65cm",
+    "sku": "FIT-EB-AB65-65",
+    "options": {"size": "65cm"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "exercise-ball-anti-burst-65cm",
+    "name": "75cm",
+    "sku": "FIT-EB-AB65-75",
+    "options": {"size": "75cm"},
+    "price_adjustment": 35000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "foam-roller-high-density-eva",
+    "name": "Blue",
+    "sku": "SGP-FR-EV01-BL",
+    "options": {"color": "Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "foam-roller-high-density-eva",
+    "name": "Black",
+    "sku": "SGP-FR-EV01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "foam-roller-high-density-eva",
+    "name": "Purple",
+    "sku": "SGP-FR-EV01-PP",
+    "options": {"color": "Purple"},
+    "price_adjustment": 15000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "push-up-bar-stand-ergonomic",
+    "name": "Silver Chrome",
+    "sku": "PFS-PB-ER01-SC",
+    "options": {"color": "Silver Chrome"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "push-up-bar-stand-ergonomic",
+    "name": "Black Matte",
+    "sku": "PFS-PB-ER01-BM",
+    "options": {"color": "Black Matte"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "ab-wheel-roller-dual-wide",
+    "name": "Red Black",
+    "sku": "PFS-AW-DW01-RB",
+    "options": {"color": "Red Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "ab-wheel-roller-dual-wide",
+    "name": "Blue Silver",
+    "sku": "PFS-AW-DW01-BS",
+    "options": {"color": "Blue Silver"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "battle-rope-polypropylene-12m",
+    "name": "38mm 7kg",
+    "sku": "OLY-BR-PP12-38",
+    "options": {"diameter": "38mm 7kg"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "battle-rope-polypropylene-12m",
+    "name": "45mm 10kg",
+    "sku": "OLY-BR-PP12-45",
+    "options": {"diameter": "45mm 10kg"},
+    "price_adjustment": 125000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "adjustable-weight-bench-flat-incline",
+    "name": "Standard",
+    "sku": "FIT-WB-FI07-ST",
+    "options": {"type": "Standard"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "barbell-set-olympic-20kg-standard",
+    "name": "20kg Standard",
+    "sku": "SGP-BO-ST20-20",
+    "options": {"weight": "20kg Standard"},
+    "price_adjustment": 0,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "barbell-set-olympic-20kg-standard",
+    "name": "20kg Cerakote Black",
+    "sku": "SGP-BO-ST20-CK",
+    "options": {"weight": "20kg Cerakote Black"},
+    "price_adjustment": 299000,
+    "stock_quantity": 10
+  },
+  {
+    "product_slug": "medicine-ball-rubber-6kg",
+    "name": "2kg",
+    "sku": "PFS-MB-RB06-02",
+    "options": {"weight": "2kg"},
+    "price_adjustment": -95000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "medicine-ball-rubber-6kg",
+    "name": "4kg",
+    "sku": "PFS-MB-RB06-04",
+    "options": {"weight": "4kg"},
+    "price_adjustment": -45000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "medicine-ball-rubber-6kg",
+    "name": "6kg",
+    "sku": "PFS-MB-RB06-06",
+    "options": {"weight": "6kg"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "medicine-ball-rubber-6kg",
+    "name": "8kg",
+    "sku": "PFS-MB-RB06-08",
+    "options": {"weight": "8kg"},
+    "price_adjustment": 55000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "medicine-ball-rubber-6kg",
+    "name": "10kg",
+    "sku": "PFS-MB-RB06-10",
+    "options": {"weight": "10kg"},
+    "price_adjustment": 110000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "speed-skipping-rope-aluminum-pro",
+    "name": "Silver",
+    "sku": "OLY-SR-AP01-SV",
+    "options": {"color": "Silver"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "speed-skipping-rope-aluminum-pro",
+    "name": "Gold",
+    "sku": "OLY-SR-AP01-GD",
+    "options": {"color": "Gold"},
+    "price_adjustment": 25000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "speed-skipping-rope-aluminum-pro",
+    "name": "Black Red",
+    "sku": "OLY-SR-AP01-BR",
+    "options": {"color": "Black Red"},
+    "price_adjustment": 25000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "gym-gloves-workout-full-finger",
+    "name": "S",
+    "sku": "FIT-GG-FF01-S",
+    "options": {"size": "S"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "gym-gloves-workout-full-finger",
+    "name": "M",
+    "sku": "FIT-GG-FF01-M",
+    "options": {"size": "M"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "gym-gloves-workout-full-finger",
+    "name": "L",
+    "sku": "FIT-GG-FF01-L",
+    "options": {"size": "L"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "gym-gloves-workout-full-finger",
+    "name": "XL",
+    "sku": "FIT-GG-FF01-XL",
+    "options": {"size": "XL"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "lifting-belt-nylon-quick-release",
+    "name": "Black",
+    "sku": "SGP-LB-NQ01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "lifting-belt-nylon-quick-release",
+    "name": "Navy Blue",
+    "sku": "SGP-LB-NQ01-NB",
+    "options": {"color": "Navy Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "lifting-belt-nylon-quick-release",
+    "name": "Red",
+    "sku": "SGP-LB-NQ01-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 15000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "wrist-wraps-professional-45cm",
+    "name": "Black",
+    "sku": "PFS-WW-PR45-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "wrist-wraps-professional-45cm",
+    "name": "White",
+    "sku": "PFS-WW-PR45-WH",
+    "options": {"color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "wrist-wraps-professional-45cm",
+    "name": "Red",
+    "sku": "PFS-WW-PR45-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "ankle-weights-sand-filled-2kg-pair",
+    "name": "1kg Each Pair",
+    "sku": "OLY-AW-SF02-1K",
+    "options": {"weight": "1kg Each Pair"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "ankle-weights-sand-filled-2kg-pair",
+    "name": "1.5kg Each Pair",
+    "sku": "OLY-AW-SF02-15",
+    "options": {"weight": "1.5kg Each Pair"},
+    "price_adjustment": 30000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "ankle-weights-sand-filled-2kg-pair",
+    "name": "2kg Each Pair",
+    "sku": "OLY-AW-SF02-2K",
+    "options": {"weight": "2kg Each Pair"},
+    "price_adjustment": 55000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "suspension-trainer-home-system",
+    "name": "Yellow Black",
+    "sku": "FIT-ST-HS01-YB",
+    "options": {"color": "Yellow Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "suspension-trainer-home-system",
+    "name": "Blue Gray",
+    "sku": "FIT-ST-HS01-BG",
+    "options": {"color": "Blue Gray"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "step-aerobics-platform-adjustable",
+    "name": "Teal Purple",
+    "sku": "SGP-SA-AP03-TP",
+    "options": {"color": "Teal Purple"},
+    "price_adjustment": 0,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "step-aerobics-platform-adjustable",
+    "name": "Gray Black",
+    "sku": "SGP-SA-AP03-GB",
+    "options": {"color": "Gray Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "boxing-gloves-training-10oz",
+    "name": "8oz",
+    "sku": "PFS-BG-TN10-08",
+    "options": {"weight": "8oz"},
+    "price_adjustment": -30000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "boxing-gloves-training-10oz",
+    "name": "10oz",
+    "sku": "PFS-BG-TN10-10",
+    "options": {"weight": "10oz"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "boxing-gloves-training-10oz",
+    "name": "12oz",
+    "sku": "PFS-BG-TN10-12",
+    "options": {"weight": "12oz"},
+    "price_adjustment": 40000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "boxing-gloves-training-10oz",
+    "name": "14oz",
+    "sku": "PFS-BG-TN10-14",
+    "options": {"weight": "14oz"},
+    "price_adjustment": 70000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "hand-gripper-adjustable-10-60kg",
+    "name": "Black",
+    "sku": "OLY-HG-AG01-BK",
+    "options": {"color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "hand-gripper-adjustable-10-60kg",
+    "name": "Red",
+    "sku": "OLY-HG-AG01-RD",
+    "options": {"color": "Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "core-sliders-gliding-discs-dual-side",
+    "name": "Blue Green",
+    "sku": "FIT-CS-DS01-BG",
+    "options": {"color": "Blue Green"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "core-sliders-gliding-discs-dual-side",
+    "name": "Pink Purple",
+    "sku": "FIT-CS-DS01-PP",
+    "options": {"color": "Pink Purple"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "parallettes-wood-calisthenics-bars",
+    "name": "Natural Wood",
+    "sku": "SGP-PW-WC01-NW",
+    "options": {"finish": "Natural Wood"},
+    "price_adjustment": 0,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "parallettes-wood-calisthenics-bars",
+    "name": "Dark Walnut",
+    "sku": "SGP-PW-WC01-DW",
+    "options": {"finish": "Dark Walnut"},
+    "price_adjustment": 45000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "doorway-chin-up-bar-multi-grip-pro",
+    "name": "Standard",
+    "sku": "PFS-DC-MG06-ST",
+    "options": {"size": "Standard"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "weight-plate-set-rubber-coated-20kg",
+    "name": "20kg Full Set",
+    "sku": "OLY-WP-RC20-20",
+    "options": {"set": "20kg Full Set"},
+    "price_adjustment": 0,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "plyometric-box-foam-3-in-1-soft",
+    "name": "Black Red",
+    "sku": "FIT-PX-SF31-BR",
+    "options": {"color": "Black Red"},
+    "price_adjustment": 0,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "plyometric-box-foam-3-in-1-soft",
+    "name": "Blue Gray",
+    "sku": "FIT-PX-SF31-BG",
+    "options": {"color": "Blue Gray"},
+    "price_adjustment": 0,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "agility-ladder-speed-training-6-meter",
+    "name": "Yellow Black",
+    "sku": "SGP-AL-ST06-YB",
+    "options": {"color": "Yellow Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "agility-ladder-speed-training-6-meter",
+    "name": "Red White",
+    "sku": "SGP-AL-ST06-RW",
+    "options": {"color": "Red White"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "massage-gun-percussion-muscle-therapy",
+    "name": "Black Silver",
+    "sku": "PFS-MG-PT01-BS",
+    "options": {"color": "Black Silver"},
+    "price_adjustment": 0,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "massage-gun-percussion-muscle-therapy",
+    "name": "White Rose Gold",
+    "sku": "PFS-MG-PT01-WR",
+    "options": {"color": "White Rose Gold"},
+    "price_adjustment": 150000,
+    "stock_quantity": 8
+  }
+]

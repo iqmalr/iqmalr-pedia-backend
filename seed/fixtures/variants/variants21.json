@@ -1,0 +1,1474 @@
+[
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "S Black",
+    "sku": "AGI-SB-HI01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "M Black",
+    "sku": "AGI-SB-HI01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "L Black",
+    "sku": "AGI-SB-HI01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "XL Black",
+    "sku": "AGI-SB-HI01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "S Navy",
+    "sku": "AGI-SB-HI01-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "M Navy",
+    "sku": "AGI-SB-HI01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "L Navy",
+    "sku": "AGI-SB-HI01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "XL Navy",
+    "sku": "AGI-SB-HI01-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "M Dusty Pink",
+    "sku": "AGI-SB-HI01-MDP",
+    "options": {"size": "M", "color": "Dusty Pink"},
+    "price_adjustment": 35000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "sports-bra-high-impact-padded",
+    "name": "L Dusty Pink",
+    "sku": "AGI-SB-HI01-LDP",
+    "options": {"size": "L", "color": "Dusty Pink"},
+    "price_adjustment": 35000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "S Black",
+    "sku": "AGI-CS-MS01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "M Black",
+    "sku": "AGI-CS-MS01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "L Black",
+    "sku": "AGI-CS-MS01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "XL Black",
+    "sku": "AGI-CS-MS01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "XXL Black",
+    "sku": "AGI-CS-MS01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "S Navy",
+    "sku": "AGI-CS-MS01-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "M Navy",
+    "sku": "AGI-CS-MS01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "L Navy",
+    "sku": "AGI-CS-MS01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "XL Navy",
+    "sku": "AGI-CS-MS01-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "XXL Navy",
+    "sku": "AGI-CS-MS01-XXNV",
+    "options": {"size": "XXL", "color": "Navy"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "M White",
+    "sku": "AGI-CS-MS01-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 25000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "compression-shirt-mens-short-sleeve",
+    "name": "L White",
+    "sku": "AGI-CS-MS01-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 25000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "S Black",
+    "sku": "MOT-LW-HW01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "M Black",
+    "sku": "MOT-LW-HW01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "L Black",
+    "sku": "MOT-LW-HW01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "XL Black",
+    "sku": "MOT-LW-HW01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "XXL Black",
+    "sku": "MOT-LW-HW01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "S Dark Grey",
+    "sku": "MOT-LW-HW01-SDG",
+    "options": {"size": "S", "color": "Dark Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "M Dark Grey",
+    "sku": "MOT-LW-HW01-MDG",
+    "options": {"size": "M", "color": "Dark Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "L Dark Grey",
+    "sku": "MOT-LW-HW01-LDG",
+    "options": {"size": "L", "color": "Dark Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "XL Dark Grey",
+    "sku": "MOT-LW-HW01-XLDG",
+    "options": {"size": "XL", "color": "Dark Grey"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "M Maroon",
+    "sku": "MOT-LW-HW01-MMR",
+    "options": {"size": "M", "color": "Maroon"},
+    "price_adjustment": 35000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "legging-olahraga-wanita-high-waist",
+    "name": "L Maroon",
+    "sku": "MOT-LW-HW01-LMR",
+    "options": {"size": "L", "color": "Maroon"},
+    "price_adjustment": 35000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "S Black",
+    "sku": "MOT-AS-QD01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "M Black",
+    "sku": "MOT-AS-QD01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 56
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "L Black",
+    "sku": "MOT-AS-QD01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "XL Black",
+    "sku": "MOT-AS-QD01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "XXL Black",
+    "sku": "MOT-AS-QD01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "M Navy",
+    "sku": "MOT-AS-QD01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "L Navy",
+    "sku": "MOT-AS-QD01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "XL Navy",
+    "sku": "MOT-AS-QD01-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "M Grey",
+    "sku": "MOT-AS-QD01-MGY",
+    "options": {"size": "M", "color": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "athletic-shorts-mens-quick-dry",
+    "name": "L Grey",
+    "sku": "MOT-AS-QD01-LGY",
+    "options": {"size": "L", "color": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "S Black",
+    "sku": "FIT-RT-RB01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "M Black",
+    "sku": "FIT-RT-RB01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "L Black",
+    "sku": "FIT-RT-RB01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "XL Black",
+    "sku": "FIT-RT-RB01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "S Electric Blue",
+    "sku": "FIT-RT-RB01-SEB",
+    "options": {"size": "S", "color": "Electric Blue"},
+    "price_adjustment": 15000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "M Electric Blue",
+    "sku": "FIT-RT-RB01-MEB",
+    "options": {"size": "M", "color": "Electric Blue"},
+    "price_adjustment": 15000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "L Electric Blue",
+    "sku": "FIT-RT-RB01-LEB",
+    "options": {"size": "L", "color": "Electric Blue"},
+    "price_adjustment": 15000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "M Hot Pink",
+    "sku": "FIT-RT-RB01-MHP",
+    "options": {"size": "M", "color": "Hot Pink"},
+    "price_adjustment": 15000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "running-tank-top-women-racerback",
+    "name": "L Hot Pink",
+    "sku": "FIT-RT-RB01-LHP",
+    "options": {"size": "L", "color": "Hot Pink"},
+    "price_adjustment": 15000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "training-jacket-mens-windbreaker",
+    "name": "S Black",
+    "sku": "FIT-TJ-WB01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "training-jacket-mens-windbreaker",
+    "name": "M Black",
+    "sku": "FIT-TJ-WB01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "training-jacket-mens-windbreaker",
+    "name": "L Black",
+    "sku": "FIT-TJ-WB01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "training-jacket-mens-windbreaker",
+    "name": "XL Black",
+    "sku": "FIT-TJ-WB01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "training-jacket-mens-windbreaker",
+    "name": "M Navy",
+    "sku": "FIT-TJ-WB01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "training-jacket-mens-windbreaker",
+    "name": "L Navy",
+    "sku": "FIT-TJ-WB01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "training-jacket-mens-windbreaker",
+    "name": "XL Navy",
+    "sku": "FIT-TJ-WB01-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "S Black",
+    "sku": "AGI-JP-MT01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "M Black",
+    "sku": "AGI-JP-MT01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "L Black",
+    "sku": "AGI-JP-MT01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "XL Black",
+    "sku": "AGI-JP-MT01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "XXL Black",
+    "sku": "AGI-JP-MT01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "M Charcoal",
+    "sku": "AGI-JP-MT01-MCH",
+    "options": {"size": "M", "color": "Charcoal"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "L Charcoal",
+    "sku": "AGI-JP-MT01-LCH",
+    "options": {"size": "L", "color": "Charcoal"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "XL Charcoal",
+    "sku": "AGI-JP-MT01-XLCH",
+    "options": {"size": "XL", "color": "Charcoal"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "workout-jogger-pants-men-tapered",
+    "name": "M Olive",
+    "sku": "AGI-JP-MT01-MOL",
+    "options": {"size": "M", "color": "Olive"},
+    "price_adjustment": 30000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "S Black",
+    "sku": "AGI-SB-MS01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "M Black",
+    "sku": "AGI-SB-MS01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "L Black",
+    "sku": "AGI-SB-MS01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "XL Black",
+    "sku": "AGI-SB-MS01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "S Lavender",
+    "sku": "AGI-SB-MS01-SLV",
+    "options": {"size": "S", "color": "Lavender"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "M Lavender",
+    "sku": "AGI-SB-MS01-MLV",
+    "options": {"size": "M", "color": "Lavender"},
+    "price_adjustment": 20000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "L Lavender",
+    "sku": "AGI-SB-MS01-LLV",
+    "options": {"size": "L", "color": "Lavender"},
+    "price_adjustment": 20000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "M Sage Green",
+    "sku": "AGI-SB-MS01-MSG",
+    "options": {"size": "M", "color": "Sage Green"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "seamless-sports-bra-medium-support",
+    "name": "L Sage Green",
+    "sku": "AGI-SB-MS01-LSG",
+    "options": {"size": "L", "color": "Sage Green"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "S Black",
+    "sku": "MOT-CT-MF01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "M Black",
+    "sku": "MOT-CT-MF01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "L Black",
+    "sku": "MOT-CT-MF01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "XL Black",
+    "sku": "MOT-CT-MF01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "XXL Black",
+    "sku": "MOT-CT-MF01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "M Navy",
+    "sku": "MOT-CT-MF01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "L Navy",
+    "sku": "MOT-CT-MF01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "compression-tights-men-full-length",
+    "name": "XL Navy",
+    "sku": "MOT-CT-MF01-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "S Black",
+    "sku": "MOT-YC-LS01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "M Black",
+    "sku": "MOT-YC-LS01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "L Black",
+    "sku": "MOT-YC-LS01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "XL Black",
+    "sku": "MOT-YC-LS01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "S Mauve",
+    "sku": "MOT-YC-LS01-SMV",
+    "options": {"size": "S", "color": "Mauve"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "M Mauve",
+    "sku": "MOT-YC-LS01-MMV",
+    "options": {"size": "M", "color": "Mauve"},
+    "price_adjustment": 20000,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "L Mauve",
+    "sku": "MOT-YC-LS01-LMV",
+    "options": {"size": "L", "color": "Mauve"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "yoga-crop-top-long-sleeve",
+    "name": "M Dusty Rose",
+    "sku": "MOT-YC-LS01-MDR",
+    "options": {"size": "M", "color": "Dusty Rose"},
+    "price_adjustment": 20000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "S Black",
+    "sku": "FIT-GW-HW01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "M Black",
+    "sku": "FIT-GW-HW01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "L Black",
+    "sku": "FIT-GW-HW01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "XL Black",
+    "sku": "FIT-GW-HW01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "S Wine Red",
+    "sku": "FIT-GW-HW01-SWR",
+    "options": {"size": "S", "color": "Wine Red"},
+    "price_adjustment": 15000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "M Wine Red",
+    "sku": "FIT-GW-HW01-MWR",
+    "options": {"size": "M", "color": "Wine Red"},
+    "price_adjustment": 15000,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "L Wine Red",
+    "sku": "FIT-GW-HW01-LWR",
+    "options": {"size": "L", "color": "Wine Red"},
+    "price_adjustment": 15000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "M Teal",
+    "sku": "FIT-GW-HW01-MTL",
+    "options": {"size": "M", "color": "Teal"},
+    "price_adjustment": 15000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "gym-shorts-women-high-waisted",
+    "name": "L Teal",
+    "sku": "FIT-GW-HW01-LTL",
+    "options": {"size": "L", "color": "Teal"},
+    "price_adjustment": 15000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "S Black",
+    "sku": "FIT-HT-MP01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "M Black",
+    "sku": "FIT-HT-MP01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "L Black",
+    "sku": "FIT-HT-MP01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "XL Black",
+    "sku": "FIT-HT-MP01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "M Heather Grey",
+    "sku": "FIT-HT-MP01-MHG",
+    "options": {"size": "M", "color": "Heather Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "L Heather Grey",
+    "sku": "FIT-HT-MP01-LHG",
+    "options": {"size": "L", "color": "Heather Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "XL Heather Grey",
+    "sku": "FIT-HT-MP01-XLHG",
+    "options": {"size": "XL", "color": "Heather Grey"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "hoodie-training-mens-pullover",
+    "name": "M Navy",
+    "sku": "FIT-HT-MP01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 25000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "S Black",
+    "sku": "AGI-BS-W8I-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "M Black",
+    "sku": "AGI-BS-W8I-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "L Black",
+    "sku": "AGI-BS-W8I-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "XL Black",
+    "sku": "AGI-BS-W8I-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "S Midnight Blue",
+    "sku": "AGI-BS-W8I-SMB",
+    "options": {"size": "S", "color": "Midnight Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "M Midnight Blue",
+    "sku": "AGI-BS-W8I-MMB",
+    "options": {"size": "M", "color": "Midnight Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "L Midnight Blue",
+    "sku": "AGI-BS-W8I-LMB",
+    "options": {"size": "L", "color": "Midnight Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "XL Midnight Blue",
+    "sku": "AGI-BS-W8I-XLMB",
+    "options": {"size": "XL", "color": "Midnight Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "M Chocolate",
+    "sku": "AGI-BS-W8I-MCH",
+    "options": {"size": "M", "color": "Chocolate"},
+    "price_adjustment": 25000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "biker-shorts-women-8-inch",
+    "name": "L Chocolate",
+    "sku": "AGI-BS-W8I-LCH",
+    "options": {"size": "L", "color": "Chocolate"},
+    "price_adjustment": 25000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "S Black",
+    "sku": "AGI-DP-MG01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "M Black",
+    "sku": "AGI-DP-MG01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "L Black",
+    "sku": "AGI-DP-MG01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "XL Black",
+    "sku": "AGI-DP-MG01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "XXL Black",
+    "sku": "AGI-DP-MG01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 14
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "M White",
+    "sku": "AGI-DP-MG01-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "L White",
+    "sku": "AGI-DP-MG01-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "XL White",
+    "sku": "AGI-DP-MG01-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "M Navy",
+    "sku": "AGI-DP-MG01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "dri-fit-polo-shirt-men-golf",
+    "name": "L Navy",
+    "sku": "AGI-DP-MG01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "S Black",
+    "sku": "MOT-SL-W78-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "M Black",
+    "sku": "MOT-SL-W78-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "L Black",
+    "sku": "MOT-SL-W78-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "XL Black",
+    "sku": "MOT-SL-W78-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "XXL Black",
+    "sku": "MOT-SL-W78-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 16
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "S Dark Purple",
+    "sku": "MOT-SL-W78-SDP",
+    "options": {"size": "S", "color": "Dark Purple"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "M Dark Purple",
+    "sku": "MOT-SL-W78-MDP",
+    "options": {"size": "M", "color": "Dark Purple"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "L Dark Purple",
+    "sku": "MOT-SL-W78-LDP",
+    "options": {"size": "L", "color": "Dark Purple"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "XL Dark Purple",
+    "sku": "MOT-SL-W78-XLDP",
+    "options": {"size": "XL", "color": "Dark Purple"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "M Forest Green",
+    "sku": "MOT-SL-W78-MFG",
+    "options": {"size": "M", "color": "Forest Green"},
+    "price_adjustment": 35000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "sports-leggings-women-7-8-length",
+    "name": "L Forest Green",
+    "sku": "MOT-SL-W78-LFG",
+    "options": {"size": "L", "color": "Forest Green"},
+    "price_adjustment": 35000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "S Black",
+    "sku": "MOT-RG-ML01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "M Black",
+    "sku": "MOT-RG-ML01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "L Black",
+    "sku": "MOT-RG-ML01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "XL Black",
+    "sku": "MOT-RG-ML01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "M Royal Blue",
+    "sku": "MOT-RG-ML01-MRB",
+    "options": {"size": "M", "color": "Royal Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "L Royal Blue",
+    "sku": "MOT-RG-ML01-LRB",
+    "options": {"size": "L", "color": "Royal Blue"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "XL Royal Blue",
+    "sku": "MOT-RG-ML01-XLRB",
+    "options": {"size": "XL", "color": "Royal Blue"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "rash-guard-swirt-shirt-men-loose-fit",
+    "name": "M White",
+    "sku": "MOT-RG-ML01-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 15000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "S Black",
+    "sku": "FIT-CH-WZ01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "M Black",
+    "sku": "FIT-CH-WZ01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "L Black",
+    "sku": "FIT-CH-WZ01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "XL Black",
+    "sku": "FIT-CH-WZ01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "S Sand Beige",
+    "sku": "FIT-CH-WZ01-SSB",
+    "options": {"size": "S", "color": "Sand Beige"},
+    "price_adjustment": 30000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "M Sand Beige",
+    "sku": "FIT-CH-WZ01-MSB",
+    "options": {"size": "M", "color": "Sand Beige"},
+    "price_adjustment": 30000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "L Sand Beige",
+    "sku": "FIT-CH-WZ01-LSB",
+    "options": {"size": "L", "color": "Sand Beige"},
+    "price_adjustment": 30000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "cropped-hoodie-women-zip-up",
+    "name": "M Olive",
+    "sku": "FIT-CH-WZ01-MOL",
+    "options": {"size": "M", "color": "Olive"},
+    "price_adjustment": 30000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "S Black",
+    "sku": "FIT-AT-MV01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "M Black",
+    "sku": "FIT-AT-MV01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "L Black",
+    "sku": "FIT-AT-MV01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 54
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "XL Black",
+    "sku": "FIT-AT-MV01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "XXL Black",
+    "sku": "FIT-AT-MV01-XXBK",
+    "options": {"size": "XXL", "color": "Black"},
+    "price_adjustment": 40000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "M White",
+    "sku": "FIT-AT-MV01-MWH",
+    "options": {"size": "M", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "L White",
+    "sku": "FIT-AT-MV01-LWH",
+    "options": {"size": "L", "color": "White"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "XL White",
+    "sku": "FIT-AT-MV01-XLWH",
+    "options": {"size": "XL", "color": "White"},
+    "price_adjustment": 20000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "M Grey",
+    "sku": "FIT-AT-MV01-MGY",
+    "options": {"size": "M", "color": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "athletic-tee-mens-performance-v-neck",
+    "name": "L Grey",
+    "sku": "FIT-AT-MV01-LGY",
+    "options": {"size": "L", "color": "Grey"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "S Black",
+    "sku": "AGI-OS-AS01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "M Black",
+    "sku": "AGI-OS-AS01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "L Black",
+    "sku": "AGI-OS-AS01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "XL Black",
+    "sku": "AGI-OS-AS01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "S Emerald",
+    "sku": "AGI-OS-AS01-SEM",
+    "options": {"size": "S", "color": "Emerald"},
+    "price_adjustment": 20000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "M Emerald",
+    "sku": "AGI-OS-AS01-MEM",
+    "options": {"size": "M", "color": "Emerald"},
+    "price_adjustment": 20000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "L Emerald",
+    "sku": "AGI-OS-AS01-LEM",
+    "options": {"size": "L", "color": "Emerald"},
+    "price_adjustment": 20000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "one-shoulder-sports-top-asymmetric",
+    "name": "M Rust Orange",
+    "sku": "AGI-OS-AS01-MRO",
+    "options": {"size": "M", "color": "Rust Orange"},
+    "price_adjustment": 20000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "S Black",
+    "sku": "AGI-TP-WS01-SBK",
+    "options": {"size": "S", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "M Black",
+    "sku": "AGI-TP-WS01-MBK",
+    "options": {"size": "M", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "L Black",
+    "sku": "AGI-TP-WS01-LBK",
+    "options": {"size": "L", "color": "Black"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "XL Black",
+    "sku": "AGI-TP-WS01-XLBK",
+    "options": {"size": "XL", "color": "Black"},
+    "price_adjustment": 20000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "S Navy",
+    "sku": "AGI-TP-WS01-SNV",
+    "options": {"size": "S", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "M Navy",
+    "sku": "AGI-TP-WS01-MNV",
+    "options": {"size": "M", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "L Navy",
+    "sku": "AGI-TP-WS01-LNV",
+    "options": {"size": "L", "color": "Navy"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "XL Navy",
+    "sku": "AGI-TP-WS01-XLNV",
+    "options": {"size": "XL", "color": "Navy"},
+    "price_adjustment": 20000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "track-pants-women-slim-fit-striped",
+    "name": "M Burgundy",
+    "sku": "AGI-TP-WS01-MBG",
+    "options": {"size": "M", "color": "Burgundy"},
+    "price_adjustment": 30000,
+    "stock_quantity": 24
+  }
+]

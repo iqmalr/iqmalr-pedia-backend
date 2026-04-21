@@ -1,0 +1,520 @@
+[
+  {
+    "product_slug": "chino-classic-slim-fit-pria",
+    "reviewer_email": "customer1832@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "chino-classic-slim-fit-pria",
+    "reviewer_email": "customer2476@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "chino-classic-slim-fit-pria",
+    "reviewer_email": "customer2582@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "chino-regular-fit-basic-pria",
+    "reviewer_email": "customer1212@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "celana-formal-wool-blend-pria",
+    "reviewer_email": "customer1413@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "cargo-pants-tactical-pria",
+    "reviewer_email": "customer1934@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "cargo-pants-tactical-pria",
+    "reviewer_email": "customer234@example.com",
+    "rating": 1,
+    "title": "Sangat mengecewakan",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "jogger-pants-cotton-premium-pria",
+    "reviewer_email": "customer905@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "slim-fit-denim-jeans-pria",
+    "reviewer_email": "customer2630@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "slim-fit-denim-jeans-pria",
+    "reviewer_email": "customer2505@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "dress-pants-formal-stretch-pria",
+    "reviewer_email": "customer1680@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "dress-pants-formal-stretch-pria",
+    "reviewer_email": "customer2018@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "suit-trousers-premium-wool-pria",
+    "reviewer_email": "customer1854@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "smart-casual-chino-pria",
+    "reviewer_email": "customer969@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "smart-casual-chino-pria",
+    "reviewer_email": "customer1412@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "smart-casual-chino-pria",
+    "reviewer_email": "customer422@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "relaxed-fit-jeans-pria",
+    "reviewer_email": "customer1941@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "relaxed-fit-jeans-pria",
+    "reviewer_email": "customer1350@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "straight-leg-chino-pria",
+    "reviewer_email": "customer2105@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "straight-leg-chino-pria",
+    "reviewer_email": "customer1941@example.com",
+    "rating": 5,
+    "title": "Super love!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "cargo-utility-pants-pria",
+    "reviewer_email": "customer1657@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "raw-selvedge-denim-pria",
+    "reviewer_email": "customer499@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "tapered-fit-jeans-pria",
+    "reviewer_email": "customer2223@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "tapered-fit-jeans-pria",
+    "reviewer_email": "customer1518@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "black-denim-slim-pria",
+    "reviewer_email": "customer2685@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "work-pants-heavy-duty-pria",
+    "reviewer_email": "customer2639@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "safety-cargo-pants-pria",
+    "reviewer_email": "customer2223@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "safety-cargo-pants-pria",
+    "reviewer_email": "customer1557@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Kualitas oke, pengiriman standar. Tidak ada masalah berarti."
+  },
+  {
+    "product_slug": "safety-cargo-pants-pria",
+    "reviewer_email": "customer257@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "utility-work-chino-pria",
+    "reviewer_email": "customer1970@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "utility-work-chino-pria",
+    "reviewer_email": "customer926@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "pleated-trousers-classic-pria",
+    "reviewer_email": "customer810@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "linen-blend-trousers-pria",
+    "reviewer_email": "customer858@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "linen-blend-trousers-pria",
+    "reviewer_email": "customer350@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "tech-fleece-jogger-pria",
+    "reviewer_email": "customer2491@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "ripstop-cargo-pants-pria",
+    "reviewer_email": "customer1231@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "ripstop-cargo-pants-pria",
+    "reviewer_email": "customer1887@example.com",
+    "rating": 4,
+    "title": "So far so good",
+    "comment": "Lumayan puas, kualitas sesuai harga. Semoga next bisa lebih cepat kirimnya."
+  },
+  {
+    "product_slug": "flat-front-dress-pants-pria",
+    "reviewer_email": "customer2476@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "performance-suit-pants-pria",
+    "reviewer_email": "customer1512@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "skinny-jeans-stretch-pria",
+    "reviewer_email": "customer2639@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "skinny-jeans-stretch-pria",
+    "reviewer_email": "customer762@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "bootcut-jeans-classic-pria",
+    "reviewer_email": "customer784@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "vintage-wash-denim-pria",
+    "reviewer_email": "customer29@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "grey-denim-tapered-pria",
+    "reviewer_email": "customer2410@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "grey-denim-tapered-pria",
+    "reviewer_email": "customer1659@example.com",
+    "rating": 2,
+    "title": "Kurang puas",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "multi-pocket-work-pants-pria",
+    "reviewer_email": "customer390@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "lightweight-field-pants-pria",
+    "reviewer_email": "customer560@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "lightweight-field-pants-pria",
+    "reviewer_email": "customer2645@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "lightweight-field-pants-pria",
+    "reviewer_email": "customer350@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "wide-leg-trousers-pria",
+    "reviewer_email": "customer2622@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "wide-leg-trousers-pria",
+    "reviewer_email": "customer2645@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "corduroy-pants-pria",
+    "reviewer_email": "customer1413@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "corduroy-pants-pria",
+    "reviewer_email": "customer1988@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "corduroy-pants-pria",
+    "reviewer_email": "customer1970@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Kualitas premium, harga bersahabat. Ga nyesel beli di sini."
+  },
+  {
+    "product_slug": "sweatpants-french-terry-pria",
+    "reviewer_email": "customer762@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "parachute-pants-nylon-pria",
+    "reviewer_email": "customer2562@example.com",
+    "rating": 5,
+    "title": "No complaint",
+    "comment": "Pengiriman cepat, packing aman. Recommended seller. Pasti repeat order."
+  },
+  {
+    "product_slug": "gabardine-trousers-formal-pria",
+    "reviewer_email": "customer195@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "gabardine-trousers-formal-pria",
+    "reviewer_email": "customer2356@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Kurang puas, bahan tidak sebagus yang diiklankan."
+  },
+  {
+    "product_slug": "travel-pants-wrinkle-free-pria",
+    "reviewer_email": "customer24@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "travel-pants-wrinkle-free-pria",
+    "reviewer_email": "customer167@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "travel-pants-wrinkle-free-pria",
+    "reviewer_email": "customer1299@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "flannel-lined-jeans-pria",
+    "reviewer_email": "customer604@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "flannel-lined-jeans-pria",
+    "reviewer_email": "customer1918@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "flannel-lined-jeans-pria",
+    "reviewer_email": "customer1342@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "color-block-chino-pria",
+    "reviewer_email": "customer1764@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "indigo-heritage-jeans-pria",
+    "reviewer_email": "customer2353@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "indigo-heritage-jeans-pria",
+    "reviewer_email": "customer1957@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Agak kecewa, produk tidak sesuai deskripsi. Semoga diperbaiki."
+  },
+  {
+    "product_slug": "stretch-twill-pants-pria",
+    "reviewer_email": "customer2353@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "stretch-twill-pants-pria",
+    "reviewer_email": "customer2379@example.com",
+    "rating": 4,
+    "title": "Good quality",
+    "comment": "Suka sama produknya, bahan oke. Cuma size agak berbeda dari ekspektasi."
+  },
+  {
+    "product_slug": "painter-pants-canvas-pria",
+    "reviewer_email": "customer2572@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "painter-pants-canvas-pria",
+    "reviewer_email": "customer1490@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "flex-waist-work-pants-pria",
+    "reviewer_email": "customer1569@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "flex-waist-work-pants-pria",
+    "reviewer_email": "customer405@example.com",
+    "rating": 4,
+    "title": "Lumayan bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "flex-waist-work-pants-pria",
+    "reviewer_email": "customer1657@example.com",
+    "rating": 5,
+    "title": "Best seller!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  }
+]

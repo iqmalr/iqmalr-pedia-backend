@@ -1,0 +1,394 @@
+[
+  {
+    "product_slug": "dumbbell-set-neoprene-1-10kg",
+    "reviewer_email": "customer1982@example.com",
+    "rating": 5,
+    "title": "Ga nyesel beli",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "dumbbell-set-neoprene-1-10kg",
+    "reviewer_email": "customer1329@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+    "reviewer_email": "customer2487@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "reviewer_email": "customer1709@example.com",
+    "rating": 5,
+    "title": "Bintang 5!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "reviewer_email": "customer880@example.com",
+    "rating": 2,
+    "title": "Tidak sesuai",
+    "comment": "Barang sih sampai, tapi kondisinya kurang memuaskan."
+  },
+  {
+    "product_slug": "resistance-band-set-5-tingkat",
+    "reviewer_email": "customer2599@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "reviewer_email": "customer595@example.com",
+    "rating": 4,
+    "title": "Bagus tapi...",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "reviewer_email": "customer1353@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "kettlebell-cast-iron-8kg",
+    "reviewer_email": "customer1049@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "jump-rope-speed-bearing-steel",
+    "reviewer_email": "customer2599@example.com",
+    "rating": 5,
+    "title": "Mantap banget!",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "pull-up-bar-doorway-heavy-duty",
+    "reviewer_email": "customer2041@example.com",
+    "rating": 3,
+    "title": "Cukuplah",
+    "comment": "Bisa lebih baik sih. Tapi untuk harganya ya wajar."
+  },
+  {
+    "product_slug": "pull-up-bar-doorway-heavy-duty",
+    "reviewer_email": "customer2683@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "pull-up-bar-doorway-heavy-duty",
+    "reviewer_email": "customer2021@example.com",
+    "rating": 3,
+    "title": "B aja",
+    "comment": "Kualitas rata-rata, nothing special. Mungkin coba yang lain next time."
+  },
+  {
+    "product_slug": "exercise-ball-anti-burst-65cm",
+    "reviewer_email": "customer931@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "foam-roller-high-density-eva",
+    "reviewer_email": "customer2634@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "foam-roller-high-density-eva",
+    "reviewer_email": "customer737@example.com",
+    "rating": 4,
+    "title": "Sesuai harga",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "push-up-bar-stand-ergonomic",
+    "reviewer_email": "customer1946@example.com",
+    "rating": 3,
+    "title": "Standar",
+    "comment": "Produknya okay, tapi ekspektasi saya lebih tinggi dari ini."
+  },
+  {
+    "product_slug": "push-up-bar-stand-ergonomic",
+    "reviewer_email": "customer2383@example.com",
+    "rating": 4,
+    "title": "Oke lah",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "ab-wheel-roller-dual-wide",
+    "reviewer_email": "customer565@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Secara keseluruhan bagus, cuma packaging bisa lebih rapi sedikit."
+  },
+  {
+    "product_slug": "ab-wheel-roller-dual-wide",
+    "reviewer_email": "customer1748@example.com",
+    "rating": 3,
+    "title": "Okay lah",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "battle-rope-polypropylene-12m",
+    "reviewer_email": "customer252@example.com",
+    "rating": 5,
+    "title": "Juara!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "adjustable-weight-bench-flat-incline",
+    "reviewer_email": "customer69@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Suka banget sama produknya! Bahan bagus, finishing rapi."
+  },
+  {
+    "product_slug": "adjustable-weight-bench-flat-incline",
+    "reviewer_email": "customer720@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "adjustable-weight-bench-flat-incline",
+    "reviewer_email": "customer1695@example.com",
+    "rating": 5,
+    "title": "Perfect!",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "barbell-set-olympic-20kg-standard",
+    "reviewer_email": "customer2053@example.com",
+    "rating": 1,
+    "title": "Jelek",
+    "comment": "Barang datang penyok, sangat kecewa. Packing asal-asalan."
+  },
+  {
+    "product_slug": "barbell-set-olympic-20kg-standard",
+    "reviewer_email": "customer2204@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "barbell-set-olympic-20kg-standard",
+    "reviewer_email": "customer654@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "medicine-ball-rubber-6kg",
+    "reviewer_email": "customer2509@example.com",
+    "rating": 4,
+    "title": "Cukup oke",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "speed-skipping-rope-aluminum-pro",
+    "reviewer_email": "customer384@example.com",
+    "rating": 5,
+    "title": "Kualitas top!",
+    "comment": "Top markotop! Barang bagus, harga oke, pengiriman cepat."
+  },
+  {
+    "product_slug": "gym-gloves-workout-full-finger",
+    "reviewer_email": "customer379@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  },
+  {
+    "product_slug": "gym-gloves-workout-full-finger",
+    "reviewer_email": "customer1735@example.com",
+    "rating": 5,
+    "title": "Terbaik di kelasnya",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "lifting-belt-nylon-quick-release",
+    "reviewer_email": "customer1047@example.com",
+    "rating": 2,
+    "title": "Agak kecewa",
+    "comment": "Kualitas kurang untuk harga segini. Harusnya bisa lebih baik."
+  },
+  {
+    "product_slug": "lifting-belt-nylon-quick-release",
+    "reviewer_email": "customer1755@example.com",
+    "rating": 2,
+    "title": "Mengecewakan",
+    "comment": "Tidak sesuai ekspektasi, warna beda dari foto. Agak kecewa."
+  },
+  {
+    "product_slug": "wrist-wraps-professional-45cm",
+    "reviewer_email": "customer2090@example.com",
+    "rating": 5,
+    "title": "Premium quality",
+    "comment": "Barang sesuai deskripsi, kualitas mantap! Packing juga rapi dan aman."
+  },
+  {
+    "product_slug": "wrist-wraps-professional-45cm",
+    "reviewer_email": "customer258@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Senang banget belanja di sini, barang selalu berkualitas."
+  },
+  {
+    "product_slug": "wrist-wraps-professional-45cm",
+    "reviewer_email": "customer1781@example.com",
+    "rating": 4,
+    "title": "Recommended",
+    "comment": "Kualitas bagus untuk harga segini. Minor aja, warna sedikit beda dari foto."
+  },
+  {
+    "product_slug": "ankle-weights-sand-filled-2kg-pair",
+    "reviewer_email": "customer610@example.com",
+    "rating": 5,
+    "title": "Sangat recommended!",
+    "comment": "Produk bagus, packing double bubble wrap, sampai aman tanpa cacat."
+  },
+  {
+    "product_slug": "suspension-trainer-home-system",
+    "reviewer_email": "customer1473@example.com",
+    "rating": 5,
+    "title": "Bagus banget sih ini",
+    "comment": "Bagus banget barangnya, sesuai foto. Seller fast response juga."
+  },
+  {
+    "product_slug": "suspension-trainer-home-system",
+    "reviewer_email": "customer481@example.com",
+    "rating": 4,
+    "title": "Hampir sempurna",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "suspension-trainer-home-system",
+    "reviewer_email": "customer2514@example.com",
+    "rating": 5,
+    "title": "100% recommended",
+    "comment": "Sangat puas dengan kualitasnya. Sudah rekomendasikan ke teman-teman."
+  },
+  {
+    "product_slug": "step-aerobics-platform-adjustable",
+    "reviewer_email": "customer1498@example.com",
+    "rating": 3,
+    "title": "Tidak spesial",
+    "comment": "Standar lah, sesuai harga. Ga lebih ga kurang."
+  },
+  {
+    "product_slug": "boxing-gloves-training-10oz",
+    "reviewer_email": "customer1164@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Barang sampai dengan selamat, kualitas sesuai harga. Terima kasih!"
+  },
+  {
+    "product_slug": "hand-gripper-adjustable-10-60kg",
+    "reviewer_email": "customer1275@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Udah beli berkali-kali, ga pernah mengecewakan. The best!"
+  },
+  {
+    "product_slug": "core-sliders-gliding-discs-dual-side",
+    "reviewer_email": "customer1735@example.com",
+    "rating": 3,
+    "title": "Meh",
+    "comment": "Tidak mengecewakan tapi juga tidak wah. Biasa aja."
+  },
+  {
+    "product_slug": "parallettes-wood-calisthenics-bars",
+    "reviewer_email": "customer1719@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Barang bagus, cuma agak lama prosesnya. Tapi worth it kok."
+  },
+  {
+    "product_slug": "parallettes-wood-calisthenics-bars",
+    "reviewer_email": "customer2694@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "doorway-chin-up-bar-multi-grip-pro",
+    "reviewer_email": "customer236@example.com",
+    "rating": 5,
+    "title": "Puas banget!",
+    "comment": "Sudah beli 2x, selalu puas. Worth every rupiah yang dikeluarkan."
+  },
+  {
+    "product_slug": "doorway-chin-up-bar-multi-grip-pro",
+    "reviewer_email": "customer1194@example.com",
+    "rating": 4,
+    "title": "Bagus, puas",
+    "comment": "Produknya oke, tapi pengiriman agak lama. Barang sih bagus."
+  },
+  {
+    "product_slug": "weight-plate-set-rubber-coated-20kg",
+    "reviewer_email": "customer1809@example.com",
+    "rating": 3,
+    "title": "Biasa aja",
+    "comment": "Biasa aja, tidak sesuai ekspektasi tapi juga tidak jelek."
+  },
+  {
+    "product_slug": "weight-plate-set-rubber-coated-20kg",
+    "reviewer_email": "customer2046@example.com",
+    "rating": 4,
+    "title": "Cukup memuaskan",
+    "comment": "Overall puas, barang sesuai. Cuma wish packing-nya lebih aman."
+  },
+  {
+    "product_slug": "plyometric-box-foam-3-in-1-soft",
+    "reviewer_email": "customer2509@example.com",
+    "rating": 4,
+    "title": "Worth the price",
+    "comment": "Produk sesuai deskripsi, harga masuk akal. Bisa lebih baik di packing."
+  },
+  {
+    "product_slug": "plyometric-box-foam-3-in-1-soft",
+    "reviewer_email": "customer1000@example.com",
+    "rating": 3,
+    "title": "Lumayan",
+    "comment": "Lumayan sih untuk harga segini. Tidak ada yang spesial."
+  },
+  {
+    "product_slug": "agility-ladder-speed-training-6-meter",
+    "reviewer_email": "customer1982@example.com",
+    "rating": 4,
+    "title": "Overall bagus",
+    "comment": "Bagus sih barangnya, tapi response seller agak lambat. Produk recommended."
+  },
+  {
+    "product_slug": "agility-ladder-speed-training-6-meter",
+    "reviewer_email": "customer1755@example.com",
+    "rating": 5,
+    "title": "Luar biasa!",
+    "comment": "Cepat sampai, barang sesuai. Seller terpercaya, langganan!"
+  },
+  {
+    "product_slug": "massage-gun-percussion-muscle-therapy",
+    "reviewer_email": "customer1748@example.com",
+    "rating": 5,
+    "title": "Sangat memuaskan",
+    "comment": "Produk original, kualitas terjamin. Recommended banget deh."
+  },
+  {
+    "product_slug": "massage-gun-percussion-muscle-therapy",
+    "reviewer_email": "customer2557@example.com",
+    "rating": 5,
+    "title": "Worth it!",
+    "comment": "Mantap jiwa! Ini sih wajib beli. Kualitas ga boong."
+  }
+]

@@ -1,0 +1,1042 @@
+[
+  {
+    "product_slug": "blackmores-multivitamin-harian-lengkap",
+    "name": "30 Kapsul",
+    "sku": "BLK-MV01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "blackmores-multivitamin-harian-lengkap",
+    "name": "60 Kapsul",
+    "sku": "BLK-MV01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 135000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "blackmores-multivitamin-harian-lengkap",
+    "name": "90 Kapsul",
+    "sku": "BLK-MV01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 270000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "blackmores-omega-3-fish-oil-1000mg",
+    "name": "30 Kapsul",
+    "sku": "BLK-OM03-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "blackmores-omega-3-fish-oil-1000mg",
+    "name": "60 Kapsul",
+    "sku": "BLK-OM03-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 160000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blackmores-omega-3-fish-oil-1000mg",
+    "name": "120 Kapsul",
+    "sku": "BLK-OM03-120C",
+    "options": {"variant": "120 Kapsul"},
+    "price_adjustment": 380000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "blackmores-vitamin-c-500mg-bioflavonoid",
+    "name": "30 Tablet",
+    "sku": "BLK-VC05-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "blackmores-vitamin-c-500mg-bioflavonoid",
+    "name": "60 Tablet",
+    "sku": "BLK-VC05-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 75000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "blackmores-vitamin-c-500mg-bioflavonoid",
+    "name": "150 Tablet",
+    "sku": "BLK-VC05-150T",
+    "options": {"variant": "150 Tablet"},
+    "price_adjustment": 240000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blackmores-vitamin-d3-1000iu-kalsium",
+    "name": "30 Kapsul",
+    "sku": "BLK-VD31-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "blackmores-vitamin-d3-1000iu-kalsium",
+    "name": "60 Kapsul",
+    "sku": "BLK-VD31-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 90000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "blackmores-vitamin-d3-1000iu-kalsium",
+    "name": "120 Kapsul",
+    "sku": "BLK-VD31-120C",
+    "options": {"variant": "120 Kapsul"},
+    "price_adjustment": 220000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "blackmores-evening-primrose-oil-1000mg",
+    "name": "30 Kapsul",
+    "sku": "BLK-EPO1-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "blackmores-evening-primrose-oil-1000mg",
+    "name": "60 Kapsul",
+    "sku": "BLK-EPO1-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 145000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blackmores-evening-primrose-oil-1000mg",
+    "name": "90 Kapsul",
+    "sku": "BLK-EPO1-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 280000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "blackmores-calcium-magnesium-zinc-d3",
+    "name": "30 Tablet",
+    "sku": "BLK-CMZD-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "blackmores-calcium-magnesium-zinc-d3",
+    "name": "60 Tablet",
+    "sku": "BLK-CMZD-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 130000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "blackmores-calcium-magnesium-zinc-d3",
+    "name": "120 Tablet",
+    "sku": "BLK-CMZD-120T",
+    "options": {"variant": "120 Tablet"},
+    "price_adjustment": 310000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "blackmores-vitamin-e-500iu-natural",
+    "name": "30 Kapsul",
+    "sku": "BLK-VE50-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "blackmores-vitamin-e-500iu-natural",
+    "name": "60 Kapsul",
+    "sku": "BLK-VE50-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 110000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "blackmores-vitamin-e-500iu-natural",
+    "name": "100 Kapsul",
+    "sku": "BLK-VE50-100C",
+    "options": {"variant": "100 Kapsul"},
+    "price_adjustment": 240000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "hemofarm-joint-care-glucosamine-chondroitin",
+    "name": "30 Tablet",
+    "sku": "HMF-JC01-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "hemofarm-joint-care-glucosamine-chondroitin",
+    "name": "60 Tablet",
+    "sku": "HMF-JC01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 150000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "hemofarm-joint-care-glucosamine-chondroitin",
+    "name": "90 Tablet",
+    "sku": "HMF-JC01-90T",
+    "options": {"variant": "90 Tablet"},
+    "price_adjustment": 290000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "hemofarm-c1000-vitamin-c-slow-release",
+    "name": "10 Tablet",
+    "sku": "HMF-VC10-10T",
+    "options": {"variant": "10 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 65
+  },
+  {
+    "product_slug": "hemofarm-c1000-vitamin-c-slow-release",
+    "name": "30 Tablet",
+    "sku": "HMF-VC10-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 55000,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "hemofarm-c1000-vitamin-c-slow-release",
+    "name": "60 Tablet",
+    "sku": "HMF-VC10-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 130000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "hemofarm-energy-boost-b-complex-ginseng",
+    "name": "10 Kapsul",
+    "sku": "HMF-EB01-10C",
+    "options": {"variant": "10 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 70
+  },
+  {
+    "product_slug": "hemofarm-energy-boost-b-complex-ginseng",
+    "name": "30 Kapsul",
+    "sku": "HMF-EB01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 60000,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "hemofarm-energy-boost-b-complex-ginseng",
+    "name": "60 Kapsul",
+    "sku": "HMF-EB01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 140000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "hemofarm-perfect-skin-collagen-vit-c",
+    "name": "30 Kapsul",
+    "sku": "HMF-PS01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "hemofarm-perfect-skin-collagen-vit-c",
+    "name": "60 Kapsul",
+    "sku": "HMF-PS01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 80000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "hemofarm-sleep-well-melatonin-valerian",
+    "name": "10 Tablet",
+    "sku": "HMF-SW01-10T",
+    "options": {"variant": "10 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "hemofarm-sleep-well-melatonin-valerian",
+    "name": "30 Tablet",
+    "sku": "HMF-SW01-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 65000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "hemofarm-sleep-well-melatonin-valerian",
+    "name": "60 Tablet",
+    "sku": "HMF-SW01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 150000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "hemofarm-liver-detox-milk-thistle-artichoke",
+    "name": "30 Kapsul",
+    "sku": "HMF-LD01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "hemofarm-liver-detox-milk-thistle-artichoke",
+    "name": "60 Kapsul",
+    "sku": "HMF-LD01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 95000,
+    "stock_quantity": 33
+  },
+  {
+    "product_slug": "whey-protein-isolate-90-pure-chocolate",
+    "name": "500g",
+    "sku": "TSF-WPI01-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 0,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "whey-protein-isolate-90-pure-chocolate",
+    "name": "1kg",
+    "sku": "TSF-WPI01-1KG",
+    "options": {"weight": "1kg"},
+    "price_adjustment": 280000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "whey-protein-isolate-90-pure-chocolate",
+    "name": "2kg",
+    "sku": "TSF-WPI01-2KG",
+    "options": {"weight": "2kg"},
+    "price_adjustment": 580000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "whey-protein-concentrate-80-vanilla-cream",
+    "name": "500g",
+    "sku": "TSF-WPC02-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "whey-protein-concentrate-80-vanilla-cream",
+    "name": "1kg",
+    "sku": "TSF-WPC02-1KG",
+    "options": {"weight": "1kg"},
+    "price_adjustment": 220000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "whey-protein-concentrate-80-vanilla-cream",
+    "name": "2kg",
+    "sku": "TSF-WPC02-2KG",
+    "options": {"weight": "2kg"},
+    "price_adjustment": 450000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "mass-gainer-high-calorie-1200kcal-banana",
+    "name": "1kg",
+    "sku": "TSF-MG01-1KG",
+    "options": {"weight": "1kg"},
+    "price_adjustment": 0,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "mass-gainer-high-calorie-1200kcal-banana",
+    "name": "3kg",
+    "sku": "TSF-MG01-3KG",
+    "options": {"weight": "3kg"},
+    "price_adjustment": 280000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "mass-gainer-high-calorie-1200kcal-banana",
+    "name": "6kg",
+    "sku": "TSF-MG01-6KG",
+    "options": {"weight": "6kg"},
+    "price_adjustment": 520000,
+    "stock_quantity": 12
+  },
+  {
+    "product_slug": "bcaa-2-1-1-instantized-watermelon",
+    "name": "200g",
+    "sku": "TSF-BAA01-200G",
+    "options": {"weight": "200g"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "bcaa-2-1-1-instantized-watermelon",
+    "name": "400g",
+    "sku": "TSF-BAA01-400G",
+    "options": {"weight": "400g"},
+    "price_adjustment": 90000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "creatine-monohydrate-micronized-3000mg",
+    "name": "100g",
+    "sku": "TSF-CM01-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "creatine-monohydrate-micronized-3000mg",
+    "name": "300g",
+    "sku": "TSF-CM01-300G",
+    "options": {"weight": "300g"},
+    "price_adjustment": 75000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "creatine-monohydrate-micronized-3000mg",
+    "name": "500g",
+    "sku": "TSF-CM01-500G",
+    "options": {"weight": "500g"},
+    "price_adjustment": 140000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "l-carnitine-liquid-3000mg-fat-burner-lemon",
+    "name": "300ml",
+    "sku": "TSF-LC01-300ML",
+    "options": {"weight": "300ml"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "l-carnitine-liquid-3000mg-fat-burner-lemon",
+    "name": "500ml",
+    "sku": "TSF-LC01-500ML",
+    "options": {"weight": "500ml"},
+    "price_adjustment": 85000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "pre-workout-explosive-energy-blue-raspberry",
+    "name": "200g",
+    "sku": "TSF-PW01-200G",
+    "options": {"weight": "200g"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "pre-workout-explosive-energy-blue-raspberry",
+    "name": "400g",
+    "sku": "TSF-PW01-400G",
+    "options": {"weight": "400g"},
+    "price_adjustment": 100000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "glutamine-powder-recovery-5000mg-unflavored",
+    "name": "100g",
+    "sku": "TSF-GN01-100G",
+    "options": {"weight": "100g"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "glutamine-powder-recovery-5000mg-unflavored",
+    "name": "300g",
+    "sku": "TSF-GN01-300G",
+    "options": {"weight": "300g"},
+    "price_adjustment": 70000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "zma-zinc-magnesium-aspartate-sleep-recovery",
+    "name": "60 Kapsul",
+    "sku": "TSF-ZM01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "zma-zinc-magnesium-aspartate-sleep-recovery",
+    "name": "90 Kapsul",
+    "sku": "TSF-ZM01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 60000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "natures-health-spirulina-500mg-superfood",
+    "name": "60 Tablet",
+    "sku": "NHT-SP01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "natures-health-spirulina-500mg-superfood",
+    "name": "120 Tablet",
+    "sku": "NHT-SP01-120T",
+    "options": {"variant": "120 Tablet"},
+    "price_adjustment": 75000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "natures-health-spirulina-500mg-superfood",
+    "name": "200 Tablet",
+    "sku": "NHT-SP01-200T",
+    "options": {"variant": "200 Tablet"},
+    "price_adjustment": 170000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "natures-health-chlorella-broken-cell-wall",
+    "name": "60 Tablet",
+    "sku": "NHT-CH01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "natures-health-chlorella-broken-cell-wall",
+    "name": "120 Tablet",
+    "sku": "NHT-CH01-120T",
+    "options": {"variant": "120 Tablet"},
+    "price_adjustment": 88000,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "natures-health-chlorella-broken-cell-wall",
+    "name": "200 Tablet",
+    "sku": "NHT-CH01-200T",
+    "options": {"variant": "200 Tablet"},
+    "price_adjustment": 195000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "natures-health-garlic-extract-odorless-1000mg",
+    "name": "30 Kapsul",
+    "sku": "NHT-GA01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "natures-health-garlic-extract-odorless-1000mg",
+    "name": "60 Kapsul",
+    "sku": "NHT-GA01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 60000,
+    "stock_quantity": 43
+  },
+  {
+    "product_slug": "natures-health-garlic-extract-odorless-1000mg",
+    "name": "100 Kapsul",
+    "sku": "NHT-GA01-100C",
+    "options": {"variant": "100 Kapsul"},
+    "price_adjustment": 145000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "natures-health-grape-seed-extract-opc-95",
+    "name": "30 Kapsul",
+    "sku": "NHT-GS01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "natures-health-grape-seed-extract-opc-95",
+    "name": "60 Kapsul",
+    "sku": "NHT-GS01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 105000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "natures-health-grape-seed-extract-opc-95",
+    "name": "90 Kapsul",
+    "sku": "NHT-GS01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 210000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "natures-health-bilberry-extract-vision-support",
+    "name": "30 Kapsul",
+    "sku": "NHT-BB01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "natures-health-bilberry-extract-vision-support",
+    "name": "60 Kapsul",
+    "sku": "NHT-BB01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 90000,
+    "stock_quantity": 33
+  },
+  {
+    "product_slug": "natures-health-turmeric-curcumin-95-piperine",
+    "name": "30 Kapsul",
+    "sku": "NHT-TC01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "natures-health-turmeric-curcumin-95-piperine",
+    "name": "60 Kapsul",
+    "sku": "NHT-TC01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 80000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "natures-health-turmeric-curcumin-95-piperine",
+    "name": "90 Kapsul",
+    "sku": "NHT-TC01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 170000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "natures-health-green-tea-extract-egcg-fat-metabolism",
+    "name": "30 Kapsul",
+    "sku": "NHT-GT01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "natures-health-green-tea-extract-egcg-fat-metabolism",
+    "name": "60 Kapsul",
+    "sku": "NHT-GT01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 70000,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "natures-health-green-tea-extract-egcg-fat-metabolism",
+    "name": "100 Kapsul",
+    "sku": "NHT-GT01-100C",
+    "options": {"variant": "100 Kapsul"},
+    "price_adjustment": 160000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "natures-health-probiotic-50-billion-cfu-10-strains",
+    "name": "30 Kapsul",
+    "sku": "NHT-PB01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "natures-health-probiotic-50-billion-cfu-10-strains",
+    "name": "60 Kapsul",
+    "sku": "NHT-PB01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 130000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "natures-health-apple-cider-vinegar-capsules-mother",
+    "name": "30 Kapsul",
+    "sku": "NHT-AC01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 55
+  },
+  {
+    "product_slug": "natures-health-apple-cider-vinegar-capsules-mother",
+    "name": "60 Kapsul",
+    "sku": "NHT-AC01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 55000,
+    "stock_quantity": 45
+  },
+  {
+    "product_slug": "natures-health-apple-cider-vinegar-capsules-mother",
+    "name": "120 Kapsul",
+    "sku": "NHT-AC01-120C",
+    "options": {"variant": "120 Kapsul"},
+    "price_adjustment": 135000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "wellness-lab-mens-multivitamin-daily-complete",
+    "name": "30 Tablet",
+    "sku": "WLB-MM01-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "wellness-lab-mens-multivitamin-daily-complete",
+    "name": "60 Tablet",
+    "sku": "WLB-MM01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 120000,
+    "stock_quantity": 35
+  },
+  {
+    "product_slug": "wellness-lab-mens-multivitamin-daily-complete",
+    "name": "90 Tablet",
+    "sku": "WLB-MM01-90T",
+    "options": {"variant": "90 Tablet"},
+    "price_adjustment": 245000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "wellness-lab-womens-multivitamin-iron-folic-acid",
+    "name": "30 Tablet",
+    "sku": "WLB-WM01-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "wellness-lab-womens-multivitamin-iron-folic-acid",
+    "name": "60 Tablet",
+    "sku": "WLB-WM01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 130000,
+    "stock_quantity": 33
+  },
+  {
+    "product_slug": "wellness-lab-womens-multivitamin-iron-folic-acid",
+    "name": "90 Tablet",
+    "sku": "WLB-WM01-90T",
+    "options": {"variant": "90 Tablet"},
+    "price_adjustment": 260000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "wellness-lab-kids-multivitamin-gummy-bear",
+    "name": "30 Gummy",
+    "sku": "WLB-KM01-30G",
+    "options": {"variant": "30 Gummy"},
+    "price_adjustment": 0,
+    "stock_quantity": 58
+  },
+  {
+    "product_slug": "wellness-lab-kids-multivitamin-gummy-bear",
+    "name": "60 Gummy",
+    "sku": "WLB-KM01-60G",
+    "options": {"variant": "60 Gummy"},
+    "price_adjustment": 70000,
+    "stock_quantity": 48
+  },
+  {
+    "product_slug": "wellness-lab-prenatal-dha-folic-acid-iron-plus",
+    "name": "30 Kapsul",
+    "sku": "WLB-PN01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "wellness-lab-prenatal-dha-folic-acid-iron-plus",
+    "name": "60 Kapsul",
+    "sku": "WLB-PN01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 145000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "wellness-lab-prenatal-dha-folic-acid-iron-plus",
+    "name": "90 Kapsul",
+    "sku": "WLB-PN01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 290000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "wellness-lab-senior-50-one-daily-multivitamin",
+    "name": "30 Tablet",
+    "sku": "WLB-SR01-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "wellness-lab-senior-50-one-daily-multivitamin",
+    "name": "60 Tablet",
+    "sku": "WLB-SR01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 115000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "wellness-lab-senior-50-one-daily-multivitamin",
+    "name": "90 Tablet",
+    "sku": "WLB-SR01-90T",
+    "options": {"variant": "90 Tablet"},
+    "price_adjustment": 235000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "wellness-lab-hair-skin-nails-biotin-collagen",
+    "name": "30 Kapsul",
+    "sku": "WLB-HSN01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 46
+  },
+  {
+    "product_slug": "wellness-lab-hair-skin-nails-biotin-collagen",
+    "name": "60 Kapsul",
+    "sku": "WLB-HSN01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 95000,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "wellness-lab-hair-skin-nails-biotin-collagen",
+    "name": "90 Kapsul",
+    "sku": "WLB-HSN01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 195000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "wellness-lab-immune-defense-vitamin-c-d-zinc",
+    "name": "30 Tablet",
+    "sku": "WLB-ID01-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 52
+  },
+  {
+    "product_slug": "wellness-lab-immune-defense-vitamin-c-d-zinc",
+    "name": "60 Tablet",
+    "sku": "WLB-ID01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 85000,
+    "stock_quantity": 43
+  },
+  {
+    "product_slug": "wellness-lab-brain-focus-omega-3-dha-ginkgo",
+    "name": "30 Kapsul",
+    "sku": "WLB-BF01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 34
+  },
+  {
+    "product_slug": "wellness-lab-brain-focus-omega-3-dha-ginkgo",
+    "name": "60 Kapsul",
+    "sku": "WLB-BF01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 140000,
+    "stock_quantity": 26
+  },
+  {
+    "product_slug": "wellness-lab-brain-focus-omega-3-dha-ginkgo",
+    "name": "90 Kapsul",
+    "sku": "WLB-BF01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 285000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "wellness-lab-bone-strength-calcium-d3-k2-magnesium",
+    "name": "30 Tablet",
+    "sku": "WLB-BS01-30T",
+    "options": {"variant": "30 Tablet"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "wellness-lab-bone-strength-calcium-d3-k2-magnesium",
+    "name": "60 Tablet",
+    "sku": "WLB-BS01-60T",
+    "options": {"variant": "60 Tablet"},
+    "price_adjustment": 110000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "wellness-lab-bone-strength-calcium-d3-k2-magnesium",
+    "name": "120 Tablet",
+    "sku": "WLB-BS01-120T",
+    "options": {"variant": "120 Tablet"},
+    "price_adjustment": 260000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "wellness-lab-energy-complex-coq10-b12-iron",
+    "name": "30 Kapsul",
+    "sku": "WLB-EC01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 38
+  },
+  {
+    "product_slug": "wellness-lab-energy-complex-coq10-b12-iron",
+    "name": "60 Kapsul",
+    "sku": "WLB-EC01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 100000,
+    "stock_quantity": 30
+  },
+  {
+    "product_slug": "wellness-lab-energy-complex-coq10-b12-iron",
+    "name": "90 Kapsul",
+    "sku": "WLB-EC01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 210000,
+    "stock_quantity": 22
+  },
+  {
+    "product_slug": "blackmores-pregnancy-breastfeeding-gold",
+    "name": "30 Kapsul",
+    "sku": "BLK-PBG1-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "blackmores-pregnancy-breastfeeding-gold",
+    "name": "60 Kapsul",
+    "sku": "BLK-PBG1-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 165000,
+    "stock_quantity": 25
+  },
+  {
+    "product_slug": "blackmores-pregnancy-breastfeeding-gold",
+    "name": "90 Kapsul",
+    "sku": "BLK-PBG1-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 330000,
+    "stock_quantity": 18
+  },
+  {
+    "product_slug": "blackmores-superkids-brain-omega-chewable",
+    "name": "30 Chewable",
+    "sku": "BLK-SKB1-30CH",
+    "options": {"variant": "30 Chewable"},
+    "price_adjustment": 0,
+    "stock_quantity": 50
+  },
+  {
+    "product_slug": "blackmores-superkids-brain-omega-chewable",
+    "name": "60 Chewable",
+    "sku": "BLK-SKB1-60CH",
+    "options": {"variant": "60 Chewable"},
+    "price_adjustment": 95000,
+    "stock_quantity": 42
+  },
+  {
+    "product_slug": "hemofarm-beauty-glow-hyaluronic-acid-astaxanthin",
+    "name": "30 Kapsul",
+    "sku": "HMF-BG01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 44
+  },
+  {
+    "product_slug": "hemofarm-beauty-glow-hyaluronic-acid-astaxanthin",
+    "name": "60 Kapsul",
+    "sku": "HMF-BG01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 90000,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "casein-protein-micellar-night-time-chocolate",
+    "name": "450g",
+    "sku": "TSF-CN01-450G",
+    "options": {"weight": "450g"},
+    "price_adjustment": 0,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "casein-protein-micellar-night-time-chocolate",
+    "name": "900g",
+    "sku": "TSF-CN01-900G",
+    "options": {"weight": "900g"},
+    "price_adjustment": 240000,
+    "stock_quantity": 24
+  },
+  {
+    "product_slug": "casein-protein-micellar-night-time-chocolate",
+    "name": "1.8kg",
+    "sku": "TSF-CN01-18KG",
+    "options": {"weight": "1.8kg"},
+    "price_adjustment": 480000,
+    "stock_quantity": 15
+  },
+  {
+    "product_slug": "isolate-whey-hydrolyzed-zero-carb-strawberry",
+    "name": "450g",
+    "sku": "TSF-HW01-450G",
+    "options": {"weight": "450g"},
+    "price_adjustment": 0,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "isolate-whey-hydrolyzed-zero-carb-strawberry",
+    "name": "900g",
+    "sku": "TSF-HW01-900G",
+    "options": {"weight": "900g"},
+    "price_adjustment": 310000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "natures-health-ashwagandha-ksm-66-stress-relief",
+    "name": "30 Kapsul",
+    "sku": "NHT-AW01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 36
+  },
+  {
+    "product_slug": "natures-health-ashwagandha-ksm-66-stress-relief",
+    "name": "60 Kapsul",
+    "sku": "NHT-AW01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 110000,
+    "stock_quantity": 28
+  },
+  {
+    "product_slug": "natures-health-ashwagandha-ksm-66-stress-relief",
+    "name": "90 Kapsul",
+    "sku": "NHT-AW01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 230000,
+    "stock_quantity": 20
+  },
+  {
+    "product_slug": "natures-health-maca-root-black-peruvian-energy-libido",
+    "name": "30 Kapsul",
+    "sku": "NHT-MC01-30C",
+    "options": {"variant": "30 Kapsul"},
+    "price_adjustment": 0,
+    "stock_quantity": 40
+  },
+  {
+    "product_slug": "natures-health-maca-root-black-peruvian-energy-libido",
+    "name": "60 Kapsul",
+    "sku": "NHT-MC01-60C",
+    "options": {"variant": "60 Kapsul"},
+    "price_adjustment": 95000,
+    "stock_quantity": 32
+  },
+  {
+    "product_slug": "natures-health-maca-root-black-peruvian-energy-libido",
+    "name": "90 Kapsul",
+    "sku": "NHT-MC01-90C",
+    "options": {"variant": "90 Kapsul"},
+    "price_adjustment": 200000,
+    "stock_quantity": 24
+  }
+]

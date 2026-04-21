@@ -1,0 +1,2330 @@
+[
+  {
+    "customer_email": "customer1866@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 89000
+      },
+      {
+        "product_slug": "kaos-orange-coral-vibrant-energy",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1866",
+      "phone": "088608692308",
+      "address_line1": "Jl. Merdeka No. 21 RT 01/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2328@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 89000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2328",
+      "phone": "083259048188",
+      "address_line1": "Jl. Diponegoro No. 28 RT 07/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer363@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-polos-putih-basic-cotton-combed-30s",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 89000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 363",
+      "phone": "086629155961",
+      "address_line1": "Jl. Cendrawasih No. 123 RT 05/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer342@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-polos-hitam-premium-soft-touch",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 342",
+      "phone": "082278226408",
+      "address_line1": "Jl. Cendrawasih No. 67 RT 03/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2454@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-polos-hitam-premium-soft-touch",
+        "variant_name": "Size S",
+        "quantity": 2,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2454",
+      "phone": "083572633201",
+      "address_line1": "Jl. Kartini No. 167 RT 05/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer383@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-polos-hitam-premium-soft-touch",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 95000
+      },
+      {
+        "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 109000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 383",
+      "phone": "083154969021",
+      "address_line1": "Jl. Dahlia No. 77 RT 02/RW 05",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1915@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+        "variant_name": "Size L",
+        "quantity": 2,
+        "price": 92000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1915",
+      "phone": "081840665534",
+      "address_line1": "Jl. Merdeka No. 13 RT 09/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2308@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 92000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2308",
+      "phone": "086556047435",
+      "address_line1": "Jl. Rambutan No. 146 RT 01/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2606@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-navy-blue-classic-essential",
+        "variant_name": "Size XL",
+        "quantity": 2,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2606",
+      "phone": "082142838135",
+      "address_line1": "Jl. Pemuda No. 84 RT 05/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1499@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-navy-blue-classic-essential",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 89000
+      },
+      {
+        "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+        "variant_name": "Size XL",
+        "quantity": 2,
+        "price": 102000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1499",
+      "phone": "089930141767",
+      "address_line1": "Jl. Mawar No. 190 RT 08/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer525@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-merah-maroon-deep-rich-color",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 92000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 525",
+      "phone": "088056413877",
+      "address_line1": "Jl. Sudirman No. 14 RT 08/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1013@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-merah-maroon-deep-rich-color",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 112000
+      },
+      {
+        "product_slug": "kaos-biru-denim-indigo-washed-look",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1013",
+      "phone": "082612021723",
+      "address_line1": "Jl. Sudirman No. 130 RT 03/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2145@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-merah-maroon-deep-rich-color",
+        "variant_name": "Size M",
+        "quantity": 2,
+        "price": 92000
+      },
+      {
+        "product_slug": "kaos-abu-abu-muda-heather-grey-casual",
+        "variant_name": "Size XL",
+        "quantity": 2,
+        "price": 102000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2145",
+      "phone": "086960842162",
+      "address_line1": "Jl. Sudirman No. 132 RT 04/RW 02",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1302@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-hijau-army-olive-drab-military-style",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 98000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1302",
+      "phone": "089711149116",
+      "address_line1": "Jl. Thamrin No. 110 RT 05/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer587@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+        "variant_name": "Size XL",
+        "quantity": 2,
+        "price": 102000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 587",
+      "phone": "086465113152",
+      "address_line1": "Jl. Gatot Subroto No. 16 RT 10/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer829@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 92000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 829",
+      "phone": "085870629186",
+      "address_line1": "Jl. Pemuda No. 108 RT 10/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer391@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 102000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 391",
+      "phone": "082612403128",
+      "address_line1": "Jl. Diponegoro No. 63 RT 05/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1773@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-biru-denim-indigo-washed-look",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1773",
+      "phone": "086647355490",
+      "address_line1": "Jl. Gatot Subroto No. 200 RT 05/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1325@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-biru-denim-indigo-washed-look",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 119000
+      },
+      {
+        "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 205000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1325",
+      "phone": "085389235021",
+      "address_line1": "Jl. Flamboyan No. 173 RT 02/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2653@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-biru-denim-indigo-washed-look",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2653",
+      "phone": "089558961502",
+      "address_line1": "Jl. Rambutan No. 137 RT 04/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1144@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1144",
+      "phone": "083036178966",
+      "address_line1": "Jl. Mawar No. 71 RT 08/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1693@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 115000
+      },
+      {
+        "product_slug": "kemeja-linen-putih-summer-breathable",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1693",
+      "phone": "086251054151",
+      "address_line1": "Jl. Kartini No. 27 RT 06/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1683@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pink-dusty-pastel-soft-aesthetic",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1683",
+      "phone": "088567882729",
+      "address_line1": "Jl. Mawar No. 145 RT 08/RW 02",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer990@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-orange-coral-vibrant-energy",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 95000
+      },
+      {
+        "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 990",
+      "phone": "081981561163",
+      "address_line1": "Jl. Rambutan No. 194 RT 07/RW 03",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2304@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-ungu-royal-purple-luxury-tone",
+        "variant_name": "Size M",
+        "quantity": 2,
+        "price": 98000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2304",
+      "phone": "089093893565",
+      "address_line1": "Jl. Mangga No. 181 RT 10/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2466@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 105000
+      },
+      {
+        "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2466",
+      "phone": "084369852974",
+      "address_line1": "Jl. Merdeka No. 151 RT 09/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer666@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-tosca-teal-fresh-tropical-vibe",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 115000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 666",
+      "phone": "084275164010",
+      "address_line1": "Jl. Sudirman No. 194 RT 08/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer157@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 109000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 157",
+      "phone": "084606798024",
+      "address_line1": "Jl. Rambutan No. 24 RT 06/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1742@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 109000
+      },
+      {
+        "product_slug": "kaos-raglan-3-4-baseball-sleeve-sporty",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 118000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1742",
+      "phone": "085936627530",
+      "address_line1": "Jl. Imam Bonjol No. 123 RT 06/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1274@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pocket-putih-chest-pocket-detail",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 119000
+      },
+      {
+        "product_slug": "kaos-biru-denim-indigo-washed-look",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1274",
+      "phone": "085049581634",
+      "address_line1": "Jl. Sudirman No. 11 RT 04/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer641@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-graphic-typography-bold-statement-black",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 129000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 641",
+      "phone": "085797237257",
+      "address_line1": "Jl. Pahlawan No. 189 RT 01/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2456@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-graphic-typography-bold-statement-black",
+        "variant_name": "Size XXL",
+        "quantity": 2,
+        "price": 149000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2456",
+      "phone": "089140045861",
+      "address_line1": "Jl. Pemuda No. 190 RT 07/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer75@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-graphic-typography-bold-statement-black",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 129000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 75",
+      "phone": "083401079061",
+      "address_line1": "Jl. Melati No. 70 RT 04/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer520@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 520",
+      "phone": "086490551734",
+      "address_line1": "Jl. Thamrin No. 59 RT 04/RW 04",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1933@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1933",
+      "phone": "083078473060",
+      "address_line1": "Jl. Kenanga No. 68 RT 01/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2532@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-striping-horizontal-navy-white-nautical",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 205000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2532",
+      "phone": "086988014198",
+      "address_line1": "Jl. Imam Bonjol No. 95 RT 06/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1878@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 129000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1878",
+      "phone": "083932738499",
+      "address_line1": "Jl. Veteran No. 122 RT 01/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer174@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 174",
+      "phone": "087528669223",
+      "address_line1": "Jl. Pahlawan No. 34 RT 08/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1637@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-v-neck-putih-slim-fit-basic",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 105000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1637",
+      "phone": "087939443539",
+      "address_line1": "Jl. Anggrek No. 174 RT 08/RW 04",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer85@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-henley-3-button-grey-marl-classic",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 85",
+      "phone": "086259228026",
+      "address_line1": "Jl. Melati No. 118 RT 02/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1237@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-henley-3-button-grey-marl-classic",
+        "variant_name": "Size XXL",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1237",
+      "phone": "086063464631",
+      "address_line1": "Jl. Imam Bonjol No. 54 RT 01/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2476@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-henley-3-button-grey-marl-classic",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2476",
+      "phone": "085020934057",
+      "address_line1": "Jl. Anggrek No. 161 RT 06/RW 03",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1862@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 139000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1862",
+      "phone": "088783275856",
+      "address_line1": "Jl. Veteran No. 187 RT 05/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2169@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-tie-dye-spiral-pattern-multicolor",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 139000
+      },
+      {
+        "product_slug": "kemeja-linen-putih-summer-breathable",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2169",
+      "phone": "083557479197",
+      "address_line1": "Jl. Pemuda No. 29 RT 09/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1795@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-long-sleeve-white-thermal-base-layer",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "kemeja-oxford-biru-muda-sky-blue-preppy",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1795",
+      "phone": "089569519409",
+      "address_line1": "Jl. Kartini No. 50 RT 02/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer914@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-linen-putih-summer-breathable",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 914",
+      "phone": "081477988529",
+      "address_line1": "Jl. Rambutan No. 133 RT 06/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer389@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-linen-putih-summer-breathable",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 389",
+      "phone": "088509643883",
+      "address_line1": "Jl. Melati No. 157 RT 06/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1999@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-linen-beige-natural-earth-tone",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1999",
+      "phone": "083334419990",
+      "address_line1": "Jl. Rambutan No. 72 RT 01/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2502@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-linen-beige-natural-earth-tone",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2502",
+      "phone": "082262960336",
+      "address_line1": "Jl. Anggrek No. 19 RT 10/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer865@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-linen-beige-natural-earth-tone",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 255000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 865",
+      "phone": "085959977564",
+      "address_line1": "Jl. Flamboyan No. 26 RT 10/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer631@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-chambray-biru-denim-light-casual",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 215000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 631",
+      "phone": "084700650402",
+      "address_line1": "Jl. Diponegoro No. 66 RT 03/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2481@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-flanel-hitam-grey-plaid-classic",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 195000
+      },
+      {
+        "product_slug": "kemeja-ghingham-check-mini-pattern-navy",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 228000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2481",
+      "phone": "081779428133",
+      "address_line1": "Jl. Kartini No. 71 RT 09/RW 03",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2401@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-flanel-hitam-grey-plaid-classic",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2401",
+      "phone": "082231339500",
+      "address_line1": "Jl. Cendrawasih No. 119 RT 10/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer302@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-flanel-merah-burgundy-check-warm",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 199000
+      },
+      {
+        "product_slug": "kemeja-short-sleeve-casual-white-everyday",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 302",
+      "phone": "085602004857",
+      "address_line1": "Jl. Flamboyan No. 181 RT 06/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer803@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-oxford-putih-solid-versatile",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 225000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 803",
+      "phone": "081908685643",
+      "address_line1": "Jl. Gatot Subroto No. 106 RT 05/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1615@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-oxford-biru-muda-sky-blue-preppy",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1615",
+      "phone": "085971728075",
+      "address_line1": "Jl. Melati No. 75 RT 05/RW 01",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1707@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-cuban-collar-batik-print-modern",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1707",
+      "phone": "088220333720",
+      "address_line1": "Jl. Mangga No. 38 RT 01/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer884@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-cuban-collar-floral-tropical-resort",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 265000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 884",
+      "phone": "083079649490",
+      "address_line1": "Jl. Pahlawan No. 63 RT 08/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer1865@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-corduroy-coklat-tan-vintage-retro",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1865",
+      "phone": "081030893737",
+      "address_line1": "Jl. Imam Bonjol No. 54 RT 10/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2321@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-corduroy-coklat-tan-vintage-retro",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2321",
+      "phone": "085213064994",
+      "address_line1": "Jl. Ahmad Yani No. 106 RT 03/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer596@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-corduroy-coklat-tan-vintage-retro",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 285000
+      },
+      {
+        "product_slug": "kemeja-denim-shirt-indigo-medium-wash",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 268000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 596",
+      "phone": "086561983394",
+      "address_line1": "Jl. Gatot Subroto No. 28 RT 08/RW 02",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1427@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-seersucker-stripe-putih-navy-prep",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 248000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1427",
+      "phone": "084401834562",
+      "address_line1": "Jl. Pemuda No. 119 RT 02/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1781@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-seersucker-stripe-putih-navy-prep",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 248000
+      },
+      {
+        "product_slug": "kemeja-corduroy-coklat-tan-vintage-retro",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 285000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1781",
+      "phone": "084793289645",
+      "address_line1": "Jl. Mangga No. 29 RT 09/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer556@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-denim-shirt-indigo-medium-wash",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 268000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 556",
+      "phone": "083934700415",
+      "address_line1": "Jl. Sudirman No. 197 RT 07/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer378@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-twill-khaki-utility-work-wear",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 238000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 378",
+      "phone": "084425524922",
+      "address_line1": "Jl. Kartini No. 153 RT 08/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2543@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-poplin-putih-crisp-easy-care",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 198000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2543",
+      "phone": "085980271691",
+      "address_line1": "Jl. Gatot Subroto No. 149 RT 10/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer13@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 205000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 13",
+      "phone": "083390541403",
+      "address_line1": "Jl. Gatot Subroto No. 87 RT 05/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1610@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 205000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1610",
+      "phone": "089021130182",
+      "address_line1": "Jl. Sudirman No. 55 RT 03/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1275@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-poplin-biru-muda-light-blue-daily",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 205000
+      },
+      {
+        "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1275",
+      "phone": "081211961574",
+      "address_line1": "Jl. Pemuda No. 115 RT 02/RW 04",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1438@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-ghingham-check-mini-pattern-navy",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 228000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1438",
+      "phone": "088078331512",
+      "address_line1": "Jl. Mangga No. 27 RT 07/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1150@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-ghingham-check-mini-pattern-navy",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 228000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1150",
+      "phone": "085730892393",
+      "address_line1": "Jl. Anggrek No. 190 RT 06/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer875@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-rayon-motif-abstract-modern-art",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 258000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 875",
+      "phone": "081371328717",
+      "address_line1": "Jl. Pahlawan No. 94 RT 01/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer214@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-rayon-motif-abstract-modern-art",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 258000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 214",
+      "phone": "086280425700",
+      "address_line1": "Jl. Dahlia No. 97 RT 10/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2583@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-rayon-motif-abstract-modern-art",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 258000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2583",
+      "phone": "082799946000",
+      "address_line1": "Jl. Veteran No. 153 RT 06/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2671@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-koko-muslim-putih-simple-elegant",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 178000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2671",
+      "phone": "086481845705",
+      "address_line1": "Jl. Sudirman No. 142 RT 03/RW 01",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1662@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-koko-muslim-cream-embroidery-premium",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 218000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1662",
+      "phone": "082341708393",
+      "address_line1": "Jl. Cendrawasih No. 103 RT 07/RW 02",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1111@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-bowling-retro-vintage-70s-style",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 245000
+      },
+      {
+        "product_slug": "kemeja-flanel-hitam-grey-plaid-classic",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1111",
+      "phone": "089504500222",
+      "address_line1": "Jl. Anggrek No. 85 RT 04/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1107@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-bowling-retro-vintage-70s-style",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 245000
+      },
+      {
+        "product_slug": "kaos-coklat-khaki-earth-tone-natural",
+        "variant_name": "Size M",
+        "quantity": 1,
+        "price": 92000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1107",
+      "phone": "083126455714",
+      "address_line1": "Jl. Mawar No. 37 RT 04/RW 04",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1432@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-bowling-retro-vintage-70s-style",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 245000
+      },
+      {
+        "product_slug": "kemeja-koko-muslim-putih-simple-elegant",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 178000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1432",
+      "phone": "088077085522",
+      "address_line1": "Jl. Rambutan No. 107 RT 05/RW 04",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1449@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-paisley-print-bohemian-free-spirit",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 268000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1449",
+      "phone": "082529486366",
+      "address_line1": "Jl. Gatot Subroto No. 75 RT 05/RW 02",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer1308@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-paisley-print-bohemian-free-spirit",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 268000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1308",
+      "phone": "083675088987",
+      "address_line1": "Jl. Ahmad Yani No. 177 RT 07/RW 05",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer497@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-paisley-print-bohemian-free-spirit",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 268000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 497",
+      "phone": "082717981121",
+      "address_line1": "Jl. Gatot Subroto No. 74 RT 03/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer719@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-linen-blend-olive-green-outdoor",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 265000
+      },
+      {
+        "product_slug": "kaos-crop-boxy-cropped-trend-fashion",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 719",
+      "phone": "083259612438",
+      "address_line1": "Jl. Thamrin No. 198 RT 07/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2390@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-jacquard-textured-pattern-navy-luxe",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 298000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2390",
+      "phone": "086061315468",
+      "address_line1": "Jl. Anggrek No. 82 RT 06/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer338@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-jacquard-textured-pattern-navy-luxe",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 298000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 338",
+      "phone": "083389053994",
+      "address_line1": "Jl. Ahmad Yani No. 48 RT 09/RW 04",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2003@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-graphic-band-merch-style-vintage-rock",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2003",
+      "phone": "086018398174",
+      "address_line1": "Jl. Gatot Subroto No. 12 RT 10/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer108@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-graphic-band-merch-style-vintage-rock",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 108",
+      "phone": "083343514251",
+      "address_line1": "Jl. Thamrin No. 156 RT 07/RW 05",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1995@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-graphic-band-merch-style-vintage-rock",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 145000
+      },
+      {
+        "product_slug": "kemeja-flanel-merah-burgundy-check-warm",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1995",
+      "phone": "087368415890",
+      "address_line1": "Jl. Flamboyan No. 87 RT 03/RW 04",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer854@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pocket-oversized-hitam-street-essential",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "kaos-hijau-army-olive-drab-military-style",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 98000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 854",
+      "phone": "087626830923",
+      "address_line1": "Jl. Melati No. 8 RT 05/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer299@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pocket-oversized-hitam-street-essential",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "kemeja-oxford-biru-muda-sky-blue-preppy",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 235000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 299",
+      "phone": "081070338320",
+      "address_line1": "Jl. Imam Bonjol No. 42 RT 08/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2041@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-pocket-oversized-hitam-street-essential",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "kaos-orange-coral-vibrant-energy",
+        "variant_name": "Size S",
+        "quantity": 1,
+        "price": 95000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2041",
+      "phone": "089747687490",
+      "address_line1": "Jl. Melati No. 14 RT 06/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1042@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-crop-boxy-cropped-trend-fashion",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "kemeja-linen-putih-summer-breathable",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1042",
+      "phone": "087940362815",
+      "address_line1": "Jl. Diponegoro No. 61 RT 07/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2649@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-crop-boxy-cropped-trend-fashion",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "kaos-oversized-fit-drop-shoulder-black",
+        "variant_name": "Size L",
+        "quantity": 1,
+        "price": 119000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2649",
+      "phone": "089847391067",
+      "address_line1": "Jl. Veteran No. 23 RT 10/RW 05",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer2504@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-crop-boxy-cropped-trend-fashion",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 125000
+      },
+      {
+        "product_slug": "kaos-henley-3-button-grey-marl-classic",
+        "variant_name": "Size XL",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2504",
+      "phone": "083387414234",
+      "address_line1": "Jl. Mangga No. 37 RT 03/RW 01",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer1153@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-raglan-3-4-baseball-sleeve-sporty",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 118000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1153",
+      "phone": "085422577541",
+      "address_line1": "Jl. Rambutan No. 121 RT 08/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1348@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-striped-breton-french-navy-white-classic",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 125000
+      },
+      {
+        "product_slug": "kemeja-denim-shirt-indigo-medium-wash",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 268000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1348",
+      "phone": "081180666117",
+      "address_line1": "Jl. Pahlawan No. 193 RT 08/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1411@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-striped-breton-french-navy-white-classic",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1411",
+      "phone": "088540879146",
+      "address_line1": "Jl. Cendrawasih No. 78 RT 01/RW 05",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer4@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-short-sleeve-casual-white-everyday",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 4",
+      "phone": "084876024498",
+      "address_line1": "Jl. Veteran No. 178 RT 10/RW 01",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "cod",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer502@example.com",
+    "items": [
+      {
+        "product_slug": "kemeja-short-sleeve-casual-white-everyday",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 502",
+      "phone": "085651778198",
+      "address_line1": "Jl. Sudirman No. 153 RT 01/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer629@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-vintage-wash-distressed-faded-black",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 132000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 629",
+      "phone": "084357912256",
+      "address_line1": "Jl. Ahmad Yani No. 129 RT 07/RW 03",
+      "city": "Palembang",
+      "province": "Sumatera Selatan",
+      "postal_code": "30114"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1572@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-vintage-wash-distressed-faded-black",
+        "variant_name": "",
+        "quantity": 1,
+        "price": 132000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1572",
+      "phone": "088845200847",
+      "address_line1": "Jl. Gatot Subroto No. 8 RT 07/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1204@example.com",
+    "items": [
+      {
+        "product_slug": "kaos-vintage-wash-distressed-faded-black",
+        "variant_name": "",
+        "quantity": 2,
+        "price": 132000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1204",
+      "phone": "084209539719",
+      "address_line1": "Jl. Pemuda No. 144 RT 10/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  }
+]

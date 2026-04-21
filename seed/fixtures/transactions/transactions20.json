@@ -1,0 +1,1490 @@
+[
+  {
+    "customer_email": "customer1329@example.com",
+    "items": [
+      {
+        "product_slug": "dumbbell-set-neoprene-1-10kg",
+        "variant_name": "5kg",
+        "quantity": 1,
+        "price": 999000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1329",
+      "phone": "086075693316",
+      "address_line1": "Jl. Pemuda No. 53 RT 08/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer258@example.com",
+    "items": [
+      {
+        "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+        "variant_name": "Navy Blue",
+        "quantity": 1,
+        "price": 349000
+      },
+      {
+        "product_slug": "wrist-wraps-professional-45cm",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 258",
+      "phone": "081463658657",
+      "address_line1": "Jl. Thamrin No. 101 RT 04/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2487@example.com",
+    "items": [
+      {
+        "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+        "variant_name": "Purple",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2487",
+      "phone": "082512182953",
+      "address_line1": "Jl. Kartini No. 88 RT 06/RW 05",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1130@example.com",
+    "items": [
+      {
+        "product_slug": "yoga-mat-premium-tpe-eco-friendly",
+        "variant_name": "Purple",
+        "quantity": 2,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1130",
+      "phone": "085270764239",
+      "address_line1": "Jl. Cendrawasih No. 144 RT 07/RW 01",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1709@example.com",
+    "items": [
+      {
+        "product_slug": "resistance-band-set-5-tingkat",
+        "variant_name": "Medium",
+        "quantity": 1,
+        "price": 209000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1709",
+      "phone": "081421635989",
+      "address_line1": "Jl. Flamboyan No. 144 RT 05/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2599@example.com",
+    "items": [
+      {
+        "product_slug": "resistance-band-set-5-tingkat",
+        "variant_name": "Light",
+        "quantity": 2,
+        "price": 189000
+      },
+      {
+        "product_slug": "jump-rope-speed-bearing-steel",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2599",
+      "phone": "081331363840",
+      "address_line1": "Jl. Imam Bonjol No. 188 RT 01/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1353@example.com",
+    "items": [
+      {
+        "product_slug": "kettlebell-cast-iron-8kg",
+        "variant_name": "12kg",
+        "quantity": 1,
+        "price": 439000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1353",
+      "phone": "081721228450",
+      "address_line1": "Jl. Cendrawasih No. 34 RT 03/RW 03",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1049@example.com",
+    "items": [
+      {
+        "product_slug": "kettlebell-cast-iron-8kg",
+        "variant_name": "6kg",
+        "quantity": 1,
+        "price": 289000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1049",
+      "phone": "083065124918",
+      "address_line1": "Jl. Kenanga No. 167 RT 08/RW 04",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer595@example.com",
+    "items": [
+      {
+        "product_slug": "kettlebell-cast-iron-8kg",
+        "variant_name": "4kg",
+        "quantity": 2,
+        "price": 254000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 595",
+      "phone": "085223938765",
+      "address_line1": "Jl. Merdeka No. 97 RT 05/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer62@example.com",
+    "items": [
+      {
+        "product_slug": "jump-rope-speed-bearing-steel",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 62",
+      "phone": "088596716325",
+      "address_line1": "Jl. Flamboyan No. 52 RT 04/RW 02",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2683@example.com",
+    "items": [
+      {
+        "product_slug": "pull-up-bar-doorway-heavy-duty",
+        "variant_name": "Standard 70-85cm",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2683",
+      "phone": "089643047835",
+      "address_line1": "Jl. Mawar No. 124 RT 09/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2021@example.com",
+    "items": [
+      {
+        "product_slug": "pull-up-bar-doorway-heavy-duty",
+        "variant_name": "Extended 85-100cm",
+        "quantity": 2,
+        "price": 320000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2021",
+      "phone": "084275726845",
+      "address_line1": "Jl. Pahlawan No. 21 RT 05/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1946@example.com",
+    "items": [
+      {
+        "product_slug": "exercise-ball-anti-burst-65cm",
+        "variant_name": "65cm",
+        "quantity": 1,
+        "price": 199000
+      },
+      {
+        "product_slug": "push-up-bar-stand-ergonomic",
+        "variant_name": "Silver Chrome",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1946",
+      "phone": "083223314947",
+      "address_line1": "Jl. Anggrek No. 96 RT 10/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer931@example.com",
+    "items": [
+      {
+        "product_slug": "exercise-ball-anti-burst-65cm",
+        "variant_name": "65cm",
+        "quantity": 1,
+        "price": 199000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 931",
+      "phone": "087109105323",
+      "address_line1": "Jl. Rambutan No. 93 RT 05/RW 02",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer737@example.com",
+    "items": [
+      {
+        "product_slug": "foam-roller-high-density-eva",
+        "variant_name": "Blue",
+        "quantity": 1,
+        "price": 175000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 737",
+      "phone": "083203897715",
+      "address_line1": "Jl. Cendrawasih No. 190 RT 08/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2634@example.com",
+    "items": [
+      {
+        "product_slug": "foam-roller-high-density-eva",
+        "variant_name": "Purple",
+        "quantity": 1,
+        "price": 190000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2634",
+      "phone": "086022736465",
+      "address_line1": "Jl. Flamboyan No. 103 RT 04/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer2383@example.com",
+    "items": [
+      {
+        "product_slug": "push-up-bar-stand-ergonomic",
+        "variant_name": "Silver Chrome",
+        "quantity": 2,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2383",
+      "phone": "084723429157",
+      "address_line1": "Jl. Melati No. 33 RT 09/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1194@example.com",
+    "items": [
+      {
+        "product_slug": "push-up-bar-stand-ergonomic",
+        "variant_name": "Black Matte",
+        "quantity": 1,
+        "price": 145000
+      },
+      {
+        "product_slug": "doorway-chin-up-bar-multi-grip-pro",
+        "variant_name": "Standard",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1194",
+      "phone": "087876429653",
+      "address_line1": "Jl. Melati No. 22 RT 01/RW 04",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer565@example.com",
+    "items": [
+      {
+        "product_slug": "ab-wheel-roller-dual-wide",
+        "variant_name": "Blue Silver",
+        "quantity": 2,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 565",
+      "phone": "088481845911",
+      "address_line1": "Jl. Ahmad Yani No. 57 RT 09/RW 03",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer252@example.com",
+    "items": [
+      {
+        "product_slug": "battle-rope-polypropylene-12m",
+        "variant_name": "45mm 10kg",
+        "quantity": 1,
+        "price": 674000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 252",
+      "phone": "085845502641",
+      "address_line1": "Jl. Anggrek No. 167 RT 02/RW 04",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1695@example.com",
+    "items": [
+      {
+        "product_slug": "adjustable-weight-bench-flat-incline",
+        "variant_name": "Standard",
+        "quantity": 2,
+        "price": 1299000
+      },
+      {
+        "product_slug": "push-up-bar-stand-ergonomic",
+        "variant_name": "Black Matte",
+        "quantity": 1,
+        "price": 145000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1695",
+      "phone": "089449572636",
+      "address_line1": "Jl. Sudirman No. 39 RT 07/RW 05",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer69@example.com",
+    "items": [
+      {
+        "product_slug": "adjustable-weight-bench-flat-incline",
+        "variant_name": "Standard",
+        "quantity": 1,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 69",
+      "phone": "085759798037",
+      "address_line1": "Jl. Kartini No. 196 RT 09/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer720@example.com",
+    "items": [
+      {
+        "product_slug": "adjustable-weight-bench-flat-incline",
+        "variant_name": "Standard",
+        "quantity": 1,
+        "price": 1299000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 720",
+      "phone": "086820365021",
+      "address_line1": "Jl. Kenanga No. 140 RT 09/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2204@example.com",
+    "items": [
+      {
+        "product_slug": "barbell-set-olympic-20kg-standard",
+        "variant_name": "20kg Cerakote Black",
+        "quantity": 2,
+        "price": 2798000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2204",
+      "phone": "087505196676",
+      "address_line1": "Jl. Sudirman No. 4 RT 06/RW 01",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": "Minta nota ya"
+  },
+  {
+    "customer_email": "customer2053@example.com",
+    "items": [
+      {
+        "product_slug": "barbell-set-olympic-20kg-standard",
+        "variant_name": "20kg Cerakote Black",
+        "quantity": 1,
+        "price": 2798000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2053",
+      "phone": "086664918135",
+      "address_line1": "Jl. Pemuda No. 28 RT 06/RW 01",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer654@example.com",
+    "items": [
+      {
+        "product_slug": "barbell-set-olympic-20kg-standard",
+        "variant_name": "20kg Cerakote Black",
+        "quantity": 1,
+        "price": 2798000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 654",
+      "phone": "084017203429",
+      "address_line1": "Jl. Merdeka No. 165 RT 02/RW 01",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer528@example.com",
+    "items": [
+      {
+        "product_slug": "medicine-ball-rubber-6kg",
+        "variant_name": "4kg",
+        "quantity": 1,
+        "price": 200000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 528",
+      "phone": "089512333772",
+      "address_line1": "Jl. Cendrawasih No. 190 RT 08/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer880@example.com",
+    "items": [
+      {
+        "product_slug": "medicine-ball-rubber-6kg",
+        "variant_name": "4kg",
+        "quantity": 1,
+        "price": 200000
+      },
+      {
+        "product_slug": "resistance-band-set-5-tingkat",
+        "variant_name": "Extra Heavy",
+        "quantity": 1,
+        "price": 239000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 880",
+      "phone": "089593337497",
+      "address_line1": "Jl. Merdeka No. 120 RT 08/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer126@example.com",
+    "items": [
+      {
+        "product_slug": "medicine-ball-rubber-6kg",
+        "variant_name": "6kg",
+        "quantity": 2,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 126",
+      "phone": "086820389478",
+      "address_line1": "Jl. Thamrin No. 41 RT 08/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer384@example.com",
+    "items": [
+      {
+        "product_slug": "speed-skipping-rope-aluminum-pro",
+        "variant_name": "Black Red",
+        "quantity": 2,
+        "price": 210000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 384",
+      "phone": "081478946951",
+      "address_line1": "Jl. Imam Bonjol No. 45 RT 01/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer379@example.com",
+    "items": [
+      {
+        "product_slug": "gym-gloves-workout-full-finger",
+        "variant_name": "M",
+        "quantity": 2,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 379",
+      "phone": "081523943332",
+      "address_line1": "Jl. Diponegoro No. 8 RT 04/RW 05",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "credit_card",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1047@example.com",
+    "items": [
+      {
+        "product_slug": "lifting-belt-nylon-quick-release",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 210000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1047",
+      "phone": "089477848477",
+      "address_line1": "Jl. Pahlawan No. 146 RT 10/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2090@example.com",
+    "items": [
+      {
+        "product_slug": "wrist-wraps-professional-45cm",
+        "variant_name": "White",
+        "quantity": 2,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2090",
+      "phone": "082408232274",
+      "address_line1": "Jl. Imam Bonjol No. 139 RT 02/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2041@example.com",
+    "items": [
+      {
+        "product_slug": "wrist-wraps-professional-45cm",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 135000
+      },
+      {
+        "product_slug": "pull-up-bar-doorway-heavy-duty",
+        "variant_name": "Extended 85-100cm",
+        "quantity": 1,
+        "price": 320000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2041",
+      "phone": "084138351358",
+      "address_line1": "Jl. Kartini No. 145 RT 09/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1781@example.com",
+    "items": [
+      {
+        "product_slug": "wrist-wraps-professional-45cm",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1781",
+      "phone": "089474500367",
+      "address_line1": "Jl. Pahlawan No. 82 RT 09/RW 03",
+      "city": "Bogor",
+      "province": "Jawa Barat",
+      "postal_code": "16111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer610@example.com",
+    "items": [
+      {
+        "product_slug": "ankle-weights-sand-filled-2kg-pair",
+        "variant_name": "1kg Each Pair",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 610",
+      "phone": "088199774963",
+      "address_line1": "Jl. Kartini No. 54 RT 06/RW 04",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1277@example.com",
+    "items": [
+      {
+        "product_slug": "ankle-weights-sand-filled-2kg-pair",
+        "variant_name": "1kg Each Pair",
+        "quantity": 1,
+        "price": 125000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1277",
+      "phone": "089529491053",
+      "address_line1": "Jl. Anggrek No. 90 RT 02/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2384@example.com",
+    "items": [
+      {
+        "product_slug": "ankle-weights-sand-filled-2kg-pair",
+        "variant_name": "2kg Each Pair",
+        "quantity": 1,
+        "price": 180000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2384",
+      "phone": "086296707826",
+      "address_line1": "Jl. Pemuda No. 144 RT 08/RW 05",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Kirim pakai JNE REG"
+  },
+  {
+    "customer_email": "customer2514@example.com",
+    "items": [
+      {
+        "product_slug": "suspension-trainer-home-system",
+        "variant_name": "Yellow Black",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2514",
+      "phone": "086391703513",
+      "address_line1": "Jl. Kenanga No. 163 RT 05/RW 02",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "cod",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer481@example.com",
+    "items": [
+      {
+        "product_slug": "suspension-trainer-home-system",
+        "variant_name": "Blue Gray",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 481",
+      "phone": "086773468387",
+      "address_line1": "Jl. Melati No. 16 RT 08/RW 02",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer1473@example.com",
+    "items": [
+      {
+        "product_slug": "suspension-trainer-home-system",
+        "variant_name": "Yellow Black",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1473",
+      "phone": "082757648881",
+      "address_line1": "Jl. Kenanga No. 15 RT 01/RW 05",
+      "city": "Medan",
+      "province": "Sumatera Utara",
+      "postal_code": "20111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1498@example.com",
+    "items": [
+      {
+        "product_slug": "step-aerobics-platform-adjustable",
+        "variant_name": "Gray Black",
+        "quantity": 1,
+        "price": 449000
+      },
+      {
+        "product_slug": "parallettes-wood-calisthenics-bars",
+        "variant_name": "Natural Wood",
+        "quantity": 2,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1498",
+      "phone": "088602085869",
+      "address_line1": "Jl. Mawar No. 55 RT 06/RW 03",
+      "city": "Solo",
+      "province": "Jawa Tengah",
+      "postal_code": "57111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2410@example.com",
+    "items": [
+      {
+        "product_slug": "step-aerobics-platform-adjustable",
+        "variant_name": "Teal Purple",
+        "quantity": 1,
+        "price": 449000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2410",
+      "phone": "084168375227",
+      "address_line1": "Jl. Mangga No. 62 RT 01/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1164@example.com",
+    "items": [
+      {
+        "product_slug": "boxing-gloves-training-10oz",
+        "variant_name": "8oz",
+        "quantity": 2,
+        "price": 245000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1164",
+      "phone": "089159085724",
+      "address_line1": "Jl. Rambutan No. 17 RT 02/RW 03",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1286@example.com",
+    "items": [
+      {
+        "product_slug": "boxing-gloves-training-10oz",
+        "variant_name": "10oz",
+        "quantity": 1,
+        "price": 275000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1286",
+      "phone": "084592060171",
+      "address_line1": "Jl. Flamboyan No. 149 RT 10/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer2236@example.com",
+    "items": [
+      {
+        "product_slug": "hand-gripper-adjustable-10-60kg",
+        "variant_name": "Red",
+        "quantity": 2,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2236",
+      "phone": "085046326823",
+      "address_line1": "Jl. Gatot Subroto No. 121 RT 04/RW 03",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1377@example.com",
+    "items": [
+      {
+        "product_slug": "hand-gripper-adjustable-10-60kg",
+        "variant_name": "Red",
+        "quantity": 1,
+        "price": 99000
+      },
+      {
+        "product_slug": "wrist-wraps-professional-45cm",
+        "variant_name": "White",
+        "quantity": 1,
+        "price": 135000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1377",
+      "phone": "087101927816",
+      "address_line1": "Jl. Dahlia No. 41 RT 10/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1275@example.com",
+    "items": [
+      {
+        "product_slug": "core-sliders-gliding-discs-dual-side",
+        "variant_name": "Pink Purple",
+        "quantity": 1,
+        "price": 85000
+      },
+      {
+        "product_slug": "hand-gripper-adjustable-10-60kg",
+        "variant_name": "Black",
+        "quantity": 1,
+        "price": 99000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1275",
+      "phone": "082208479145",
+      "address_line1": "Jl. Gatot Subroto No. 144 RT 10/RW 04",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "e_wallet",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1735@example.com",
+    "items": [
+      {
+        "product_slug": "core-sliders-gliding-discs-dual-side",
+        "variant_name": "Pink Purple",
+        "quantity": 1,
+        "price": 85000
+      },
+      {
+        "product_slug": "gym-gloves-workout-full-finger",
+        "variant_name": "M",
+        "quantity": 1,
+        "price": 159000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1735",
+      "phone": "089694737025",
+      "address_line1": "Jl. Pahlawan No. 99 RT 03/RW 03",
+      "city": "Tangerang",
+      "province": "Banten",
+      "postal_code": "15111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Tolong double packing"
+  },
+  {
+    "customer_email": "customer1213@example.com",
+    "items": [
+      {
+        "product_slug": "core-sliders-gliding-discs-dual-side",
+        "variant_name": "Pink Purple",
+        "quantity": 1,
+        "price": 85000
+      },
+      {
+        "product_slug": "resistance-band-set-5-tingkat",
+        "variant_name": "Light",
+        "quantity": 1,
+        "price": 189000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1213",
+      "phone": "089264372268",
+      "address_line1": "Jl. Gatot Subroto No. 44 RT 03/RW 03",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "bank_transfer",
+    "notes": "Kirim pagi ya"
+  },
+  {
+    "customer_email": "customer2694@example.com",
+    "items": [
+      {
+        "product_slug": "parallettes-wood-calisthenics-bars",
+        "variant_name": "Dark Walnut",
+        "quantity": 2,
+        "price": 370000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2694",
+      "phone": "083646624852",
+      "address_line1": "Jl. Mangga No. 186 RT 10/RW 02",
+      "city": "Makassar",
+      "province": "Sulawesi Selatan",
+      "postal_code": "90111"
+    },
+    "payment_method": "credit_card",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1719@example.com",
+    "items": [
+      {
+        "product_slug": "parallettes-wood-calisthenics-bars",
+        "variant_name": "Natural Wood",
+        "quantity": 1,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1719",
+      "phone": "087383742738",
+      "address_line1": "Jl. Cendrawasih No. 157 RT 08/RW 05",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer1646@example.com",
+    "items": [
+      {
+        "product_slug": "parallettes-wood-calisthenics-bars",
+        "variant_name": "Natural Wood",
+        "quantity": 2,
+        "price": 325000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1646",
+      "phone": "089928799714",
+      "address_line1": "Jl. Veteran No. 109 RT 07/RW 01",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer236@example.com",
+    "items": [
+      {
+        "product_slug": "doorway-chin-up-bar-multi-grip-pro",
+        "variant_name": "Standard",
+        "quantity": 2,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 236",
+      "phone": "086423544087",
+      "address_line1": "Jl. Melati No. 64 RT 02/RW 01",
+      "city": "Depok",
+      "province": "Jawa Barat",
+      "postal_code": "16411"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer735@example.com",
+    "items": [
+      {
+        "product_slug": "doorway-chin-up-bar-multi-grip-pro",
+        "variant_name": "Standard",
+        "quantity": 2,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 735",
+      "phone": "088577120337",
+      "address_line1": "Jl. Kartini No. 66 RT 04/RW 01",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1087@example.com",
+    "items": [
+      {
+        "product_slug": "doorway-chin-up-bar-multi-grip-pro",
+        "variant_name": "Standard",
+        "quantity": 1,
+        "price": 349000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1087",
+      "phone": "089590083513",
+      "address_line1": "Jl. Kartini No. 10 RT 10/RW 05",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "credit_card",
+    "notes": "Titip di satpam kalau tidak ada orang"
+  },
+  {
+    "customer_email": "customer2046@example.com",
+    "items": [
+      {
+        "product_slug": "weight-plate-set-rubber-coated-20kg",
+        "variant_name": "20kg Full Set",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2046",
+      "phone": "085477482046",
+      "address_line1": "Jl. Mawar No. 183 RT 01/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1809@example.com",
+    "items": [
+      {
+        "product_slug": "weight-plate-set-rubber-coated-20kg",
+        "variant_name": "20kg Full Set",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1809",
+      "phone": "089056369198",
+      "address_line1": "Jl. Pemuda No. 75 RT 04/RW 02",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "postal_code": "40111"
+    },
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  },
+  {
+    "customer_email": "customer2442@example.com",
+    "items": [
+      {
+        "product_slug": "weight-plate-set-rubber-coated-20kg",
+        "variant_name": "20kg Full Set",
+        "quantity": 1,
+        "price": 799000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2442",
+      "phone": "089147590385",
+      "address_line1": "Jl. Imam Bonjol No. 146 RT 08/RW 03",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "postal_code": "60271"
+    },
+    "payment_method": "cod",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer2509@example.com",
+    "items": [
+      {
+        "product_slug": "plyometric-box-foam-3-in-1-soft",
+        "variant_name": "Blue Gray",
+        "quantity": 1,
+        "price": 599000
+      },
+      {
+        "product_slug": "medicine-ball-rubber-6kg",
+        "variant_name": "10kg",
+        "quantity": 1,
+        "price": 355000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2509",
+      "phone": "082517078946",
+      "address_line1": "Jl. Melati No. 121 RT 04/RW 03",
+      "city": "Bekasi",
+      "province": "Jawa Barat",
+      "postal_code": "17111"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Minta plastik tambahan"
+  },
+  {
+    "customer_email": "customer1000@example.com",
+    "items": [
+      {
+        "product_slug": "plyometric-box-foam-3-in-1-soft",
+        "variant_name": "Black Red",
+        "quantity": 1,
+        "price": 599000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1000",
+      "phone": "083637882510",
+      "address_line1": "Jl. Thamrin No. 13 RT 04/RW 01",
+      "city": "Yogyakarta",
+      "province": "DI Yogyakarta",
+      "postal_code": "55281"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Tolong packing bubble wrap ya"
+  },
+  {
+    "customer_email": "customer1755@example.com",
+    "items": [
+      {
+        "product_slug": "agility-ladder-speed-training-6-meter",
+        "variant_name": "Red White",
+        "quantity": 1,
+        "price": 175000
+      },
+      {
+        "product_slug": "lifting-belt-nylon-quick-release",
+        "variant_name": "Navy Blue",
+        "quantity": 1,
+        "price": 195000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1755",
+      "phone": "089001081563",
+      "address_line1": "Jl. Gatot Subroto No. 103 RT 09/RW 01",
+      "city": "Semarang",
+      "province": "Jawa Tengah",
+      "postal_code": "50131"
+    },
+    "payment_method": "e_wallet",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer1361@example.com",
+    "items": [
+      {
+        "product_slug": "agility-ladder-speed-training-6-meter",
+        "variant_name": "Red White",
+        "quantity": 1,
+        "price": 175000
+      },
+      {
+        "product_slug": "suspension-trainer-home-system",
+        "variant_name": "Yellow Black",
+        "quantity": 1,
+        "price": 699000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1361",
+      "phone": "081432543661",
+      "address_line1": "Jl. Dahlia No. 179 RT 10/RW 04",
+      "city": "Malang",
+      "province": "Jawa Timur",
+      "postal_code": "65119"
+    },
+    "payment_method": "bank_transfer",
+    "notes": ""
+  },
+  {
+    "customer_email": "customer1982@example.com",
+    "items": [
+      {
+        "product_slug": "agility-ladder-speed-training-6-meter",
+        "variant_name": "Red White",
+        "quantity": 2,
+        "price": 175000
+      },
+      {
+        "product_slug": "dumbbell-set-neoprene-1-10kg",
+        "variant_name": "2kg",
+        "quantity": 1,
+        "price": 924000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1982",
+      "phone": "086523901026",
+      "address_line1": "Jl. Kartini No. 112 RT 01/RW 02",
+      "city": "Jakarta",
+      "province": "DKI Jakarta",
+      "postal_code": "10220"
+    },
+    "payment_method": "cod",
+    "notes": "Request warna sesuai foto"
+  },
+  {
+    "customer_email": "customer2557@example.com",
+    "items": [
+      {
+        "product_slug": "massage-gun-percussion-muscle-therapy",
+        "variant_name": "White Rose Gold",
+        "quantity": 2,
+        "price": 1649000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 2557",
+      "phone": "087062994058",
+      "address_line1": "Jl. Veteran No. 57 RT 08/RW 04",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Jangan dikirm weekend"
+  },
+  {
+    "customer_email": "customer1748@example.com",
+    "items": [
+      {
+        "product_slug": "massage-gun-percussion-muscle-therapy",
+        "variant_name": "Black Silver",
+        "quantity": 1,
+        "price": 1499000
+      },
+      {
+        "product_slug": "ab-wheel-roller-dual-wide",
+        "variant_name": "Blue Silver",
+        "quantity": 2,
+        "price": 165000
+      }
+    ],
+    "shipping_address": {
+      "recipient_name": "Customer 1748",
+      "phone": "089166508772",
+      "address_line1": "Jl. Rambutan No. 6 RT 04/RW 05",
+      "city": "Denpasar",
+      "province": "Bali",
+      "postal_code": "80113"
+    },
+    "payment_method": "cod",
+    "notes": "Kirim pakai JNE REG"
+  }
+]
