@@ -6,6 +6,31 @@
 # Docs portal: http://localhost:8000/docs
 _format_version: "3.0"
 
+plugins:
+  - name: cors
+    config:
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        - HEAD
+      headers:
+        - Accept
+        - Authorization
+        - Content-Type
+        - X-Request-ID
+        - X-Session-ID
+        - X-User-ID
+      exposed_headers:
+        - X-Auth-Token
+      credentials: false
+      max_age: 3600
+
 consumers:
   - username: iqmalr-jwt
     jwt_secrets:
@@ -93,27 +118,6 @@ services:
           - OPTIONS
           - HEAD
         plugins:
-          - name: cors
-            config:
-              origins:
-                - "*"
-              methods:
-                - GET
-                - POST
-                - PUT
-                - PATCH
-                - DELETE
-                - OPTIONS
-                - HEAD
-              headers:
-                - Accept
-                - Authorization
-                - Content-Type
-                - X-Request-ID
-              exposed_headers:
-                - X-Auth-Token
-              credentials: true
-              max_age: 3600
           - name: rate-limiting
             config:
               minute: 60
