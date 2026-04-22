@@ -579,9 +579,13 @@ func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, toke
 			return
 		}
 
-		// Fix FREE_SHIPPING value=0 (API rejects 0 as "required")
+		// Lowercase type and applicable_to to match DTO oneof validation
+		voucherType := strings.ToLower(v.Type)
+		applicableTo := strings.ToLower(v.ApplicableTo)
+
+		// Fix free_shipping value=0 (API rejects 0 as "required")
 		value := v.Value
-		if v.Type == "FREE_SHIPPING" && value == 0 {
+		if voucherType == "free_shipping" && value == 0 {
 			value = 1
 		}
 
@@ -593,21 +597,20 @@ func seedVendorVouchers(client *APIClient, fixtures string, numWorkers int, toke
 			}
 		}
 
-		// If SPECIFIC_PRODUCTS but no valid product UUIDs, switch to ALL_PRODUCTS
-		applicableTo := v.ApplicableTo
-		if applicableTo == "SPECIFIC_PRODUCTS" && len(productUUIDs) == 0 {
-			applicableTo = "ALL_PRODUCTS"
+		// If specific_products but no valid product UUIDs, switch to all_products
+		if applicableTo == "specific_products" && len(productUUIDs) == 0 {
+			applicableTo = "all_products"
 		}
 
 		body := map[string]any{
 			"code": v.Code, "name": v.Name, "description": v.Description,
-			"type": v.Type, "value": value, "minOrderValue": v.MinOrderValue,
-			"applicableTo": applicableTo, "productIds": productUUIDs,
-			"usageLimit": v.UsageLimit, "usagePerUser": v.UsagePerUser,
-			"startDate": v.StartDate, "endDate": v.EndDate, "isPublic": v.IsPublic,
+			"type": voucherType, "value": value, "min_order_value": v.MinOrderValue,
+			"applicable_to": applicableTo, "product_ids": productUUIDs,
+			"usage_limit": v.UsageLimit, "usage_per_user": v.UsagePerUser,
+			"start_date": v.StartDate, "end_date": v.EndDate, "is_public": v.IsPublic,
 		}
 		if v.MaxDiscount != nil {
-			body["maxDiscount"] = *v.MaxDiscount
+			body["max_discount"] = *v.MaxDiscount
 		}
 
 		resp, _ := client.Post("/api/v1/vendors/"+vidVal.(string)+"/vouchers", tokenVal.(string), body)

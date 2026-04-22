@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-const containerName = "iqmalr-pedia-postgres-1"
+const containerName = "iqmalr-pedia-backend-postgres-1"
 
 // execSQL runs a SQL command against a database via docker exec.
 func execSQL(dbName, sql string) (string, error) {
