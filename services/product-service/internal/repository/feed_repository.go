@@ -18,7 +18,7 @@ func NewFeedRepository(db *gorm.DB) *FeedRepository {
 	return &FeedRepository{db: db}
 }
 
-// feedBaseQuery returns the base query for published, non-deleted products
+// feedBaseQuery returns the base query for active, non-deleted products
 // with a LEFT JOIN on product_images for the primary image and a LEFT JOIN
 // on vendors (via vendor_id lookup — but since vendor data is external,
 // we store vendor_name/slug via denormalized columns or skip for now).
@@ -39,7 +39,7 @@ func (r *FeedRepository) feedBaseFrom() string {
 	return `
 		FROM products p
 		LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = true AND pi.deleted_at IS NULL
-		WHERE p.deleted_at IS NULL AND p.status = 'published'
+		WHERE p.deleted_at IS NULL AND p.status = 'active'
 	`
 }
 
@@ -50,7 +50,7 @@ func (r *FeedRepository) GetTrending(ctx context.Context, limit int) ([]domain.F
 		SELECT ` + r.feedBaseSelect() + r.feedBaseFrom() + `
 		ORDER BY (
 			(p.rating_avg / 5.0) * 0.3
-			+ LEAST(p.total_sold::decimal / NULLIF((SELECT MAX(total_sold) FROM products WHERE deleted_at IS NULL AND status = 'published'), 0), 1.0) * 0.3
+			+ LEAST(p.total_sold::decimal / NULLIF((SELECT MAX(total_sold) FROM products WHERE deleted_at IS NULL AND status = 'active'), 0), 1.0) * 0.3
 			+ GREATEST(1.0 - EXTRACT(EPOCH FROM NOW() - p.created_at) / (90 * 86400), 0) * 0.15
 		) * CASE WHEN p.stock_status = 'out_of_stock' THEN 0.1 ELSE 1.0 END DESC
 		LIMIT ?
@@ -123,14 +123,14 @@ func (r *FeedRepository) GetCategoryHighlights(ctx context.Context, productsPerC
 					PARTITION BY c.id
 					ORDER BY (
 						(p.rating_avg / 5.0) * 0.3
-						+ LEAST(p.total_sold::decimal / NULLIF((SELECT MAX(total_sold) FROM products WHERE deleted_at IS NULL AND status = 'published'), 0), 1.0) * 0.3
+						+ LEAST(p.total_sold::decimal / NULLIF((SELECT MAX(total_sold) FROM products WHERE deleted_at IS NULL AND status = 'active'), 0), 1.0) * 0.3
 						+ GREATEST(1.0 - EXTRACT(EPOCH FROM NOW() - p.created_at) / (90 * 86400), 0) * 0.15
 					) * CASE WHEN p.stock_status = 'out_of_stock' THEN 0.1 ELSE 1.0 END DESC
 				) AS rn
 			FROM products p
 			LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = true AND pi.deleted_at IS NULL
 			INNER JOIN categories c ON c.id = p.category_id AND c.level = 0 AND c.is_active = true AND c.deleted_at IS NULL
-			WHERE p.deleted_at IS NULL AND p.status = 'published'
+			WHERE p.deleted_at IS NULL AND p.status = 'active'
 		)
 		SELECT id, name, slug, price, compare_price, rating_avg, review_count, sold_count,
 			stock_status, vendor_id, category_id, created_at, primary_image,
@@ -189,7 +189,7 @@ func (r *FeedRepository) GetRecentlyViewed(ctx context.Context, userID uuid.UUID
 			p.stock_status, p.vendor_id, p.category_id, p.created_at,
 			COALESCE(pi.image_url, '') AS primary_image
 		FROM product_views pv
-		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'published'
+		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'active'
 		LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = true AND pi.deleted_at IS NULL
 		WHERE pv.user_id = ?
 		ORDER BY pv.viewed_at DESC
@@ -205,7 +205,7 @@ func (r *FeedRepository) GetSectionPaginated(ctx context.Context, section string
 	var countQuery, dataQuery string
 	var countArgs, dataArgs []interface{}
 
-	baseWhere := "WHERE p.deleted_at IS NULL AND p.status = 'published'"
+	baseWhere := "WHERE p.deleted_at IS NULL AND p.status = 'active'"
 	baseFrom := "FROM products p"
 
 	switch section {
@@ -217,7 +217,7 @@ func (r *FeedRepository) GetSectionPaginated(ctx context.Context, section string
 			` + baseWhere + `
 			ORDER BY (
 				(p.rating_avg / 5.0) * 0.3
-				+ LEAST(p.total_sold::decimal / NULLIF((SELECT MAX(total_sold) FROM products WHERE deleted_at IS NULL AND status = 'published'), 0), 1.0) * 0.3
+				+ LEAST(p.total_sold::decimal / NULLIF((SELECT MAX(total_sold) FROM products WHERE deleted_at IS NULL AND status = 'active'), 0), 1.0) * 0.3
 				+ GREATEST(1.0 - EXTRACT(EPOCH FROM NOW() - p.created_at) / (90 * 86400), 0) * 0.15
 			) * CASE WHEN p.stock_status = 'out_of_stock' THEN 0.1 ELSE 1.0 END DESC
 			LIMIT ? OFFSET ?`
@@ -283,7 +283,7 @@ func (r *FeedRepository) GetRecentlyViewedPaginated(ctx context.Context, userID 
 
 	var total int64
 	countQuery := `SELECT COUNT(*) FROM product_views pv
-		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'published'
+		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'active'
 		WHERE pv.user_id = ?`
 	if err := r.db.WithContext(ctx).Raw(countQuery, userID).Scan(&total).Error; err != nil {
 		return nil, 0, err
@@ -296,7 +296,7 @@ func (r *FeedRepository) GetRecentlyViewedPaginated(ctx context.Context, userID 
 			p.stock_status, p.vendor_id, p.category_id, p.created_at,
 			COALESCE(pi.image_url, '') AS primary_image
 		FROM product_views pv
-		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'published'
+		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'active'
 		LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = true AND pi.deleted_at IS NULL
 		WHERE pv.user_id = ?
 		ORDER BY pv.viewed_at DESC
