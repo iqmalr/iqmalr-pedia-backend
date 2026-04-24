@@ -2,6 +2,10 @@
 
 export const BASE_URL = __ENV.BASE_URL || "http://localhost:8000";
 
+// Default test credentials (must match seed data).
+export const TEST_EMAIL = __ENV.TEST_EMAIL || "customer.001@example.com";
+export const TEST_PASSWORD = __ENV.TEST_PASSWORD || "password123";
+
 // Default thresholds applied to all tests.
 export const defaultThresholds = {
   http_req_duration: ["p(95)<500"],

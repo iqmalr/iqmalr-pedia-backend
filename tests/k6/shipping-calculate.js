@@ -1,6 +1,6 @@
 import http from "k6/http";
 import { check, sleep } from "k6";
-import { BASE_URL, loadOptions } from "./config.js";
+import { BASE_URL, TEST_EMAIL, TEST_PASSWORD, loadOptions } from "./config.js";
 
 export const options = {
   ...loadOptions,
@@ -15,13 +15,13 @@ export function setup() {
   const loginRes = http.post(
     `${BASE_URL}/api/v1/auth/login`,
     JSON.stringify({
-      email: __ENV.TEST_EMAIL || "testuser@example.com",
-      password: __ENV.TEST_PASSWORD || "Password123!",
+      email: TEST_EMAIL,
+      password: TEST_PASSWORD,
     }),
     { headers: { "Content-Type": "application/json" } }
   );
 
-  const token = JSON.parse(loginRes.body).data?.access_token;
+  const token = JSON.parse(loginRes.body).data?.tokens?.access_token;
   if (!token) {
     throw new Error("Failed to authenticate for shipping test");
   }

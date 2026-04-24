@@ -1,6 +1,6 @@
 import http from "k6/http";
 import { check, sleep } from "k6";
-import { BASE_URL, loadOptions } from "./config.js";
+import { BASE_URL, TEST_EMAIL, TEST_PASSWORD, loadOptions } from "./config.js";
 
 export const options = {
   ...loadOptions,
@@ -11,8 +11,8 @@ export const options = {
 };
 
 const TEST_USER = {
-  email: __ENV.TEST_EMAIL || "testuser@example.com",
-  password: __ENV.TEST_PASSWORD || "Password123!",
+  email: TEST_EMAIL,
+  password: TEST_PASSWORD,
 };
 
 export default function () {
@@ -27,7 +27,7 @@ export default function () {
     "has access token": (r) => {
       try {
         const body = JSON.parse(r.body);
-        return body.data && body.data.access_token;
+        return body.data && body.data.tokens && body.data.tokens.access_token;
       } catch {
         return false;
       }
