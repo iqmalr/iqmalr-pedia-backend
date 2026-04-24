@@ -31,7 +31,7 @@ func (r *FeedRepository) feedBaseSelect() string {
 		p.id, p.name, p.slug, p.price, p.compare_price,
 		p.rating_avg, p.total_reviews AS review_count, p.total_sold AS sold_count,
 		p.stock_status, p.vendor_id, p.category_id, p.created_at,
-		COALESCE(pi.url, '') AS primary_image
+		COALESCE(pi.image_url, '') AS primary_image
 	`
 }
 
@@ -117,7 +117,7 @@ func (r *FeedRepository) GetCategoryHighlights(ctx context.Context, productsPerC
 				p.id, p.name, p.slug, p.price, p.compare_price,
 				p.rating_avg, p.total_reviews AS review_count, p.total_sold AS sold_count,
 				p.stock_status, p.vendor_id, p.category_id, p.created_at,
-				COALESCE(pi.url, '') AS primary_image,
+				COALESCE(pi.image_url, '') AS primary_image,
 				c.name AS category_name, c.slug AS category_slug, c.icon_url AS category_icon,
 				ROW_NUMBER() OVER (
 					PARTITION BY c.id
@@ -187,7 +187,7 @@ func (r *FeedRepository) GetRecentlyViewed(ctx context.Context, userID uuid.UUID
 			p.id, p.name, p.slug, p.price, p.compare_price,
 			p.rating_avg, p.total_reviews AS review_count, p.total_sold AS sold_count,
 			p.stock_status, p.vendor_id, p.category_id, p.created_at,
-			COALESCE(pi.url, '') AS primary_image
+			COALESCE(pi.image_url, '') AS primary_image
 		FROM product_views pv
 		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'published'
 		LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = true AND pi.deleted_at IS NULL
@@ -294,7 +294,7 @@ func (r *FeedRepository) GetRecentlyViewedPaginated(ctx context.Context, userID 
 			p.id, p.name, p.slug, p.price, p.compare_price,
 			p.rating_avg, p.total_reviews AS review_count, p.total_sold AS sold_count,
 			p.stock_status, p.vendor_id, p.category_id, p.created_at,
-			COALESCE(pi.url, '') AS primary_image
+			COALESCE(pi.image_url, '') AS primary_image
 		FROM product_views pv
 		INNER JOIN products p ON p.id = pv.product_id AND p.deleted_at IS NULL AND p.status = 'published'
 		LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = true AND pi.deleted_at IS NULL
