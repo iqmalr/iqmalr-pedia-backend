@@ -420,6 +420,9 @@ func seedProducts(client *APIClient, fixtures string, numWorkers int, tokens, ve
 		if pubResp != nil && pubResp.Success {
 			atomic.AddInt64(&published, 1)
 		}
+
+		// Set status to active so products appear in feed queries
+		client.Put("/api/v1/products/"+data.ID+"/status", token, map[string]any{"status": "active"})
 	})
 
 	r.Success = int(created)
