@@ -159,6 +159,13 @@ func main() {
 	adminUserHandler := handler.NewAdminUserHandler(adminUserSvc)
 	adminRoleHandler := handler.NewAdminRoleHandler(roleRepo)
 
+	seedResetSvc := service.NewSeedResetService(
+		cfg.Database.Host, cfg.Database.Port,
+		cfg.Database.User, cfg.Database.Password,
+		cfg.Database.SSLMode, zl,
+	)
+	seedHandler := handler.NewSeedHandler(seedResetSvc)
+
 	// 10. Build gin engine and register routes
 	router := gin.New()
 	router.Use(gin.Recovery())
@@ -168,7 +175,7 @@ func main() {
 		return sqlDB.PingContext(ctx) == nil
 	}
 
-	handler.RegisterRoutes(router, authHandler, dashboardHandler, userAdminHandler, vendorAdminHandler, productAdminHandler, orderAdminHandler, disputeAdminHandler, reportHandler, adminUserHandler, adminRoleHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
+	handler.RegisterRoutes(router, authHandler, dashboardHandler, userAdminHandler, vendorAdminHandler, productAdminHandler, orderAdminHandler, disputeAdminHandler, reportHandler, adminUserHandler, adminRoleHandler, seedHandler, adminRepo, auditRepo, []byte(cfg.JWT.Secret), dbPing)
 
 	// 11. Start HTTP server with graceful shutdown
 	srv := &http.Server{

@@ -26,6 +26,7 @@ func RegisterRoutes(
 	reportHandler *ReportHandler,
 	adminUserHandler *AdminUserHandler,
 	adminRoleHandler *AdminRoleHandler,
+	seedHandler *SeedHandler,
 	adminUserRepo middleware.AdminUserRepoForMiddleware,
 	auditRepo middleware.AuditLogRepo,
 	jwtSecret []byte,
@@ -149,6 +150,14 @@ func RegisterRoutes(
 		rolesGroup := protected.Group("/roles", middleware.RequireRole("super_admin"))
 		{
 			rolesGroup.GET("", middleware.RequirePermission("admin_users.view"), adminRoleHandler.ListRoles)
+		}
+	}
+
+	// Seed management (super_admin only)
+	if seedHandler != nil {
+		seedGroup := protected.Group("/seed", middleware.RequireRole("super_admin"))
+		{
+			seedGroup.POST("/reset", seedHandler.ResetSeed)
 		}
 	}
 }
