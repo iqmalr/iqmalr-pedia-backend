@@ -10,7 +10,10 @@ plugins:
   - name: cors
     config:
       origins:
-        - "*"
+        - "http://localhost:3000"
+        - "http://localhost:3001"
+        - "https://iqmalrpedia.com"
+        - "https://www.iqmalrpedia.com"
       methods:
         - GET
         - POST
@@ -28,7 +31,7 @@ plugins:
         - X-User-ID
       exposed_headers:
         - X-Auth-Token
-      credentials: false
+      credentials: true
       max_age: 3600
 
 consumers:
