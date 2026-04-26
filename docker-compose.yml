@@ -22,6 +22,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 6
+    restart: unless-stopped
     # Tidak mem-publish 5432 ke host agar tidak bentrok dengan Postgres lokal
     expose:
       - "5432"
@@ -38,6 +39,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -57,6 +59,7 @@ services:
       start_period: 15s
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -76,6 +79,7 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -98,6 +102,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -138,6 +143,7 @@ services:
         condition: service_healthy
     expose:
       - "8083"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -172,6 +178,7 @@ services:
         condition: service_healthy
     expose:
       - "8086"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -328,6 +335,7 @@ services:
         condition: service_healthy
     expose:
       - "8081"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -352,6 +360,7 @@ services:
         condition: service_healthy
     expose:
       - "8082"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -381,6 +390,7 @@ services:
         condition: service_healthy
     expose:
       - "8084"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -417,6 +427,7 @@ services:
         condition: service_healthy
     expose:
       - "8085"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -447,6 +458,7 @@ services:
         condition: service_healthy
     expose:
       - "8087"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -474,6 +486,7 @@ services:
         condition: service_healthy
     expose:
       - "3010"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -487,6 +500,7 @@ services:
       - "--storage.tsdb.retention.time=15d"
     ports:
       - "9090:9090"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -498,6 +512,7 @@ services:
     command: -config.file=/etc/loki/local-config.yaml
     ports:
       - "3100:3100"
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -509,6 +524,7 @@ services:
     command: -config.file=/etc/promtail/config.yml
     depends_on:
       - loki
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -532,6 +548,7 @@ services:
     depends_on:
       - prometheus
       - loki
+    restart: unless-stopped
     networks:
       - iqmalr
 
@@ -559,6 +576,7 @@ services:
       URLS_PRIMARY_NAME: "Auth Service"
       TRY_IT_OUT_ENABLED: "true"
       DISPLAY_REQUEST_DURATION: "true"
+    restart: unless-stopped
     networks:
       - iqmalr
 
